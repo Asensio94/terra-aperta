@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T20:29Z",
+ "generated": "2026-12-02T04:58Z",
  "projects": [
   {
    "slug": "sub-nocte",
@@ -16,7 +16,7 @@
      "fr": "villes espagnoles sur 19 avec une migration forte ou très forte prévue cette nuit"
     }
    ],
-   "updated": "2026-11-30T17:02:00+00:00",
+   "updated": "2026-12-01T23:59:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -31,22 +31,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/vigia-incendios/fr/",
-   "signals": 1941,
+   "signals": 1960,
    "figures": [
     {
      "country": "ES",
-     "value": 195,
-     "es": "incendios que tocan la Red Natura 2000, de 1.575 con focos desde el 29 de septiembre de 2026",
-     "fr": "incendies qui touchent Natura 2000, sur 1 575 avec foyers depuis le 29 septembre 2026"
+     "value": 199,
+     "es": "incendios que tocan la Red Natura 2000, de 1.592 con focos desde el 29 de septiembre de 2026",
+     "fr": "incendies qui touchent Natura 2000, sur 1 592 avec foyers depuis le 29 septembre 2026"
     },
     {
      "country": "FR",
      "value": 40,
-     "es": "incendios que tocan la Red Natura 2000, de 366 con focos desde el 12 de octubre de 2026",
-     "fr": "incendies qui touchent Natura 2000, sur 366 avec foyers depuis le 12 octobre 2026"
+     "es": "incendios que tocan la Red Natura 2000, de 368 con focos desde el 12 de octubre de 2026",
+     "fr": "incendies qui touchent Natura 2000, sur 368 avec foyers depuis le 12 octobre 2026"
     }
    ],
-   "updated": "2026-11-30T08:26:00+00:00",
+   "updated": "2026-12-01T11:50:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -99,7 +99,7 @@
    "fr_url": "https://asensio94.github.io/estado-iba/fr/",
    "signals": null,
    "figures": [],
-   "updated": "2026-11-29T17:04:03+00:00",
+   "updated": "2026-11-30T21:34:14+00:00",
    "updated_from": "repo",
    "countries": [
     "ES",
@@ -146,22 +146,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": null,
-   "signals": 513,
+   "signals": 522,
    "figures": [
     {
      "country": "ES",
-     "value": 273,
+     "value": 279,
      "es": "anuncios del BOE y del Boletín de Cantabria con trámite ambiental desde el 27 de julio de 2026",
      "fr": "avis du Journal officiel espagnol (BOE) et du Bulletin de Cantabrie avec procédure environnementale depuis le 27 juillet 2026"
     },
     {
      "country": "ES",
-     "value": 240,
+     "value": 243,
      "es": "resoluciones finales leídas, con sus condiciones",
      "fr": "décisions finales lues, avec leurs prescriptions"
     }
    ],
-   "updated": "2026-11-28T18:14:00+00:00",
+   "updated": "2026-12-02T04:50:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -177,7 +177,7 @@
    "fr_url": null,
    "signals": null,
    "figures": [],
-   "updated": "2026-11-30T20:29:52+00:00",
+   "updated": "2026-12-02T04:56:49+00:00",
    "updated_from": "repo",
    "countries": [
     "ES"
@@ -199,7 +199,7 @@
      "fr": "zones humides espagnoles sur 6 avec une mesure d'eau récente"
     }
    ],
-   "updated": "2026-11-30T19:28:00+00:00",
+   "updated": "2026-12-02T02:57:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -218,12 +218,12 @@
    "figures": [
     {
      "country": "ES",
-     "value": 7,
+     "value": 12,
      "es": "puntos de aforo por debajo del mínimo hoy, de 35 que lo estuvieron algún día de los últimos 30 (datos provisionales)",
      "fr": "stations sous le minimum aujourd'hui, sur 35 qui l'ont été un jour des 30 derniers (données provisoires)"
     }
    ],
-   "updated": "2026-11-30T20:19:00+00:00",
+   "updated": "2026-12-02T04:31:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -237,16 +237,16 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/acuiferos-francia/fr/",
-   "signals": 768,
+   "signals": 652,
    "figures": [
     {
      "country": "FR",
-     "value": 768,
-     "es": "piezómetros con el nivel bajo o muy bajo en octubre de 2026, frente a los demás octubres; 463 de ellos, muy bajo",
-     "fr": "piézomètres au niveau bas ou très bas en octobre 2026 par rapport aux autres mois de octobre, dont 463 très bas"
+     "value": 652,
+     "es": "piezómetros con el nivel bajo o muy bajo en noviembre de 2026, frente a los demás noviembres; 385 de ellos, muy bajo",
+     "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 385 très bas"
     }
    ],
-   "updated": "2026-11-30T20:04:00+00:00",
+   "updated": "2026-12-02T03:46:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "FR"
@@ -299,7 +299,7 @@
     "ES",
     "FR"
    ],
-   "stale": false
+   "stale": true
   },
   {
    "slug": "zona-inundable",
