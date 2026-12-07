@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T16:35Z",
+ "generated": "2026-12-07T20:59Z",
  "projects": [
   {
    "slug": "sub-nocte",
@@ -16,7 +16,7 @@
      "fr": "villes espagnoles sur 19 avec une migration forte ou très forte prévue cette nuit"
     }
    ],
-   "updated": "2026-12-06T14:29:00+00:00",
+   "updated": "2026-12-07T17:06:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -31,22 +31,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/vigia-incendios/fr/",
-   "signals": 2003,
+   "signals": 2012,
    "figures": [
     {
      "country": "ES",
-     "value": 205,
-     "es": "incendios que tocan la Red Natura 2000, de 1.628 con focos desde el 29 de septiembre de 2026",
-     "fr": "incendies qui touchent Natura 2000, sur 1 628 avec foyers depuis le 29 septembre 2026"
+     "value": 202,
+     "es": "incendios que tocan la Red Natura 2000, de 1.635 con focos desde el 29 de septiembre de 2026",
+     "fr": "incendies qui touchent Natura 2000, sur 1 635 avec foyers depuis le 29 septembre 2026"
     },
     {
      "country": "FR",
      "value": 41,
-     "es": "incendios que tocan la Red Natura 2000, de 375 con focos desde el 12 de octubre de 2026",
-     "fr": "incendies qui touchent Natura 2000, sur 375 avec foyers depuis le 12 octobre 2026"
+     "es": "incendios que tocan la Red Natura 2000, de 377 con focos desde el 12 de octubre de 2026",
+     "fr": "incendies qui touchent Natura 2000, sur 377 avec foyers depuis le 12 octobre 2026"
     }
    ],
-   "updated": "2026-12-06T07:31:00+00:00",
+   "updated": "2026-12-07T08:09:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -64,22 +64,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/centinela-natura/fr/",
-   "signals": 621,
+   "signals": 617,
    "figures": [
     {
      "country": "ES",
-     "value": 73,
+     "value": 71,
      "es": "cambios confirmados dentro de espacios Natura 2000 de Cantabria desde el 30 de septiembre de 2025",
      "fr": "changements confirmés à l'intérieur de sites Natura 2000 de Cantabrie depuis le 30 septembre 2025"
     },
     {
      "country": "FR",
-     "value": 146,
+     "value": 145,
      "es": "cambios confirmados dentro de espacios Natura 2000 de los Pirineos Atlánticos desde el 30 de septiembre de 2025",
      "fr": "changements confirmés à l'intérieur de sites Natura 2000 des Pyrénées-Atlantiques depuis le 30 septembre 2025"
     }
    ],
-   "updated": "2026-12-05T16:30:00+00:00",
+   "updated": "2026-12-07T20:48:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -99,7 +99,7 @@
    "fr_url": "https://asensio94.github.io/estado-iba/fr/",
    "signals": null,
    "figures": [],
-   "updated": "2026-12-05T17:14:58+00:00",
+   "updated": "2026-12-06T17:11:36+00:00",
    "updated_from": "repo",
    "countries": [
     "ES",
@@ -131,7 +131,7 @@
    "status": "activo",
    "status_note": "",
    "fr_url": null,
-   "signals": 546,
+   "signals": 551,
    "figures": [
     {
      "country": "ES",
@@ -141,12 +141,12 @@
     },
     {
      "country": "ES",
-     "value": 254,
+     "value": 259,
      "es": "resoluciones finales leídas, con sus condiciones",
      "fr": "décisions finales lues, avec leurs prescriptions"
     }
    ],
-   "updated": "2026-12-05T16:30:00+00:00",
+   "updated": "2026-12-07T20:56:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -162,7 +162,7 @@
    "fr_url": null,
    "signals": null,
    "figures": [],
-   "updated": "2026-12-05T16:33:42+00:00",
+   "updated": "2026-12-07T20:59:30+00:00",
    "updated_from": "repo",
    "countries": [
     "ES"
@@ -184,7 +184,7 @@
      "fr": "zones humides espagnoles sur 6 avec une mesure d'eau récente"
     }
    ],
-   "updated": "2026-12-06T15:47:00+00:00",
+   "updated": "2026-12-07T19:52:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -203,12 +203,12 @@
    "figures": [
     {
      "country": "ES",
-     "value": 10,
+     "value": 11,
      "es": "puntos de aforo por debajo del mínimo hoy, de 28 que lo estuvieron algún día de los últimos 30 (datos provisionales)",
      "fr": "stations sous le minimum aujourd'hui, sur 28 qui l'ont été un jour des 30 derniers (données provisoires)"
     }
    ],
-   "updated": "2026-12-06T16:29:00+00:00",
+   "updated": "2026-12-07T20:51:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -222,16 +222,16 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/acuiferos-francia/fr/",
-   "signals": 665,
+   "signals": 679,
    "figures": [
     {
      "country": "FR",
-     "value": 665,
-     "es": "piezómetros con el nivel bajo o muy bajo en noviembre de 2026, frente a los demás noviembres; 387 de ellos, muy bajo",
-     "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 387 très bas"
+     "value": 679,
+     "es": "piezómetros con el nivel bajo o muy bajo en noviembre de 2026, frente a los demás noviembres; 394 de ellos, muy bajo",
+     "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 394 très bas"
     }
    ],
-   "updated": "2026-12-06T16:23:00+00:00",
+   "updated": "2026-12-07T20:21:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "FR"
