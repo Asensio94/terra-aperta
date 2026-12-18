@@ -18,14 +18,14 @@ En móvil usar navegación breve con texto y acceso al método en cada ficha. En
 
 ## Antes de salir
 
-> **Viernes · Edición de la mañana**  
-> **Cuenca del Pas** · Cambiar lugar  
-> **El río**  
-> La estación vuelve a informar tras un hueco. No podemos saber cuándo cambió el caudal.  
-> Última lectura · jueves por la tarde · provisional  
-> [Ver estación y serie] [Cómo se calcula]  
-> **Esta noche**  
-> Sin previsión clasificada para este lugar.  
+> **Viernes · Edición de la mañana**<br>
+> **Cuenca del Pas** · Cambiar lugar<br>
+> **El río**<br>
+> La estación vuelve a informar tras un hueco. No podemos saber cuándo cambió el caudal.<br>
+> Última lectura · jueves por la tarde · provisional<br>
+> [Ver estación y serie] [Cómo se calcula]<br>
+> **Esta noche**<br>
+> Sin previsión clasificada para este lugar.<br>
 > [Guardar parte para la salida] [Abrir Cuaderno]
 
 Las etiquetas entre corchetes representan controles. Pulsar «Guardar» muestra primero el contenido y el tamaño de la descarga. Tras verificarla, indicar qué fecha se conserva y qué enlaces exigen red. Si falla, conservar el parte anterior con su fecha. El dispositivo debe poder abrir ese parte tras cerrar la aplicación.
@@ -34,9 +34,9 @@ Las etiquetas entre corchetes representan controles. Pulsar «Guardar» muestra 
 
 ## Sin cobertura
 
-> **Sin conexión · Parte del viernes guardado**  
-> La previsión ya ha caducado. Puedes leerla como histórico.  
-> [Leer la edición] [Copiar referencia]  
+> **Sin conexión · Parte del viernes guardado**<br>
+> La previsión ya ha caducado. Puedes leerla como histórico.<br>
+> [Leer la edición] [Copiar referencia]<br>
 > El mapa y las notas se consultan en el Cuaderno.
 
 El Cuaderno necesita acceso exclusivo a sus ficheros. Antes de abrirlo, indicar «Si ya tienes el Cuaderno abierto, vuelve a esa ventana». Un enlace puede abrir otra pestaña o fallar sin red. Enseñar siempre una referencia breve legible y la alternativa de abrir el Cuaderno por su icono. Probar con un borrador activo. La navegación no debe interrumpirlo, forzar el cierre de la primera pestaña ni intentar tomar el control del almacén.
