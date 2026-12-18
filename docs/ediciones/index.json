@@ -1,0 +1,15 @@
+{
+ "schema": "terra-aperta/indice/1",
+ "editions": {
+  "2026-12-18": {
+   "revisions": [
+    {
+     "revision": 1,
+     "emitted": "2026-12-18T19:20Z",
+     "substance": "822536201f982030a2da0a19a8c3e26f2e66fb2a3e162e25683251d08be9c909",
+     "reason": null
+    }
+   ]
+  }
+ }
+}
