@@ -29,11 +29,23 @@ cada día lee lo que ya publica cada proyecto. Web: <https://asensio94.github.io
    se dan por país. Nunca se suman entre proyectos.
 4. **Antigüedad.** Si un proyecto lleva más días de los normales sin actualizarse (3 para los diarios, 40 para
    los mensuales, 400 para los anuales), la ficha lo dice.
-5. **Páginas.** `terra/web.py` escribe la portada, corta: la barra, Sub Nocte en grande y una ficha por
-   proyecto con su pregunta, su cifra y su fecha (`docs/index.html`, `docs/fr/index.html`). Todo lo que la
+5. **Páginas.** `terra/web.py` agrupa las fichas por aves, agua, territorio y decisiones públicas
+   (`docs/index.html`, `docs/fr/index.html`). Sub Nocte cuenta solo las ciudades con nivel clasificado para
+   la noche de la edición. Si falta esa previsión o ha caducado, abre el agua cuando tiene datos vigentes.
+   Todo lo que la
    explica —cómo leerla, qué hace cada proyecto, qué no es, cómo se hace y el glosario— va en la página de
    método (`docs/metodo.html`, `docs/fr/methode.html`). Además, `docs/estado.json` guarda todo lo leído. Si no se puede leer más de la mitad de los proyectos,
    el fallo es de la red y no de ellos: se deja la página que ya estaba.
+
+## El almanaque en el móvil y en el ordenador
+
+Abre la [portada](https://asensio94.github.io/terra-aperta/) y pulsa **Instalar aplicación**. En iPhone
+o iPad, usa Safari y elige Compartir → Añadir a pantalla de inicio. También puedes usar la web sin instalarla.
+El marcador de cada ficha la añade a **Guardados** en ese navegador. No hace falta una cuenta.
+
+Tras la primera carga completa con conexión, puedes volver a abrir la portada y el método en español
+y francés sin red. Los proyectos externos necesitan conexión. Comprueba la fecha de la edición y la de
+cada fuente. Si el navegador borra los datos del sitio se pierden la copia local y los favoritos.
 
 ## Límites
 
