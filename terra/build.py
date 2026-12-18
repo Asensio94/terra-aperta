@@ -1,4 +1,8 @@
-"""Read every sibling project and write the home and method pages (es, fr) and docs/estado.json."""
+"""Read every sibling project and write the home and method pages (es, fr) and docs/estado.json.
+
+Then the citable edition of the day (edition.py, archive.py). The edition never blocks the home
+page: if it cannot be built, the page is still written and the archive is left as it was.
+"""
 from __future__ import annotations
 
 import json
@@ -6,7 +10,8 @@ import logging
 import sys
 from pathlib import Path
 
-from .collect import collect
+from . import archive, edition
+from .collect import collect, http_get
 from .web import T, render, render_method
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
@@ -36,6 +41,20 @@ def main() -> None:
         logging.info("%-26s status=%s fr=%s figures=%d errors=%s", s["slug"], s["status"], bool(s["fr_url"]),
                      len(s["figures"]), ",".join(s["errors"]) or "-")
     write(state)
+    publish_edition()
+
+
+def publish_edition() -> None:
+    from datetime import datetime, timezone
+    try:
+        ed = edition.build(http_get, datetime.now(timezone.utc))
+        if all(r["state"] == "source_failed" for r in ed["evidence"]):
+            logging.error("Edition: no source could be read; archive left as it was.")
+            return
+        out = archive.publish(ed)
+        logging.info("Edition: %s", "published %s r%d" % out if out else "unchanged")
+    except Exception:  # the edition is new; the home page must not depend on it yet
+        logging.exception("Edition: not published")
 
 
 if __name__ == "__main__":
