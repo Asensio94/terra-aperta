@@ -1,0 +1,9 @@
+source,id,kind,date,status,relation,title
+vigia-incendios,IN-20261013-039,fire,2026-10-13,definitivo,punto dentro,Incendio en Corvera de Toranzo
+vigia-incendios,IN-20261015-008,fire,2026-10-15,provisional,"punto fuera, a menos de 5 km",Incendio en San Felices de Buelna
+vigia-incendios,IN-20261119-006,fire,2026-11-19,,"punto fuera, a menos de 5 km",Incendio en Camargo
+vigia-incendios,IN-20261203-003,fire,2026-12-03,provisional,punto dentro,Incendio en Luena
+centinela-natura,CN-202509-001,land_change,2025-09-30,confirmada,punto dentro,Pérdida de vegetación
+centinela-natura,CN-202509-010,land_change,2025-09-30,confirmada,"punto fuera, a menos de 5 km",Suelo desnudo o movimiento de tierras
+centinela-natura,CN-202603-027,land_change,2026-03-31,confirmada,punto dentro,Superficie quemada
+caudal-ecologico,cantabrico-1216,river_flow,2026-12-17,ok,punto dentro,Carandia: 7 de 30 días por debajo del caudal mínimo

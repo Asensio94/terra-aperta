@@ -18,6 +18,7 @@ Lee los documentos en orden. Al recibir el encargo de ejecución, empieza por la
 | [4. Arquitectura y datos](04-data.md) | Ediciones, lugares, señales y evolución del sistema. |
 | [5. Inteligencia artificial](05-ai.md) | Primer experimento, controles y motivos para descartarlo. |
 | [6. Entrega y sostenibilidad](06-delivery.md) | Costes, orden de trabajo, pruebas y reversión. |
+| [Hito 0 · Dictamen de viabilidad](hito-0/README.md) | Qué se puede afirmar hoy en el Pas y en Francia, y qué falta antes del piloto. |
 
 ## Decisiones y margen de diseño
 
