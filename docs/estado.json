@@ -8,14 +8,7 @@
    "status_note": "",
    "fr_url": null,
    "signals": 19,
-   "figures": [
-    {
-     "country": null,
-     "value": 0,
-     "es": "de 19 ciudades españolas con previsión de migración alta o muy alta esta noche",
-     "fr": "villes espagnoles sur 19 avec une migration forte ou très forte prévue cette nuit"
-    }
-   ],
+   "figures": [],
    "updated": "2026-12-18T11:24:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
@@ -23,7 +16,9 @@
     "ES",
     "FR"
    ],
-   "stale": false
+   "stale": false,
+   "night": "2026-12-18",
+   "unrated": true
   },
   {
    "slug": "vigia-incendios",
@@ -204,8 +199,8 @@
     {
      "country": "ES",
      "value": 8,
-     "es": "puntos de aforo por debajo del mínimo hoy, de 22 que lo estuvieron algún día de los últimos 30 (datos provisionales)",
-     "fr": "stations sous le minimum aujourd'hui, sur 22 qui l'ont été un jour des 30 derniers (données provisoires)"
+     "es": "puntos de aforo por debajo del mínimo en la última lectura, de 22 que lo estuvieron algún día de los últimos 30 (datos provisionales)",
+     "fr": "stations sous le minimum au dernier relevé, sur 22 qui l'ont été un jour des 30 derniers (données provisoires)"
     }
    ],
    "updated": "2026-12-18T13:56:00+00:00",

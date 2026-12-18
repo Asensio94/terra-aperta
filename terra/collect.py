@@ -85,6 +85,11 @@ def project_state(p: Project, get: Fetch, now: datetime) -> dict:
         else:
             sig = data.get("signals") or []
             st["signals"] = len(sig)
+            if p.slug == "sub-nocte":
+                # The morning edition refers to this date, never the first later forecast.
+                st["night"] = now.date().isoformat()
+                sig = [s for s in sig if s.get("date") == st["night"]]
+                st["unrated"] = bool(sig) and all(s.get("status") == "no threshold" for s in sig)
             st["countries_v2"] = sorted({s["country"] for s in sig if s.get("country")})
             st["figures"] = [asdict(f) for f in p.figure(sig)]
             t = _parse_time(data.get("generated") or "")

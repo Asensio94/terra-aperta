@@ -64,6 +64,25 @@ class Figures(unittest.TestCase):
 
 
 class Collect(unittest.TestCase):
+    def test_only_rated_cities_on_the_edition_night(self):
+        project = BY_SLUG["sub-nocte"]
+        rows = [{"date": "2026-10-19", "status": "high"},
+                {"date": "2026-10-20", "status": "no threshold"},
+                {"date": "2026-10-21", "status": "very high"}]
+
+        def read():
+            get = fake_get({project.url + "signals.json": (200, json.dumps({"signals": rows}))})
+            return project_state(project, get, NOW)
+
+        self.assertTrue(read()["unrated"])
+        self.assertEqual(read()["figures"], [])
+        rows.append({"date": "2026-10-20", "status": "low"})
+        self.assertEqual(read()["figures"][0]["value"], 0)
+        self.assertIn("de 1 ", read()["figures"][0]["es"])
+        rows.clear()
+        self.assertFalse(read()["unrated"])
+        self.assertEqual(read()["figures"], [])
+
     def test_signals_status_and_french_page(self):
         p = BY_SLUG["vigia-incendios"]
         data = {"generated": "2026-10-20T09:31Z", "signals": [
@@ -106,6 +125,16 @@ class Collect(unittest.TestCase):
 
 
 class Page(unittest.TestCase):
+    def test_water_leads_if_the_night_has_no_forecast(self):
+        state = collect(get=fake_get({}), now=NOW)
+        water = next(s for s in state["projects"] if s["slug"] == "caudal-ecologico")
+        water.update(errors=[], stale=False, figures=[dict(value=1, country="ES", es="dato", fr="donnée")])
+        for lang, root in (("es", "./"), ("fr", "../")):
+            page = render(state, lang)
+            self.assertLess(page.index('id="caudal-ecologico"'), page.index('id="sub-nocte"'))
+            self.assertIn(f'href="{root}app.webmanifest"', page)
+            self.assertEqual(page.count("<article "), len(PROJECTS))
+
     def test_renders_both_languages_even_when_everything_failed(self):
         state = collect(get=fake_get({}), now=NOW)
         es, fr = render(state, "es"), render(state, "fr")

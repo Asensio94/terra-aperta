@@ -9,7 +9,7 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
-from .i18n import moment, n
+from .i18n import day, moment, n
 from .logo import LOGO_SVG, favicon_link
 from .projects import MENU, PROJECTS, Page, Project
 
@@ -39,7 +39,7 @@ T = {
         "read": [
             "El <b>menú</b> de arriba lleva a cada web y a cada una de sus páginas. Si una página está en otro idioma, "
             "lo indica con <small class=\"lg\">ES</small> o <small class=\"lg\">FR</small>.",
-            "Cada ficha es un proyecto independiente: la <b>pregunta</b> que responde, su <b>cifra de hoy</b> y la frase "
+            "Cada ficha presenta la <b>pregunta</b> de un proyecto, su <b>última cifra disponible</b> y la frase "
             "que dice exactamente qué cuenta. Un robot la lee cada mañana del fichero de señales que publica el proyecto "
             "(<a href=\"#glosario\">glosario</a>). Las cifras no se suman entre proyectos: cada uno cuenta una cosa "
             "distinta.",
@@ -126,7 +126,7 @@ T = {
         "read": [
             "Le <b>menu</b> du haut mène à chaque site et à chacune de ses pages. Si une page est dans une autre langue, "
             "il l'indique par <small class=\"lg\">ES</small> ou <small class=\"lg\">FR</small>.",
-            "Chaque fiche est un projet indépendant : la <b>question</b> à laquelle il répond, son <b>chiffre du jour</b> "
+            "Chaque fiche est un projet indépendant : la <b>question</b> à laquelle il répond, son <b>dernier chiffre disponible</b> "
             "et la phrase qui dit exactement ce qu'il compte. Un robot le lit chaque matin dans le fichier de signaux que "
             "publie le projet (<a href=\"#glossaire\">glossaire</a>). On n'additionne pas les chiffres d'un projet à "
             "l'autre : chacun compte autre chose.",
@@ -359,6 +359,10 @@ def _figs(st: dict, p: Project, lang: str) -> str:
         return ""
     if "signals" in st["errors"]:
         return f'<p class="when warn">{L["failed"]}</p>'
+    if p.slug == "sub-nocte" and not st["figures"]:
+        msg = ("Sin umbral para clasificar la migración.", "Aucun seuil pour classer la migration.") if st.get("unrated") else (
+            "Sin previsión clasificada para esta fecha.", "Aucune prévision classée pour cette date.")
+        return f'<p class="notice">{msg[lang == "fr"]}</p>'
     rows = []
     many = len({f["country"] for f in st["figures"]}) > 1
     for f in st["figures"]:
@@ -376,6 +380,8 @@ def card(p: Project, st: dict, lang: str, lead: bool = False) -> str:
     return (
         f'<article class="card{" lead" if lead else ""}" id="{p.slug}" style="--p:{ACCENTS.get(p.slug, "var(--accent)")}">'
         f'<h3><a href="{main.href(p.url)}" hreflang="{main.lang}">{escape(p.name[lang])}</a>{badge}</h3>'
+        f'<button hidden class="save" aria-pressed="false" aria-label="{"Guardar" if lang == "es" else "Enregistrer"} · {escape(p.name[lang])}">'
+        '<svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 3H16V19L10 15L4 19Z"/></svg></button>'
         f'<p class="q">{escape(p.question[lang])}</p>'
         f'{_figs(st, p, lang)}{go}{_when(st, p, lang)}'
         "</article>"
@@ -386,11 +392,16 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
     L = T[lang]
     other = "fr" if lang == "es" else "es"
     alt = ("fr/" if lang == "es" else "../") + ("" if here == "home" else T[other]["method_page"])
+    root = "../" if lang == "fr" else "./"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#221d1a">
+<link rel="manifest" href="{root}app.webmanifest">
+<link rel="apple-touch-icon" href="{root}icon-192.png">
+<script defer src="{root}app.js"></script>
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(L["meta"])}">
 <link rel="alternate" hreflang="{other}" href="{alt}">
@@ -401,10 +412,12 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
 {COMMON_CSS}
 :root{{--accent:{ACCENT};--accent-dark:{ACCENT_DARK}}}
 {CSS}
+{Path(__file__).with_name("app.css").read_text(encoding="utf-8")}
 </style>
 </head>
 <body>
 {nav(lang, here)}
+<p id="offline" role="status" hidden>{"Sin conexión · Edición guardada. Los proyectos externos requieren conexión." if lang == "es" else "Hors ligne · Édition enregistrée. Les projets externes nécessitent une connexion."}</p>
 {body}
 <footer class="site-footer">
   <p class="principle">{escape(L["principle"])}</p>
@@ -416,34 +429,61 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
 """
 
 
+SECTIONS = (
+    ("night", "El paso de las aves", "Le passage des oiseaux", ("sub-nocte",)),
+    ("water", "El pulso del agua", "Au fil de l’eau", ("caudal-ecologico", "vigilancia-humedales", "acuiferos-francia")),
+    ("land", "El territorio bajo vigilancia", "Territoires sous surveillance", ("vigia-incendios", "centinela-natura", "estado-iba", "riesgo-tendidos-aves", "depuracion-y-bano", "zona-inundable")),
+    ("public", "Decisiones sobre el territorio", "Décisions sur le territoire", ("observatorio-alegaciones", "grafo-promotores")),
+)
+
+
 def render(state: dict, lang: str) -> str:
-    """The home page: the bar, one line of introduction and one card per project, in menu order."""
+    """The same dated edition works in the browser and in the installed app."""
     L = T[lang]
+    es = lang == "es"
     by_slug = {s["slug"]: s for s in state["projects"]}
-    built = moment(datetime.fromisoformat(state["generated"].replace("Z", "+00:00")), lang)
-    parts, loose = [], []
-    for i, (key, label, slugs) in enumerate(MENU):
-        cards = [card(BY_SLUG[s], by_slug[s], lang, lead=i == 0) for s in slugs]
-        if i == 0:
-            parts.append(cards[0])
-        elif len(slugs) == 1:
-            loose.append(cards[0])  # single projects share one grid
-        else:
-            if loose:
-                parts.append(f'<div class="grid">{"".join(loose)}</div>')
-                loose = []
-            parts.append(f'<section id="{key}"><h2>{escape(label[lang])}</h2>'
-                         f'<div class="grid">{"".join(cards)}</div></section>')
-    if loose:
-        parts.append(f'<div class="grid">{"".join(loose)}</div>')
-    body = f"""<header class="site-header">
-  <h1>{LOGO_SVG}{L["h1"]}</h1>
-  <p class="lede">{escape(L["lede"])}</p>
-  <p class="latin">{L["latin"]} {escape(L["figures_at"].format(t=built))}</p>
+    built = datetime.fromisoformat(state["generated"].replace("Z", "+00:00"))
+    date = day(built.date().isoformat(), lang)
+    saved = "Guardados" if es else "Enregistrés"
+    filters = [("all", "Todo" if es else "Tout"), ("night", "Aves" if es else "Oiseaux"),
+               ("water", "Agua" if es else "Eau"), ("land", "Territorio" if es else "Territoire"),
+               ("public", "Decisiones" if es else "Décisions"), ("saved", saved)]
+    controls = "".join(f'<button data-view="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
+                       for key, label in filters)
+    parts = []
+    night = by_slug["sub-nocte"]
+    sections = list(SECTIONS)
+    if not night["figures"] or night.get("stale"):
+        if any(by_slug[s]["figures"] and not by_slug[s].get("stale") for s in SECTIONS[1][3]):
+            sections[0], sections[1] = sections[1], sections[0]
+    for key, title, french, slugs in sections:
+        cards = "".join(card(BY_SLUG[slug], by_slug[slug], lang, lead=key == "night") for slug in slugs)
+        heading = title if es else french
+        if key == "night":
+            heading += (" · Noche del " if es else " · Nuit du ") + date
+        parts.append(f'<section data-section="{key}"><h2>{heading}</h2><div class="grid">{cards}</div></section>')
+    art = Path(__file__).with_name("valley.svg").read_text(encoding="utf-8")
+    body = f"""<header class="site-header edition">
+  {art}
+  <div class="intro">
+    <p class="issue">{"Almanaque naturalista" if es else "Almanach naturaliste"} · {date}</p>
+    <h1>{L["h1"]}</h1>
+    <p>{"La vida silvestre, el agua y el paisaje de España y Francia." if es else "La faune, l’eau et les paysages d’Espagne et de France."}</p>
+    <button id="install" hidden>{"Instalar aplicación" if es else "Installer l’application"} ↓</button>
+    <dialog aria-labelledby="help"><h2 id="help">Terra Aperta</h2>
+      <p>{"En iPhone o iPad, abre esta web en Safari y elige Compartir → Añadir a pantalla de inicio. En Chrome o Edge, busca Instalar aplicación en el menú del navegador, si está disponible." if es else "Sur iPhone ou iPad, ouvrez ce site dans Safari et choisissez Partager → Sur l’écran d’accueil. Dans Chrome ou Edge, cherchez Installer l’application dans le menu du navigateur, si disponible."}</p>
+      <form method="dialog"><button>{"Cerrar" if es else "Fermer"}</button></form>
+    </dialog>
+  </div>
 </header>
-<main>
+<main id="almanac" data-date="{built.date()}">
+<div class="filters" hidden role="group" aria-label="{"Filtrar proyectos" if es else "Filtrer les projets"}">{controls}</div>
+<p id="expired" hidden>{"Edición anterior. Consulta las fechas antes de usar las previsiones." if es else "Édition antérieure. Vérifiez les dates avant de consulter les prévisions."} <a href="./">{"Actualizar" if es else "Actualiser"}</a></p>
+<p id="empty" role="status" hidden>{"Usa el marcador de una ficha para guardarla en este dispositivo." if es else "Utilisez le signet sur une fiche pour l’enregistrer sur cet appareil."}</p>
+<p id="storage" hidden>{"No se pueden conservar los favoritos al cerrar." if es else "Les favoris ne seront pas conservés après fermeture."}</p>
 {"".join(parts)}
 <p class="cta">{L["method_cta"]}</p>
+<p class="when">{escape(L["figures_at"].format(t=moment(built, lang)))}</p>
 </main>"""
     return _page(lang, "home", L["title"], body)
 

@@ -126,8 +126,8 @@ def fig_humedales(sig: list[dict]) -> list[Figure]:
 
 def fig_caudal(sig: list[dict]) -> list[Figure]:
     below = sum(bool((s.get("details") or {}).get("below_now")) for s in sig)
-    return [Figure("ES", below, f"puntos de aforo por debajo del mínimo hoy, de {n(len(sig), 'es')} que lo estuvieron algún día de los últimos 30 (datos provisionales)",
-                   f"stations sous le minimum aujourd'hui, sur {n(len(sig), 'fr')} qui l'ont été un jour des 30 derniers (données provisoires)")] if sig else []
+    return [Figure("ES", below, f"puntos de aforo por debajo del mínimo en la última lectura, de {n(len(sig), 'es')} que lo estuvieron algún día de los últimos 30 (datos provisionales)",
+                   f"stations sous le minimum au dernier relevé, sur {n(len(sig), 'fr')} qui l'ont été un jour des 30 derniers (données provisoires)")] if sig else []
 
 
 _MONTHS = {"es": ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
@@ -184,9 +184,10 @@ def fig_tendidos(sig: list[dict]) -> list[Figure]:
 
 
 def fig_subnocte(sig: list[dict]) -> list[Figure]:
+    sig = [s for s in sig if s.get("status") in {"low", "moderate", "high", "very high"}]
     hi = sum(s.get("status") in ("high", "very high") for s in sig)
-    return [Figure(None, hi, f"de {n(len(sig), 'es')} ciudades españolas con previsión de migración alta o muy alta esta noche",
-                   f"villes espagnoles sur {n(len(sig), 'fr')} avec une migration forte ou très forte prévue cette nuit")] if sig else []
+    return [Figure(None, hi, f"de {n(len(sig), 'es')} ciudades españolas evaluadas con migración prevista alta o muy alta",
+                   f"villes espagnoles sur {n(len(sig), 'fr')} évaluées avec une migration prévue forte ou très forte")] if sig else []
 
 
 
@@ -257,8 +258,8 @@ MENU: tuple[tuple[str, dict[str, str], tuple[str, ...]], ...] = (
 
 PROJECTS: list[Project] = [
     Project("sub-nocte", {"es": "Sub Nocte", "fr": "Sub Nocte"},
-            {"es": "¿Cuántas aves migrarán esta noche sobre cada ciudad, y cuándo conviene apagar las luces?",
-             "fr": "Combien d'oiseaux migreront cette nuit au-dessus de chaque ville, et quand faut-il éteindre les lumières ?"},
+            {"es": "¿Cuántas aves migrarán de noche sobre cada ciudad, y cuándo conviene apagar las luces?",
+             "fr": "Combien d'oiseaux migreront de nuit au-dessus de chaque ville, et quand faut-il éteindre les lumières ?"},
             {"es": "Previsión a partir de los perfiles abiertos de los radares meteorológicos europeos (Aloft) y de la meteorología. Ciudades de España, Francia y Portugal.",
              "fr": "Prévision à partir des profils ouverts des radars météorologiques européens (Aloft) et de la météo. Villes d'Espagne, de France et du Portugal."},
             ("ES", "FR"), fig_subnocte,
