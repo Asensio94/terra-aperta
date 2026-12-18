@@ -9,6 +9,9 @@ cada día lee lo que ya publica cada proyecto. Web: <https://asensio94.github.io
 
 > **Estado: activo.** Se actualiza solo y sigue en desarrollo.
 
+La [estrategia de Terra Aperta](ESTRATEGIA.md) explica qué preguntas queremos abordar y reúne los
+memorandos de los próximos candidatos y la [cartera de ideas](estrategia/cartera.md).
+
 ## Cómo funciona
 
 1. **Registro.** `terra/projects.py` describe cada proyecto en español y en francés: nombre, pregunta que
