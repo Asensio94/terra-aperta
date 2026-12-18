@@ -1,8 +1,10 @@
 # Hito 0 · Dictamen de viabilidad
 
-**18 de diciembre de 2026 · Ejecución del «Primer encargo» de [06-delivery.md](../06-delivery.md) · Espera la decisión de Pablo sobre el piloto**
+**18 de diciembre de 2026 · Ejecución del «Primer encargo» de [06-delivery.md](../06-delivery.md) · Decidido: piloto reducido (opción A)**
 
-[Índice del diseño](../README.md) · [Comprobación previa](comprobacion.md) · [Señales y territorio](senales.md) · [Prototipo en papel](prototipo.md) · [Coste y riesgos](coste-y-riesgos.md)
+[Índice del diseño](../README.md) · [Comprobación previa](comprobacion.md) · [Señales y territorio](senales.md) · [Prototipo en papel](prototipo.md) · [Coste y riesgos](coste-y-riesgos.md) · [Conjunto evaluado](conjunto-evaluado.md)
+
+> **Decisión del 18-12-2026.** Pablo elige la opción A, el piloto reducido. Siguiente paso, antes del hito 1: que Caudal Ecológico y Acuíferos de Francia publiquen su conjunto evaluado según la [propuesta](conjunto-evaluado.md). Cada uno lo hace en su propio repositorio, con su rama y su PR. El hito 1 de Terra Aperta no empieza hasta que al menos Caudal Ecológico lo publique, porque esa es la condición de abandono (a).
 
 ## Respuesta corta
 
