@@ -483,7 +483,7 @@ def render(state: dict, lang: str) -> str:
 <p id="storage" hidden>{"No se pueden conservar los favoritos al cerrar." if es else "Les favoris ne seront pas conservés après fermeture."}</p>
 {"".join(parts)}
 <p class="cta">{L["method_cta"]}</p>
-<p class="when">{escape(L["figures_at"].format(t=moment(built, lang)))}</p>
+<p class="when">{escape(L["figures_at"].format(t=moment(built, lang)))} <a href="{"ediciones/" if es else "../ediciones/fr/"}">{"Ediciones citables y su archivo" if es else "Éditions citables et archives"}</a></p>
 </main>"""
     return _page(lang, "home", L["title"], body)
 
