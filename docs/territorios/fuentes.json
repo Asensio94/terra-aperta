@@ -3,8 +3,59 @@
  "areas": {
   "es-luena": {
    "id": "es-luena",
-   "status": "pending",
-   "reason": "Sin archivo verificado: selección manual."
+   "status": "verified",
+   "name": "Luena",
+   "selection": "Entidad AU_ADMINISTRATIVEUNIT_34063939039 (nationalCode 34063939039, municipio 39039, nombre Luena), recinto municipal completo",
+   "producer": "Instituto Geográfico Nacional (IGN)",
+   "product": "Divisiones Administrativas de España (spaignLLM), servicio WFS INSPIRE de Unidades Administrativas",
+   "layer": "au:AdministrativeUnit",
+   "edition": "Divisiones Administrativas de España, revisión del conjunto 2026-11-26 (fecha del conjunto: no prueba que ese día cambiara Luena)",
+   "downloaded": "2026-12-19T09:33:35Z",
+   "original_link": "https://www.ign.es/wfs-inspire/unidades-administrativas?service=WFS&request=GetCapabilities&version=2.0.0",
+   "request": "https://www.ign.es/wfs-inspire/unidades-administrativas?service=WFS&version=2.0.0&request=GetFeature&resourceID=AU_ADMINISTRATIVEUNIT_34063939039&outputFormat=application%2Fgeo%2Bjson&srsName=EPSG%3A4326",
+   "licence": "CC BY 4.0 (declarada en la descripción del servicio: «CC BY 4.0 ign.es»)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "attribution": "BDLJE CC-BY 4.0 ign.es",
+   "crs": "WGS84 geográficas (EPSG:4326), orden longitud, latitud, pedido así al servicio (srsName)",
+   "raw_sha256": "7f5d109f911e6ed0d25a3cd2976b5074da8edcf6f378906ddb16aec9950241ac",
+   "raw_bytes": 49425,
+   "metadata": "https://www.idee.es/csw-inspire-idee/srv/spa/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http://www.isotc211.org/2005/gmd&ElementSetName=full&ID=spaignLLM",
+   "uncertainty_m": 40,
+   "uncertainty_doc": "https://www.idee.es/csw-inspire-idee/srv/spa/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http://www.isotc211.org/2005/gmd&ElementSetName=full&ID=spaignLLM",
+   "uncertainty_note": "La ficha del conjunto estima unos 40 m de incertidumbre de las líneas límite; se suma a la precisión del dispositivo.",
+   "validity_check": "shapely 2.0.6 is_valid",
+   "area_km2": 90.66,
+   "transformations": "coordenadas redondeadas a 6 decimales; copia de dibujo simplificada con Douglas–Peucker, tolerancia 0.0003°",
+   "files": {
+    "resolve": {
+     "path": "territorios/luena.json",
+     "sha256": "c0175812e6b644debc16adb003b87fce28f4f5fb99f6b50893345a1659ce8afb",
+     "bytes": 10291,
+     "points": 461
+    },
+    "draw": {
+     "path": "territorios/luena.dibujo.json",
+     "sha256": "da5d2bed24a57d1277a8174dad1e2bce213663ce6f685296fc44682d81497fb1",
+     "bytes": 3483,
+     "points": 149
+    }
+   },
+   "producer_record": {
+    "id": "AU_ADMINISTRATIVEUNIT_34063939039",
+    "nationalCode": "34063939039",
+    "localId": "34063939039",
+    "name": "Luena",
+    "level": "Municipio"
+   },
+   "control": {
+    "date": "2026-12-19",
+    "bytes": 49425,
+    "area_km2": 90.655354,
+    "sha256": "7f5d109f911e6ed0d25a3cd2976b5074da8edcf6f378906ddb16aec9950241ac",
+    "same_bytes": true,
+    "note": "Mismos bytes que la comprobación del 19 de diciembre de 2026."
+   },
+   "hito0_area_km2": 90.7
   },
   "fr-saint-germain": {
    "id": "fr-saint-germain",

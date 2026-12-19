@@ -59,29 +59,41 @@ PAS_RIVER_KM2 = 619.3
 GEOPF_WFS = "https://data.geopf.fr/wfs/ows"
 SANDRE_WFS = "https://services.sandre.eaufrance.fr/geo/MasseDEau_VEDL2019"
 CNIG_PAGE = "https://centrodedescargas.cnig.es/CentroDescargas/limites-municipales-provinciales-autonomicos"
+IGN_WFS = "https://www.ign.es/wfs-inspire/unidades-administrativas"
+IGN_CAPABILITIES = IGN_WFS + "?service=WFS&request=GetCapabilities&version=2.0.0"
+IGN_RECORD = ("https://www.idee.es/csw-inspire-idee/srv/spa/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById"
+              "&outputSchema=http://www.isotc211.org/2005/gmd&ElementSetName=full&ID=spaignLLM")
+LUENA_RESOURCE = "AU_ADMINISTRATIVEUNIT_34063939039"
+LUENA_NATIONAL_CODE = "34063939039"
+# Control of 19 December 2026 on the original response (cierre-terra-aperta-2026-12-19.md). A different hash is
+# recorded and reported, never silently accepted as the same file.
+LUENA_CONTROL = {"date": "2026-12-19", "bytes": 49425, "area_km2": 90.655354,
+                 "sha256": "7f5d109f911e6ed0d25a3cd2976b5074da8edcf6f378906ddb16aec9950241ac"}
+LUENA_HITO0_KM2 = 90.7
 ADMIN_EXPRESS_YEAR = 2026
 
 SOURCES = {
     "es-luena": {
         "slug": "luena",
         "name": "Luena",
-        "selection": "Municipio 39039 (NATCODE terminado en 39039), recinto municipal completo",
-        "producer": "Instituto Geográfico Nacional – Centro Nacional de Información Geográfica (CNIG)",
-        "product": "Recintos municipales inscritos en el Registro Central de Cartografía "
-                   "(Límites municipales, provinciales y autonómicos)",
-        "layer": "recintos_municipales_inspire_peninbal_etrs89",
-        "code_field": "NATCODE",
-        "code": "39039",
-        "original_link": CNIG_PAGE,
-        "licence": "Licencia de uso del IGN (Orden FOM/2807/2015), compatible con CC BY 4.0",
-        "licence_url": "http://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
-        "attribution": "© Instituto Geográfico Nacional de España",
-        "crs": "ETRS89 geográficas (EPSG:4258); el productor lo declara compatible con WGS84 y se usa sin "
-               "transformar",
+        "selection": f"Entidad {LUENA_RESOURCE} (nationalCode {LUENA_NATIONAL_CODE}, municipio 39039, nombre "
+                     "Luena), recinto municipal completo",
+        "producer": "Instituto Geográfico Nacional (IGN)",
+        "product": "Divisiones Administrativas de España (spaignLLM), servicio WFS INSPIRE de Unidades "
+                   "Administrativas",
+        "layer": "au:AdministrativeUnit",
+        "code_field": "nationalCode",
+        "code": LUENA_NATIONAL_CODE,
+        "original_link": IGN_CAPABILITIES,
+        "metadata": IGN_RECORD,
+        "licence": "CC BY 4.0 (declarada en la descripción del servicio: «CC BY 4.0 ign.es»)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+        "attribution": "BDLJE CC-BY 4.0 ign.es",
+        "crs": "WGS84 geográficas (EPSG:4326), orden longitud, latitud, pedido así al servicio (srsName)",
         "uncertainty_m": 40,
-        "uncertainty_doc": CNIG_PAGE,
-        "uncertainty_note": "«Estas geometrías tienen una incertidumbre de unos 40 m», salvo líneas con trabajos "
-                            "técnicos posteriores (descripción del producto en el Centro de Descargas).",
+        "uncertainty_doc": IGN_RECORD,
+        "uncertainty_note": "La ficha del conjunto estima unos 40 m de incertidumbre de las líneas límite; se suma "
+                            "a la precisión del dispositivo.",
     },
     "fr-saint-germain": {
         "slug": "saint-germain",
@@ -124,6 +136,27 @@ SOURCES = {
         "uncertainty_note": "La fiche ISO du producteur donne une échelle de 1:100 000 mais aucune précision de "
                             "position en mètres : incertitude non documentée, choix toujours manuel.",
     },
+}
+LUENA_CNIG = {
+    "slug": "luena",
+    "name": "Luena",
+    "selection": "Municipio 39039 (NATCODE terminado en 39039), recinto municipal completo",
+    "producer": "Instituto Geográfico Nacional – Centro Nacional de Información Geográfica (CNIG)",
+    "product": "Recintos municipales inscritos en el Registro Central de Cartografía "
+               "(Límites municipales, provinciales y autonómicos)",
+    "layer": "recintos_municipales_inspire_peninbal_etrs89",
+    "code_field": "NATCODE",
+    "code": "39039",
+    "original_link": CNIG_PAGE,
+    "licence": "Licencia de uso del IGN (Orden FOM/2807/2015), compatible con CC BY 4.0",
+    "licence_url": "http://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "attribution": "© Instituto Geográfico Nacional de España",
+    "crs": "ETRS89 geográficas (EPSG:4258); el productor lo declara compatible con WGS84 y se usa sin "
+           "transformar",
+    "uncertainty_m": 40,
+    "uncertainty_doc": CNIG_PAGE,
+    "uncertainty_note": "«Estas geometrías tienen una incertidumbre de unos 40 m», salvo líneas con trabajos "
+                        "técnicos posteriores (descripción del producto en el Centro de Descargas).",
 }
 ORDER = ("es-luena", "fr-saint-germain", "fr-hg103")
 PENDING = {
@@ -304,6 +337,37 @@ def from_geojson(data: bytes, code_field: str, code: str) -> tuple[list, dict]:
     return as_multipolygon(feats[0]["geometry"]), feats[0]["properties"]
 
 
+def luena_url() -> str:
+    """Only Luena, by its identifier: resolved while preparing the data, never from a visitor's position."""
+    return (f"{IGN_WFS}?service=WFS&version=2.0.0&request=GetFeature&resourceID={LUENA_RESOURCE}"
+            "&outputFormat=application%2Fgeo%2Bjson&srsName=EPSG%3A4326")
+
+
+def from_ign_luena(data: bytes) -> tuple[list, dict]:
+    """The IGN response must be Luena and nothing else: one feature, its identifier, codes and name."""
+    fc = json.loads(data)
+    feats = fc.get("features", [])
+    if len(feats) != 1:
+        raise ValueError(f"expected exactly one feature {LUENA_RESOURCE}, got {len(feats)}")
+    f = feats[0]
+    props = f.get("properties") or {}
+    local = (((props.get("inspireId") or {}).get("Identifier") or {}).get("localId"))
+    name = ((((props.get("name") or {}).get("GeographicalName") or {}).get("spelling") or {})
+            .get("SpellingOfName") or {}).get("text")
+    level = ((props.get("nationalLevelName") or {}).get("LocalisedCharacterString"))
+    problems = [k for k, ok in (("id", f.get("id") == LUENA_RESOURCE),
+                                ("nationalCode", props.get("nationalCode") == LUENA_NATIONAL_CODE),
+                                ("localId", local == LUENA_NATIONAL_CODE),
+                                ("municipio 39039", str(props.get("nationalCode", "")).endswith("39039")),
+                                ("name", name == "Luena"),
+                                ("level", level in (None, "Municipio"))) if not ok]
+    if problems:
+        raise ValueError(f"not Luena ({', '.join(problems)}): id={f.get('id')} code={props.get('nationalCode')} "
+                         f"name={name}")
+    return as_multipolygon(f["geometry"]), {"id": f.get("id"), "nationalCode": props.get("nationalCode"),
+                                            "localId": local, "name": name, "level": level}
+
+
 # --- CNIG shapefile (standard library reader, read only) ---------------------------------------
 
 class _Layer:
@@ -387,7 +451,7 @@ def _rings_to_polygons(rings: list) -> list:
 
 
 def from_cnig(path: Path) -> tuple[list, dict, str]:
-    src = SOURCES["es-luena"]
+    src = LUENA_CNIG
     layer = _Layer(path, src["layer"])
     hits = [(i, row) for i, row in layer.records() if row.get(src["code_field"], "")[-5:] == src["code"]]
     if len(hits) != 1:
@@ -438,9 +502,9 @@ def _dump(obj) -> bytes:
 
 
 def build_area(area_id: str, polys: list, raw: bytes, request: str, downloaded: str, edition: str,
-               out: Path, extra: dict | None = None) -> dict:
+               out: Path, extra: dict | None = None, src: dict | None = None) -> dict:
     """Write the full and the drawing copy of one area and return its provenance record."""
-    src = SOURCES[area_id]
+    src = src or SOURCES[area_id]
     full = rounded(polys)
     check = validate(full)
     draw = rounded(simplified(full))
@@ -461,6 +525,7 @@ def build_area(area_id: str, polys: list, raw: bytes, request: str, downloaded: 
         "downloaded": downloaded, "original_link": src["original_link"], "request": request,
         "licence": src["licence"], "licence_url": src["licence_url"], "attribution": src["attribution"],
         "crs": src["crs"], "raw_sha256": sha256(raw), "raw_bytes": len(raw),
+        **({"metadata": src["metadata"]} if src.get("metadata") else {}),
         "uncertainty_m": src["uncertainty_m"], "uncertainty_doc": src["uncertainty_doc"],
         "uncertainty_note": src["uncertainty_note"], "validity_check": check,
         "area_km2": None if km2 is None else round(km2, 2),
@@ -521,11 +586,37 @@ def build_hg103(raw_dir: Path, out: Path) -> dict:
 
 
 def build_luena(path: Path, edition: str, downloaded: str, out: Path) -> dict:
+    """Alternative: the national CNIG archive downloaded by the user (another format, same municipal boundary)."""
     raw = path.read_bytes()
     polys, row, _ = from_cnig(path)
     _within(polys, (-4.0, 43.0, -3.6, 43.3))
     return build_area("es-luena", polys, raw, f"archivo descargado por el usuario: {path.name}", downloaded,
-                      edition, out, {"producer_record": {"NATCODE": row.get("NATCODE"), "NAMEUNIT": row.get("NAMEUNIT")}})
+                      edition, out, {"producer_record": {"NATCODE": row.get("NATCODE"), "NAMEUNIT": row.get("NAMEUNIT")}},
+                      src=LUENA_CNIG)
+
+
+def luena_from_ign(data: bytes, request: str, downloaded: str, out: Path) -> dict:
+    polys, record = from_ign_luena(data)
+    _within(polys, (-4.0, 43.0, -3.6, 43.3))      # also catches latitude, longitude swapped
+    raw_hash = sha256(data)
+    same = raw_hash == LUENA_CONTROL["sha256"]
+    rec = build_area("es-luena", polys, data, request, downloaded,
+                     "Divisiones Administrativas de España, revisión del conjunto 2026-11-26 (fecha del conjunto: "
+                     "no prueba que ese día cambiara Luena)", out,
+                     {"producer_record": record,
+                      "control": {**LUENA_CONTROL, "same_bytes": same,
+                                  "note": "Mismos bytes que la comprobación del 19 de diciembre de 2026." if same else
+                                          "Huella distinta de la comprobación del 19 de diciembre de 2026: revisar "
+                                          "qué cambió (bytes, geometría, atributos) antes de publicar."},
+                      "hito0_area_km2": LUENA_HITO0_KM2})
+    _close(rec, LUENA_HITO0_KM2, 0.01)
+    return rec
+
+
+def build_luena_ign(raw_dir: Path, out: Path) -> dict:
+    url = luena_url()
+    data, when = fetch(url, raw_dir, "luena.geojson")
+    return luena_from_ign(data, url, when, out)
 
 
 def _within(polys: list, box: tuple) -> None:
@@ -546,7 +637,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--raw", type=Path, required=True, help="new folder for the raw downloads")
     ap.add_argument("--out", type=Path, default=DOCS / OUT_DIR)
     ap.add_argument("--skip-download", action="store_true", help="only Luena, from --luena-file")
-    ap.add_argument("--luena-file", type=Path, help="CNIG archive, folder or .shp downloaded by the user")
+    ap.add_argument("--luena-file", type=Path, help="alternative to the IGN service: CNIG archive, folder or .shp "
+                                                    "downloaded by the user")
     ap.add_argument("--luena-edition", help="edition as the download centre names it, with its date")
     ap.add_argument("--luena-downloaded", help="download date, YYYY-MM-DD")
     a = ap.parse_args(argv)
@@ -557,6 +649,8 @@ def main(argv: list[str] | None = None) -> None:
         date.fromisoformat(a.luena_downloaded)
         records["es-luena"] = build_luena(a.luena_file, a.luena_edition, a.luena_downloaded, a.out)
     if not a.skip_download:
+        if not a.luena_file:
+            records["es-luena"] = build_luena_ign(a.raw, a.out)
         records["fr-saint-germain"] = build_saint_germain(a.raw, a.out)
         records["fr-hg103"] = build_hg103(a.raw, a.out)
     f = write_sources(a.out, records)

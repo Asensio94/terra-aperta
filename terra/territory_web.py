@@ -113,6 +113,9 @@ TX = {
         "here_lede": "Si lo pides, esta página usa tu posición una sola vez, en este dispositivo, para ver qué lugar del "
                      "piloto la contiene. La posición no se envía ni se guarda.",
         "here_reason": "Sin JavaScript no se pide la posición. Elige el lugar a mano.",
+        "bounds_src": "Límites usados en este dispositivo: {a}. Coordenadas redondeadas a 6 decimales; el dibujo usa una "
+                      "copia simplificada. Valle del Pas sin límite publicado: elección manual.",
+        "bounds_link": "Procedencia y huellas",
         "cite": "Terra Aperta · {p} · {scope} · Edición del {d}, revisión {r} · Periodo: {per} · {url}",
         "period": "del {s} al {e}", "footer": "Hecha con datos públicos por un particular. Código y método en "
                                               "<a href=\"https://github.com/Asensio94/terra-aperta\">GitHub</a>.",
@@ -204,6 +207,9 @@ TX = {
         "here_lede": "Si vous le demandez, cette page utilise votre position une seule fois, sur cet appareil, pour "
                      "voir quel lieu de la zone pilote la contient. La position n’est ni envoyée ni enregistrée.",
         "here_reason": "Sans JavaScript, la position n’est pas demandée. Choisissez le lieu à la main.",
+        "bounds_src": "Limites utilisées sur cet appareil : {a}. Coordonnées arrondies à 6 décimales ; le dessin utilise "
+                      "une copie simplifiée. Vallée du Pas sans limite publiée : choix manuel.",
+        "bounds_link": "Provenance et empreintes",
         "cite": "Terra Aperta · {p} · {scope} · Édition du {d}, révision {r} · Période : {per} · {url}",
         "period": "du {s} au {e}", "footer": "Faite avec des données publiques par un particulier. Code et méthode sur "
                                              "<a href=\"https://github.com/Asensio94/terra-aperta\">GitHub</a>.",
@@ -773,6 +779,14 @@ def render_atlas(ed: dict | None, lang: str) -> str:
 
 # --- Estoy aquí --------------------------------------------------------------------------------
 
+def _bounds_attribution() -> str:
+    """Each verified boundary with its producer's attribution, as the licences ask (terra/boundaries.py)."""
+    from . import boundaries
+    label = {"fr-hg103": "Champigny (HG103)"}
+    return " · ".join(f'{label.get(a, boundaries.SOURCES[a]["name"])}: {boundaries.SOURCES[a]["attribution"]}'
+                      for a in boundaries.ORDER)
+
+
 def render_here(ed: dict | None, lang: str) -> str:
     L = TX[lang]
     page = path_of("here", lang)
@@ -789,6 +803,8 @@ def render_here(ed: dict | None, lang: str) -> str:
 {_search(lang, 3)}
 {_place_list(lang, up, False, L["catalog"])}
 <p class="row"><a class="btn ghost" data-back href="{up}{path_of("places", lang)}">← {L["mine"]}</a></p>
+<p class="small">{escape(L["bounds_src"].format(a=_bounds_attribution()))}
+<a href="{up}territorios/fuentes.json">{L["bounds_link"]}</a></p>
 </div>
 </div>
 </main>"""

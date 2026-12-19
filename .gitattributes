@@ -1,1 +1,2 @@
 tests/fixtures/caudal-*.csv -text
+tests/fixtures/ign-*.geojson -text

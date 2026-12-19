@@ -136,8 +136,8 @@ function decide(pos, areas) {
     const touches = distanceToBoundary(pt, a.geometry) <= r;
     if (inside || touches) hits.push({a, inside, touches, documented});
   }
-  // «Outside» only when every place could be checked: with a boundary missing (Luena until the CNIG file
-  // arrives, the Pas until the Confederación answers) the honest answer is that it could not be ruled out.
+  // «Outside» only when every place could be checked: with a boundary missing (the Pas until the Confederación
+  // answers, or a file that failed to load) the honest answer is that it could not be ruled out.
   if (!hits.length) return {kind: 'none', reason: withGeometry.length === areas.length ? 'outside' : 'unchecked'};
   const one = hits.length === 1 ? hits[0] : null;
   if (one && one.inside && !one.touches && one.documented && one.a.auto && !one.a.suggestion) {

@@ -93,8 +93,9 @@ class Published(unittest.TestCase):
     def test_uncertainties_as_documented(self):
         self.assertEqual(self.areas["fr-saint-germain"]["uncertainty_m"], 30)
         self.assertIsNone(self.areas["fr-hg103"]["uncertainty_m"])
-        if self.areas["es-luena"]["status"] == "verified":
-            self.assertEqual(self.areas["es-luena"]["uncertainty_m"], 40)
+        self.assertEqual(self.areas["es-luena"]["status"], "verified")
+        self.assertEqual(self.areas["es-luena"]["uncertainty_m"], 40)
+        self.assertEqual(self.areas["es-luena"]["attribution"], "BDLJE CC-BY 4.0 ign.es")
 
     def test_files_match_their_sha256_and_carry_the_uncertainty(self):
         for aid, rec in self.areas.items():
@@ -130,9 +131,76 @@ class Hashing(unittest.TestCase):
                 b.from_geojson(bad, "code_insee", "78551")
 
 
+class LuenaIGN(unittest.TestCase):
+    """The IGN WFS response for Luena, as obtained on 19 December 2026 (BDLJE CC-BY 4.0 ign.es)."""
+    raw = (Path(__file__).with_name("fixtures") / "ign-luena-34063939039.geojson").read_bytes()
+
+    def edited(self, change):
+        fc = json.loads(self.raw)
+        change(fc)
+        return json.dumps(fc).encode()
+
+    def test_the_control_of_19_december(self):
+        self.assertEqual(len(self.raw), b.LUENA_CONTROL["bytes"])
+        self.assertEqual(b.sha256(self.raw), b.LUENA_CONTROL["sha256"])
+        polys, rec = b.from_ign_luena(self.raw)
+        self.assertEqual(rec, {"id": "AU_ADMINISTRATIVEUNIT_34063939039", "nationalCode": "34063939039",
+                               "localId": "34063939039", "name": "Luena", "level": "Municipio"})
+        self.assertEqual(len(polys), 1)                       # one part
+        self.assertEqual(b.points(polys), 461)
+
+    @unittest.skipUnless(GEO, "shapely and pyproj")
+    def test_area_and_provenance(self):
+        with tempfile.TemporaryDirectory() as t:
+            rec = b.luena_from_ign(self.raw, b.luena_url(), "2026-12-19T09:33:35Z", Path(t))
+            self.assertAlmostEqual(b.area_km2(b.from_ign_luena(self.raw)[0]), 90.655354, places=3)
+            self.assertAlmostEqual(rec["area_km2"], 90.66, places=2)
+            self.assertTrue(rec["control"]["same_bytes"])
+            self.assertEqual(rec["attribution"], "BDLJE CC-BY 4.0 ign.es")
+            self.assertEqual(rec["uncertainty_m"], 40)
+            self.assertIn("no prueba que ese día cambiara Luena", rec["edition"])
+            self.assertIn("redondeadas", rec["transformations"])
+            for k in REQUIRED:
+                self.assertIn(k, rec)
+
+    def test_a_different_file_is_reported_not_taken_for_the_control(self):
+        other = self.edited(lambda fc: fc["features"][0]["properties"].update({"upperLevelUnit": "x"}))
+        with tempfile.TemporaryDirectory() as t:
+            try:
+                rec = b.luena_from_ign(other, "u", "2026-12-20T00:00:00Z", Path(t))
+            except ValueError:        # without shapely/pyproj the area check cannot run; the hash note still must
+                return
+            self.assertFalse(rec["control"]["same_bytes"])
+            self.assertIn("Huella distinta", rec["control"]["note"])
+
+    def test_anything_but_luena_is_refused(self):
+        for change in (lambda fc: fc["features"].append(fc["features"][0]),
+                       lambda fc: fc.update(features=[]),
+                       lambda fc: fc["features"][0].update(id="AU_ADMINISTRATIVEUNIT_34063939040"),
+                       lambda fc: fc["features"][0]["properties"].update(nationalCode="34063939040"),
+                       lambda fc: fc["features"][0]["properties"]["name"]["GeographicalName"]["spelling"]
+                                    ["SpellingOfName"].update(text="Corvera de Toranzo")):
+            with self.assertRaises(ValueError):
+                b.from_ign_luena(self.edited(change))
+
+    def test_swapped_axes_are_refused(self):
+        def swap(fc):
+            g = fc["features"][0]["geometry"]
+            g["coordinates"] = [[[[y, x] for x, y in r] for r in p] for p in g["coordinates"]]
+        polys, _ = b.from_ign_luena(self.edited(swap))
+        with self.assertRaises(ValueError):
+            b._within(polys, (-4.0, 43.0, -3.6, 43.3))
+
+    def test_requested_by_identifier_never_by_position(self):
+        u = b.luena_url()
+        self.assertIn("resourceID=AU_ADMINISTRATIVEUNIT_34063939039", u)
+        self.assertIn("srsName=EPSG%3A4326", u)
+        self.assertNotRegex(u, r"BBOX|bbox|lat|lon|POINT")
+
+
 class LuenaFile(unittest.TestCase):
     """The path for the file Pablo downloads from the CNIG himself."""
-    layer = b.SOURCES["es-luena"]["layer"]
+    layer = b.LUENA_CNIG["layer"]
 
     def make(self, folder: Path, records) -> Path:
         src = folder / "SHP_ETRS89" / self.layer

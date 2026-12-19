@@ -113,4 +113,25 @@ if (fsg && fhg) {
   assert.deepEqual(q.decide({lon: 3.0774, lat: 48.7294, accuracy: 20}, real),
                    {kind: 'choose', reason: 'undocumented', candidates: [], suggestions: ['fr-hg103']});
 }
+// Luena from the IGN service (BDDAE, 40 m): interior opens it; near the line the documented 40 m are added to the
+// accuracy (205 m alone would not reach the line 239 m away, 245 m does); exterior, file missing and denied
+const flu = load('luena.json');
+if (flu && fsg && fhg) {
+  const byId = {'es-luena': flu, 'fr-saint-germain': fsg, 'fr-hg103': fhg};
+  const withLuena = q.AREAS.map(a => {
+    const f = byId[a.id] || null;
+    return {...a, geometry: f && f.geometry, uncertainty_m: f && f.properties.uncertainty_m};
+  });
+  assert.equal(flu.properties.uncertainty_m, 40);
+  assert.deepEqual(q.decide({lon: -3.9067, lat: 43.1114, accuracy: 30}, withLuena), {kind: 'open', id: 'es-luena'});
+  assert.deepEqual(q.decide({lon: -3.94135, lat: 43.11144, accuracy: 190}, withLuena), {kind: 'open', id: 'es-luena'});
+  r = q.decide({lon: -3.94135, lat: 43.11144, accuracy: 205}, withLuena);
+  assert.equal(r.kind, 'choose'); assert.equal(r.reason, 'border');
+  assert.deepEqual(r.candidates, ['es-pas', 'es-luena']);          // the Pas cannot be ruled out: listed too
+  assert.equal(q.decide({lon: -3.94375, lat: 43.11144, accuracy: 10}, withLuena).reason, 'border');
+  assert.deepEqual(q.decide({lon: -3.9903, lat: 43.1114, accuracy: 30}, withLuena), {kind: 'none', reason: 'unchecked'});
+  const noFile = withLuena.map(a => a.id === 'es-luena' ? {...a, geometry: null, uncertainty_m: null} : a);
+  assert.deepEqual(q.decide({lon: -3.9067, lat: 43.1114, accuracy: 30}, noFile), {kind: 'none', reason: 'unchecked'});
+  assert.equal(q.errorReason({code: 1}), 'denied');
+}
 console.log('ok');
