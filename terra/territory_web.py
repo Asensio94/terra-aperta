@@ -120,6 +120,8 @@ TX = {
         "period": "del {s} al {e}", "footer": "Hecha con datos públicos por un particular. Código y método en "
                                               "<a href=\"https://github.com/Asensio94/terra-aperta\">GitHub</a>.",
         "offline": "Sin conexión · Se muestra la copia guardada de esta página.",
+        "copy_error": "Copia guardada · No se ha podido actualizar esta ficha",
+        "copy_saved": "guardada el {d}",
         "removed": "Quitado. Tu lugar principal es ahora {p}.", "removed_last": "Quitado. No queda ningún lugar guardado.",
         "removed_one": "Quitado de tus lugares.", "added": "Guardado en tus lugares.", "made": "Ahora es tu lugar principal.",
         "title_place": "{p} · Terra Aperta", "title_places": "Mis lugares · Terra Aperta",
@@ -214,6 +216,8 @@ TX = {
         "period": "du {s} au {e}", "footer": "Faite avec des données publiques par un particulier. Code et méthode sur "
                                              "<a href=\"https://github.com/Asensio94/terra-aperta\">GitHub</a>.",
         "offline": "Hors ligne · Copie enregistrée de cette page.",
+        "copy_error": "Copie enregistrée · Impossible de mettre à jour cette fiche",
+        "copy_saved": "enregistrée le {d}",
         "removed": "Retiré. Votre lieu principal est désormais {p}.", "removed_last": "Retiré. Aucun lieu enregistré.",
         "removed_one": "Retiré de vos lieux.", "added": "Enregistré dans vos lieux.", "made": "C’est désormais votre lieu principal.",
         "title_place": "{p} · Terra Aperta", "title_places": "Mes lieux · Terra Aperta",
@@ -316,7 +320,8 @@ def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, f
 <a class="mine" href="{up}{path_of("places", lang)}"{cur("places")}>{L["mine"]}</a>
 </header>
 <nav class="sub" aria-label="{L["sub_aria"]}">{sub}</nav>
-<p id="offline" class="notice" role="status" hidden>{L["offline"]}</p>
+<p id="offline" class="notice" role="status" data-offline="{L["offline"]}" data-error="{L["copy_error"]}"
+   data-saved="{L["copy_saved"]}" hidden>{L["offline"]}</p>
 <p id="session" class="notice" role="status" hidden>{L["session"]}</p>
 {body}
 </div>

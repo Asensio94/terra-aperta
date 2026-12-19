@@ -295,6 +295,14 @@ ACCENTS = {
 BY_SLUG = {p.slug: p for p in PROJECTS}
 
 
+
+# The notice of a saved copy (docs/app.js): no network, or the site answered with an error.
+OFFLINE_ATTRS = {
+    "es": 'data-offline="Sin conexión · Edición guardada. Los proyectos externos requieren conexión." '
+          'data-error="Copia guardada · No se ha podido actualizar esta página" data-saved="guardada el {d}"',
+    "fr": 'data-offline="Hors ligne · Édition enregistrée. Les projets externes nécessitent une connexion." '
+          'data-error="Copie enregistrée · Impossible de mettre à jour cette page" data-saved="enregistrée le {d}"',
+}
 def _pages(p: Project, lang: str) -> list[Page]:
     return [pg for pg in p.pages if pg.only in (None, lang)]
 
@@ -423,7 +431,7 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
 </head>
 <body data-page="{"general" if here == "home" else here}">
 {nav(lang, here)}
-<p id="offline" role="status" hidden>{"Sin conexión · Edición guardada. Los proyectos externos requieren conexión." if lang == "es" else "Hors ligne · Édition enregistrée. Les projets externes nécessitent une connexion."}</p>
+<p id="offline" role="status" {OFFLINE_ATTRS[lang]} hidden>{"Sin conexión · Edición guardada. Los proyectos externos requieren conexión." if lang == "es" else "Hors ligne · Édition enregistrée. Les projets externes nécessitent une connexion."}</p>
 {body}
 <footer class="site-footer">
   <p class="principle">{escape(L["principle"])}</p>

@@ -282,6 +282,11 @@ class Script(unittest.TestCase):
                              capture_output=True, text=True, timeout=60)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    def test_service_worker_says_which_copy_it_served(self):
+        out = subprocess.run(["node", str(Path(__file__).with_name("sw.test.js"))],
+                             capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
