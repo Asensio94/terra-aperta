@@ -39,6 +39,7 @@ const TEXT = {
       no_accuracy: 'La posición llegó sin precisión: no basta para decidir.',
       no_geometry: 'Faltan las delimitaciones verificadas con las que resolverla.',
       outside: 'Tu posición está fuera de los lugares del piloto.',
+      unchecked: 'No está en ninguno de los lugares con límite verificado, y otros aún no lo tienen: no se puede descartar que estés en uno de ellos.',
       border: 'Tu posición, con su margen de precisión, toca un límite.',
       overlap: 'Tu posición cae en más de un lugar.',
       undocumented: 'El límite de esta zona no tiene una incertidumbre documentada.',
@@ -67,6 +68,7 @@ const TEXT = {
       no_accuracy: 'La position est arrivée sans précision : cela ne suffit pas pour décider.',
       no_geometry: 'Les délimitations vérifiées nécessaires manquent.',
       outside: 'Votre position est en dehors des lieux de la zone pilote.',
+      unchecked: 'Elle n’est dans aucun des lieux dont la limite est vérifiée, et d’autres n’en ont pas encore : impossible d’exclure que vous soyez dans l’un d’eux.',
       border: 'Votre position, avec sa marge de précision, touche une limite.',
       overlap: 'Votre position se trouve dans plusieurs lieux.',
       undocumented: 'La limite de cette zone n’a pas d’incertitude documentée.',
@@ -134,7 +136,9 @@ function decide(pos, areas) {
     const touches = distanceToBoundary(pt, a.geometry) <= r;
     if (inside || touches) hits.push({a, inside, touches, documented});
   }
-  if (!hits.length) return {kind: 'none', reason: 'outside'};
+  // «Outside» only when every place could be checked: with a boundary missing (Luena until the CNIG file
+  // arrives, the Pas until the Confederación answers) the honest answer is that it could not be ruled out.
+  if (!hits.length) return {kind: 'none', reason: withGeometry.length === areas.length ? 'outside' : 'unchecked'};
   const one = hits.length === 1 ? hits[0] : null;
   if (one && one.inside && !one.touches && one.documented && one.a.auto && !one.a.suggestion) {
     return {kind: 'open', id: one.a.id};

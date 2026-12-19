@@ -240,5 +240,14 @@ if (tabs) {
   select(buttons.some(b => b.dataset.tab === fromHash) ? fromHash : buttons[0].dataset.tab, false);
 }
 
+// ---- «Estoy aquí»: one position, resolved on this device against the published boundaries (aqui.js) ----
+const aquiBox = document.querySelector('[data-aqui]');
+if (aquiBox && window.TerraAqui && cat) {
+  aquiBox.hidden = false;
+  const reason = document.querySelector('[data-noscript-reason]');
+  if (reason) reason.hidden = true;
+  window.TerraAqui.mount(aquiBox, {catalogue: cat, lang: cat.lang, base: docsRoot});
+}
+
 render();
 })();

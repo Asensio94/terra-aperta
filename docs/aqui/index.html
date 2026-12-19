@@ -134,9 +134,29 @@ table.tab{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);margin:1
  .panel{margin-top:0;padding:24px 20px}
 }
 @media(max-width:360px){.th .main a{font-size:13px;padding:0 4px}}
+/* The Pas series: curve of ten days (gaps break the line), minimum and project margin as two lines. */
+.curve{display:block;width:100%;height:auto;margin:8px 0 0;font-family:var(--sans)}
+.curve .area{fill:#2f6f5b;fill-opacity:.12}
+.curve .line{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.curve .pt{fill:var(--ink)}.curve .pt.below{fill:var(--tile)}
+.curve .pt.partial{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.curve .minline{fill:none;stroke:var(--tile);stroke-width:1.5;stroke-dasharray:6 5}
+.curve .marginline{fill:none;stroke:#6f7f78;stroke-width:1.2;stroke-dasharray:2 4}
+.curve .minlab{fill:var(--tile);font-size:14px}.curve .marginlab{fill:#56655f;font-size:12px}
+.curve .xlab{fill:#56655f;font-size:15px}.curve .peak{fill:var(--ink);font-size:15px}
+.curve .gap{fill:#56655f;font-size:16px}
+details.series{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+details.series summary{font:600 14px/44px var(--sans);cursor:pointer;min-height:44px}
+details.series summary::after{content:" →"}
+.tab.days{font:14px/1.4 var(--sans);width:100%}
+.tab.days td,.tab.days th{padding:4px 8px 4px 0;text-align:left}.tab.days td.num{text-align:right}
+.bars{margin:14px 0 6px}.bars svg{display:block;width:100%;height:auto}
+.bars .bar{fill:#2f6f5b}.bars .bar.last{fill:var(--tile)}
+.bars figcaption{font:13px/1.4 var(--sans);color:#56655f;margin-top:6px}
 
 </style>
 <script defer src="../app.js"></script>
+<script defer src="../aqui.js"></script>
 <script defer src="../lugares.js"></script>
 </head>
 <body class="terr" data-page="here">
@@ -154,8 +174,9 @@ table.tab{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);margin:1
 <div>
 <p class="eyebrow">Excursión</p>
 <h1>Estoy aquí</h1>
-<p class="lede">Esta función usaría tu posición una sola vez, en este dispositivo, para encontrar el lugar del piloto que la contiene. La posición no se enviaría ni se guardaría.</p>
-<p class="state">En esta entrega aún no hay delimitaciones públicas verificadas con las que resolverla, así que no se pide la ubicación. Elige el lugar a mano.</p>
+<p class="lede">Si lo pides, esta página usa tu posición una sola vez, en este dispositivo, para ver qué lugar del piloto la contiene. La posición no se envía ni se guarda.</p>
+<p class="state" data-noscript-reason>Sin JavaScript no se pide la posición. Elige el lugar a mano.</p>
+<div class="aqui" data-aqui hidden></div>
 <form class="search" role="search" data-search hidden onsubmit="return false"><label for="q3" class="vh">Buscar un lugar</label><input id="q3" type="search" autocomplete="off" spellcheck="false" placeholder="Vejorís, Saint-Germain, Champigny…"><p class="vh" aria-live="polite" data-count></p></form>
 <p class="lbl" id="cat-0">Lugares del piloto</p><ul class="places" data-catalogue aria-labelledby="cat-0"><li data-id="es-pas"><a href="../lugares/es-pas/"><span class="pn">Valle del Pas</span><span class="pk">Cuenca · Vejorís · Cantabria</span></a></li><li data-id="es-luena"><a href="../lugares/es-luena/"><span class="pn">Luena</span><span class="pk">Municipio · Cantabria · 39039</span></a></li><li data-id="es-pisuena"><a href="../lugares/es-pisuena/"><span class="pn">Río Pisueña</span><span class="pk">Río · Afluente del Pas · Cantabria</span></a></li><li data-id="fr-saint-germain"><a href="../lugares/fr-saint-germain/"><span class="pn">Saint-Germain-en-Laye</span><span class="pk">Municipio · Yvelines · Francia</span></a></li><li data-id="fr-hg103"><a href="../lugares/fr-hg103/"><span class="pn">Acuífero de Champigny</span><span class="pk">Masa de agua subterránea · HG103 · Francia</span></a></li></ul><p class="outside" data-outside hidden>Lugar fuera del piloto · <a href="../?general">Ver edición general</a></p>
 <p class="row"><a class="btn ghost" data-back href="../lugares/">← Mis lugares</a></p>

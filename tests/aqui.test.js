@@ -45,7 +45,11 @@ r = q.decide({lon: -3.9, lat: 43.1505, accuracy: 30}, areas);
 assert.equal(r.kind, 'choose'); assert.equal(r.reason, 'border'); assert.ok(r.candidates.includes('es-luena'));
 
 // exterior: nothing near → manual search, never the nearest place
-assert.deepEqual(q.decide({lon: -5.8, lat: 43.3, accuracy: 10}, areas), {kind: 'none', reason: 'outside'});
+// while the Pas has no boundary it cannot be ruled out («unchecked»); with every boundary, «outside»
+assert.deepEqual(q.decide({lon: -5.8, lat: 43.3, accuracy: 10}, areas), {kind: 'none', reason: 'unchecked'});
+assert.deepEqual(q.decide({lon: -5.8, lat: 43.3, accuracy: 10},
+                          areas.map(a => a.geometry ? a : {...a, geometry: square(-3.9, 43.1, 0.2), uncertainty_m: 10})),
+                 {kind: 'none', reason: 'outside'});
 
 // overlap: when the Pas has a geometry, Luena and the Pas are both shown and nothing opens
 const pasDrawn = {...pas, geometry: square(-3.9, 43.1, 0.2), uncertainty_m: 10};
@@ -71,9 +75,9 @@ assert.deepEqual(r, {kind: 'choose', reason: 'undocumented', candidates: ['fr-sa
 // missing geometry: nothing to resolve against → manual with the reason
 assert.deepEqual(q.decide({lon: -3.9, lat: 43.1, accuracy: 5}, [pas, {...luena, geometry: null}]),
                  {kind: 'none', reason: 'no_geometry'});
-// Luena's file missing: a point there is «outside» the areas that could be checked, never guessed
+// Luena's file missing: a point there is never called «outside», nor guessed: it cannot be ruled out
 assert.deepEqual(q.decide({lon: -3.9, lat: 43.1, accuracy: 5}, [pas, {...luena, geometry: null}, sg]),
-                 {kind: 'none', reason: 'outside'});
+                 {kind: 'none', reason: 'unchecked'});
 
 // permission denied and other errors of the one request
 assert.equal(q.errorReason({code: 1}), 'denied');
@@ -86,7 +90,7 @@ assert.deepEqual(q.decide({lon: NaN, lat: 48.9, accuracy: 5}, areas), {kind: 'no
 
 // every reason has a text in both languages, and the same keys
 for (const lang of ['es', 'fr']) {
-  for (const k of ['denied', 'unavailable', 'timeout', 'unsupported', 'no_accuracy', 'no_geometry', 'outside',
+  for (const k of ['denied', 'unavailable', 'timeout', 'unsupported', 'no_accuracy', 'no_geometry', 'outside', 'unchecked',
                    'border', 'overlap', 'undocumented', 'manual_only', 'suggest']) assert.ok(q.TEXT[lang].reasons[k], k);
 }
 assert.deepEqual(Object.keys(q.TEXT.es).sort(), Object.keys(q.TEXT.fr).sort());
@@ -104,7 +108,8 @@ if (fsg && fhg) {
   assert.equal(fsg.properties.uncertainty_m, 30);
   assert.equal(fhg.properties.uncertainty_m, null);
   assert.deepEqual(q.decide({lon: 2.08, lat: 48.93, accuracy: 50}, real), {kind: 'open', id: 'fr-saint-germain'});
-  assert.deepEqual(q.decide({lon: 2.0, lat: 48.9, accuracy: 50}, real), {kind: 'none', reason: 'outside'});
+  assert.deepEqual(q.decide({lon: 2.0, lat: 48.9, accuracy: 50}, real), {kind: 'none', reason: 'unchecked'});   // Luena, Pas pending
+  assert.deepEqual(q.decide({lon: 2.0, lat: 48.9, accuracy: 50}, real.filter(a => a.geometry)), {kind: 'none', reason: 'outside'});
   assert.deepEqual(q.decide({lon: 3.0774, lat: 48.7294, accuracy: 20}, real),
                    {kind: 'choose', reason: 'undocumented', candidates: [], suggestions: ['fr-hg103']});
 }

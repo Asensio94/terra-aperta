@@ -110,10 +110,9 @@ TX = {
                      "textual.",
         "explore": "Explorar {p} →", "rivers": {"pas": "Pas", "pisuena": "Pisueña", "luena": "Luena"},
         "here_crumb": "Excursión", "here_h": "Estoy aquí",
-        "here_lede": "Esta función usaría tu posición una sola vez, en este dispositivo, para encontrar el lugar del "
-                     "piloto que la contiene. La posición no se enviaría ni se guardaría.",
-        "here_reason": "En esta entrega aún no hay delimitaciones públicas verificadas con las que resolverla, así que "
-                       "no se pide la ubicación. Elige el lugar a mano.",
+        "here_lede": "Si lo pides, esta página usa tu posición una sola vez, en este dispositivo, para ver qué lugar del "
+                     "piloto la contiene. La posición no se envía ni se guarda.",
+        "here_reason": "Sin JavaScript no se pide la posición. Elige el lugar a mano.",
         "cite": "Terra Aperta · {p} · {scope} · Edición del {d}, revisión {r} · Periodo: {per} · {url}",
         "period": "del {s} al {e}", "footer": "Hecha con datos públicos por un particular. Código y método en "
                                               "<a href=\"https://github.com/Asensio94/terra-aperta\">GitHub</a>.",
@@ -202,10 +201,9 @@ TX = {
                      "En attendant, le sélecteur est textuel.",
         "explore": "Explorer {p} →", "rivers": {"pas": "Pas", "pisuena": "Pisueña", "luena": "Luena"},
         "here_crumb": "Sortie", "here_h": "Je suis ici",
-        "here_lede": "Cette fonction utiliserait votre position une seule fois, sur cet appareil, pour trouver le lieu "
-                     "de la zone pilote qui la contient. La position ne serait ni envoyée ni enregistrée.",
-        "here_reason": "Cette version ne dispose pas encore de délimitations publiques vérifiées pour la situer : la "
-                       "position n’est donc pas demandée. Choisissez le lieu vous-même.",
+        "here_lede": "Si vous le demandez, cette page utilise votre position une seule fois, sur cet appareil, pour "
+                     "voir quel lieu de la zone pilote la contient. La position n’est ni envoyée ni enregistrée.",
+        "here_reason": "Sans JavaScript, la position n’est pas demandée. Choisissez le lieu à la main.",
         "cite": "Terra Aperta · {p} · {scope} · Édition du {d}, révision {r} · Période : {per} · {url}",
         "period": "du {s} au {e}", "footer": "Faite avec des données publiques par un particulier. Code et méthode sur "
                                              "<a href=\"https://github.com/Asensio94/terra-aperta\">GitHub</a>.",
@@ -301,6 +299,7 @@ def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, f
 {CSS}
 </style>
 <script defer src="{up}app.js"></script>
+{f'<script defer src="{up}aqui.js"></script>' if here == "here" else ""}
 <script defer src="{up}lugares.js"></script>
 </head>
 <body class="terr" data-page="{here}">
@@ -784,7 +783,8 @@ def render_here(ed: dict | None, lang: str) -> str:
 <p class="eyebrow">{L["here_crumb"]}</p>
 <h1>{L["here_h"]}</h1>
 <p class="lede">{L["here_lede"]}</p>
-<p class="state">{L["here_reason"]}</p>
+<p class="state" data-noscript-reason>{L["here_reason"]}</p>
+<div class="aqui" data-aqui hidden></div>
 {_search(lang, 3)}
 {_place_list(lang, up, False, L["catalog"])}
 <p class="row"><a class="btn ghost" data-back href="{up}{path_of("places", lang)}">← {L["mine"]}</a></p>

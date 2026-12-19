@@ -5,7 +5,7 @@ const base = self.registration.scope;
 const files = ['index.html','fr/index.html','metodo.html','fr/methode.html','app.js',
                'app.webmanifest','icon-192.png','icon-512.png','estado.json'];
 // Pages by place: kept once visited, never fetched in advance (design/07-lugares.md: no bulk preload).
-const visited = /^(lugares\.js|(fr\/)?(lugares|lieux|atlas|aqui|ici)\/([a-z0-9-]+\/)?(index\.html)?)$/;
+const visited = /^(lugares\.js|aqui\.js|(fr\/)?(lugares|lieux|atlas|aqui|ici)\/([a-z0-9-]+\/)?(index\.html)?)$/;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
 });

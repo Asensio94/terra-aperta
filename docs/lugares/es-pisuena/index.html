@@ -134,9 +134,29 @@ table.tab{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);margin:1
  .panel{margin-top:0;padding:24px 20px}
 }
 @media(max-width:360px){.th .main a{font-size:13px;padding:0 4px}}
+/* The Pas series: curve of ten days (gaps break the line), minimum and project margin as two lines. */
+.curve{display:block;width:100%;height:auto;margin:8px 0 0;font-family:var(--sans)}
+.curve .area{fill:#2f6f5b;fill-opacity:.12}
+.curve .line{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.curve .pt{fill:var(--ink)}.curve .pt.below{fill:var(--tile)}
+.curve .pt.partial{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.curve .minline{fill:none;stroke:var(--tile);stroke-width:1.5;stroke-dasharray:6 5}
+.curve .marginline{fill:none;stroke:#6f7f78;stroke-width:1.2;stroke-dasharray:2 4}
+.curve .minlab{fill:var(--tile);font-size:14px}.curve .marginlab{fill:#56655f;font-size:12px}
+.curve .xlab{fill:#56655f;font-size:15px}.curve .peak{fill:var(--ink);font-size:15px}
+.curve .gap{fill:#56655f;font-size:16px}
+details.series{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+details.series summary{font:600 14px/44px var(--sans);cursor:pointer;min-height:44px}
+details.series summary::after{content:" →"}
+.tab.days{font:14px/1.4 var(--sans);width:100%}
+.tab.days td,.tab.days th{padding:4px 8px 4px 0;text-align:left}.tab.days td.num{text-align:right}
+.bars{margin:14px 0 6px}.bars svg{display:block;width:100%;height:auto}
+.bars .bar{fill:#2f6f5b}.bars .bar.last{fill:var(--tile)}
+.bars figcaption{font:13px/1.4 var(--sans);color:#56655f;margin-top:6px}
 
 </style>
 <script defer src="../../app.js"></script>
+
 <script defer src="../../lugares.js"></script>
 </head>
 <body class="terr" data-page="hoy">

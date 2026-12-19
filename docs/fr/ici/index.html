@@ -134,9 +134,29 @@ table.tab{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);margin:1
  .panel{margin-top:0;padding:24px 20px}
 }
 @media(max-width:360px){.th .main a{font-size:13px;padding:0 4px}}
+/* The Pas series: curve of ten days (gaps break the line), minimum and project margin as two lines. */
+.curve{display:block;width:100%;height:auto;margin:8px 0 0;font-family:var(--sans)}
+.curve .area{fill:#2f6f5b;fill-opacity:.12}
+.curve .line{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.curve .pt{fill:var(--ink)}.curve .pt.below{fill:var(--tile)}
+.curve .pt.partial{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.curve .minline{fill:none;stroke:var(--tile);stroke-width:1.5;stroke-dasharray:6 5}
+.curve .marginline{fill:none;stroke:#6f7f78;stroke-width:1.2;stroke-dasharray:2 4}
+.curve .minlab{fill:var(--tile);font-size:14px}.curve .marginlab{fill:#56655f;font-size:12px}
+.curve .xlab{fill:#56655f;font-size:15px}.curve .peak{fill:var(--ink);font-size:15px}
+.curve .gap{fill:#56655f;font-size:16px}
+details.series{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+details.series summary{font:600 14px/44px var(--sans);cursor:pointer;min-height:44px}
+details.series summary::after{content:" →"}
+.tab.days{font:14px/1.4 var(--sans);width:100%}
+.tab.days td,.tab.days th{padding:4px 8px 4px 0;text-align:left}.tab.days td.num{text-align:right}
+.bars{margin:14px 0 6px}.bars svg{display:block;width:100%;height:auto}
+.bars .bar{fill:#2f6f5b}.bars .bar.last{fill:var(--tile)}
+.bars figcaption{font:13px/1.4 var(--sans);color:#56655f;margin-top:6px}
 
 </style>
 <script defer src="../../app.js"></script>
+<script defer src="../../aqui.js"></script>
 <script defer src="../../lugares.js"></script>
 </head>
 <body class="terr" data-page="here">
@@ -154,8 +174,9 @@ table.tab{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);margin:1
 <div>
 <p class="eyebrow">Sortie</p>
 <h1>Je suis ici</h1>
-<p class="lede">Cette fonction utiliserait votre position une seule fois, sur cet appareil, pour trouver le lieu de la zone pilote qui la contient. La position ne serait ni envoyée ni enregistrée.</p>
-<p class="state">Cette version ne dispose pas encore de délimitations publiques vérifiées pour la situer : la position n’est donc pas demandée. Choisissez le lieu vous-même.</p>
+<p class="lede">Si vous le demandez, cette page utilise votre position une seule fois, sur cet appareil, pour voir quel lieu de la zone pilote la contient. La position n’est ni envoyée ni enregistrée.</p>
+<p class="state" data-noscript-reason>Sans JavaScript, la position n’est pas demandée. Choisissez le lieu à la main.</p>
+<div class="aqui" data-aqui hidden></div>
 <form class="search" role="search" data-search hidden onsubmit="return false"><label for="q3" class="vh">Rechercher un lieu</label><input id="q3" type="search" autocomplete="off" spellcheck="false" placeholder="Vejorís, Saint-Germain, Champigny…"><p class="vh" aria-live="polite" data-count></p></form>
 <p class="lbl" id="cat-0">Lieux de la zone pilote</p><ul class="places" data-catalogue aria-labelledby="cat-0"><li data-id="es-pas"><a href="../../fr/lieux/es-pas/"><span class="pn">Vallée du Pas</span><span class="pk">Bassin versant · Vejorís · Cantabrie</span></a></li><li data-id="es-luena"><a href="../../fr/lieux/es-luena/"><span class="pn">Luena</span><span class="pk">Commune · Cantabrie · 39039</span></a></li><li data-id="es-pisuena"><a href="../../fr/lieux/es-pisuena/"><span class="pn">Rivière Pisueña</span><span class="pk">Rivière · Affluent du Pas · Cantabrie</span></a></li><li data-id="fr-saint-germain"><a href="../../fr/lieux/fr-saint-germain/"><span class="pn">Saint-Germain-en-Laye</span><span class="pk">Commune · Yvelines · France</span></a></li><li data-id="fr-hg103"><a href="../../fr/lieux/fr-hg103/"><span class="pn">Nappe du Champigny</span><span class="pk">Masse d’eau souterraine · HG103 · France</span></a></li></ul><p class="outside" data-outside hidden>Lieu hors de la zone pilote · <a href="../../fr/?general">Voir l’édition générale</a></p>
 <p class="row"><a class="btn ghost" data-back href="../../fr/lieux/">← Mes lieux</a></p>
