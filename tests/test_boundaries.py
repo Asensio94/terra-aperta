@@ -101,7 +101,7 @@ class Published(unittest.TestCase):
             if rec["status"] != "verified":
                 continue
             for use, f in rec["files"].items():
-                data = (DOCS / f["path"]).read_bytes()
+                data = (DOCS / f["path"]).read_bytes().replace(b"\r\n", b"\n")   # as published, whatever autocrlf did
                 self.assertEqual(hashlib.sha256(data).hexdigest(), f["sha256"], f["path"])
                 feat = json.loads(data)
                 self.assertEqual(feat["properties"]["use"], use)
