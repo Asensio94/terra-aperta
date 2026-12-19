@@ -10,6 +10,16 @@
      "reason": null
     }
    ]
+  },
+  "2026-12-19": {
+   "revisions": [
+    {
+     "revision": 1,
+     "emitted": "2026-12-19T13:33Z",
+     "substance": "4ecdfb6bae1eb6db2b823ad0abef56819bf66f42d248b5df46abdad2782fbf5c",
+     "reason": null
+    }
+   ]
   }
  }
 }
