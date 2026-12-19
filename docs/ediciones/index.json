@@ -18,6 +18,15 @@
      "emitted": "2026-12-19T13:33Z",
      "substance": "4ecdfb6bae1eb6db2b823ad0abef56819bf66f42d248b5df46abdad2782fbf5c",
      "reason": null
+    },
+    {
+     "revision": 2,
+     "emitted": "2026-12-19T13:58Z",
+     "substance": "5f94cf79caf3b7f7cd7b0e3932c5a6f7a12e4c520b1eba56f8b1c2e45ff66bd0",
+     "reason": {
+      "es": "Nueva lectura de las fuentes. Cambia: Acuíferos de Francia, Beynes; Acuíferos de Francia, Bois-d’Arcy; Acuíferos de Francia, Champigny; Caudal Ecológico, Carandía.",
+      "fr": "Nouvelle lecture des sources. Change : Acuíferos de Francia, Beynes ; Acuíferos de Francia, Bois-d’Arcy ; Acuíferos de Francia, Champigny ; Caudal Ecológico, Carandía."
+     }
     }
    ]
   }
