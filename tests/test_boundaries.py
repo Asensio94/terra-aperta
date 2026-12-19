@@ -13,6 +13,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 
@@ -163,15 +164,67 @@ class LuenaIGN(unittest.TestCase):
             for k in REQUIRED:
                 self.assertIn(k, rec)
 
-    def test_a_different_file_is_reported_not_taken_for_the_control(self):
-        other = self.edited(lambda fc: fc["features"][0]["properties"].update({"upperLevelUnit": "x"}))
+    def other(self):
+        return self.edited(lambda fc: fc["features"][0]["properties"].update({"upperLevelUnit": "x"}))
+
+    def test_a_different_file_is_refused_until_reviewed(self):
+        # revision-terra-aperta-aee917e.md, change 4: a new answer used to pass with the control's fixed edition.
+        other = self.other()
         with tempfile.TemporaryDirectory() as t:
-            try:
-                rec = b.luena_from_ign(other, "u", "2026-12-20T00:00:00Z", Path(t))
-            except ValueError:        # without shapely/pyproj the area check cannot run; the hash note still must
-                return
+            with self.assertRaisesRegex(ValueError, "differs from the control"):
+                b.luena_from_ign(other, "u", "2026-12-20T00:00:00Z", Path(t))
+            with self.assertRaises(ValueError):                    # a review of other bytes does not count
+                b.luena_from_ign(other, "u", "2026-12-20T00:00:00Z", Path(t), "0" * 64, "x")
+            with self.assertRaises(ValueError):                    # nor a hash without its edition
+                b.luena_from_ign(other, "u", "2026-12-20T00:00:00Z", Path(t), b.sha256(other), None)
+            rec = b.luena_from_ign(other, "u", "2026-12-20T00:00:00Z", Path(t), b.sha256(other),
+                                   "Divisiones Administrativas de España, revisión 2027-01-15")
             self.assertFalse(rec["control"]["same_bytes"])
-            self.assertIn("Huella distinta", rec["control"]["note"])
+            self.assertIn("revisada", rec["control"]["note"])
+            self.assertEqual(rec["edition"], "Divisiones Administrativas de España, revisión 2027-01-15")
+            self.assertEqual(list(Path(t).iterdir()), [], "nothing written before commit")
+
+    def published(self, out: Path) -> dict:
+        b.commit(out, {"es-luena": b.luena_from_ign(self.raw, b.luena_url(), "2026-12-19T09:33:35Z", out)})
+        return {f.name: f.read_bytes() for f in out.iterdir()}
+
+    def run_main(self, t: Path, out: Path, answer: bytes, *extra: str) -> None:
+        with mock.patch.object(b, "fetch", lambda url, raw, name: (answer, "2026-12-20T00:00:00Z")):
+            b.main(["--raw", str(t / "raw"), "--out", str(out), *extra])
+
+    def test_a_refused_download_keeps_the_published_files(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t); out = t / "territorios"
+            before = self.published(out)
+            self.assertEqual(sorted(before), ["fuentes.json", "luena.dibujo.json", "luena.json"])
+            with self.assertRaises(ValueError):
+                self.run_main(t, out, self.other())
+            self.assertEqual({f.name: f.read_bytes() for f in out.iterdir()}, before)
+
+    def test_an_area_check_failing_keeps_the_published_files(self):
+        # build_area used to write before the area was compared: the check now runs before any file changes.
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t); out = t / "territorios"
+            before = self.published(out)
+            def refuse(rec, expected, tol):
+                raise ValueError(f"{rec['id']}: area check failed")
+            with mock.patch.object(b, "_close", refuse), self.assertRaisesRegex(ValueError, "area check"):
+                self.run_main(t, out, self.raw)
+            self.assertEqual({f.name: f.read_bytes() for f in out.iterdir()}, before)
+
+    def test_a_later_area_failing_keeps_luena_unchanged_too(self):
+        # One run, one publication: Luena passing does not get written if Saint-Germain then fails.
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t); out = t / "territorios"
+            before = self.published(out)
+            with mock.patch.object(b, "build_saint_germain", side_effect=ValueError("saint-germain refused")), \
+                    self.assertRaisesRegex(ValueError, "saint-germain"):
+                self.run_main(t, out, self.raw)
+            self.assertEqual({f.name: f.read_bytes() for f in out.iterdir()}, before)
+
+    def test_review_flags_go_together(self):
+        with tempfile.TemporaryDirectory() as t, self.assertRaises(SystemExit):
+            b.main(["--raw", t, "--out", t, "--luena-reviewed-sha256", "0" * 64])
 
     def test_anything_but_luena_is_refused(self):
         for change in (lambda fc: fc["features"].append(fc["features"][0]),

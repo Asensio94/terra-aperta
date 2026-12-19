@@ -7,16 +7,22 @@ const main = document.querySelector('#almanac');
 // «offline» when nothing answered, «error» when the site answered with an error. A fresh page has no mark,
 // so the notice goes away as soon as a reload gets the page itself.
 const copy = document.documentElement.dataset.copy;
+// Pages saved with the earlier markup (no data-error, no data-saved) still say why: a site error is never
+// called «no connection». The offline text of those pages is already right.
+const notices = {
+  es: {error: 'Copia guardada · No se ha podido actualizar esta página', saved: 'guardada el {d}'},
+  fr: {error: 'Copie enregistrée · Impossible de mettre à jour cette page', saved: 'enregistrée le {d}'},
+};
+let firstText = null;
 function copyNotice(el) {
-  const kind = copy === 'error' ? 'error' : 'offline';
-  let text = (el.dataset[kind] || el.textContent).replace(/\.\s*$/, '');
-  const when = document.documentElement.dataset.copySaved;
-  if (when && el.dataset.saved) {
-    const d = new Date(when);
-    if (!isNaN(d)) text += ' · ' + el.dataset.saved.replace('{d}', new Intl.DateTimeFormat(document.documentElement.lang || 'es',
-      {dateStyle: 'long', timeStyle: 'short'}).format(d));
-  }
-  el.textContent = text;
+  const lang = (document.documentElement.lang || 'es').slice(0, 2) === 'fr' ? 'fr' : 'es';
+  if (firstText === null) firstText = el.textContent;
+  const text = copy === 'error' ? el.dataset.error || notices[lang].error : el.dataset.offline || firstText;
+  const parts = [text.trim().replace(/\.\s*$/, '')];
+  const d = new Date(document.documentElement.dataset.copySaved || NaN);   // an undated copy: no time at all
+  if (!isNaN(d)) parts.push((el.dataset.saved || notices[lang].saved).replace('{d}',
+    new Intl.DateTimeFormat(lang, {dateStyle: 'long', timeStyle: 'short'}).format(d)));
+  el.textContent = parts.join(' · ');
 }
 function checkEdition() {
   const el = document.querySelector('#offline');

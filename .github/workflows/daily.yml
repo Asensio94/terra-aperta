@@ -32,6 +32,7 @@ jobs:
       - run: python -m unittest -v
       - run: node tests/places_state.test.js
       - run: node tests/sw.test.js
+      - run: node tests/app_notice.test.js
 
       - name: Read the projects and write the page
         env:

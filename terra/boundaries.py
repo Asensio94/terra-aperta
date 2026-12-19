@@ -35,6 +35,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import struct
 import urllib.parse
 import urllib.request
@@ -66,7 +67,8 @@ IGN_RECORD = ("https://www.idee.es/csw-inspire-idee/srv/spa/csw?SERVICE=CSW&VERS
 LUENA_RESOURCE = "AU_ADMINISTRATIVEUNIT_34063939039"
 LUENA_NATIONAL_CODE = "34063939039"
 # Control of 19 December 2026 on the original response (cierre-terra-aperta-2026-12-19.md). A different hash is
-# recorded and reported, never silently accepted as the same file.
+# refused until someone reviews what changed and names the hash and its edition (--luena-reviewed-sha256,
+# --luena-ign-edition): the fixed edition below only describes these bytes.
 LUENA_CONTROL = {"date": "2026-12-19", "bytes": 49425, "area_km2": 90.655354,
                  "sha256": "7f5d109f911e6ed0d25a3cd2976b5074da8edcf6f378906ddb16aec9950241ac"}
 LUENA_HITO0_KM2 = 90.7
@@ -503,23 +505,22 @@ def _dump(obj) -> bytes:
 
 def build_area(area_id: str, polys: list, raw: bytes, request: str, downloaded: str, edition: str,
                out: Path, extra: dict | None = None, src: dict | None = None) -> dict:
-    """Write the full and the drawing copy of one area and return its provenance record."""
+    """Prepare the full and the drawing copy of one area and return its provenance record. Nothing is written
+    here: commit() replaces the published files only once every check of the run has passed."""
     src = src or SOURCES[area_id]
     full = rounded(polys)
     check = validate(full)
     draw = rounded(simplified(full))
     validate(draw)
     km2 = area_km2(full)
-    out.mkdir(parents=True, exist_ok=True)
     feature = lambda g, use: {"type": "Feature", "id": area_id,
                               "properties": {"id": area_id, "use": use, "uncertainty_m": src["uncertainty_m"],
                                              "sources": "fuentes.json"},
                               "bbox": bbox(g), "geometry": {"type": "MultiPolygon", "coordinates": g}}
     full_bytes = _dump(feature(full, "resolve"))
     draw_bytes = _dump(feature(draw, "draw"))
-    (out / f"{src['slug']}.json").write_bytes(full_bytes)
-    (out / f"{src['slug']}.dibujo.json").write_bytes(draw_bytes)
     return {
+        "_files": {f"{src['slug']}.json": full_bytes, f"{src['slug']}.dibujo.json": draw_bytes},
         "id": area_id, "status": "verified", "name": src["name"], "selection": src["selection"],
         "producer": src["producer"], "product": src["product"], "layer": src["layer"], "edition": edition,
         "downloaded": downloaded, "original_link": src["original_link"], "request": request,
@@ -554,8 +555,24 @@ def write_sources(out: Path, records: dict[str, dict]) -> Path:
                              "reason": "Sin archivo verificado: selección manual."}
     areas.update({k: {"id": k, **v} for k, v in PENDING.items()})
     out.mkdir(parents=True, exist_ok=True)
-    f.write_bytes((json.dumps({"schema": 1, "areas": areas}, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
+    _replace(f, (json.dumps({"schema": 1, "areas": areas}, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     return f
+
+
+def _replace(path: Path, data: bytes) -> None:
+    """Write next to the target, then swap in one step: a reader sees the old file or the new one, never half."""
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
+def commit(out: Path, records: dict[str, dict]) -> Path:
+    """Publish the records of a run whose checks all passed: each file replaced as a whole, then fuentes.json."""
+    out.mkdir(parents=True, exist_ok=True)
+    for rec in records.values():
+        for name, data in rec.pop("_files").items():
+            _replace(out / name, data)
+    return write_sources(out, records)
 
 
 def build_saint_germain(raw_dir: Path, out: Path) -> dict:
@@ -595,28 +612,39 @@ def build_luena(path: Path, edition: str, downloaded: str, out: Path) -> dict:
                       src=LUENA_CNIG)
 
 
-def luena_from_ign(data: bytes, request: str, downloaded: str, out: Path) -> dict:
-    polys, record = from_ign_luena(data)
-    _within(polys, (-4.0, 43.0, -3.6, 43.3))      # also catches latitude, longitude swapped
+LUENA_EDITION = ("Divisiones Administrativas de España, revisión del conjunto 2026-11-26 (fecha del conjunto: "
+                 "no prueba que ese día cambiara Luena)")
+
+
+def luena_from_ign(data: bytes, request: str, downloaded: str, out: Path,
+                   reviewed_sha256: str | None = None, reviewed_edition: str | None = None) -> dict:
+    """Luena from the IGN answer. The bytes of the control pass with its edition; any other bytes only when a
+    person has reviewed them and named their hash and edition. Raises before anything is prepared otherwise."""
     raw_hash = sha256(data)
     same = raw_hash == LUENA_CONTROL["sha256"]
-    rec = build_area("es-luena", polys, data, request, downloaded,
-                     "Divisiones Administrativas de España, revisión del conjunto 2026-11-26 (fecha del conjunto: "
-                     "no prueba que ese día cambiara Luena)", out,
+    if not same and not (reviewed_sha256 == raw_hash and reviewed_edition):
+        raise ValueError(f"es-luena: sha256 {raw_hash} ({len(data)} B) differs from the control of "
+                         f"{LUENA_CONTROL['date']} ({LUENA_CONTROL['sha256']}); the published files are kept. "
+                         "Review what changed (bytes, geometry, attributes, edition) and rerun with "
+                         "--luena-reviewed-sha256 <that hash> --luena-ign-edition \"<edition and date>\"")
+    polys, record = from_ign_luena(data)
+    _within(polys, (-4.0, 43.0, -3.6, 43.3))      # also catches latitude, longitude swapped
+    rec = build_area("es-luena", polys, data, request, downloaded, LUENA_EDITION if same else reviewed_edition, out,
                      {"producer_record": record,
                       "control": {**LUENA_CONTROL, "same_bytes": same,
                                   "note": "Mismos bytes que la comprobación del 19 de diciembre de 2026." if same else
-                                          "Huella distinta de la comprobación del 19 de diciembre de 2026: revisar "
-                                          "qué cambió (bytes, geometría, atributos) antes de publicar."},
+                                          "Huella distinta de la comprobación del 19 de diciembre de 2026, revisada "
+                                          "y aceptada expresamente con su edición."},
                       "hito0_area_km2": LUENA_HITO0_KM2})
     _close(rec, LUENA_HITO0_KM2, 0.01)
     return rec
 
 
-def build_luena_ign(raw_dir: Path, out: Path) -> dict:
+def build_luena_ign(raw_dir: Path, out: Path, reviewed_sha256: str | None = None,
+                    reviewed_edition: str | None = None) -> dict:
     url = luena_url()
     data, when = fetch(url, raw_dir, "luena.geojson")
-    return luena_from_ign(data, url, when, out)
+    return luena_from_ign(data, url, when, out, reviewed_sha256, reviewed_edition)
 
 
 def _within(polys: list, box: tuple) -> None:
@@ -641,7 +669,11 @@ def main(argv: list[str] | None = None) -> None:
                                                     "downloaded by the user")
     ap.add_argument("--luena-edition", help="edition as the download centre names it, with its date")
     ap.add_argument("--luena-downloaded", help="download date, YYYY-MM-DD")
+    ap.add_argument("--luena-reviewed-sha256", help="IGN answer differing from the control: its hash, once reviewed")
+    ap.add_argument("--luena-ign-edition", help="edition of that reviewed answer, with its date")
     a = ap.parse_args(argv)
+    if bool(a.luena_reviewed_sha256) != bool(a.luena_ign_edition):
+        ap.error("--luena-reviewed-sha256 and --luena-ign-edition go together")
     records = {}
     if a.luena_file:
         if not (a.luena_edition and a.luena_downloaded):
@@ -650,10 +682,11 @@ def main(argv: list[str] | None = None) -> None:
         records["es-luena"] = build_luena(a.luena_file, a.luena_edition, a.luena_downloaded, a.out)
     if not a.skip_download:
         if not a.luena_file:
-            records["es-luena"] = build_luena_ign(a.raw, a.out)
+            records["es-luena"] = build_luena_ign(a.raw, a.out, a.luena_reviewed_sha256, a.luena_ign_edition)
         records["fr-saint-germain"] = build_saint_germain(a.raw, a.out)
         records["fr-hg103"] = build_hg103(a.raw, a.out)
-    f = write_sources(a.out, records)
+    # Every area of the run has passed its checks: only now are the published files replaced.
+    f = commit(a.out, records)
     for r in records.values():
         print(f"{r['id']}: {r['area_km2']} km², raw {r['raw_bytes']} B, "
               f"full {r['files']['resolve']['bytes']} B / {r['files']['resolve']['points']} pts, "

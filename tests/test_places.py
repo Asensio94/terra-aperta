@@ -287,6 +287,30 @@ class Script(unittest.TestCase):
                              capture_output=True, text=True, timeout=60)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    def test_notice_names_the_cause_with_either_markup(self):
+        out = subprocess.run(["node", str(Path(__file__).with_name("app_notice.test.js"))],
+                             capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+
+class GeneralPages(unittest.TestCase):
+    """revision-terra-aperta-aee917e.md, change 2: the home and method pages in docs/ kept the earlier notice
+    markup although terra/web.py printed the new one. They must match what the code writes."""
+
+    def test_committed_pages_carry_the_current_notice(self):
+        import re
+        from terra.web import T, render, render_method
+        state = json.loads((DOCS / "estado.json").read_text(encoding="utf-8"))
+        notice = re.compile(r'<p id="offline"[^>]*>')
+        for lang, f, html in (("es", DOCS / "index.html", render(state, "es")),
+                              ("fr", DOCS / "fr" / "index.html", render(state, "fr")),
+                              ("es", DOCS / T["es"]["method_page"], render_method(state, "es")),
+                              ("fr", DOCS / "fr" / T["fr"]["method_page"], render_method(state, "fr"))):
+            committed = notice.search(f.read_text(encoding="utf-8")).group(0)
+            self.assertEqual(committed, notice.search(html).group(0), f)
+            self.assertIn("data-error=", committed)
+            self.assertIn("data-saved=", committed)
+
 
 if __name__ == "__main__":
     unittest.main()
