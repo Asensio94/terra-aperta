@@ -32,6 +32,9 @@ NATURES = {"observation", "forecast", "coverage"}
 LABELS = {
     "caudal-ecologico/cantabrico-1216": ("Caudal Ecológico, Carandía", "Caudal Ecológico, Carandía"),
     "caudal-ecologico/coverage": ("Caudal Ecológico, conjunto evaluado", "Caudal Ecológico, ensemble évalué"),
+    "acuiferos-francia/HG103": ("Acuíferos de Francia, Champigny", "Acuíferos de Francia, Champigny"),
+    "acuiferos-francia/BSS000MWFU": ("Acuíferos de Francia, Bois-d’Arcy", "Acuíferos de Francia, Bois-d’Arcy"),
+    "acuiferos-francia/BSS000MVYP": ("Acuíferos de Francia, Beynes", "Acuíferos de Francia, Beynes"),
 }
 
 

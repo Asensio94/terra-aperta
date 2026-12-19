@@ -1,0 +1,3 @@
+tests/fixtures/caudal-*.csv -text
+tests/fixtures/ign-*.geojson -text
+docs/territorios/*.json -text
