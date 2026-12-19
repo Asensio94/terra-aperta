@@ -4,6 +4,8 @@ const cacheName = prefix + '1';
 const base = self.registration.scope;
 const files = ['index.html','fr/index.html','metodo.html','fr/methode.html','app.js',
                'app.webmanifest','icon-192.png','icon-512.png','estado.json'];
+// Pages by place: kept once visited, never fetched in advance (design/07-lugares.md: no bulk preload).
+const visited = /^(lugares\.js|(fr\/)?(lugares|lieux|atlas|aqui|ici)\/([a-z0-9-]+\/)?(index\.html)?)$/;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
 });
@@ -20,7 +22,8 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || !request.url.startsWith(base)) return;
   let path = new URL(request.url).pathname.slice(new URL(base).pathname.length);
   if (!path || path === 'fr/') path += 'index.html';
-  if (!files.includes(path)) return;
+  if (!files.includes(path) && !visited.test(path)) return;
+  if (path.endsWith('/')) path += 'index.html';
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     try {

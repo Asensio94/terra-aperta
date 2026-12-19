@@ -30,6 +30,7 @@ T = {
         "nav_aria": "Proyectos",
         "menu_method": "Método",
         "method_page": "metodo.html",
+        "places_page": "lugares/", "menu_places": "Mis lugares",
         "method_title": "Cómo se lee y cómo se hace Terra Aperta",
         "method_cta": "Qué cuenta cada cifra, de dónde sale y qué no es esto: <a href=\"metodo.html\">método y glosario</a>.",
         "projects_h": "Qué hace cada proyecto",
@@ -117,6 +118,7 @@ T = {
         "nav_aria": "Projets",
         "menu_method": "Méthode",
         "method_page": "methode.html",
+        "places_page": "lieux/", "menu_places": "Mes lieux",
         "method_title": "Comment lire et comment se fait Terra Aperta",
         "method_cta": "Ce que compte chaque chiffre, d'où il vient et ce que ce n'est pas : <a href=\"methode.html\">méthode et glossaire</a>.",
         "projects_h": "Ce que fait chaque projet",
@@ -331,6 +333,8 @@ def nav(lang: str, here: str) -> str:
                      "</details></li>")
     cur = ' aria-current="page"' if here == "method" else ""
     items.append(f'<li><a class="top" href="{L["method_page"]}"{cur}>{escape(L["menu_method"])}</a></li>')
+    # design/07-lugares.md: the general edition stays here, with a visible way to one's places.
+    items.append(f'<li><a class="top places" href="{L["places_page"]}">{escape(L["menu_places"])}</a></li>')
     other = "fr" if lang == "es" else "es"
     switch = {("es", "home"): "fr/", ("es", "method"): "fr/methode.html",
               ("fr", "home"): "../", ("fr", "method"): "../metodo.html"}[(lang, here)]
@@ -389,6 +393,7 @@ def card(p: Project, st: dict, lang: str, lead: bool = False) -> str:
 
 
 def _page(lang: str, here: str, title: str, body: str) -> str:
+    from .territory_web import catalogue_json   # here: territory_web imports this module
     L = T[lang]
     other = "fr" if lang == "es" else "es"
     alt = ("fr/" if lang == "es" else "../") + ("" if here == "home" else T[other]["method_page"])
@@ -402,6 +407,7 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
 <link rel="manifest" href="{root}app.webmanifest">
 <link rel="apple-touch-icon" href="{root}icon-192.png">
 <script defer src="{root}app.js"></script>
+<script defer src="{root}lugares.js"></script>
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(L["meta"])}">
 <link rel="alternate" hreflang="{other}" href="{alt}">
@@ -415,7 +421,7 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
 {Path(__file__).with_name("app.css").read_text(encoding="utf-8")}
 </style>
 </head>
-<body>
+<body data-page="{"general" if here == "home" else here}">
 {nav(lang, here)}
 <p id="offline" role="status" hidden>{"Sin conexión · Edición guardada. Los proyectos externos requieren conexión." if lang == "es" else "Hors ligne · Édition enregistrée. Les projets externes nécessitent une connexion."}</p>
 {body}
@@ -424,6 +430,7 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
   <p>{L["footer"].format(repo=REPO)}</p>
 </footer>
 {JS}
+<script type="application/json" id="catalogue">{catalogue_json(lang)}</script>
 </body>
 </html>
 """

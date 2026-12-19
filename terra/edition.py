@@ -10,6 +10,8 @@ nature, time, magnitude, quality, provenance. Two pilot sources:
   plus the coverage of that file per basin, so a basin without data never reads as zero.
 - Birds: Sub Nocte's forecast for tonight in the Spanish radar cities. Outside the passage
   seasons Sub Nocte rates no night and sends nothing; that is a state of its own, not a zero.
+- French groundwater: Acuíferos de Francia's evaluated set for the Champigny body and two
+  piezometers near Saint-Germain-en-Laye, checked against its signals (design/07-lugares.md).
 
 A source that cannot be read is recorded as failed. Its last valid record is carried over
 from the archive with its original date, never as today's.
@@ -196,6 +198,119 @@ def birds(get: Fetch, now: datetime) -> list[dict]:
     return [rec]
 
 
+# --- French groundwater (design/07-lugares.md): Acuíferos de Francia's evaluated set and signals.
+ACUIFEROS = "acuiferos-francia"
+ACUIFEROS_MAX_AGE_DAYS = 3
+FR_SCHEME = "fr-sandre-mesout-edl2019"
+FR_BODIES = ("HG103",)                       # Champigny: the whole body, as the producer assigns it
+FR_POINTS = ("BSS000MWFU", "BSS000MVYP")     # around Saint-Germain-en-Laye, each with its own body
+LOW = ("low", "very_low")
+FR_LICENSE = "Licence Ouverte 2.0 (ADES, BRGM)"
+
+
+def _full_month(period: dict, today: date) -> str | None:
+    """'YYYY-MM' when the period is one whole calendar month that has already ended, else None."""
+    try:
+        start, end = date.fromisoformat(period["start"]), date.fromisoformat(period["end"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if start.day != 1 or (end + timedelta(days=1)).day != 1 or (start.year, start.month) != (end.year, end.month):
+        return None
+    return start.strftime("%Y-%m") if end < today else None
+
+
+def groundwater_fr(get: Fetch, now: datetime) -> list[dict]:
+    """Champigny (HG103) and two points near Saint-Germain, from evaluated.json checked against signals.json.
+
+    The share is taken over the classified points; the points without a class are counted apart and
+    never as normal. A file that does not add up is a failed source, not a smaller figure.
+    """
+    base = f"{PAGES}/{ACUIFEROS}/"
+    ev, ev_hash, ev_fail = _read(get, base + "evaluated.json", now, ACUIFEROS_MAX_AGE_DAYS)
+    sig, sig_hash, sig_fail = _read(get, base + "signals.json", now, ACUIFEROS_MAX_AGE_DAYS)
+    fail = ev_fail or sig_fail
+    month = None
+    if not fail:
+        month = _full_month(ev.get("period") or {}, edition_date(now))
+        if (ev.get("source") != ACUIFEROS or ev.get("kind") != "groundwater_level"
+                or (ev.get("territory_scheme") or {}).get("id") != FR_SCHEME):
+            fail = "schema"
+        elif month is None:
+            fail = "period"
+    units = {u.get("id"): u for u in (ev or {}).get("units", [])} if not fail else {}
+    files = [] if fail else [{"url": base + "evaluated.json", "sha256": ev_hash},
+                             {"url": base + "signals.json", "sha256": sig_hash}]
+
+    def record(code: str, nature_type: str) -> dict:
+        return {"key": f"{ACUIFEROS}/{code}", "project": ACUIFEROS, "source_id": code,
+                "label": {"name": code}, "nature": "observation",
+                "territory": {"country": "FR", "type": nature_type, "scheme": FR_SCHEME},
+                "time": {"timezone": "Europe/Paris"}, "magnitude": None,
+                "quality": {"provisional": False, "notes": []},
+                "provenance": {"url": base + "fr/", "files": list(files), "license": FR_LICENSE,
+                               "rule": (ev or {}).get("rule") if not fail else None},
+                "carried_from": None}
+
+    def timed(r: dict) -> None:
+        r["time"].update(period_start=ev["period"]["start"], period_end=ev["period"]["end"], month=month,
+                         source_generated=ev["generated"])
+
+    out = []
+    for code in FR_BODIES:
+        r = record(code, "groundwater_body")
+        r["territory"]["code"] = code
+        problem = fail
+        if not problem:
+            row = next((t for t in ev.get("territories", []) if t.get("code") == code), None)
+            mine = [u for u in units.values() if (u.get("territory") or {}).get("code") == code]
+            classified = [u for u in mine if u.get("status") == "evaluated" and u.get("class")]
+            unclassified = [u for u in mine if u not in classified]
+            low = [u for u in classified if u["class"] == "low"]
+            very_low = [u for u in classified if u["class"] == "very_low"]
+            flagged = {s["id"] for s in sig.get("signals", [])
+                       if (s.get("details") or {}).get("water_body_code") == code
+                       and (s.get("details") or {}).get("month") == month}
+            if row is None:
+                problem = "no_coverage"
+            elif (len(classified) + len(unclassified) != row.get("units") or len(classified) != row.get("evaluated")
+                  or len(unclassified) != row.get("no_data") or len(low) + len(very_low) != row.get("low")
+                  or flagged != {u["id"] for u in low + very_low}):
+                problem = "inconsistent"
+        if problem == "no_coverage":
+            r["state"] = "no_coverage"
+        elif problem:
+            r["state"] = "source_failed"
+            r["quality"]["failure"] = problem
+        else:
+            timed(r)
+            r["label"]["name"] = row.get("name", code)
+            r["state"] = "measured"
+            r["magnitude"] = {"value": len(low) + len(very_low), "of": len(classified), "unit": "piezómetros",
+                              "points": len(mine), "classified": len(classified), "unclassified": len(unclassified),
+                              "low": len(low), "very_low": len(very_low)}
+        out.append(r)
+    for code in FR_POINTS:
+        r = record(code, "piezometer")
+        u = units.get(code)
+        if fail:
+            r["state"] = "source_failed"
+            r["quality"]["failure"] = fail
+        elif u is None:
+            r["state"] = "no_coverage"
+        else:
+            timed(r)
+            r["territory"]["code"] = (u.get("territory") or {}).get("code")
+            if u.get("status") == "evaluated" and u.get("class"):
+                r["state"] = "measured"
+                r["magnitude"] = {"value": 1 if u["class"] in LOW else 0, "of": 1, "unit": "piezómetros",
+                                  "class": u["class"]}
+            else:
+                r["state"] = "no_data"
+                r["quality"]["reason"] = u.get("reason") or "no_data"
+        out.append(r)
+    return out
+
+
 SUBSTANCE_SKIP = {"source_generated", "files"}
 
 
@@ -215,7 +330,7 @@ def substance(evidence: list[dict]) -> str:
 
 def build(get: Fetch, now: datetime) -> dict:
     """A new edition, not yet numbered: the archive gives it its revision."""
-    evidence = water(get, now) + birds(get, now)
+    evidence = water(get, now) + birds(get, now) + groundwater_fr(get, now)
     return {"schema": SCHEMA, "date": edition_date(now).isoformat(),
             "emitted": now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%MZ"),
             "revision": None, "supersedes": None, "reason": None, "evidence": evidence}

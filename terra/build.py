@@ -42,6 +42,7 @@ def main() -> None:
                      len(s["figures"]), ",".join(s["errors"]) or "-")
     write(state)
     publish_edition()
+    publish_places()
 
 
 def publish_edition() -> None:
@@ -55,6 +56,15 @@ def publish_edition() -> None:
         logging.info("Edition: %s", "published %s r%d" % out if out else "unchanged")
     except Exception:  # the edition is new; the home page must not depend on it yet
         logging.exception("Edition: not published")
+
+
+def publish_places() -> None:
+    """Pages by place, from the latest edition. Like the edition, they never block the home page."""
+    from . import territory_web
+    try:
+        logging.info("Places: %d pages", len(territory_web.write(DOCS)))
+    except Exception:
+        logging.exception("Places: not written")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,142 @@
+{
+ "schema": "terra-aperta/edicion/1",
+ "date": "2026-12-18",
+ "emitted": "2026-12-18T19:20Z",
+ "revision": 1,
+ "supersedes": null,
+ "reason": null,
+ "evidence": [
+  {
+   "key": "caudal-ecologico/cantabrico-1216",
+   "project": "caudal-ecologico",
+   "source_id": "cantabrico-1216",
+   "label": {
+    "name": "Carandía",
+    "river": "Pas"
+   },
+   "nature": "observation",
+   "territory": {
+    "country": "ES",
+    "type": "water_body",
+    "scheme": "es-ph-2022-2027",
+    "code": "ES018MSPFES092MAR000230",
+    "basin": "pas-pisuena",
+    "relation": "gauge on the water body (by attribute)",
+    "catchment_km2": 562,
+    "basin_km2": 619
+   },
+   "time": {
+    "timezone": "Europe/Madrid",
+    "period_start": "2026-11-18",
+    "period_end": "2026-12-17",
+    "source_generated": "2026-12-18T13:56Z"
+   },
+   "magnitude": {
+    "value": 7,
+    "of": 30,
+    "unit": "días",
+    "last": {
+     "date": "2026-12-17",
+     "value": 6.6462,
+     "unit": "m³/s",
+     "minimum": 2.65,
+     "below_now": false
+    }
+   },
+   "quality": {
+    "provisional": true,
+    "notes": [
+     "saih_provisional",
+     "indicio_no_infraccion"
+    ]
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/caudal-ecologico/#cantabrico-1216",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/caudal-ecologico/signals.json",
+      "sha256": "824681e56dce215612a4013062843ec8b65c68c1beada82c3eb7dd56c50e1883"
+     }
+    ],
+    "license": "CC BY 4.0",
+    "rule": null
+   },
+   "carried_from": null,
+   "state": "measured"
+  },
+  {
+   "key": "caudal-ecologico/coverage",
+   "project": "caudal-ecologico",
+   "source_id": "coverage",
+   "label": {
+    "name": "network"
+   },
+   "nature": "coverage",
+   "territory": {
+    "country": "ES",
+    "type": "basin_district_group",
+    "codes": [
+     "cantabrico",
+     "guadalquivir",
+     "guadiana",
+     "jucar"
+    ]
+   },
+   "time": {
+    "timezone": "Europe/Madrid"
+   },
+   "magnitude": null,
+   "quality": {
+    "provisional": true,
+    "notes": [],
+    "failure": "http 404"
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/caudal-ecologico/",
+    "files": [],
+    "license": "CC BY 4.0",
+    "rule": null
+   },
+   "carried_from": null,
+   "state": "source_failed"
+  },
+  {
+   "key": "sub-nocte/2026-12-18",
+   "project": "sub-nocte",
+   "source_id": "2026-12-18",
+   "label": {
+    "name": "tonight"
+   },
+   "nature": "forecast",
+   "territory": {
+    "country": "ES",
+    "type": "radar_cities",
+    "relation": "city radar, not a basin"
+   },
+   "time": {
+    "timezone": "Europe/Madrid",
+    "valid_for_night": "2026-12-18",
+    "season": null,
+    "source_generated": "2026-12-18T11:24Z"
+   },
+   "magnitude": null,
+   "quality": {
+    "provisional": true,
+    "notes": []
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/sub-nocte/",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/sub-nocte/signals.json",
+      "sha256": "bb794a3f342d7960da78f931739c9184a321e1f7610de5a40852e13101f53b66"
+     }
+    ],
+    "license": null,
+    "rule": "Percentil local por radar y temporada; fuera de temporada no hay umbral"
+   },
+   "carried_from": null,
+   "state": "out_of_season"
+  }
+ ]
+}

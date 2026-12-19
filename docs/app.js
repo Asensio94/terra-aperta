@@ -47,7 +47,7 @@ if (main) {
   }
   for (const button of filters.children) button.onclick = () => show(button.dataset.view);
   filters.hidden = false;
-  show('all');
+  show(location.hash === '#guardados' ? 'saved' : 'all');   // «Guardados» from the places pages
   const install = document.querySelector('#install');
   install.hidden = Boolean(navigator.standalone);
   let promptEvent;

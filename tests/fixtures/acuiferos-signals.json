@@ -1,0 +1,295 @@
+{
+ "_provenance": "Extract of the files published by Acuíferos de Francia (https://asensio94.github.io/acuiferos-francia/), downloaded 2026-12-19 from the run generated 2026-12-18T17:08Z: only bodies HG102, HG103 and HG218, without the point coordinates. Licence Ouverte 2.0 (ADES, BRGM).",
+ "source": "acuiferos-francia",
+ "version": 2,
+ "generated": "2026-12-18T17:08Z",
+ "coverage": {
+  "FR": {
+   "label": "Toute la France",
+   "sites": null,
+   "note": "Piézomètres de Hub'Eau (banque ADES, BRGM) avec au moins 15 ans de référence ; un signal quand le dernier mois complet est bas ou très bas face au même mois des autres années."
+  }
+ },
+ "signals": [
+  {
+   "id": "BSS000LETT",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-16",
+   "title": "Nappe basse à Bonnières-sur-Seine en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS000LETT",
+   "municipalities": [
+    "78089"
+   ],
+   "precision": "punto",
+   "status": "bajo",
+   "value": {
+    "amount": -0.54,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "01516X0021/S1",
+    "month": "2026-11",
+    "p": 0.1429,
+    "years": 47,
+    "level": 10.7,
+    "record": false,
+    "water_body": "Craie et Tertiaire du Mantois à l’Hurepoix",
+    "water_body_code": "HG102",
+    "department": "78"
+   }
+  },
+  {
+   "id": "BSS000PPPB",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-16",
+   "title": "Nappe basse à Signy-Signets en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS000PPPB",
+   "municipalities": [
+    "77451"
+   ],
+   "precision": "punto",
+   "status": "bajo",
+   "value": {
+    "amount": -0.92,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "01853X0002/S1",
+    "month": "2026-11",
+    "p": 0.1852,
+    "years": 52,
+    "level": 94.43,
+    "record": false,
+    "water_body": "Tertiaire - Champigny - en Brie et Soissonnais",
+    "water_body_code": "HG103",
+    "department": "77"
+   }
+  },
+  {
+   "id": "BSS000PRAA",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-16",
+   "title": "Nappe très basse à Jouy-sur-Morin en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS000PRAA",
+   "municipalities": [
+    "77240"
+   ],
+   "precision": "punto",
+   "status": "muy bajo",
+   "value": {
+    "amount": -0.81,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "01865X0018/P",
+    "month": "2026-11",
+    "p": 0.0556,
+    "years": 16,
+    "level": 97.04,
+    "record": true,
+    "water_body": "Tertiaire - Champigny - en Brie et Soissonnais",
+    "water_body_code": "HG103",
+    "department": "77"
+   }
+  },
+  {
+   "id": "BSS000PRHH",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-16",
+   "title": "Nappe basse à Mécringes en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS000PRHH",
+   "municipalities": [
+    "51359"
+   ],
+   "precision": "punto",
+   "status": "bajo",
+   "value": {
+    "amount": -0.36,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "01868X0030/S1",
+    "month": "2026-11",
+    "p": 0.1944,
+    "years": 52,
+    "level": 184.51,
+    "record": false,
+    "water_body": "Tertiaire - Champigny - en Brie et Soissonnais",
+    "water_body_code": "HG103",
+    "department": "51"
+   }
+  },
+  {
+   "id": "BSS000PSUM",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-16",
+   "title": "Nappe basse à Congy en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS000PSUM",
+   "municipalities": [
+    "51163"
+   ],
+   "precision": "punto",
+   "status": "bajo",
+   "value": {
+    "amount": -0.16,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "01877X0078/PN01",
+    "month": "2026-11",
+    "p": 0.1667,
+    "years": 16,
+    "level": 97.03,
+    "record": false,
+    "water_body": "Albien-Néocomien captif",
+    "water_body_code": "HG218",
+    "department": "51"
+   }
+  },
+  {
+   "id": "BSS000RTKT",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-16",
+   "title": "Nappe très basse à Saint-Hilliers en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS000RTKT",
+   "municipalities": [
+    "77414"
+   ],
+   "precision": "punto",
+   "status": "muy bajo",
+   "value": {
+    "amount": -0.27,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "02225X0016/S1",
+    "month": "2026-11",
+    "p": 0.0943,
+    "years": 51,
+    "level": 143.21,
+    "record": false,
+    "water_body": "Tertiaire - Champigny - en Brie et Soissonnais",
+    "water_body_code": "HG103",
+    "department": "77"
+   }
+  },
+  {
+   "id": "BSS001APCF",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-13",
+   "title": "Nappe basse à Courtenay en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS001APCF",
+   "municipalities": [
+    "45115"
+   ],
+   "precision": "punto",
+   "status": "bajo",
+   "value": {
+    "amount": -0.15,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "03663X0026/FAEP",
+    "month": "2026-11",
+    "p": 0.1579,
+    "years": 17,
+    "level": 128.31,
+    "record": false,
+    "water_body": "Albien-Néocomien captif",
+    "water_body_code": "HG218",
+    "department": "45"
+   }
+  },
+  {
+   "id": "BSS001AQMG",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-10",
+   "title": "Nappe basse à Valravillon en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS001AQMG",
+   "municipalities": [
+    "89196"
+   ],
+   "precision": "punto",
+   "status": "bajo",
+   "value": {
+    "amount": -0.3,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "03676X0003/FORAGE",
+    "month": "2026-11",
+    "p": 0.1667,
+    "years": 28,
+    "level": 118.14,
+    "record": false,
+    "water_body": "Albien-Néocomien captif",
+    "water_body_code": "HG218",
+    "department": "89"
+   }
+  },
+  {
+   "id": "BSS001CHNQ",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-14",
+   "title": "Nappe très basse à Sully-sur-Loire en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS001CHNQ",
+   "municipalities": [
+    "45315"
+   ],
+   "precision": "punto",
+   "status": "muy bajo",
+   "value": {
+    "amount": -0.52,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "03997X0004/F",
+    "month": "2026-11",
+    "p": 0.087,
+    "years": 21,
+    "level": 109.37,
+    "record": false,
+    "water_body": "Albien-Néocomien captif",
+    "water_body_code": "HG218",
+    "department": "45"
+   }
+  },
+  {
+   "id": "BSS001CKBT",
+   "country": "FR",
+   "kind": "groundwater_level",
+   "date": "2026-12-14",
+   "title": "Nappe basse à Montbouy en novembre 2026",
+   "url": "https://asensio94.github.io/acuiferos-francia/#BSS001CKBT",
+   "municipalities": [
+    "45210"
+   ],
+   "precision": "punto",
+   "status": "bajo",
+   "value": {
+    "amount": -0.78,
+    "unit": "m"
+   },
+   "details": {
+    "code_bss": "04004X0007/F",
+    "month": "2026-11",
+    "p": 0.1176,
+    "years": 32,
+    "level": 118.34,
+    "record": false,
+    "water_body": "Albien-Néocomien captif",
+    "water_body_code": "HG218",
+    "department": "45"
+   }
+  }
+ ]
+}

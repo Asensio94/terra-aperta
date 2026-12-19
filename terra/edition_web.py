@@ -59,6 +59,12 @@ TX = {
         "unrated": "Sin previsión clasificada para esta noche.",
         "valid": "Válida solo para la noche del {d}, en las ciudades con radar; no se traslada a una cuenca. "
                  "Leída después, es un histórico.",
+        "gw_h": "Las aguas subterráneas · Champigny (HG103)",
+        "gw": "En {m}, <b>{v} de {of} piezómetros clasificados</b> de la masa estaban bajos o muy bajos ({lo} bajos y "
+              "{vl} muy bajos). La masa tiene {pts} piezómetros: {of} clasificados y {u} sin clasificación, que no "
+              "cuentan como normales.",
+        "gw_points": "Alrededores de Saint-Germain-en-Laye, cada uno con su masa: {items}.",
+        "gw_state": {"no_data": "sin clasificación", "no_coverage": "sin cobertura", "source_failed": "fuente no disponible"},
         "read_h": "Cómo se lee",
         "read": ["Un cero solo aparece cuando hay una medida que da cero.",
                  "«Sin lectura válida», «la fuente no cubre el lugar», «no se pudo consultar» y «fuera de temporada» "
@@ -116,6 +122,12 @@ TX = {
         "unrated": "Aucune prévision classée pour cette nuit.",
         "valid": "Valable uniquement pour la nuit du {d}, dans les villes équipées d’un radar ; elle ne s’applique pas "
                  "à un bassin. Lue plus tard, c’est une archive.",
+        "gw_h": "Les eaux souterraines · Champigny (HG103)",
+        "gw": "En {m}, <b>{v} piézomètres classés sur {of}</b> de la masse étaient bas ou très bas ({lo} bas et "
+              "{vl} très bas). La masse compte {pts} piézomètres : {of} classés et {u} sans classe, qui ne comptent "
+              "pas comme normaux.",
+        "gw_points": "Alentours de Saint-Germain-en-Laye, chacun avec sa masse : {items}.",
+        "gw_state": {"no_data": "sans classe", "no_coverage": "hors couverture", "source_failed": "source indisponible"},
         "read_h": "Comment la lire",
         "read": ["Un zéro n’apparaît que lorsqu’une mesure donne zéro.",
                  "« Aucun relevé valide », « la source ne couvre pas ce territoire », « la source n’a pas pu être "
@@ -254,6 +266,30 @@ def _birds(rec: dict, lang: str) -> str:
     return "".join(out)
 
 
+def _groundwater(ed: dict, lang: str) -> str:
+    """French groundwater, only in editions that carry it: older pages keep their bytes."""
+    from .i18n import MONTHS
+    L = TX[lang]
+    body = next((r for r in ed["evidence"] if r["key"] == "acuiferos-francia/HG103"), None)
+    if body is None:
+        return ""
+    out = [f'<section><h2>{L["gw_h"]}</h2>']
+    if body["state"] == "measured":
+        m, ym = body["magnitude"], body["time"]["month"]
+        month = MONTHS[lang][int(ym[5:7]) - 1] + (" de " if lang == "es" else " ") + ym[:4]
+        out.append(f'<p>{L["gw"].format(m=month, v=m["value"], of=m["of"], lo=m["low"], vl=m["very_low"], pts=m["points"], u=m["unclassified"])}</p>')
+        if body["provenance"].get("rule"):
+            out.append(f'<p class="small">{L["rule"].format(rule=escape(body["provenance"]["rule"]))}</p>')
+    else:
+        out.append(f'<p class="state">{L["failed"] if body["state"] == "source_failed" else L[body["state"]]}</p>')
+    points = [r for r in ed["evidence"] if r["project"] == "acuiferos-francia" and r["territory"]["type"] == "piezometer"]
+    if points:
+        items = "; ".join(f'{r["source_id"]} ({escape(r["territory"].get("code") or "—")}): '
+                          f'{L["gw_state"].get(r["state"], r["state"])}' for r in points)
+        out.append(f'<p>{L["gw_points"].format(items=items)}</p>')
+    return "".join(out) + "</section>"
+
+
 def render(ed: dict, lang: str, superseded_by: int | None = None) -> str:
     """One edition page. Lives at ediciones/<date>/r<n>/ (es) or .../fr/ (fr)."""
     L = TX[lang]
@@ -292,7 +328,7 @@ def render(ed: dict, lang: str, superseded_by: int | None = None) -> str:
 {"".join(notes)}
 <section><h2>{L["river_h"]}</h2>{_gauge(gauge, lang, links)}{_coverage(coverage, lang) if coverage else ""}</section>
 <section>{_birds(bird, lang)}</section>
-<section><h2>{L["read_h"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in L["read"])}</ul></section>
+{_groundwater(ed, lang)}<section><h2>{L["read_h"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in L["read"])}</ul></section>
 <section><h2>{L["cite_h"]}</h2><p class="cite">{escape(L["cite"].format(d=day(date, lang), r=rev, t=emitted, url=url))}</p></section>
 <section><h2>{L["sources_h"]}</h2><ul class="files">{"".join(files)}</ul>
 <p class="small"><a href="{up}edicion.json">{L["data"]}</a> (JSON)</p></section>
