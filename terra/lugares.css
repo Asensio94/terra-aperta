@@ -83,6 +83,9 @@ main{padding:30px 0 40px}
 table.tab{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);margin:12px 0}
 .tab th,.tab td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left;vertical-align:top}
 .tab td.num{text-align:right;font-variant-numeric:tabular-nums}
+/* Four columns at 320 px: narrower type first, then the table scrolls inside its box, never the page */
+.tab-wrap{overflow-x:auto;max-width:100%}
+@media (max-width:400px){.tab-wrap .tab{font-size:13px}.tab-wrap .tab th,.tab-wrap .tab td{padding:6px 4px}}
 .around{margin-top:36px;border-top:1px solid var(--rule);padding-top:16px}
 .blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
 .block{border-top:1px solid var(--rule);padding-top:16px}

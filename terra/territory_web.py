@@ -587,7 +587,8 @@ def _around(place: Place, ed: dict | None, lang: str) -> str:
     when = f' · {_month(month, lang)}' if month else ""
     return (f'<section class="around"><p class="eyebrow">{L["around"]}{when}</p>'
             f'<p>{L["around_lede"].format(p=escape(place.name[lang]))}</p>'
-            f'<table class="tab"><thead><tr>{cols}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            f'<div class="tab-wrap"><table class="tab"><thead><tr>{cols}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
             f'<p class="links"><a href="https://asensio94.github.io/acuiferos-francia/fr/">{L["fr_source"]}</a></p></section>')
 
 

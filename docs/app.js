@@ -3,15 +3,26 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(new URL('sw.js', root)).catch(console.warn);
 }
 const main = document.querySelector('#almanac');
+// «Offline» also when the device has a network but the site is unreachable and the service worker
+// served its saved copy: navigator.onLine alone says nothing about that. The probe goes to a file the
+// worker never intercepts, so it reaches the network or fails.
+let unreachable = false;
+async function probe() {
+  try { await fetch(new URL('ediciones/index.json', root), {method: 'HEAD', cache: 'no-store'}); unreachable = false; }
+  catch { unreachable = true; }
+  checkEdition();
+}
 function checkEdition() {
-  document.querySelector('#offline').hidden = navigator.onLine;
+  document.querySelector('#offline').hidden = navigator.onLine && !unreachable;
   if (main) {
     const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Madrid'}).format(new Date());
     document.querySelector('#expired').hidden = main.dataset.date === today;
   }
 }
 for (const event of ['offline','online','pageshow','focus']) window.addEventListener(event, checkEdition);
+for (const event of ['online','pageshow']) window.addEventListener(event, probe);
 checkEdition();
+probe();
 if (main) {
   setInterval(checkEdition, 60000);
   const cards = [...main.querySelectorAll('article')];
