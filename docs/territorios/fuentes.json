@@ -1,0 +1,97 @@
+{
+ "schema": 1,
+ "areas": {
+  "es-luena": {
+   "id": "es-luena",
+   "status": "pending",
+   "reason": "Sin archivo verificado: selección manual."
+  },
+  "fr-saint-germain": {
+   "id": "fr-saint-germain",
+   "status": "verified",
+   "name": "Saint-Germain-en-Laye",
+   "selection": "Couche COMMUNE, code INSEE 78551, commune en vigueur entière (ni canton ni commune déléguée)",
+   "producer": "Institut national de l’information géographique et forestière (IGN)",
+   "product": "ADMIN EXPRESS COG 2026, édition annuelle non généralisée",
+   "layer": "ADMINEXPRESS-COG.2026:commune",
+   "edition": "ADMIN EXPRESS COG 2026, édition 2026-01-01",
+   "downloaded": "2026-12-19T08:47:03Z",
+   "original_link": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+   "request": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2026%3Acommune&OUTPUTFORMAT=application%2Fjson&SRSNAME=EPSG%3A4326&CQL_FILTER=code_insee%3D%2778551%27",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "attribution": "IGN – ADMIN EXPRESS COG 2026",
+   "crs": "WGS84 (EPSG:4326), servi par la Géoplateforme à partir de la donnée en Lambert-93",
+   "raw_sha256": "1ea195b6bab7dc993e0cc72622aaff1ee8f06d0db44e5fdbd6c7767b7ae3d68b",
+   "raw_bytes": 27766,
+   "uncertainty_m": 30,
+   "uncertainty_doc": "https://data.geopf.fr/annexes/ressources/documentation/DC_ADMIN_EXPRESS_4-0.pdf",
+   "uncertainty_note": "Descriptif de contenu ADMIN EXPRESS 4.0 (mai 2025), § 3.3 : précision en erreur moyenne quadratique « entre 2,5 et 30 m » pour ADMIN EXPRESS et ADMIN EXPRESS COG (grande échelle). On retient la borne haute, 30 m.",
+   "validity_check": "shapely 2.0.6 is_valid",
+   "area_km2": 53.14,
+   "transformations": "coordenadas redondeadas a 6 decimales; copia de dibujo simplificada con Douglas–Peucker, tolerancia 0.0003°",
+   "files": {
+    "resolve": {
+     "path": "territorios/saint-germain.json",
+     "sha256": "3ed213f3103b428fe0381e798527434f7535f4178f6fa1a7ed3682fc88f7a1d9",
+     "bytes": 22826,
+     "points": 1086
+    },
+    "draw": {
+     "path": "territorios/saint-germain.dibujo.json",
+     "sha256": "4568b1210d172762389b05d480da3587e15d9d536a1a71f2a4d879b7b64b2dca",
+     "bytes": 2864,
+     "points": 126
+    }
+   },
+   "producer_area_km2": 51.9,
+   "producer_area_note": "superficie_cadastrale (ha) del productor, no geodésica"
+  },
+  "fr-hg103": {
+   "id": "fr-hg103",
+   "status": "verified",
+   "name": "Tertiaire - Champigny - en Brie et Soissonnais",
+   "selection": "Schéma fr-sandre-mesout-edl2019, CdMasseDEau HG103 (code européen FRHG103 : le même code avec le préfixe national FR)",
+   "producer": "Sandre – Service d’administration nationale des données et référentiels sur l’eau (OFB)",
+   "product": "Masses d’eau souterraines – Métropole – Version État des lieux 2019",
+   "layer": "sa:MasseDEauSouterraine_VEDL2019_FXX",
+   "edition": "État des lieux 2019 (VEDL2019)",
+   "downloaded": "2026-12-19T08:47:04Z",
+   "original_link": "https://www.data.gouv.fr/datasets/masses-deau-souterraines-metropole-version-etat-des-lieux-2019",
+   "request": "https://services.sandre.eaufrance.fr/geo/MasseDEau_VEDL2019?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=sa%3AMasseDEauSouterraine_VEDL2019_FXX&SRSNAME=EPSG%3A4326&OUTPUTFORMAT=application%2Fjson%3B+subtype%3Dgeojson&FILTER=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Ffes%2F2.0%22%3E%3CPropertyIsEqualTo%3E%3CValueReference%3ECdMasseDEau%3C%2FValueReference%3E%3CLiteral%3EHG103%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FFilter%3E",
+   "licence": "Licence Ouverte (version 1.0 selon la fiche du producteur)",
+   "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+   "attribution": "Sandre – Masses d’eau souterraines, État des lieux 2019",
+   "crs": "WGS84 (EPSG:4326), servi par le WFS du Sandre à partir de la donnée en Lambert-93 (EPSG:2154)",
+   "raw_sha256": "0156fb13594347ad32cbdb631b2537f45406697bb29f6e520ddd2dc33bf7a679",
+   "raw_bytes": 515959,
+   "uncertainty_m": null,
+   "uncertainty_doc": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/84b3cbea-cdec-4d9c-9063-55a21fbeffbe",
+   "uncertainty_note": "La fiche ISO du producteur donne une échelle de 1:100 000 mais aucune précision de position en mètres : incertitude non documentée, choix toujours manuel.",
+   "validity_check": "shapely 2.0.6 is_valid",
+   "area_km2": 5235.95,
+   "transformations": "coordenadas redondeadas a 6 decimales; copia de dibujo simplificada con Douglas–Peucker, tolerancia 0.0003°",
+   "files": {
+    "resolve": {
+     "path": "territorios/hg103.json",
+     "sha256": "2139b9219021a8f7cbe28f07ab572b21770186016e6e6adb52d13ecbf6657843",
+     "bytes": 249724,
+     "points": 12011
+    },
+    "draw": {
+     "path": "territorios/hg103.dibujo.json",
+     "sha256": "ee0217ebcd0373e9098e4d027d673a64a6ca403167e1ce28f5ada00415f27e05",
+     "bytes": 47891,
+     "points": 2296
+    }
+   },
+   "european_code": "FRHG103",
+   "producer_area_km2": 5234.08
+  },
+  "es-pas": {
+   "id": "es-pas",
+   "status": "pending",
+   "reason": "Uso público de la geometría pendiente de la respuesta de la Confederación Hidrográfica del Cantábrico: selección manual."
+  }
+ }
+}
