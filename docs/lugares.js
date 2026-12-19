@@ -244,8 +244,8 @@ if (tabs) {
 const aquiBox = document.querySelector('[data-aqui]');
 if (aquiBox && window.TerraAqui && cat) {
   aquiBox.hidden = false;
-  const reason = document.querySelector('[data-noscript-reason]');
-  if (reason) reason.hidden = true;
+  // aqui.js brings its own explanation: the page's own lede and no-script reason would say it twice
+  for (const e of document.querySelectorAll('main.here .lede, [data-noscript-reason]')) e.hidden = true;
   window.TerraAqui.mount(aquiBox, {catalogue: cat, lang: cat.lang, base: docsRoot});
 }
 
