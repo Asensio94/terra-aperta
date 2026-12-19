@@ -13,18 +13,39 @@ const stale = ['content-length','content-encoding','transfer-encoding','content-
 const isPage = path => path.endsWith('.html');
 const mime = response => (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
 
+// The update is prepared apart: the active version keeps using cacheName untouched until this one takes over.
+const staging = 'terra-aperta-install-1';
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(cacheName);
-    await cache.addAll(files);          // all or nothing: with no room, the update waits and the old one keeps working
-    for (const f of files) {            // then each copy gets its date; without room it stays undated, not broken
-      try { const r = await cache.match(f); if (r) await cache.put(f, await stamped(r)); } catch { break; }
+    await caches.delete(staging);
+    // Each shell file checked like a navigation (status, redirect, text/html for pages) before anything is kept.
+    // One refused: the install fails, the update waits and every active copy stays as it was.
+    const checked = [];
+    for (const f of files) {
+      const r = await fetch(new Request(new URL(f, base)), {cache:'no-cache'});
+      if (!r.ok || r.redirected || (isPage(f) && mime(r) !== 'text/html')) throw new Error(`install: ${f} refused`);
+      checked.push([f, await stamped(r)]);
+    }
+    try {
+      const stage = await caches.open(staging);
+      for (const [f, r] of checked) await stage.put(f, r);
+    } catch (e) {
+      await caches.delete(staging);     // no room: same outcome, nothing active touched
+      throw e;
     }
     await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
+    // Exactly the answers validated at install, no second download. Without room part-way, each entry is still
+    // either the previous valid copy or a validated new one.
+    if ((await caches.keys()).includes(staging)) {
+      const stage = await caches.open(staging), cache = await caches.open(cacheName);
+      try { for (const k of await stage.keys()) await cache.put(k, await stage.match(k)); } catch { /* quota */ }
+      await caches.delete(staging);
+    }
     for (const name of await caches.keys()) {
       if (name.startsWith(prefix) && name !== cacheName) await caches.delete(name);
     }

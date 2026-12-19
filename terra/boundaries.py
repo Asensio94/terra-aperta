@@ -542,37 +542,74 @@ def build_area(area_id: str, polys: list, raw: bytes, request: str, downloaded: 
     }
 
 
-def write_sources(out: Path, records: dict[str, dict]) -> Path:
-    """fuentes.json: the records built now, those built before whose files still exist, and the pending ones."""
+def _sources(out: Path, records: dict[str, dict], incoming: set[str]) -> bytes:
+    """fuentes.json: the records built now, those built before whose files still exist (or arrive in this same
+    publication), and the pending ones."""
     f = out / "fuentes.json"
     old = json.loads(f.read_text(encoding="utf-8")).get("areas", {}) if f.exists() else {}
     areas = {}
     for aid in ORDER:
         rec = records.get(aid) or old.get(aid)
-        if rec and rec.get("status") == "verified" and not (out.parent / rec["files"]["resolve"]["path"]).exists():
-            rec = None
+        if rec and rec.get("status") == "verified":
+            path = rec["files"]["resolve"]["path"]
+            if not ((out.parent / path).exists() or Path(path).name in incoming):
+                rec = None
         areas[aid] = rec or {"id": aid, "status": "pending",
                              "reason": "Sin archivo verificado: selección manual."}
     areas.update({k: {"id": k, **v} for k, v in PENDING.items()})
-    out.mkdir(parents=True, exist_ok=True)
-    _replace(f, (json.dumps({"schema": 1, "areas": areas}, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
-    return f
+    return (json.dumps({"schema": 1, "areas": areas}, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
 
 
-def _replace(path: Path, data: bytes) -> None:
-    """Write next to the target, then swap in one step: a reader sees the old file or the new one, never half."""
-    tmp = path.with_name(f".{path.name}.tmp")
-    tmp.write_bytes(data)
-    os.replace(tmp, path)
+def _manifest_check(out: Path, files: dict[str, bytes]) -> None:
+    """Before anything changes: every verified area of the new fuentes.json names files whose bytes (arriving now
+    or already published) have exactly the hash and size it records."""
+    for aid, rec in json.loads(files["fuentes.json"])["areas"].items():
+        if rec.get("status") != "verified":
+            continue
+        for use, f in rec["files"].items():
+            name = Path(f["path"]).name
+            data = files[name] if name in files else (out.parent / f["path"]).read_bytes()
+            if sha256(data) != f["sha256"] or len(data) != f["bytes"]:
+                raise ValueError(f"{aid}: {name} does not match the hash recorded in fuentes.json")
 
 
 def commit(out: Path, records: dict[str, dict]) -> Path:
-    """Publish the records of a run whose checks all passed: each file replaced as a whole, then fuentes.json."""
+    """Publish one run as a set: every area file and fuentes.json, or none of them.
+
+    The whole manifest is prepared and its hashes checked in memory; then written as temporaries; then swapped in,
+    fuentes.json last; then read back and checked again. Any error (a write refused, a hash on disk that differs)
+    restores the files as they were, removes files that did not exist and every temporary, and is raised.
+    This covers errors the generator sees. It does not survive an abrupt stop between two swaps: that would need
+    versioned files and a single reference changed last, which os.replace applied in a loop does not give."""
     out.mkdir(parents=True, exist_ok=True)
+    files: dict[str, bytes] = {}
     for rec in records.values():
-        for name, data in rec.pop("_files").items():
-            _replace(out / name, data)
-    return write_sources(out, records)
+        files.update(rec.pop("_files"))
+    files["fuentes.json"] = _sources(out, records, set(files))
+    _manifest_check(out, files)
+    target = {name: out / name for name in files}
+    tmp = {name: out / f".{name}.tmp" for name in files}
+    original = {name: p.read_bytes() if p.exists() else None for name, p in target.items()}
+    swapped = []
+    try:
+        for name, data in files.items():
+            tmp[name].write_bytes(data)
+        for name in files:                       # dict order: area files first, fuentes.json last
+            os.replace(tmp[name], target[name])
+            swapped.append(name)
+        for name, data in files.items():
+            if sha256(target[name].read_bytes()) != sha256(data):
+                raise ValueError(f"{name}: hash on disk differs from the one prepared")
+    except BaseException:
+        for name in swapped:
+            if original[name] is None:
+                target[name].unlink(missing_ok=True)
+            else:
+                target[name].write_bytes(original[name])
+        for t in tmp.values():
+            t.unlink(missing_ok=True)
+        raise
+    return target["fuentes.json"]
 
 
 def build_saint_germain(raw_dir: Path, out: Path) -> dict:

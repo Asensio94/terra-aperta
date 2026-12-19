@@ -75,6 +75,13 @@ function load({quotaFull = false} = {}) {
   return {get, net, stores, quota, lifecycle, cache: cacheFor};
 }
 
+async function snapshot(w) {
+  const out = {};
+  for (const [k, resp] of w.stores.get('terra-aperta-shell-1'))
+    out[k] = [resp.headers.get('content-type'), await resp.clone().text()];
+  return out;
+}
+
 (async () => {
   // 1. Fresh page: served from the network, no mark; a dated copy is kept.
   let w = load();
@@ -235,9 +242,10 @@ function load({quotaFull = false} = {}) {
 
   // --- install and migration ---
 
-  // 15. Install stores the shell atomically and dates each file; the cache keeps its name.
+  // 15. Install and activation store the shell and date each file; the cache keeps its name.
   w = load();
   await w.lifecycle('install');
+  await w.lifecycle('activate');
   const shell = w.stores.get('terra-aperta-shell-1');
   assert.ok(shell.has('index.html') && shell.has('fr/methode.html'));
   assert.ok((await w.cache('terra-aperta-shell-1').match('index.html')).headers.get('x-terra-saved'),
@@ -264,5 +272,52 @@ function load({quotaFull = false} = {}) {
   w.net.status = 503;
   r = await w.get('lugares/es-pas/');
   assert.equal(r.copy, 'error'); assert.equal(r.saved, ''); assert.ok(r.text.includes('old page'));
+  // --- revision-terra-aperta-0619a41.md, change 1: the install is checked like a navigation ---
+
+  // 18–19. An update whose method page answers 200 text/plain, or 200 without a type: the install fails before
+  //        touching the active copies. Home and method keep their bytes and open offline; visited pages stay.
+  for (const wrong of [{type: 'text/plain', body: 'wrong'}, {type: null, body: 'wrong'}]) {
+    w = load();
+    const active = w.cache('terra-aperta-shell-1');
+    const oldHome = page('/terra-aperta/', 'home-old'), oldMethod = page('/terra-aperta/metodo.html', 'method-old');
+    await active.put('index.html', new Response(bytes(oldHome), {headers: {'content-type': 'text/html'}}));
+    await active.put('metodo.html', new Response(bytes(oldMethod), {headers: {'content-type': 'text/html'}}));
+    await active.put('lugares/es-pas/index.html', new Response(bytes(page('pas', 'old')), {headers: {'content-type': 'text/html'}}));
+    const before = await snapshot(w);
+    w.net.routes['metodo.html'] = wrong;
+    await assert.rejects(w.lifecycle('install'), `install with metodo.html as ${wrong.type}`);
+    assert.deepEqual(await snapshot(w), before, 'active copies untouched, byte for byte');
+    assert.ok(!w.stores.has('terra-aperta-install-1') || w.stores.get('terra-aperta-install-1').size === 0);
+    w.net.mode = 'down';
+    r = await w.get('metodo.html');
+    assert.equal(r.copy, 'offline'); assert.equal(r.text.replace(/ data-copy="[^"]*" data-copy-saved="[^"]*"/, ''), oldMethod);
+    r = await w.get('');
+    assert.equal(r.copy, 'offline'); assert.equal(r.text.replace(/ data-copy="[^"]*" data-copy-saved="[^"]*"/, ''), oldHome);
+  }
+
+  // 20. A valid update: exactly the validated answers replace the shell (no second download); pages visited stay.
+  w = load();
+  await w.cache('terra-aperta-shell-1').put('lugares/es-pas/index.html',
+    new Response(bytes(page('pas', 'old')), {headers: {'content-type': 'text/html'}}));
+  await w.lifecycle('install');
+  const fetched = w.net.calls.length;
+  await w.lifecycle('activate');
+  assert.equal(w.net.calls.length, fetched, 'activation downloads nothing');
+  const method = await w.cache('terra-aperta-shell-1').match('metodo.html');
+  assert.equal(method.headers.get('content-type'), 'text/html; charset=utf-8'); assert.ok(method.headers.get('x-terra-saved'));
+  assert.ok(w.stores.get('terra-aperta-shell-1').has('lugares/es-pas/index.html'));
+  assert.ok(!w.stores.has('terra-aperta-install-1'), 'the staging cache is removed');
+
+  // 21. No room while moving the validated answers in: every page left in the shell is still a valid page.
+  w = load();
+  await w.cache('terra-aperta-shell-1').put('metodo.html',
+    new Response(bytes(page('/terra-aperta/metodo.html', 'method-old')), {headers: {'content-type': 'text/html'}}));
+  await w.lifecycle('install');
+  w.quota.full = true;
+  await w.lifecycle('activate').catch(() => {});
+  w.quota.full = false;
+  for (const [k, resp] of w.stores.get('terra-aperta-shell-1'))
+    if (k.endsWith('.html')) assert.equal(resp.headers.get('content-type').split(';')[0], 'text/html', k);
+  assert.ok(w.stores.get('terra-aperta-shell-1').has('metodo.html'), 'the old method page is kept');
   console.log('ok');
 })().catch(e => { console.error(e); process.exit(1); });

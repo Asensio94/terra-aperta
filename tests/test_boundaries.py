@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
 import shutil
 import struct
 import subprocess
@@ -249,6 +250,72 @@ class LuenaIGN(unittest.TestCase):
         self.assertIn("resourceID=AU_ADMINISTRATIVEUNIT_34063939039", u)
         self.assertIn("srsName=EPSG%3A4326", u)
         self.assertNotRegex(u, r"BBOX|bbox|lat|lon|POINT")
+
+
+class LuenaCommit(unittest.TestCase):
+    """revision-terra-aperta-0619a41.md, change 2: the files and fuentes.json are published together or not at
+    all. A write error in any replacement restores the folder as it was, temporaries included."""
+
+    def setUp(self):
+        self.raw = (Path(__file__).with_name("fixtures") / "ign-luena-34063939039.geojson").read_bytes()
+        fc = json.loads(self.raw)
+        g = fc["features"][0]["geometry"]
+        g["coordinates"] = [[[[x + 0.00001, y] for x, y in r] for r in p] for p in g["coordinates"]]
+        self.shifted = json.dumps(fc).encode()
+
+    def rec(self, data: bytes, out: Path) -> dict:
+        if data == self.raw:
+            return b.luena_from_ign(data, "u", "2026-12-19T09:33:35Z", out)
+        return b.luena_from_ign(data, "u", "2026-12-20T00:00:00Z", out, b.sha256(data), "edición de prueba")
+
+    @staticmethod
+    def folder(out: Path) -> dict:
+        return {f.name: f.read_bytes() for f in out.iterdir()} if out.exists() else {}
+
+    def failing(self, n: int):
+        real, calls = os.replace, {"n": 0}
+        def replace(src, dst):
+            calls["n"] += 1
+            if calls["n"] == n:
+                raise PermissionError(f"injected on replacement {n}")
+            return real(src, dst)
+        return mock.patch.object(b.os, "replace", replace)
+
+    def test_a_write_error_restores_the_folder(self):
+        # three replacements: luena.json, luena.dibujo.json, fuentes.json; the second and the last fail
+        for existing in (True, False):
+            for n in (2, 3):
+                with self.subTest(existing=existing, failing=n), tempfile.TemporaryDirectory() as t:
+                    out = Path(t) / "territorios"
+                    if existing:
+                        b.commit(out, {"es-luena": self.rec(self.raw, out)})
+                    before = self.folder(out)
+                    with self.failing(n), self.assertRaises(PermissionError):
+                        b.commit(out, {"es-luena": self.rec(self.shifted, out)})
+                    self.assertEqual(self.folder(out), before)
+
+    def test_a_wrong_hash_on_disk_restores_the_folder(self):
+        real = os.replace
+        def corrupt(src, dst):
+            real(src, dst)
+            if Path(dst).name == "luena.json":
+                Path(dst).write_bytes(b"{}")
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t) / "territorios"
+            b.commit(out, {"es-luena": self.rec(self.raw, out)})
+            before = self.folder(out)
+            with mock.patch.object(b.os, "replace", corrupt), self.assertRaisesRegex(ValueError, "luena.json"):
+                b.commit(out, {"es-luena": self.rec(self.shifted, out)})
+            self.assertEqual(self.folder(out), before)
+
+    def test_published_files_match_their_provenance(self):
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t) / "territorios"
+            b.commit(out, {"es-luena": self.rec(self.shifted, out)})
+            rec = json.loads((out / "fuentes.json").read_text(encoding="utf-8"))["areas"]["es-luena"]
+            for f in rec["files"].values():
+                self.assertEqual(hashlib.sha256((out.parent / f["path"]).read_bytes()).hexdigest(), f["sha256"])
+            self.assertEqual(sorted(self.folder(out)), ["fuentes.json", "luena.dibujo.json", "luena.json"])
 
 
 class LuenaFile(unittest.TestCase):
