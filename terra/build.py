@@ -43,6 +43,9 @@ def main() -> None:
     write(state)
     publish_edition()
     publish_places()
+    # Last, and never caught: a set name that did not follow the installed files would let two versions share it.
+    from . import worker
+    logging.info("Worker set: terra-aperta-release-%s", worker.stamp(DOCS))
 
 
 def publish_edition() -> None:

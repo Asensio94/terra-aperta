@@ -11,14 +11,12 @@ const vm = require('vm');
 
 const BASE = 'https://asensio94.github.io/terra-aperta/';
 const SW = fs.readFileSync(path.join(__dirname, '..', 'docs', 'sw.js'), 'utf8');
-const RELEASE = 'terra-aperta-release-2';
-const SW_SHA256 = 'b17db1ae64bb95ff62adf022303d2d70a1003efb455d27b5e9b58fb183a83713';
+const RELEASE = SW.match(/const release = '([^']+)';/)[1];
 const bytes = s => new TextEncoder().encode(s);      // a body without an implied type, as a server may send it
 const page = (rel, v = 1) => `<!DOCTYPE html><html lang="es"><body><p id="offline" role="status" hidden>x</p>` +
   `${rel} v${v}<script defer src="../../app.js"></script></body></html>`;
 
-function load({quotaFull = false} = {}) {
-  const stores = new Map();
+function load({quotaFull = false, sw = SW, stores = new Map()} = {}) {
   // full: every write fails; after: that many writes succeed, then each fails; error: the name thrown.
   const quota = {full: quotaFull, after: null, error: 'QuotaExceededError', writes: 0};
   const cacheFor = name => {
@@ -69,7 +67,7 @@ function load({quotaFull = false} = {}) {
     console: {log: console.log, error: (...a) => logged.push(a)},
   };
   const logged = [];
-  vm.runInNewContext(SW, sandbox);
+  vm.runInNewContext(sw, sandbox);
   async function get(rel) {
     let answer = null;
     listeners.fetch({request: new Request(BASE + rel), respondWith: p => { answer = p; }});
@@ -395,11 +393,42 @@ async function snapshot(w) {
     assert.equal(w.logged.length, reported, error);
   }
 
-  // 25. The set's name belongs to this sw.js: a changed worker with the same name would let one install empty
-  //     the set another version is still serving. Changing sw.js means a new number here and in the file.
-  const digest = require('crypto').createHash('sha256').update(SW.replace(/\r\n/g, '\n')).digest('hex');
-  assert.ok(SW.includes(`const release = '${RELEASE}';`));
-  assert.equal(digest, SW_SHA256, 'sw.js changed: give it a new release number and update RELEASE and SW_SHA256');
+  // 25. Two consecutive updates: each version installs into its own set, never into the one in use. While the
+  //     second installs, the first set is whole; if the second fails, the first keeps serving; once it takes
+  //     over, the first set goes and the visited copies stay.
+  const as = name => SW.replace(`const release = '${RELEASE}';`, `const release = '${name}';`);
+  const stores = new Map();
+  const v1 = load({sw: as('terra-aperta-release-aaaaaaaaaaaa'), stores});
+  await v1.lifecycle('install'); await v1.lifecycle('activate');
+  await v1.get('lugares/es-pas/');
+  const set1 = async () => Object.fromEntries(await Promise.all([...stores.get('terra-aperta-release-aaaaaaaaaaaa')]
+    .map(async ([k, x]) => [k, await x.clone().text()])));
+  const first = await set1();
+  const v2 = load({sw: as('terra-aperta-release-bbbbbbbbbbbb'), stores});
+  v2.net.version = 2;
+  v2.quota.writes = 0; v2.quota.after = 5;
+  await assert.rejects(v2.lifecycle('install'));
+  assert.deepEqual(await set1(), first, 'a failed second update leaves the first set as it was');
+  assert.ok(!stores.has('terra-aperta-release-bbbbbbbbbbbb'));
+  v1.net.status = 503;
+  assert.ok((await v1.get('metodo.html')).text.includes('metodo.html v1'), 'the first version still serves its set');
+  v2.quota.after = null;
+  await v2.lifecycle('install');
+  assert.deepEqual(await set1(), first, 'installing the second never writes into the first');
+  await v2.lifecycle('activate');
+  assert.ok(!stores.has('terra-aperta-release-aaaaaaaaaaaa') && stores.has('terra-aperta-release-bbbbbbbbbbbb'));
+  assert.ok(stores.get('terra-aperta-shell-1').has('lugares/es-pas/index.html'), 'visited pages stay');
+  v2.net.status = 503;
+  r = await v2.get('metodo.html');
+  assert.equal(r.copy, 'error'); assert.ok(r.text.includes('metodo.html v2'));
+
+  // 26. Reinstalling the same version (same name, so the same bytes) keeps its complete set as it is: no write
+  //     into a set that may be serving.
+  const again = load({sw: SW, stores: new Map()});
+  await again.lifecycle('install');
+  const writes = again.quota.writes;
+  await again.lifecycle('install');
+  assert.equal(again.quota.writes, writes, 'nothing written the second time');
 
   console.log('ok');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -15,13 +15,19 @@ const mime = response => (response.headers.get('content-type') || '').split(';')
 
 // Each version keeps its whole shell in a cache of its own, written once at install and never changed: the
 // active worker always serves its own app.js with its own pages, and an update that fails part-way leaves the
-// previous version's set whole. Any change to this file needs a new number (tests/sw.test.js checks it).
-const release = 'terra-aperta-release-2';
+// previous version's set whole. The name is a hash of this file and of every installed file, written by the
+// generator (terra/worker.py): a change to any of them is a new worker with a new set.
+const release = 'terra-aperta-release-2d6ce365c873';
 const releases = 'terra-aperta-release-';
 const legacy = ['terra-aperta-install-1'];   // staging cache of an earlier version of this file
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
+    // Same name, same bytes (the name is their hash): a complete set is kept as it is, and may be in use.
+    if ((await caches.keys()).includes(release) && (await (await caches.open(release)).keys()).length === files.length) {
+      await self.skipWaiting();
+      return;
+    }
     await caches.delete(release);            // only a set left half-written by an install cut short
     // Each shell file checked like a navigation (status, redirect, text/html for pages) before anything is kept.
     const checked = [];
