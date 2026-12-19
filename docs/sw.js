@@ -1,6 +1,6 @@
 // Only cache this edition's own pages. Never intercept sibling sites.
 const prefix = 'terra-aperta-shell-';
-const cacheName = prefix + '1';   // kept on purpose: a new name would delete every page already visited
+const cacheName = prefix + '1';   // visited pages and fresh copies; kept on purpose: a new name would delete them
 const base = self.registration.scope;
 const files = ['index.html','fr/index.html','metodo.html','fr/methode.html','app.js',
                'app.webmanifest','icon-192.png','icon-512.png','estado.json'];
@@ -13,25 +13,29 @@ const stale = ['content-length','content-encoding','transfer-encoding','content-
 const isPage = path => path.endsWith('.html');
 const mime = response => (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
 
-// The update is prepared apart: the active version keeps using cacheName untouched until this one takes over.
-const staging = 'terra-aperta-install-1';
+// Each version keeps its whole shell in a cache of its own, written once at install and never changed: the
+// active worker always serves its own app.js with its own pages, and an update that fails part-way leaves the
+// previous version's set whole. Any change to this file needs a new number (tests/sw.test.js checks it).
+const release = 'terra-aperta-release-2';
+const releases = 'terra-aperta-release-';
+const legacy = ['terra-aperta-install-1'];   // staging cache of an earlier version of this file
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    await caches.delete(staging);
+    await caches.delete(release);            // only a set left half-written by an install cut short
     // Each shell file checked like a navigation (status, redirect, text/html for pages) before anything is kept.
-    // One refused: the install fails, the update waits and every active copy stays as it was.
     const checked = [];
     for (const f of files) {
       const r = await fetch(new Request(new URL(f, base)), {cache:'no-cache'});
       if (!r.ok || r.redirected || (isPage(f) && mime(r) !== 'text/html')) throw new Error(`install: ${f} refused`);
       checked.push([f, await stamped(r)]);
     }
+    // Any failure while writing, lack of room or another: no set at all, the install fails, the update waits.
     try {
-      const stage = await caches.open(staging);
-      for (const [f, r] of checked) await stage.put(f, r);
+      const set = await caches.open(release);
+      for (const [f, r] of checked) await set.put(f, r);
     } catch (e) {
-      await caches.delete(staging);     // no room: same outcome, nothing active touched
+      await caches.delete(release);
       throw e;
     }
     await self.skipWaiting();
@@ -39,15 +43,11 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    // Exactly the answers validated at install, no second download. Without room part-way, each entry is still
-    // either the previous valid copy or a validated new one.
-    if ((await caches.keys()).includes(staging)) {
-      const stage = await caches.open(staging), cache = await caches.open(cacheName);
-      try { for (const k of await stage.keys()) await cache.put(k, await stage.match(k)); } catch { /* quota */ }
-      await caches.delete(staging);
-    }
+    // Nothing is copied: the set is already complete. Only other versions' sets and staging go; the copies of
+    // visited pages (cacheName) stay, readable as before.
     for (const name of await caches.keys()) {
-      if (name.startsWith(prefix) && name !== cacheName) await caches.delete(name);
+      if (legacy.includes(name) || (name.startsWith(releases) && name !== release) ||
+          (name.startsWith(prefix) && name !== cacheName)) await caches.delete(name);
     }
     await self.clients.claim();
   })());
@@ -71,7 +71,8 @@ self.addEventListener('fetch', event => {
     // A page must come as text/html: anything else (a 200 of another type, or none) never replaces the last
     // valid copy. Scripts, images and data are kept as they come.
     if (response.ok && !response.redirected && (!isPage(path) || mime(response) === 'text/html')) {
-      try { await cache.put(path, await stamped(response.clone())); } catch { /* quota: serve it anyway */ }
+      try { await cache.put(path, await stamped(response.clone())); }
+    catch (e) { if (e?.name !== 'QuotaExceededError') console.error('terra-aperta: copy not kept', path, e); }
       return response;
     }
     // An HTTP error (a 503 from Pages, say) does not reject fetch: the saved copy, said to be one.
@@ -89,11 +90,20 @@ function clean(headers) {
 async function stamped(response) {
   const headers = clean(response.headers);
   headers.set('x-terra-saved', new Date().toISOString());
+  headers.set('x-terra-release', release);
   return new Response(await response.blob(), {status: response.status, statusText: response.statusText, headers});
 }
 
+// A shell file comes from a fresh copy this version saved, or else from this version's own set: never from a copy
+// an earlier version left (its app.js would not read the page's mark). Visited pages: whichever version saved them.
+async function copyOf(cache, path) {
+  const copy = await cache.match(path);
+  if (!files.includes(path) || copy?.headers.get('x-terra-release') === release) return copy;
+  return (await (await caches.open(release)).match(path)) || copy;
+}
+
 async function fromCopy(cache, path, why, otherwise) {
-  const saved = await cache.match(path);
+  const saved = await copyOf(cache, path);
   if (!saved) return otherwise;
   if (!isPage(path)) return saved;                       // scripts, images, data: exactly as saved
   return (await marked(saved, why)) || otherwise;        // a copy that is not a page fails as it would have
@@ -109,6 +119,7 @@ async function marked(saved, why) {
   if (type === '' && !(/^\s*<!doctype html>/i.test(body) && /<p id="offline"/.test(body) && /\bapp\.js"/.test(body)))
     return null;
   const headers = clean(saved.headers);
+  headers.delete('x-terra-release');
   if (type === '') headers.set('content-type', 'text/html; charset=utf-8');
   const when = (saved.headers.get('x-terra-saved') || '').replace(/[^0-9TZ:.-]/g, '');
   const html = body.replace(/<html\b/i, `<html data-copy="${why}" data-copy-saved="${when}"`);

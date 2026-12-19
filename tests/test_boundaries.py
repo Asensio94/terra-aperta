@@ -308,6 +308,22 @@ class LuenaCommit(unittest.TestCase):
                 b.commit(out, {"es-luena": self.rec(self.shifted, out)})
             self.assertEqual(self.folder(out), before)
 
+    def test_a_failed_restore_still_removes_temporaries_and_says_so(self):
+        # revision-terra-aperta-03ee66d.md, change 2: a second failure while restoring must not stop the cleanup
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t) / "territorios"
+            b.commit(out, {"es-luena": self.rec(self.raw, out)})
+            real_write = Path.write_bytes
+            def write(path, data):
+                if path.name == "luena.json":          # the restore of the first file swapped in
+                    raise OSError("disk refuses the original")
+                return real_write(path, data)
+            with self.failing(3), mock.patch.object(Path, "write_bytes", write), \
+                    self.assertRaises(PermissionError) as raised:
+                b.commit(out, {"es-luena": self.rec(self.shifted, out)})
+            self.assertIn("not restored: luena.json", " ".join(raised.exception.__notes__))
+            self.assertEqual([f.name for f in out.iterdir() if f.name.endswith(".tmp")], [])
+
     def test_published_files_match_their_provenance(self):
         with tempfile.TemporaryDirectory() as t:
             out = Path(t) / "territorios"

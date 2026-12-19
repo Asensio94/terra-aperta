@@ -1,7 +1,8 @@
 // The service worker (docs/sw.js) run in Node against a fake network and cache: what each answer says about
 // where it came from. Cases from cierre-terra-aperta-2026-12-19.md (fresh page, page error with a healthy index,
 // no network, recovery, page without a copy, full quota, two tabs, the Cuaderno's scope left alone) and from
-// revision-terra-aperta-aee917e.md (content types, a wrong 200 before a 503, rebuilt headers, install, migration).
+// revision-terra-aperta-aee917e.md (content types, a wrong 200 before a 503, rebuilt headers, install, migration)
+// and from revision-terra-aperta-03ee66d.md (an activation cut part-way left the earlier app.js with new pages).
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -10,19 +11,29 @@ const vm = require('vm');
 
 const BASE = 'https://asensio94.github.io/terra-aperta/';
 const SW = fs.readFileSync(path.join(__dirname, '..', 'docs', 'sw.js'), 'utf8');
+const RELEASE = 'terra-aperta-release-2';
+const SW_SHA256 = 'b17db1ae64bb95ff62adf022303d2d70a1003efb455d27b5e9b58fb183a83713';
 const bytes = s => new TextEncoder().encode(s);      // a body without an implied type, as a server may send it
 const page = (rel, v = 1) => `<!DOCTYPE html><html lang="es"><body><p id="offline" role="status" hidden>x</p>` +
   `${rel} v${v}<script defer src="../../app.js"></script></body></html>`;
 
 function load({quotaFull = false} = {}) {
   const stores = new Map();
-  const quota = {full: quotaFull};
+  // full: every write fails; after: that many writes succeed, then each fails; error: the name thrown.
+  const quota = {full: quotaFull, after: null, error: 'QuotaExceededError', writes: 0};
   const cacheFor = name => {
     if (!stores.has(name)) stores.set(name, new Map());
     const m = stores.get(name);
     const key = k => typeof k === 'string' ? k : new URL(k.url).pathname.slice(new URL(BASE).pathname.length);
     return {
-      async put(k, r) { if (quota.full) throw new DOMException('quota', 'QuotaExceededError'); m.set(key(k), r.clone()); },
+      async put(k, r) {
+        if (quota.full || (quota.after !== null && quota.writes >= quota.after)) {
+          if (quota.error === 'QuotaExceededError') throw new DOMException('quota', 'QuotaExceededError');
+          throw new TypeError('disk error');
+        }
+        quota.writes++;
+        m.set(key(k), r.clone());
+      },
       async match(k) { const r = m.get(key(k)); return r ? r.clone() : undefined; },
       async addAll(list) {                                   // all or nothing, unstamped, like the browser's
         const got = [];
@@ -54,8 +65,10 @@ function load({quotaFull = false} = {}) {
       const body = route.body !== undefined ? route.body : page(new URL(req.url).pathname, net.version || 1);
       return new Response(bytes(body), {status: route.status || net.status, headers});
     },
-    Response, Headers, Request, URL, DOMException, console, Date, TextEncoder,
+    Response, Headers, Request, URL, DOMException, Date, TextEncoder,
+    console: {log: console.log, error: (...a) => logged.push(a)},
   };
+  const logged = [];
   vm.runInNewContext(SW, sandbox);
   async function get(rel) {
     let answer = null;
@@ -72,7 +85,7 @@ function load({quotaFull = false} = {}) {
     listeners[type]({waitUntil: p => { done = p; }});
     return done;
   }
-  return {get, net, stores, quota, lifecycle, cache: cacheFor};
+  return {get, net, stores, quota, lifecycle, cache: cacheFor, logged};
 }
 
 async function snapshot(w) {
@@ -242,14 +255,18 @@ async function snapshot(w) {
 
   // --- install and migration ---
 
-  // 15. Install and activation store the shell and date each file; the cache keeps its name.
+  // 15. Install writes the whole shell, dated, in this version's own set; activation copies nothing into the
+  //     visited copies, whose cache keeps its name.
   w = load();
   await w.lifecycle('install');
   await w.lifecycle('activate');
-  const shell = w.stores.get('terra-aperta-shell-1');
-  assert.ok(shell.has('index.html') && shell.has('fr/methode.html'));
-  assert.ok((await w.cache('terra-aperta-shell-1').match('index.html')).headers.get('x-terra-saved'),
-            'install copies carry their date');
+  const set = w.stores.get(RELEASE);
+  assert.deepEqual([...set.keys()].sort(), ['app.js','app.webmanifest','estado.json','fr/index.html','fr/methode.html',
+    'icon-192.png','icon-512.png','index.html','metodo.html']);
+  const home = await w.cache(RELEASE).match('index.html');
+  assert.ok(home.headers.get('x-terra-saved'), 'install copies carry their date');
+  assert.equal(home.headers.get('x-terra-release'), RELEASE);
+  assert.ok(!w.stores.has('terra-aperta-shell-1') || w.stores.get('terra-aperta-shell-1').size === 0);
 
   // 16. Install with the quota already full: it fails, the update does not take over, the old copies stay.
   w = load();
@@ -260,6 +277,7 @@ async function snapshot(w) {
   w.quota.full = false;
   assert.ok(w.stores.get('terra-aperta-shell-1').has('lugares/es-pas/index.html'));
   assert.ok(!w.stores.get('terra-aperta-shell-1').has('index.html'), 'nothing half-installed');
+  assert.ok(!w.stores.has(RELEASE), 'no set left behind');
 
   // 17. Migration: a page saved by the previous version (old markup, no date) survives activation and is marked.
   w = load();
@@ -295,29 +313,93 @@ async function snapshot(w) {
     assert.equal(r.copy, 'offline'); assert.equal(r.text.replace(/ data-copy="[^"]*" data-copy-saved="[^"]*"/, ''), oldHome);
   }
 
-  // 20. A valid update: exactly the validated answers replace the shell (no second download); pages visited stay.
+  // 20. A valid update: the validated answers form this version's set (no second download); activation copies
+  //     nothing, leaves the visited copies byte for byte and removes the earlier staging cache and sets.
   w = load();
   await w.cache('terra-aperta-shell-1').put('lugares/es-pas/index.html',
     new Response(bytes(page('pas', 'old')), {headers: {'content-type': 'text/html'}}));
+  await w.cache('terra-aperta-install-1').put('metodo.html', new Response('left by 03ee66d'));
+  await w.cache('terra-aperta-release-1').put('app.js', new Response('an earlier set'));
+  const visitedBefore = await snapshot(w);
   await w.lifecycle('install');
   const fetched = w.net.calls.length;
   await w.lifecycle('activate');
   assert.equal(w.net.calls.length, fetched, 'activation downloads nothing');
-  const method = await w.cache('terra-aperta-shell-1').match('metodo.html');
+  assert.deepEqual(await snapshot(w), visitedBefore, 'activation writes nothing into the visited copies');
+  const method = await w.cache(RELEASE).match('metodo.html');
   assert.equal(method.headers.get('content-type'), 'text/html; charset=utf-8'); assert.ok(method.headers.get('x-terra-saved'));
-  assert.ok(w.stores.get('terra-aperta-shell-1').has('lugares/es-pas/index.html'));
-  assert.ok(!w.stores.has('terra-aperta-install-1'), 'the staging cache is removed');
+  assert.ok(!w.stores.has('terra-aperta-install-1') && !w.stores.has('terra-aperta-release-1'));
 
-  // 21. No room while moving the validated answers in: every page left in the shell is still a valid page.
+  // --- revision-terra-aperta-03ee66d.md, change 1: no activation part-way ---
+
+  // 21. Codex's case. The earlier version left its app.js and pages in the visited copies (undated, no release).
+  //     The update installs; then the method page and app.js answer 503 with the browser online. The page is the
+  //     marked copy and app.js is this version's, the one that reads the mark: never the earlier one.
+  const NEW_APP = fs.readFileSync(path.join(__dirname, '..', 'docs', 'app.js'), 'utf8');
+  const OLD_APP = 'window.addEventListener("pageshow", () => { el.hidden = navigator.onLine; }); // earlier app.js';
+  const earlier = async w => {
+    const c = w.cache('terra-aperta-shell-1');
+    for (const f of ['index.html', 'fr/index.html', 'metodo.html', 'fr/methode.html'])
+      await c.put(f, new Response(bytes(page('/terra-aperta/' + f, 'old')), {headers: {'content-type': 'text/html'}}));
+    await c.put('app.js', new Response(bytes(OLD_APP), {headers: {'content-type': 'text/javascript'}}));
+  };
   w = load();
-  await w.cache('terra-aperta-shell-1').put('metodo.html',
-    new Response(bytes(page('/terra-aperta/metodo.html', 'method-old')), {headers: {'content-type': 'text/html'}}));
+  await earlier(w);
+  w.net.routes['app.js'] = {type: 'text/javascript', body: NEW_APP};
   await w.lifecycle('install');
-  w.quota.full = true;
-  await w.lifecycle('activate').catch(() => {});
-  w.quota.full = false;
-  for (const [k, resp] of w.stores.get('terra-aperta-shell-1'))
-    if (k.endsWith('.html')) assert.equal(resp.headers.get('content-type').split(';')[0], 'text/html', k);
-  assert.ok(w.stores.get('terra-aperta-shell-1').has('metodo.html'), 'the old method page is kept');
+  await w.lifecycle('activate');
+  w.net.routes['app.js'] = {status: 503, type: 'text/plain', body: '503'};
+  w.net.routes['metodo.html'] = {status: 503, type: 'text/plain', body: '503'};
+  r = await w.get('metodo.html');
+  assert.equal(r.copy, 'error'); assert.ok(r.saved, 'with the moment it was saved');
+  r = await w.get('app.js');
+  assert.equal(r.text, NEW_APP, 'app.js of this version, which shows the notice from the mark');
+  w.net.mode = 'down';
+  assert.equal((await w.get('app.js')).text, NEW_APP);
+  assert.equal((await w.get('metodo.html')).copy, 'offline');
+
+  // 22. A fresh copy saved by this version is preferred to its set (newer figures); one saved by an earlier
+  //     version is not, for any shell file.
+  w = load();
+  await earlier(w);
+  await w.lifecycle('install');
+  await w.lifecycle('activate');
+  w.net.version = 3;
+  await w.get('index.html');                                       // fresh, saved by this version
+  w.net.mode = 'down';
+  assert.ok((await w.get('index.html')).text.includes('v3'));
+  assert.ok((await w.get('metodo.html')).text.includes('/terra-aperta/metodo.html v1'), 'its own set, not «old»');
+
+  // 23. The write fails at the start or after several entries, for lack of room or another error, on an update
+  //     and on a first install: the install fails, no set is left, the visited copies are untouched and nothing
+  //     takes over. An error other than room is not taken for it.
+  for (const first of [false, true]) for (const after of [0, 4, 8]) for (const error of ['QuotaExceededError', 'TypeError']) {
+    w = load();
+    if (!first) await earlier(w);
+    const before = await snapshot(w).catch(() => ({}));
+    w.quota.writes = 0; w.quota.after = after; w.quota.error = error;
+    await assert.rejects(w.lifecycle('install'), new RegExp(error === 'TypeError' ? 'disk error' : 'quota'),
+                         `${first ? 'first install' : 'update'}, ${error} after ${after} writes`);
+    w.quota.after = null;
+    assert.ok(!w.stores.has(RELEASE), 'no partial set');
+    assert.deepEqual(await snapshot(w).catch(() => ({})), before);
+  }
+
+  // 24. A copy that cannot be kept while browsing: the fresh answer is served either way; lack of room is quiet,
+  //     any other error is reported.
+  for (const [error, reported] of [['QuotaExceededError', 0], ['TypeError', 1]]) {
+    w = load();
+    w.quota.after = 0; w.quota.error = error;
+    r = await w.get('lugares/es-pas/');
+    assert.equal(r.status, 200); assert.equal(r.copy, null);
+    assert.equal(w.logged.length, reported, error);
+  }
+
+  // 25. The set's name belongs to this sw.js: a changed worker with the same name would let one install empty
+  //     the set another version is still serving. Changing sw.js means a new number here and in the file.
+  const digest = require('crypto').createHash('sha256').update(SW.replace(/\r\n/g, '\n')).digest('hex');
+  assert.ok(SW.includes(`const release = '${RELEASE}';`));
+  assert.equal(digest, SW_SHA256, 'sw.js changed: give it a new release number and update RELEASE and SW_SHA256');
+
   console.log('ok');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -579,8 +579,10 @@ def commit(out: Path, records: dict[str, dict]) -> Path:
     The whole manifest is prepared and its hashes checked in memory; then written as temporaries; then swapped in,
     fuentes.json last; then read back and checked again. Any error (a write refused, a hash on disk that differs)
     restores the files as they were, removes files that did not exist and every temporary, and is raised.
-    This covers errors the generator sees. It does not survive an abrupt stop between two swaps: that would need
-    versioned files and a single reference changed last, which os.replace applied in a loop does not give."""
+    This covers errors the generator sees, once: it is not transactional. It does not survive an abrupt stop between
+    two swaps (that would need versioned files and a single reference changed last, which os.replace applied in a
+    loop does not give), and restoring presumes the disk accepts the original bytes back. If a restore fails too,
+    the temporaries are still removed and the first error is raised, naming the files left unrestored."""
     out.mkdir(parents=True, exist_ok=True)
     files: dict[str, bytes] = {}
     for rec in records.values():
@@ -600,14 +602,25 @@ def commit(out: Path, records: dict[str, dict]) -> Path:
         for name, data in files.items():
             if sha256(target[name].read_bytes()) != sha256(data):
                 raise ValueError(f"{name}: hash on disk differs from the one prepared")
-    except BaseException:
-        for name in swapped:
-            if original[name] is None:
-                target[name].unlink(missing_ok=True)
-            else:
-                target[name].write_bytes(original[name])
-        for t in tmp.values():
-            t.unlink(missing_ok=True)
+    except BaseException as e:
+        unrestored = []
+        try:
+            for name in swapped:                 # each one tried, whatever happened to the previous
+                try:
+                    if original[name] is None:
+                        target[name].unlink(missing_ok=True)
+                    else:
+                        target[name].write_bytes(original[name])
+                except OSError:
+                    unrestored.append(name)
+        finally:
+            for t in tmp.values():
+                try:
+                    t.unlink(missing_ok=True)
+                except OSError:
+                    unrestored.append(t.name)
+        if unrestored:
+            e.add_note(f"not restored: {', '.join(unrestored)}")
         raise
     return target["fuentes.json"]
 
