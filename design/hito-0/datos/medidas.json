@@ -1,0 +1,101 @@
+{
+ "measured_at": "2026-12-18T15:38Z",
+ "signals": {
+  "sub-nocte": {
+   "version": 1,
+   "generated": "2026-12-18T11:24Z",
+   "n": 19
+  },
+  "vigia-incendios": {
+   "version": 2,
+   "generated": "2026-12-18T13:52Z",
+   "n": 2216
+  },
+  "centinela-natura": {
+   "version": 2,
+   "generated": "2026-12-18T13:55Z",
+   "n": 599
+  },
+  "riesgo-tendidos-aves": null,
+  "observatorio-alegaciones": {
+   "version": 1,
+   "generated": "2026-12-18T14:14Z",
+   "n": 618
+  },
+  "vigilancia-humedales": {
+   "version": 1,
+   "generated": "2026-12-18T12:58Z",
+   "n": 6
+  },
+  "caudal-ecologico": {
+   "version": 1,
+   "generated": "2026-12-18T13:56Z",
+   "n": 22
+  },
+  "acuiferos-francia": {
+   "version": 2,
+   "generated": "2026-12-18T13:30Z",
+   "n": 686
+  },
+  "depuracion-y-bano": {
+   "version": 2,
+   "generated": "2026-10-22T10:41Z",
+   "n": 2048
+  },
+  "zona-inundable": {
+   "version": 1,
+   "generated": "2026-12-04T05:07Z",
+   "n": 163
+  },
+  "estado-iba": null
+ },
+ "pas": {
+  "bodies": {
+   "ES092MAR000250": 120.71,
+   "ES088MAR000180": 24.66,
+   "ES092MAR000230": 56.97,
+   "ES088MAR000170": 95.73,
+   "ES089MAR000190": 83.64,
+   "ES090MAR000210": 31.38,
+   "ES091MAR000220": 110.25,
+   "ES090MAR000200": 96.01,
+   "ES092MAT000140": 31.89
+  },
+  "river_km2": 619.3,
+  "basin_km2": 651.2,
+  "municipalities_sum_km2": 651.1,
+  "core_municipalities": 12,
+  "santander_to_basin_km": 10.2
+ },
+ "carandia": {
+  "window": [
+   "2026-11-18",
+   "2026-12-17"
+  ],
+  "days_with_mean": 30,
+  "below_with_5pct_margin": 7,
+  "below_without_margin": 8,
+  "saih_days_matching": 5,
+  "flat_days": [
+   "2026-11-18"
+  ]
+ },
+ "groundwater": {
+  "idf_piezometers": 73,
+  "HG103": {
+   "masa": "Tertiaire - Champigny - en Brie et Soissonnais",
+   "total": 22,
+   "idf": 18,
+   "clasificados": 15,
+   "bajo_o_muy_bajo": 4
+  }
+ },
+ "schedule": {
+  "runs": 58,
+  "median_h": 8.6,
+  "p90_h": 15.4,
+  "max_h": 21.3,
+  "within_2h": 1
+ },
+ "shell_bytes": 158957
+}
