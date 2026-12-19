@@ -8,7 +8,7 @@ La primera entrega que proponemos es pequeña y completa. **Preparar una salida 
 
 ## Encargo para Claude
 
-**19 de diciembre de 2026. Para ejecutar la siguiente entrega, empieza por [7. Lugares y edición territorial](07-lugares.md).** El hito 0 ya se resolvió y la edición citable del hito 1 está en la rama principal. Los apartados de arranque anteriores se conservan como historial.
+**19 de diciembre de 2026. Empieza por [8. Plan de cierre y despliegue](08-despliegue.md) y aplica [7. Lugares y edición territorial](07-lugares.md), incluida la resolución de las cuatro consultas.** El hito 0 ya se resolvió y la edición citable del hito 1 está en la rama principal. Los apartados de arranque anteriores se conservan como historial.
 
 Lee los documentos en orden. Al recibir el encargo de ejecución, empieza por la comprobación previa de la última guía. Este paquete define el diseño y las pruebas. No autoriza por sí solo cambios en producción, contratación de servicios, migraciones, acceso a cuadernos reales ni publicación de observaciones.
 
