@@ -2,6 +2,8 @@
 
 **Encargo de implementación para Claude · 19 de diciembre de 2026 · Hito 2, primera entrega**
 
+**Actualización vinculante.** Antes de continuar, leer la [resolución de las cuatro consultas de la propuesta 11](#resolución-de-las-cuatro-consultas-de-la-propuesta-11--19-de-diciembre-de-2026).
+
 > Implementa en Asensio94/terra-aperta únicamente lo definido aquí. Trabaja desde main actualizado, en feat/territory-reader. Lee este documento completo, las referencias visuales y los contratos enlazados. Presenta una propuesta de cambios en español con capturas y pruebas. No fusiones ni publiques. Si una decisión de producto no está definida, registra el punto, su impacto y la pregunta concreta. Continúa lo independiente y deja sin implementar solo la parte afectada. No elijas por tu cuenta otra experiencia, otra fuente ni otro alcance.
 
 ## Qué manda y qué se entrega
@@ -124,3 +126,55 @@ Procedencia de las cifras de control: [contraste de Carandía](hito-0/comprobaci
 Adjuntar a la propuesta capturas comparables, pruebas automáticas ejecutadas, recorrido en navegador con y sin scripts, resultado en teléfono real separado de la emulación y lista de diferencias respecto a las capturas. Documentar cómo volver a la edición general sin borrar favoritos. Declarar pendientes de datos, permisos o dispositivo. No dar por probado lo que no se ha ejecutado.
 
 Si falla el piloto, los riesgos prioritarios son un control que parece activo pero no responde, una cifra de otro territorio presentada como local o pérdida de datos del Cuaderno. Cualquiera de los tres bloquea la publicación. Reproducir el fallo, aislarlo y mantener operativa la edición general. No resolverlo ampliando el alcance.
+
+## Resolución de las cuatro consultas de la propuesta 11 · 19 de diciembre de 2026
+
+Estas decisiones prevalecen sobre cualquier ambigüedad anterior. Continuar en la [propuesta 11](https://github.com/Asensio94/terra-aperta/pull/11) sin tocar otros repositorios. No bloquear la serie del Pas ni las fichas municipales por las capas pendientes. No fusionar ni desplegar.
+
+### 1 · Atlas
+
+Preparar el [borrador para la Confederación](#borrador-para-la-confederación) y dejar el envío a Pablo. El 19 de diciembre, [Cauces 25000](https://nodoide.chcantabrico.es/server/rest/services/Internet/Hidrografia/MapServer/7) y [Cuencas vertientes a masa Occidental](https://nodoide.chcantabrico.es/server/rest/services/Internet/PH3_Masas_de_Agua/MapServer/9) devolvían vacíos los campos de descripción y derechos, y ambos enlaces de metadatos de capa devolvían 404. El [aviso general](https://www.chcantabrico.es/nota-legal) y una fecha en una captura del [manual antiguo](https://www.chcantabrico.es/documents/20143/63314/20200407_ayuda_visor_sig_chc.pdf/10511f5c-682d-342b-804f-7ab8da2eb8ad) no documentan por sí solos la edición concreta del servidor cartográfico.
+
+Hasta verificar la ficha o recibir respuesta suficiente, conservar el atlas textual con los tres ríos y sus relaciones. No distribuir geometría ni sustituirla por la ilustración, otra red o una delimitación aproximada. No confundir fecha de descarga con actualización de la capa. Tratar cada capa por separado al recibir respuesta.
+
+### 2 · Delimitaciones de «Estoy aquí»
+
+| Destino | Fuente y selección | Comportamiento |
+|---|---|---|
+| Luena | [Centro Nacional de Información Geográfica, recintos municipales](https://centrodedescargas.cnig.es/CentroDescargas/limites-municipales-provinciales-autonomicos). Municipio 39039 de Cantabria. Licencia de uso del productor compatible con Creative Commons Atribución 4.0. | Incluir el recinto municipal completo, no la subcuenca del río de Luena. |
+| Saint-Germain-en-Laye | [Instituto Geográfico Nacional francés, ADMIN EXPRESS COG](https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe). Capa COMMUNE, edición anual sin generalizar, [código 78551](https://www.insee.fr/fr/statistiques/8643952?geo=COM-78551). Licence Ouverte 2.0. | Usar la comuna vigente completa. No usar el cantón ni la comuna delegada. |
+| Pas hasta Pas IV | Confederación Hidrográfica del Cantábrico, plan 2022–2027, capa 9 indicada arriba. Autorizar la fuente técnica y condicionar el uso público de la geometría a la respuesta sobre reutilización. | Unir exclusivamente los ocho códigos de PAS_RIVER del [script del hito 0](hito-0/medir.py) por LocCodPH3. Exigir ocho códigos distintos, geometría válida y comprobación de superficie según el mismo método. Usar la geometría river, 619,3 km² redondeados. Excluir ES092MAT000140. La geometría basin, 651,2 km², incluye Mogro. Mientras falte la ficha, selección manual del Pas. |
+| Champigny | [Sandre, masas de agua subterránea de Francia metropolitana, État des lieux 2019](https://www.data.gouv.fr/datasets/masses-deau-souterraines-metropole-version-etat-des-lieux-2019), Licence Ouverte. Esquema fr-sandre-mesout-edl2019, código HG103. Documentar la equivalencia con FRHG103 si la descarga lleva el prefijo nacional. | Selección manual o sugerencia «Masa subterránea bajo esta zona» que exige confirmación. Nunca destino automático ni asignación de piezómetros por proximidad. La proyección superficial admite masas superpuestas. Mantener la asignación del productor. |
+
+En cada caso fijar edición, fecha de descarga, enlace original, condiciones, atribución, sistema de coordenadas y huella del archivo. Resolver en el dispositivo usando polígonos completos. Usar una copia simplificada solo para dibujar. Si el círculo de precisión ampliado por la incertidumbre documentada del límite toca una frontera, hay solapamiento o faltan garantías, ofrecer elección manual. Si Luena y el Pas son candidatos, mostrar ambos. No usar geocodificación externa ni guardar la posición. Probar interior, frontera, exterior, solapamiento, permiso denegado y falta de geometría.
+
+### 3 · Serie del Pas en esta entrega
+
+**Elegida la lectura del repositorio de Caudal Ecológico fijada a una revisión.** No abrir otra propuesta en el productor para esta entrega. Solo durante la generación, resolver una vez el identificador completo del commit de main y leer data/flows/cantabrico-1216.csv de ese commit. No consultar main desde el navegador. Conservar atribución a Caudal Ecológico y a la red del Cantábrico, la [licencia de los datos derivados](https://github.com/Asensio94/caudal-ecologico/blob/635ddd8/README.md), enlace permanente, identificador y huella de los bytes. Incluir la ventana normalizada en la evidencia de la nueva revisión. Un cambio ajeno a la serie en el repositorio de origen no debe generar por sí solo otra revisión.
+
+- Anclar treinta fechas naturales inclusivas al último día de la evidencia de Carandía. Comparar estación, periodo, media final, unidad, lecturas y regla con el parte del productor. Rechazar fechas duplicadas y valores no finitos. Conservar huecos, distinguir días parciales y no interpolar. Curva de diez días y tabla de treinta. Para cada día usar el mínimo vigente que pueda acreditarse. Sin mínimos diarios verificados, omitir recuentos que los requieran.
+- Si falta correspondencia, conservar la ficha textual, identificar la serie no disponible y no mezclar revisiones. Nunca reescribir la revisión 1 ni reconstruir con datos posteriores lo que se sabía entonces. Una corrección material produce nueva revisión enlazada con motivo.
+- [Control reproducible del 18 de diciembre](https://github.com/Asensio94/caudal-ecologico/blob/a7c339ce44123ca4eaae0c0ed6f24c8ebb271924/data/flows/cantabrico-1216.csv). Del 18 de noviembre al 17 de diciembre hay 30 filas completas. Media final 6,6462 m³/s. Ocho medias inferiores a 2,65 y siete inferiores al 95 % de 2,65. Comparar antes de redondear. Este commit es una prueba histórica, no la fuente fija de todas las ediciones.
+- **Corrección a la consulta.** El número de lecturas recibidas no demuestra que fuesen idénticas. El aviso del 18 de noviembre solo puede reproducirse con el [contraste de máximos y mínimos de cinco minutos](hito-0/datos/carandia_contraste.csv) asociado a esa fecha y versión. No deducirlo de la media diaria ni generalizarlo.
+
+### 4 · Monte y vegetación
+
+**Otra entrega.** En la 11 omitir ambos bloques y el episodio de Luena si no existe evidencia versionada. Conservar la pregunta de campo genérica y el enlace independiente al Cuaderno. No dejar tarjetas vacías ni convertir silencio en cero. En una propuesta posterior exigir identificador y revisión del evento, fuente, derechos, periodo, estado provisional o definitivo, ámbito espacial comprobado y control de duplicados. Vigía exige distinguir foco térmico de incendio confirmado. Centinela exige recortar la afirmación al ámbito Natura 2000 efectivamente vigilado.
+
+Antes de cerrar la 11, añadir la captura a 800 px y probar Atrás, actualización instalada, visita de una ficha sin red y convivencia con el Cuaderno en perfil aislado. Distinguir emulación de prueba en teléfono. No declarar superadas las pruebas pendientes.
+
+### Borrador para la Confederación
+
+**Asunto** — Metadatos y reutilización de dos capas de la red hidrográfica del Cantábrico
+
+Buenos días,
+
+Estoy preparando un atlas divulgativo de acceso gratuito sobre la cuenca del Pas. ¿Podrían facilitarme las fichas de metadatos vigentes de las capas «Cauces 25000» (Hidrografia/MapServer/7) y «Cuencas vertientes a masa Occidental» (PH3_Masas_de_Agua/MapServer/9) de su servidor nodoide?
+
+Me gustaría confirmar, para cada capa, la fecha de actualización de los datos, su titularidad, la licencia o condiciones de reutilización y la fórmula de atribución. En concreto, quisiera saber si puedo recortar las geometrías al ámbito del Pas, simplificarlas para su representación y redistribuir el extracto en una aplicación web gratuita con consulta sin conexión y en su repositorio público, identificando las transformaciones y la fuente.
+
+Muchas gracias por su ayuda.
+
+Un saludo,
+
+Pablo
