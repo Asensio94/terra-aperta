@@ -30,6 +30,7 @@ jobs:
           python-version: "3.12"
 
       - run: python -m unittest -v
+      - run: node tests/places_state.test.js
 
       - name: Read the projects and write the page
         env:
