@@ -7,7 +7,8 @@ nature, time, magnitude, quality, provenance. Two pilot sources:
 
 - Water: Caudal Ecológico's gauge at Carandía (Pas basin), read from evaluated.json, the file
   that tells a measured zero from a gauge nobody read (design/hito-0/conjunto-evaluado.md),
-  plus the coverage of that file per basin, so a basin without data never reads as zero.
+  plus the coverage of that file per basin, so a basin without data never reads as zero. The
+  30 daily means behind it come from the producer's repository at one fixed commit (series.py).
 - Birds: Sub Nocte's forecast for tonight in the Spanish radar cities. Outside the passage
   seasons Sub Nocte rates no night and sends nothing; that is a state of its own, not a zero.
 - French groundwater: Acuíferos de Francia's evaluated set for the Champigny body and two
@@ -23,6 +24,8 @@ import json
 from datetime import date, datetime, timedelta
 from typing import Callable
 from zoneinfo import ZoneInfo
+
+from . import series
 
 SCHEMA = "terra-aperta/edicion/1"
 LOCAL = ZoneInfo("Europe/Madrid")
@@ -135,6 +138,8 @@ def water(get: Fetch, now: datetime) -> list[dict]:
         gauge["magnitude"]["last"] = {"date": signal["date"], "value": signal["value"]["amount"], "unit": "m³/s",
                                       "minimum": d["minimum"], "below_now": d["below_now"]}
         gauge["provenance"]["files"].append({"url": base + "signals.json", "sha256": sig_hash})
+    if gauge["state"] == "measured":
+        _attach_series(get, gauge, unit, signal)
 
     coverage = {
         "key": f"{CAUDAL}/coverage", "project": CAUDAL, "source_id": "coverage",
@@ -161,6 +166,28 @@ def water(get: Fetch, now: datetime) -> list[dict]:
                                 source_generated=ev["generated"])
         coverage["provenance"]["files"].append({"url": base + "evaluated.json", "sha256": ev_hash})
     return [gauge, coverage]
+
+
+def _attach_series(get: Fetch, gauge: dict, unit: dict | None, signal: dict | None) -> None:
+    """The 30 daily means behind the record, read at one commit of Caudal Ecológico (series.py).
+
+    Without a traceable series that matches the producer's report the record keeps its text
+    and says which series is missing; it is never mixed with another revision's data.
+    """
+    tm, mag = gauge["time"], gauge["magnitude"]
+    report = {"station": CARANDIA["id"], "period_start": tm.get("period_start"), "period_end": tm.get("period_end"),
+              "unit": "m³/s", "last": mag.get("last"), "rule": gauge["provenance"].get("rule"),
+              "value": mag["value"], "of": mag["of"]}
+    if mag.get("last") and mag["last"]["date"] != tm.get("period_end"):
+        report["period_end"] = None       # the signal's last day and the period disagree: no series
+    try:
+        found, files = series.read(get, date.fromisoformat(tm["period_end"]), report)
+    except (series.SeriesError, KeyError, ValueError) as e:
+        gauge["series"] = None
+        gauge["quality"]["series_unavailable"] = f"{series.STATION}: {e}"
+        return
+    gauge["series"] = found
+    gauge["provenance"]["files"] += files
 
 
 def birds(get: Fetch, now: datetime) -> list[dict]:

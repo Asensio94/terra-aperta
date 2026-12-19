@@ -60,6 +60,24 @@ TX = {
                        "logotipo: los lugares guardados se conservan.",
         "edition": "Edición del {d} · Revisión {r}", "rev": "Revisión {r}", "emitted": "Emitida a las {t} UTC",
         "river": "El río", "nappe": "El acuífero", "place": "Este lugar",
+        "rise_h": "El Pas vuelve a subir tras {n} días de descenso",
+        "change_lede": "El caudal medio pasó de {a} a {b} m³/s entre el {d1} y el {d2}.",
+        "keeps_above": "Sigue por encima del mínimo ecológico de {m} m³/s.",
+        "is_above": "Está por encima del mínimo ecológico de {m} m³/s.",
+        "is_below": "Está por debajo del mínimo ecológico de {m} m³/s.",
+        "counts": "En 30 días, el caudal medio quedó {a} días bajo el mínimo y {b} si se aplica el margen del 5 %.",
+        "gaps": "{g} días sin dato y {p} parciales en la serie: no se interpolan.",
+        "series_link": "Ver la serie de 30 días",
+        "th": ("Día", "Media (m³/s)", "Lecturas", "Mínimo (m³/s)", "Estado"),
+        "states": {"complete": "Completo", "partial": "Parcial", "missing": "Sin dato"},
+        "min_label": "Mínimo · {m}", "margin_label": "Margen del proyecto (−5 %) · {m}",
+        "curve_alt": "Medias diarias en Carandía del {s} al {e}. La serie de 30 días da cada valor.",
+        "series_src": "Serie: {a}. Revisión {c} del repositorio, huella SHA-256 {h}…",
+        "license": "Licencia de los datos derivados", "permalink": "Fichero en esa revisión",
+        "no_series": "Serie diaria de Carandía (cantabrico-1216) no disponible en esta revisión.",
+        "bars_cap": "Carandía · Caudal medio diario del {s} al {e}",
+        "prev_day": "{v} m³/s de media el {d}. El día anterior registró {p} m³/s.",
+        "num": ("cero", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"),
         "flow_h_above": "El Pas en Carandía, por encima del caudal mínimo",
         "flow_h_below": "El Pas en Carandía, por debajo del caudal mínimo",
         "flow_lede": "La media diaria del {d} fue de {v} m³/s. El caudal ecológico mínimo es de {m} m³/s.",
@@ -134,6 +152,24 @@ TX = {
                        "ou le logo : les lieux enregistrés sont conservés.",
         "edition": "Édition du {d} · Révision {r}", "rev": "Révision {r}", "emitted": "Émise à {t} UTC",
         "river": "La rivière", "nappe": "La nappe", "place": "Ce lieu",
+        "rise_h": "Le Pas remonte après {n} jours de baisse",
+        "change_lede": "Le débit moyen est passé de {a} à {b} m³/s entre le {d1} et le {d2}.",
+        "keeps_above": "Il reste au-dessus du débit écologique minimal de {m} m³/s.",
+        "is_above": "Il est au-dessus du débit écologique minimal de {m} m³/s.",
+        "is_below": "Il est en dessous du débit écologique minimal de {m} m³/s.",
+        "counts": "Sur 30 jours, le débit moyen est resté {a} jours sous le minimum et {b} en appliquant la marge de 5 %.",
+        "gaps": "{g} jours sans donnée et {p} partiels dans la série : ils ne sont pas interpolés.",
+        "series_link": "Voir la série sur 30 jours",
+        "th": ("Jour", "Moyenne (m³/s)", "Relevés", "Minimum (m³/s)", "État"),
+        "states": {"complete": "Complet", "partial": "Partiel", "missing": "Donnée manquante"},
+        "min_label": "Minimum · {m}", "margin_label": "Marge du projet (−5 %) · {m}",
+        "curve_alt": "Moyennes journalières à Carandía du {s} au {e}. La série sur 30 jours donne chaque valeur.",
+        "series_src": "Série : {a}. Révision {c} du dépôt, empreinte SHA-256 {h}…",
+        "license": "Licence des données dérivées", "permalink": "Fichier à cette révision",
+        "no_series": "Série journalière de Carandía (cantabrico-1216) indisponible dans cette révision.",
+        "bars_cap": "Carandía · Débit moyen journalier du {s} au {e}",
+        "prev_day": "{v} m³/s en moyenne le {d}. La veille, {p} m³/s.",
+        "num": ("zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf"),
         "flow_h_above": "Le Pas à Carandía, au-dessus du débit minimal",
         "flow_h_below": "Le Pas à Carandía, en dessous du débit minimal",
         "flow_lede": "La moyenne journalière du {d} était de {v} m³/s. Le débit écologique minimal est de {m} m³/s.",
@@ -320,6 +356,132 @@ def _search(lang: str, n: int) -> str:
 
 # --- Hoy, one place ----------------------------------------------------------------------------
 
+
+# --- The Pas series (series.py): curve of the last ten days, table of thirty, bars for Mis lugares.
+def _dm(d: str, lang: str) -> str:
+    m = MONTHS[lang][int(d[5:7]) - 1]
+    return f"{int(d[8:10])} de {m}" if lang == "es" else f"{int(d[8:10])} {m}"
+
+
+def _between(d1: str, d2: str, lang: str) -> tuple[str, str]:
+    """('16', '17 de diciembre') within a month, both in full otherwise."""
+    return (str(int(d1[8:10])) if d1[:7] == d2[:7] else _dm(d1, lang)), _dm(d2, lang)
+
+
+def _n(n: int, lang: str) -> str:
+    words = TX[lang]["num"]
+    return words[n] if 0 <= n < len(words) else str(n)
+
+
+def _series_lede(ser: dict, last: dict, lang: str) -> tuple[str | None, str | None]:
+    """(headline, lede) from the descents across consecutive complete days, or (None, None)."""
+    L, dz = TX[lang], ser.get("descents")
+    days = ser["days"]
+    if not dz or days[-1]["minimum"] is None:
+        return None, None
+    m = days[-1]["minimum"]
+    d1, d2 = _between(days[-2]["date"], days[-1]["date"], lang)
+    above_now, above_before = dz["to"] >= m, dz["from"] >= m
+    tail = L["keeps_above"] if above_now and above_before else (L["is_above"] if above_now else L["is_below"])
+    lede = L["change_lede"].format(a=_dec(dz["from"]), b=_dec(dz["to"]), d1=d1, d2=d2) + " " + tail.format(m=_dec(m))
+    head = L["rise_h"].format(n=_n(dz["falls_before"], lang)) if dz["rising"] and dz["falls_before"] >= 2 else None
+    return head, lede
+
+
+def _curve(ser: dict, lang: str) -> str:
+    """The last ten daily means. Gaps break the line, partial days are hollow, the regulatory minimum
+    and the project's margin are two separate lines. The 30-day table is its text equivalent."""
+    L = TX[lang]
+    days = ser["days"][-10:]
+    W, H, l, r, t, b = 620, 220, 14, 14, 26, 34
+    qs = [d["q"] for d in days if d["q"] is not None] + [d["minimum"] for d in days if d["minimum"]]
+    top = max(qs) * 1.12 if qs else 1
+    x = lambda i: l + i * (W - l - r) / (len(days) - 1)
+    y = lambda v: t + (H - t - b) * (1 - v / top)
+    out = [f'<svg class="curve" viewBox="0 0 {W} {H}" role="img" aria-label="'
+           f'{escape(L["curve_alt"].format(s=_dm(days[0]["date"], lang), e=_dm(days[-1]["date"], lang)))}">']
+    seg, segs = [], []
+    for i, d in enumerate(days):
+        if d["q"] is None:
+            if seg:
+                segs.append(seg)
+            seg = []
+        else:
+            seg.append((x(i), y(d["q"])))
+    if seg:
+        segs.append(seg)
+    base = y(0)
+    for sg in segs:
+        pts = " ".join(f"{a:.1f},{c:.1f}" for a, c in sg)
+        if len(sg) > 1:
+            out.append(f'<polygon class="area" points="{sg[0][0]:.1f},{base:.1f} {pts} {sg[-1][0]:.1f},{base:.1f}"/>')
+            out.append(f'<polyline class="line" points="{pts}"/>')
+    mins = [(x(i), d["minimum"]) for i, d in enumerate(days) if d["minimum"]]
+    if mins:
+        m = days[-1]["minimum"] or mins[-1][1]
+        out.append('<polyline class="minline" points="' + " ".join(f"{a:.1f},{y(v):.1f}" for a, v in mins) + '"/>')
+        out.append('<polyline class="marginline" points="'
+                   + " ".join(f"{a:.1f},{y(v * 0.95):.1f}" for a, v in mins) + '"/>')
+        out.append(f'<text class="minlab" x="{W - r}" y="{y(m) - 6:.1f}" text-anchor="end">'
+                   f'{escape(L["min_label"].format(m=_dec(m)))}</text>')
+        out.append(f'<text class="marginlab" x="{W - r}" y="{y(m * 0.95) + 14:.1f}" text-anchor="end">'
+                   f'{escape(L["margin_label"].format(m=_dec(m * 0.95)))}</text>')
+    peak = max((i for i, d in enumerate(days) if d["q"] is not None), key=lambda i: days[i]["q"], default=None)
+    for i, d in enumerate(days):
+        if d["q"] is None:
+            out.append(f'<text class="gap" x="{x(i):.1f}" y="{base - 4:.1f}" text-anchor="middle">×</text>')
+            continue
+        cls = "pt" + (" below" if d["minimum"] and d["q"] < d["minimum"] else "") + (" partial" if d["state"] == "partial" else "")
+        rad = 6 if i == len(days) - 1 else 3.5
+        out.append(f'<circle class="{cls}" cx="{x(i):.1f}" cy="{y(d["q"]):.1f}" r="{rad}"/>')
+    if peak is not None and peak != len(days) - 1:
+        out.append(f'<text class="peak" x="{x(peak) + 8:.1f}" y="{y(days[peak]["q"]) + 4:.1f}">{_dec(days[peak]["q"])}</text>')
+    for i in sorted({0, 3, 6, len(days) - 1}):
+        anchor = "start" if i == 0 else ("end" if i == len(days) - 1 else "middle")
+        out.append(f'<text class="xlab" x="{x(i):.1f}" y="{H - 8}" text-anchor="{anchor}">{_short(days[i]["date"], lang)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _series_table(ser: dict, rec: dict, lang: str) -> str:
+    L = TX[lang]
+    rows = []
+    for d in reversed(ser["days"]):
+        q = _dec(d["q"], 4) if d["q"] is not None else "—"
+        mn = _dec(d["minimum"]) if d["minimum"] is not None else "—"
+        rd = f'{d["readings"]} / {d["expected"]}' if d["expected"] else "—"
+        rows.append(f'<tr><th scope="row">{_short(d["date"], lang)}</th><td class="num">{q}</td>'
+                    f'<td class="num">{rd}</td><td class="num">{mn}</td><td>{L["states"][d["state"]]}</td></tr>')
+    head = "".join(f'<th scope="col">{h}</th>' for h in L["th"])
+    files = [f for f in rec["provenance"].get("files", []) if f.get("commit")]
+    src = ""
+    if files:
+        f = files[0]
+        src = (f'<p class="small">{escape(L["series_src"].format(a=ser["attribution"], c=f["commit"][:7], h=f["sha256"][:12]))} '
+               f'<a href="{escape(f["url"])}">{L["permalink"]}</a> · <a href="{escape(ser["license"])}">{L["license"]}</a></p>')
+    return (f'<details class="series"><summary>{L["series_link"]}</summary>'
+            f'<table class="tab days"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>{src}</details>')
+
+
+def _bars(ser: dict, lang: str) -> str:
+    L = TX[lang]
+    days = ser["days"][-10:]
+    W, H, gap = 470, 118, 6
+    qs = [d["q"] for d in days if d["q"] is not None]
+    if not qs:
+        return ""
+    top, w = max(qs), (W - gap * 9) / 10
+    bars = []
+    for i, d in enumerate(days):
+        if d["q"] is None:
+            continue
+        h = max(2, (H - 6) * d["q"] / top)
+        cls = "bar last" if i == len(days) - 1 else "bar"
+        bars.append(f'<rect class="{cls}" x="{i * (w + gap):.1f}" y="{H - h:.1f}" width="{w:.1f}" height="{h:.1f}"/>')
+    cap = L["bars_cap"].format(s=_dm(days[0]["date"], lang), e=_dm(days[-1]["date"], lang))
+    return (f'<figure class="bars"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{escape(cap)}">{"".join(bars)}</svg>'
+            f'<figcaption>{escape(cap)}</figcaption></figure>')
+
 def _gauge_card(rec: dict | None, lang: str, place: Place) -> str:
     L = TX[lang]
     head = f'<div class="ch"><p class="crumbs">{L["river"]} <span>/</span> Carandía</p>'
@@ -339,20 +501,35 @@ def _gauge_card(rec: dict | None, lang: str, place: Place) -> str:
     badge = f'<span class="badge">{L["provisional"]}</span>' if rec["quality"].get("provisional") else ""
     out = [head + badge + "</div>", carried]
     last = mag.get("last")
+    ser = rec.get("series")
     if last:
         d = day(last["date"], lang)
+        head, lede = _series_lede(ser, last, lang) if ser else (None, None)
         key = "flow_h_below" if last.get("below_now") else "flow_h_above"
-        out.append(f'<h2 class="headline">{L[key]}</h2>')
-        out.append(f'<p class="lede">{L["flow_lede"].format(d=d, v=_dec(last["value"]), m=_dec(last["minimum"]))}</p>')
+        out.append(f'<h2 class="headline">{head or L[key]}</h2>')
+        out.append(f'<p class="lede">{lede or L["flow_lede"].format(d=d, v=_dec(last["value"]), m=_dec(last["minimum"]))}</p>')
         lv = L["last_valid"] if carried else L["daily"].format(d=_short(last["date"], lang))
         out.append(f'<p class="figure"><span class="big">{_dec(last["value"])}</span> <span class="u">m³/s</span>'
                    f'<span class="fl">{lv}</span></p>')
-    out.append(f'<p class="small">{L["no_curve"]}</p>')
+    rule = rec["provenance"].get("rule")
+    rule_txt = f' {L["rule"].format(r=escape(rule))}' if rule and lang == "es" else ""
+    if ser:
+        out.append(_curve(ser, lang))
+        c = ser.get("counts")
+        gaps = sum(x["state"] == "missing" for x in ser["days"]), sum(x["state"] == "partial" for x in ser["days"])
+        note = L["counts"].format(a=c["below_minimum"], b=c["below_margin"]) if c else ""
+        if any(gaps):
+            note += " " + L["gaps"].format(g=gaps[0], p=gaps[1])
+        if not c:
+            s, e = day(tm["period_start"], lang), day(tm["period_end"], lang)
+            note += " " + L["days"].format(s=s, e=e, v=mag["value"], of=mag["of"])
+        out.append(f'<p class="note">{note.strip()}{rule_txt} {L["hint"]}</p>')
+        out.append(_series_table(ser, rec, lang))
+        return "".join(out)
+    out.append(f'<p class="small">{L["no_curve"]}' + (f' {L["no_series"]}' if "series" in rec else "") + "</p>")
     s, e = day(tm["period_start"], lang), day(tm["period_end"], lang)
     key = "days_zero" if mag["value"] == 0 else "days"
-    rule = rec["provenance"].get("rule")
-    out.append(f'<p class="note">{L[key].format(s=s, e=e, v=mag["value"], of=mag["of"])}'
-               + (f' {L["rule"].format(r=escape(rule))}' if rule and lang == "es" else "") + f' {L["hint"]}</p>')
+    out.append(f'<p class="note">{L[key].format(s=s, e=e, v=mag["value"], of=mag["of"])}{rule_txt} {L["hint"]}</p>')
     return "".join(out)
 
 
@@ -493,6 +670,9 @@ def summary(place: Place, ed: dict | None, lang: str) -> str:
         rec = evidence_for(ed, "caudal-ecologico/cantabrico-1216")
         last = ((rec or {}).get("magnitude") or {}).get("last")
         if rec and rec["state"] == "measured" and last:
+            days = (rec.get("series") or {}).get("days") or []
+            if len(days) >= 2 and days[-2]["q"] is not None and days[-1]["date"] == last["date"]:
+                return L["prev_day"].format(v=_dec(last["value"]), d=_dm(last["date"], lang), p=_dec(days[-2]["q"]))
             return L["daily"].format(d=day(last["date"], lang)) + f": {_dec(last['value'])} m³/s · Carandía"
     if place.id == "fr-hg103":
         rec = evidence_for(ed, "acuiferos-francia/HG103")
@@ -510,6 +690,9 @@ def render_places(ed: dict | None, lang: str) -> str:
     other = path_of("places", "fr" if lang == "es" else "es")
     up = _up(page)
     sums = json.dumps({p.id: summary(p, ed, lang) for p in PLACES}, ensure_ascii=False).replace("</", "<\\/")
+    pas = evidence_for(ed, "caudal-ecologico/cantabrico-1216")
+    ser = (pas or {}).get("series") if (pas or {}).get("state") == "measured" else None
+    charts = f'<div data-chart="es-pas" hidden>{_bars(ser, lang)}</div>' if ser else ""
     body = f"""<main class="lugares" id="main">
 <section class="welcome" data-welcome hidden>
 <div class="two">
@@ -546,6 +729,7 @@ def render_places(ed: dict | None, lang: str) -> str:
 <p class="eyebrow">{L["your_principal"]}</p>
 <h2 data-pname></h2>
 <p data-psum></p>
+{charts}
 <p><a class="btn" data-popen href="#">{L["open"]}</a></p>
 <p class="small">{L["stored_note"]}</p>
 </aside>

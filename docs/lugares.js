@@ -178,6 +178,7 @@ function renderMine() {
     panel.querySelector('[data-pname]').textContent = p.name;
     panel.querySelector('[data-psum]').textContent = sums[p.id] || '';
     panel.querySelector('[data-popen]').href = href(p.href);
+    panel.querySelectorAll('[data-chart]').forEach(c => { c.hidden = c.dataset.chart !== p.id; });
   }
 }
 const addBtn = document.querySelector('[data-add]');
