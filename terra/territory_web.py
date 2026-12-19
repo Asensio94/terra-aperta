@@ -66,7 +66,8 @@ TX = {
         "is_above": "Está por encima del mínimo ecológico de {m} m³/s.",
         "is_below": "Está por debajo del mínimo ecológico de {m} m³/s.",
         "counts": "En 30 días, el caudal medio quedó {a} días bajo el mínimo y {b} si se aplica el margen del 5 %.",
-        "gaps": "{g} días sin dato y {p} parciales en la serie: no se interpolan.",
+        "gaps": "{g} y {p} en la serie: no se interpolan.",
+        "gap_missing": ("día sin dato", "días sin dato"), "gap_partial": ("parcial", "parciales"),
         "series_link": "Ver la serie de 30 días",
         "th": ("Día", "Media (m³/s)", "Lecturas", "Mínimo (m³/s)", "Estado"),
         "states": {"complete": "Completo", "partial": "Parcial", "missing": "Sin dato"},
@@ -162,7 +163,8 @@ TX = {
         "is_above": "Il est au-dessus du débit écologique minimal de {m} m³/s.",
         "is_below": "Il est en dessous du débit écologique minimal de {m} m³/s.",
         "counts": "Sur 30 jours, le débit moyen est resté {a} jours sous le minimum et {b} en appliquant la marge de 5 %.",
-        "gaps": "{g} jours sans donnée et {p} partiels dans la série : ils ne sont pas interpolés.",
+        "gaps": "{g} et {p} dans la série : ils ne sont pas interpolés.",
+        "gap_missing": ("jour sans donnée", "jours sans donnée"), "gap_partial": ("partiel", "partiels"),
         "series_link": "Voir la série sur 30 jours",
         "th": ("Jour", "Moyenne (m³/s)", "Relevés", "Minimum (m³/s)", "État"),
         "states": {"complete": "Complet", "partial": "Partiel", "missing": "Donnée manquante"},
@@ -529,7 +531,8 @@ def _gauge_card(rec: dict | None, lang: str, place: Place) -> str:
         gaps = sum(x["state"] == "missing" for x in ser["days"]), sum(x["state"] == "partial" for x in ser["days"])
         note = L["counts"].format(a=c["below_minimum"], b=c["below_margin"]) if c else ""
         if any(gaps):
-            note += " " + L["gaps"].format(g=gaps[0], p=gaps[1])
+            count = lambda n, forms: f"{n} {forms[0] if n == 1 else forms[1]}"
+            note += " " + L["gaps"].format(g=count(gaps[0], L["gap_missing"]), p=count(gaps[1], L["gap_partial"]))
         if not c:
             s, e = day(tm["period_start"], lang), day(tm["period_end"], lang)
             note += " " + L["days"].format(s=s, e=e, v=mag["value"], of=mag["of"])

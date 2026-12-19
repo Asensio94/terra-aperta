@@ -152,6 +152,24 @@ class InTheEdition(unittest.TestCase):
         self.assertNotEqual(self.gauge(a)["provenance"]["files"], self.gauge(b)["provenance"]["files"])
         self.assertEqual(edition.substance(a["evidence"]), edition.substance(b["evidence"]))
 
+    def test_the_gap_note_agrees_in_number(self):
+        # 287 of 288 readings on the last day of the 19 December edition: «1 parcial», not «1 parciales»
+        from terra import territory_web as tw
+        ed = edition.build(self.get, self.now)
+        g = self.gauge(ed)
+        days = g["series"]["days"]
+        for i, d in enumerate(days):
+            d["state"] = "complete"
+        days[-1]["state"] = "partial"
+        pas = next(p for p in tw.PLACES if p.id == "es-pas")
+        es, fr = tw._gauge_card(g, "es", pas), tw._gauge_card(g, "fr", pas)
+        self.assertIn("0 días sin dato y 1 parcial en la serie", es)
+        self.assertIn("0 jours sans donnée et 1 partiel dans la série", fr)
+        days[0]["state"], days[0]["q"] = "missing", None
+        days[1]["state"] = "partial"
+        self.assertIn("1 día sin dato y 2 parciales", tw._gauge_card(g, "es", pas))
+        self.assertIn("1 jour sans donnée et 2 partiels", tw._gauge_card(g, "fr", pas))
+
     def test_a_changed_day_does_make_a_new_revision(self):
         a = edition.build(self.get, self.now)
         changed = repo(flows=FLOWS.replace("2026-12-12,15.0689", "2026-12-12,15.1000"))
