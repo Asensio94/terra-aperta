@@ -26,3 +26,4 @@ jobs:
       - run: node tests/sw.test.js
       - run: node tests/app_notice.test.js
       - run: node tests/servicio.test.js
+      - run: node tests/revision5.test.js

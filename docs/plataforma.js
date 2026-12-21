@@ -300,8 +300,10 @@ const storageStamp = storage => ({
   set: (sid, account) => saveJSON(storage, IDENT_KEY, {sid, account: account || null}),
 });
 class SyncClient {
-  constructor({storage, fetch, base, contract, endpoints, transport, stamp}) {
+  constructor({storage, fetch, base, contract, endpoints, transport, stamp, online}) {
     this.storage = storage; this.c = contract;
+    // Whether the device has a network at all (review 5, N5): without one a request cannot leave it.
+    this.online = online || (() => typeof navigator === 'undefined' || navigator.onLine !== false);
     this.t = transport || new LabTransport({fetch, base, endpoints});
     this.stamp = stamp || storageStamp(storage);
     this.session = loadJSON(storage, SYNC_KEY + ':session', () => null);
@@ -431,7 +433,19 @@ class SyncClient {
     for (const o of ops) o.sent = true;                 // handed to the network: from now on it may have arrived
     this.save(st);
     const wire = ops.map(({sent, ...o}) => o);          // the local mark never travels
-    const {res: j, session} = await this.call(s => this.t.push(wire, s));   // a lost answer leaves the queue as it was
+    let j, session;
+    try { ({res: j, session} = await this.call(s => this.t.push(wire, s))); }   // a lost answer leaves the queue as it was
+    catch (e) {
+      // Review 5 (N5): no answer and no network on the device: nothing left it, so the changes are not «maybe
+      // arrived». They go back to waiting unsent, and a list emptied meanwhile cancels them (I4) instead of sending
+      // what the person withdrew. With a network but no answer, they may have arrived: they stay marked.
+      if (e && !e.status && !this.online()) {
+        const back = this.state(account);
+        for (const o of back.queue) if (ops.some(x => x.op_id === o.op_id)) delete o.sent;
+        this.save(back);
+      }
+      throw e;
+    }
     this.current(session, gen);
     let applied = 0, conflicts = 0, rejected = 0;
     const st2 = this.state(account);                    // the latest state: what was queued meanwhile stays
@@ -893,7 +907,7 @@ const W = lang === 'fr' ? {
   habitat: 'habitat choisi', group: 'groupe choisi', season: 'de saison', fits: 'tient dans le temps',
   save_plan: 'Enregistrer la sortie', saved_plan: 'Sortie enregistrée dans Mon monde.', protocol: 'Protocole',
   exported: 'Téléchargé. Somme du tableau :', own_none: 'Aucune visite close sur cet appareil.', own_visit: 'visite close', own_visits: 'visites closes', none: 'Aucune sortie possible avec ces critères.', seasonal_day: 'dans sa fenêtre ce jour-là', stop_season: 'arrêt de saison', stops_season: 'arrêts de saison',
-  out: 'hors fenêtre', cancel: 'Annuler', save: 'Enregistrer', saved: 'Enregistré sur cet appareil.',
+  out: 'hors fenêtre', cancel: 'Annuler', save: 'Enregistrer', saved: 'Enregistré sur cet appareil.', record_again: 'Noter un autre relevé', already_saved: 'C’est déjà enregistré. Pour un autre relevé, modifie une valeur ou appuie sur « Noter un autre relevé ».',
   invalid: 'À corriger', required: 'obligatoire', range: 'hors plage', option: 'option inconnue', pattern: 'format',
   plans: 'Mes sorties', visits: 'Visites closes', pending: 'En attente', no_plans: 'Aucune sortie enregistrée.',
   open: 'Ouvrir', close_visit: 'Clore la visite', download: 'Télécharger pour hors ligne', downloaded: 'Téléchargé sur cet appareil',
@@ -923,7 +937,10 @@ const W = lang === 'fr' ? {
   held_incoherencia_post_d: 'Série retenue : un stade antérieur apparaît après la feuille étalée.', held_retroceso: 'Série retenue : les stades reculent.',
   held_orden_indeterminado: 'Série retenue : deux visites le même jour sans heure qui les ordonne. Ajoute l’heure pour la débloquer.',
   why: 'Pourquoi un intervalle', why_text: 'On ne connaît que la dernière visite sans D et la première avec D : la date réelle est entre les deux. Une visite I n’apporte pas d’information.',
- previous_missing: 'La série précédente ({s}) n’est pas sur cet appareil : cette généalogie est incomplète.', save_failed: 'Non enregistré : cet appareil n’a pas confirmé l’écriture. Ce que tu as saisi reste dans le formulaire ; appuie de nouveau sur Enregistrer.', identity_changed: 'L’identité a changé depuis l’ouverture du formulaire : rien n’est enregistré. Rouvre le formulaire.', stop_of_plan: 'Arrêt de la sortie', plan_protocol_only: 'Cette sortie s’enregistre avec le protocole prévu : {p} · v{v}. Les autres formulaires ne sont pas proposés ici.', closed_no_records: 'Sortie close sans aucun relevé : tous ses arrêts figurent comme non cherchés.', visit_closed: 'Sortie close : un arrêt compte une fois, avec ou sans relevés répétés.', del_visit_scope: 'Seul le résumé de cette visite est supprimé ; les photos et les séries Viriditas sont conservées à part.', lose_confirm_d: 'Confirmer la perte du rameau le {d}', q_local: 'Pas de capacité de relecture ouverte pour cette question : ce que tu notes reste sur ton appareil, comme pratique personnelle.', q_unknown_zones: 'Sans donnée de la campagne : {z}.', q_cells_error: 'Les résultats collectifs n’ont pas pu être lus : ce n’est pas une absence de résultats.', q_cells_ambiguous: 'Plusieurs campagnes correspondent à cette question ({c}) : aucune suggestion par couverture.', del_visit: 'Supprimer la visite', del_visit_confirm: 'Confirmer la suppression', visit_deleted: 'Visite supprimée. Pour la rectifier, enregistre-la de nouveau.', q_skip: 'Pas aujourd’hui', q_skipped_all: 'Aucune autre question pour aujourd’hui. Rien n’est obligatoire.', q_zone_line: 'Panel fixe cette semaine : {p}. Suggérée : {s}.', q_basis_cov: '(la moins couverte selon les résultats publiés de la campagne {c})', q_basis_rot: '(sans résultats collectifs : même zone que le panel)', topics_h: 'Thèmes', topics_lede: 'Ce qui t’intéresse. Ils se synchronisent avec tes sorties si tu l’as autorisé ; rien d’autre.', topic_one: 'thème choisi', topic_many: 'thèmes choisis', follow_h: 'Suivi', last_visit: 'Dernière visite close', back_to: 'Revenir à {p}', ago: 'il y a {n}', cmp_overlap: 'Les deux fenêtres partagent {n}.', cmp_last: 'Dernière donnée', cmp_revised: 'Même période, chiffre révisé :', cmp_base: 'Base différente, pas de différence calculée :', cmp_threshold: 'Le seuil a changé : les chiffres ne se comparent pas.', cmp_unit_changed: 'L’unité a changé : pas de comparaison.', cmp_not_measured: 'Une des deux éditions n’a pas de mesure : pas de comparaison.', cmp_missing: 'Absente d’une des deux éditions.', cmp_same_period: 'Même période et même chiffre : rien de nouveau.', of: 'sur', vir_last: 'dernière visite', vir_open: 'Continuer la série dans Observer →', vir_place: 'Lieu', vir_plot: 'Parcelle', vir_tree: 'Arbre', vir_branch: 'Rameau', vir_codes: 'Codes locaux, sans marquer l’arbre.',
+ previous_missing: 'La série précédente ({s}) n’est pas sur cet appareil : cette généalogie est incomplète.', save_failed: 'Non enregistré : cet appareil n’a pas confirmé l’écriture. Ce que tu as saisi reste dans le formulaire ; appuie de nouveau sur Enregistrer.', identity_changed: 'L’identité a changé depuis l’ouverture du formulaire : rien n’est enregistré. Rouvre le formulaire.', stop_of_plan: 'Arrêt de la sortie', plan_protocol_only: 'Cette sortie s’enregistre avec le protocole prévu : {p} · v{v}. Les autres formulaires ne sont pas proposés ici.', closed_no_records: 'Sortie close sans aucun relevé : tous ses arrêts figurent comme non cherchés.', visit_closed: 'Sortie close : un arrêt compte une fois, avec ou sans relevés répétés.', del_visit_scope: 'Seul le résumé de cette visite est supprimé ; les photos et les séries Viriditas sont conservées à part.', lose_confirm_d: 'Confirmer la perte du rameau le {d}', q_local: 'Pas de capacité de relecture ouverte pour cette question : ce que tu notes reste sur ton appareil, comme pratique personnelle.', q_unknown_zones: 'Sans donnée de la campagne : {z}.', q_cells_error: 'Les résultats collectifs n’ont pas pu être lus : ce n’est pas une absence de résultats.', q_cells_ambiguous: 'Plusieurs campagnes correspondent à cette question ({c}) : aucune suggestion par couverture.', del_visit: 'Supprimer la visite', del_visit_confirm: 'Confirmer la suppression', close_confirm: 'Confirmer la clôture', close_none_confirm: 'Clore sans aucun relevé ?',
+  close_scope: 'Les arrêts sans relevé seront notés comme non cherchés. Une sortie close ne se rouvre pas.',
+  close_none_scope: 'Aucun relevé n’a été noté : tous les arrêts seront notés comme non cherchés. Une sortie close ne se rouvre pas.',
+  del_plan_confirm: 'Confirmer la suppression de la sortie', del_plan_scope: 'Seule la sortie prévue est supprimée ; les visites déjà closes sont conservées.', visit_deleted: 'Visite supprimée. Pour la rectifier, enregistre-la de nouveau.', q_skip: 'Pas aujourd’hui', q_skipped_all: 'Aucune autre question pour aujourd’hui. Rien n’est obligatoire.', q_zone_line: 'Panel fixe cette semaine : {p}. Suggérée : {s}.', q_basis_cov: '(la moins couverte selon les résultats publiés de la campagne {c})', q_basis_rot: '(sans résultats collectifs : même zone que le panel)', topics_h: 'Thèmes', topics_lede: 'Ce qui t’intéresse. Ils se synchronisent avec tes sorties si tu l’as autorisé ; rien d’autre.', topic_one: 'thème choisi', topic_many: 'thèmes choisis', follow_h: 'Suivi', last_visit: 'Dernière visite close', back_to: 'Revenir à {p}', ago: 'il y a {n}', cmp_overlap: 'Les deux fenêtres partagent {n}.', cmp_last: 'Dernière donnée', cmp_revised: 'Même période, chiffre révisé :', cmp_base: 'Base différente, pas de différence calculée :', cmp_threshold: 'Le seuil a changé : les chiffres ne se comparent pas.', cmp_unit_changed: 'L’unité a changé : pas de comparaison.', cmp_not_measured: 'Une des deux éditions n’a pas de mesure : pas de comparaison.', cmp_missing: 'Absente d’une des deux éditions.', cmp_same_period: 'Même période et même chiffre : rien de nouveau.', of: 'sur', vir_last: 'dernière visite', vir_open: 'Continuer la série dans Observer →', vir_place: 'Lieu', vir_plot: 'Parcelle', vir_tree: 'Arbre', vir_branch: 'Rameau', vir_codes: 'Codes locaux, sans marquer l’arbre.',
   vir_fr_off: 'En France, Viriditas reste désactivé pour un travail réel (Saint-Germain-en-Laye : accès, hêtres et capacité à confirmer).',
   campaign: 'Campagne {y}', width: 'Amplitude : {n}.', gap: 'Plus longue attente entre deux visites : {n} ({a} → {b}).', day: 'jour', days: 'jours',
   cmp_antes: '{a} : la feuille s’est étalée plus tôt qu’en {b}.', cmp_despues: '{a} : la feuille s’est étalée plus tard qu’en {b}.',
@@ -946,7 +963,7 @@ const W = lang === 'fr' ? {
   habitat: 'hábitat elegido', group: 'grupo elegido', season: 'de temporada', fits: 'cabe en el tiempo',
   save_plan: 'Guardar salida', saved_plan: 'Salida guardada en Mi mundo.', protocol: 'Protocolo',
   exported: 'Descargado. Suma de la tabla:', own_none: 'Ninguna visita cerrada en este dispositivo.', own_visit: 'visita cerrada', own_visits: 'visitas cerradas', none: 'Ninguna salida posible con estos criterios.', seasonal_day: 'en su ventana ese día', stop_season: 'parada de temporada', stops_season: 'paradas de temporada',
-  out: 'fuera de ventana', cancel: 'Cancelar', save: 'Guardar', saved: 'Guardado en este dispositivo.',
+  out: 'fuera de ventana', cancel: 'Cancelar', save: 'Guardar', saved: 'Guardado en este dispositivo.', record_again: 'Registrar otra toma', already_saved: 'Ya está guardado. Para otra toma, cambia algún valor o pulsa «Registrar otra toma».',
   invalid: 'Por corregir', required: 'obligatorio', range: 'fuera de rango', option: 'opción desconocida', pattern: 'formato',
   plans: 'Mis salidas', visits: 'Visitas cerradas', pending: 'Pendientes', no_plans: 'Aún no has guardado ninguna salida.',
   open: 'Abrir', close_visit: 'Cerrar la visita', download: 'Descargar para sin conexión', downloaded: 'Descargado en este dispositivo',
@@ -976,7 +993,10 @@ const W = lang === 'fr' ? {
   held_incoherencia_post_d: 'Serie retenida: un estado anterior aparece después de la hoja abierta.', held_retroceso: 'Serie retenida: los estados retroceden.',
   held_orden_indeterminado: 'Serie retenida: dos visitas el mismo día sin hora que las ordene. Añade la hora para liberarla.',
   why: 'Por qué un intervalo', why_text: 'Solo se conoce la última visita sin D y la primera con D: la fecha real está entre ambas. Una visita I no aporta información.',
- previous_missing: 'La serie previa ({s}) no está en este dispositivo: esta genealogía está incompleta.', save_failed: 'No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar.', identity_changed: 'La identidad cambió desde que abriste el formulario: no se guarda nada. Vuelve a abrirlo.', stop_of_plan: 'Parada de la salida', plan_protocol_only: 'Esta salida se registra con el protocolo previsto: {p} · v{v}. Aquí no se ofrecen otros formularios.', closed_no_records: 'Salida cerrada sin ninguna toma: todas sus paradas constan como no buscadas.', visit_closed: 'Salida cerrada: cada parada cuenta una vez, aunque tenga varias tomas.', del_visit_scope: 'Solo se borra el resumen de esta visita; las fotos y las series Viriditas se conservan aparte.', lose_confirm_d: 'Confirmar la pérdida de la rama el {d}', q_local: 'Esta pregunta no tiene capacidad de revisión abierta: lo que anotes se queda en tu dispositivo, como práctica personal.', q_unknown_zones: 'Sin dato de la campaña: {z}.', q_cells_error: 'No se han podido leer los resultados colectivos: no es que no haya resultados.', q_cells_ambiguous: 'Varias campañas corresponden a esta pregunta ({c}): sin sugerencia por cobertura.', del_visit: 'Borrar la visita', del_visit_confirm: 'Confirmar el borrado', visit_deleted: 'Visita borrada. Para rectificarla, regístrala de nuevo.', q_skip: 'Hoy no', q_skipped_all: 'Ninguna otra pregunta para hoy. Nada es obligatorio.', q_zone_line: 'Panel fijo esta semana: {p}. Sugerida: {s}.', q_basis_cov: '(la menos cubierta según los resultados publicados de la campaña {c})', q_basis_rot: '(sin resultados colectivos: la misma zona que el panel)', topics_h: 'Temas', topics_lede: 'Lo que te interesa. Se sincronizan con tus salidas si lo has autorizado; nada más.', topic_one: 'tema elegido', topic_many: 'temas elegidos', follow_h: 'Seguimiento', last_visit: 'Última visita cerrada', back_to: 'Volver a {p}', ago: 'hace {n}', cmp_overlap: 'Las dos ventanas comparten {n}.', cmp_last: 'Último dato', cmp_revised: 'Mismo periodo, cifra revisada:', cmp_base: 'Base distinta, sin diferencia calculada:', cmp_threshold: 'El umbral ha cambiado: las cifras no se comparan.', cmp_unit_changed: 'La unidad ha cambiado: no se comparan.', cmp_not_measured: 'Una de las dos ediciones no tiene medida: no se comparan.', cmp_missing: 'No está en una de las dos ediciones.', cmp_same_period: 'Mismo periodo y misma cifra: nada nuevo.', of: 'de', vir_last: 'última visita', vir_open: 'Seguir la serie en Observar →', vir_place: 'Lugar', vir_plot: 'Parcela', vir_tree: 'Árbol', vir_branch: 'Rama', vir_codes: 'Códigos locales, sin marcar el árbol.',
+ previous_missing: 'La serie previa ({s}) no está en este dispositivo: esta genealogía está incompleta.', save_failed: 'No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar.', identity_changed: 'La identidad cambió desde que abriste el formulario: no se guarda nada. Vuelve a abrirlo.', stop_of_plan: 'Parada de la salida', plan_protocol_only: 'Esta salida se registra con el protocolo previsto: {p} · v{v}. Aquí no se ofrecen otros formularios.', closed_no_records: 'Salida cerrada sin ninguna toma: todas sus paradas constan como no buscadas.', visit_closed: 'Salida cerrada: cada parada cuenta una vez, aunque tenga varias tomas.', del_visit_scope: 'Solo se borra el resumen de esta visita; las fotos y las series Viriditas se conservan aparte.', lose_confirm_d: 'Confirmar la pérdida de la rama el {d}', q_local: 'Esta pregunta no tiene capacidad de revisión abierta: lo que anotes se queda en tu dispositivo, como práctica personal.', q_unknown_zones: 'Sin dato de la campaña: {z}.', q_cells_error: 'No se han podido leer los resultados colectivos: no es que no haya resultados.', q_cells_ambiguous: 'Varias campañas corresponden a esta pregunta ({c}): sin sugerencia por cobertura.', del_visit: 'Borrar la visita', del_visit_confirm: 'Confirmar el borrado', close_confirm: 'Confirmar el cierre', close_none_confirm: '¿Cerrar sin registrar nada?',
+  close_scope: 'Las paradas sin toma constarán como no buscadas. Una salida cerrada no se reabre.',
+  close_none_scope: 'No hay ninguna toma: todas las paradas constarán como no buscadas. Una salida cerrada no se reabre.',
+  del_plan_confirm: 'Confirmar el borrado de la salida', del_plan_scope: 'Solo se borra la salida planificada; las visitas ya cerradas se conservan.', visit_deleted: 'Visita borrada. Para rectificarla, regístrala de nuevo.', q_skip: 'Hoy no', q_skipped_all: 'Ninguna otra pregunta para hoy. Nada es obligatorio.', q_zone_line: 'Panel fijo esta semana: {p}. Sugerida: {s}.', q_basis_cov: '(la menos cubierta según los resultados publicados de la campaña {c})', q_basis_rot: '(sin resultados colectivos: la misma zona que el panel)', topics_h: 'Temas', topics_lede: 'Lo que te interesa. Se sincronizan con tus salidas si lo has autorizado; nada más.', topic_one: 'tema elegido', topic_many: 'temas elegidos', follow_h: 'Seguimiento', last_visit: 'Última visita cerrada', back_to: 'Volver a {p}', ago: 'hace {n}', cmp_overlap: 'Las dos ventanas comparten {n}.', cmp_last: 'Último dato', cmp_revised: 'Mismo periodo, cifra revisada:', cmp_base: 'Base distinta, sin diferencia calculada:', cmp_threshold: 'El umbral ha cambiado: las cifras no se comparan.', cmp_unit_changed: 'La unidad ha cambiado: no se comparan.', cmp_not_measured: 'Una de las dos ediciones no tiene medida: no se comparan.', cmp_missing: 'No está en una de las dos ediciones.', cmp_same_period: 'Mismo periodo y misma cifra: nada nuevo.', of: 'de', vir_last: 'última visita', vir_open: 'Seguir la serie en Observar →', vir_place: 'Lugar', vir_plot: 'Parcela', vir_tree: 'Árbol', vir_branch: 'Rama', vir_codes: 'Códigos locales, sin marcar el árbol.',
   vir_fr_off: 'En Francia, Viriditas sigue desactivado para trabajo real (Saint-Germain-en-Laye: acceso, hayas y capacidad por confirmar).',
   campaign: 'Campaña {y}', width: 'Amplitud: {n}.', gap: 'Mayor espera entre dos visitas: {n} ({a} → {b}).', day: 'día', days: 'días',
   cmp_antes: '{a}: la hoja se abrió antes que en {b}.', cmp_despues: '{a}: la hoja se abrió después que en {b}.',
@@ -1102,13 +1122,18 @@ function commitDurable() {
 // no longer belongs to the identity that made the change) the field is put back as it was, in place, and the promise
 // rejects: nothing has been told to other tabs, queued for synchronisation or announced as saved.
 function restoreField(json) { const x = JSON.parse(json); for (const k of Object.keys(field)) delete field[k]; Object.assign(field, x); }
+// Review 5 (N2): the identity may change while the write is pending (a sign-in that answers, «Salir»). `field` is then
+// another identity's store, so nothing is put back into it. A write that failed is undone in the earlier identity's
+// own store (switchIdentity saved the changed copy there); a write that succeeded belongs to that store, already on
+// disk, and is not announced as lost.
 async function durably(mutate) {
-  const before = JSON.stringify(field), who = identity;
+  const mine = field, before = JSON.stringify(field), who = identity;
   mutate();
   let ok = false;
+  const undo = () => { if (field === mine) restoreField(before); else saveJSON(store, fieldKey(who), JSON.parse(before)); };
   try { ok = await commitDurable(); }
-  catch (e) { restoreField(before); warnWrite(e); throw e; }
-  if (!ok || identity !== who) { restoreField(before); throw Object.assign(new Error('identity changed'), {name: 'StaleIdentity'}); }
+  catch (e) { undo(); warnWrite(e); throw e; }
+  if (!ok) { undo(); throw Object.assign(new Error('identity changed'), {name: 'StaleIdentity'}); }
   return true;
 }
 // Before anything that changes identity or moves data between stores: a tab whose view belongs to another identity
@@ -1118,7 +1143,7 @@ const fresh = () => { if (staleTab()) { location.reload(); return false; } retur
 // in the anonymous store until the person moves it (offerAdoption), and comes back after signing out.
 function switchIdentity(acc) {
   // nothing of the previous identity survives the change: a pending confirmation, a notice or a late answer (I8)
-  confirmVisit = null; loginNotice = {text: '', email: ''}; loginGen++;
+  confirmVisit = null; confirmPlan = null; loginNotice = {text: '', email: ''}; loginGen++;
   saveJSON(store, fieldKey(identity), field);
   identity = acc; field = {...emptyField(), ...loadJSON(store, fieldKey(acc), emptyField)};
   document.dispatchEvent(new CustomEvent('terra:identity'));   // lugares.js re-reads the favourites of this identity
@@ -1267,13 +1292,25 @@ function protocolForm(p, box, plan, onDone) {
   const stopPick = plan ? `<label class="fld" data-stop-field><span>${W.stop_of_plan}</span><select name="_stop" required><option value="">—</option>${(plan.stops || []).map(s => `<option value="${esc(s)}">${cardName(s)}</option>`).join('')}</select></label>` : '';
   box.innerHTML = `<form class="filters-form" data-record="${p.id}">${stopPick}${all.map(f => fieldHTML(f)).join('')}
     <p class="row"><button class="btn" type="submit">${W.save}</button><button class="btn ghost" type="button" data-cancel>${W.cancel}</button></p>
-    <p class="small" role="status" data-record-state></p></form>`;
+    <p class="small" role="status" data-record-state tabindex="-1"></p>
+    <p class="row" data-record-again-row hidden><button class="btn ghost" type="button" data-record-again>${W.record_again}</button></p></form>`;
   const form = $('form', box);
   $('[data-cancel]', form).onclick = () => { box.innerHTML = ''; };
+  const read = () => { const v = {}; for (const f of all) { const x = form.elements[f.id].value; v[f.id] = f.type === 'number' && x !== '' ? Number(x) : x; } return v; };
+  const sigNow = () => JSON.stringify([read(), plan ? form.elements._stop.value : null]);
+  // Review 5 (N3): after «Saved» the same values are not saved again by a second press. «Guardar» comes back when a
+  // value changes, or on purpose with «Registrar otra toma» (two equal counts are possible, never by accident).
+  const again = $('[data-record-again-row]', form);
+  const refresh = () => { if (!form.dataset.savedSig) return; const same = sigNow() === form.dataset.savedSig;
+    const b = $('button[type="submit"]', form); if (b && !form.dataset.saving) b.disabled = same; again.hidden = !same;
+    if (!same) delete form.dataset.savedSig; };
+  for (const ev of ['input', 'change', 'click']) form.addEventListener(ev, e => { if (!e.target.closest('[data-record-again], button[type="submit"]')) queueMicrotask(refresh); });
+  $('[data-record-again]', form).onclick = () => { delete form.dataset.savedSig; again.hidden = true; const b = $('button[type="submit"]', form); if (b) { b.disabled = false; b.focus(); } };
   form.onsubmit = async e => {
     e.preventDefault();
     if (form.dataset.saving) return;                         // one write at a time: a second press never duplicates
-    const v = {}; for (const f of all) { const x = form.elements[f.id].value; v[f.id] = f.type === 'number' && x !== '' ? Number(x) : x; }
+    if (form.dataset.savedSig && form.dataset.savedSig === sigNow()) { say($('[data-record-state]', form), W.already_saved); return; }
+    const v = read();
     const errs = validateRecord(p, v);
     if (errs.length) { say($('[data-record-state]', form), `${W.invalid}${COLON} ${errs.map(([k, why]) => `${fieldLabel((all.find(f => f.id === k) || {}).label, k)} (${W[why]})`).join(', ')}`); return; }
     if (p.submit === false) { box.innerHTML = `<p class="state">${tr(p.exclusions)}</p>`; return; }
@@ -1293,6 +1330,7 @@ function protocolForm(p, box, plan, onDone) {
     delete form.dataset.saving; if (btn) btn.disabled = false;
     // «Saved» only once the device holds it; otherwise the values stay in the form (and its draft) for a retry.
     say($('[data-record-state]', form), ok ? W.saved : W.save_failed);
+    if (ok) { form.dataset.savedSig = sigNow(); if (btn) btn.disabled = true; again.hidden = false; $('[data-record-state]', form).focus(); }
   };
 }
 function wireObserve() {
@@ -1449,8 +1487,8 @@ function wireViriditas() {
             <label class="fld"><span>${W.vir_branch}</span><input name="branch" pattern="[A-Za-z0-9-]{0,12}" maxlength="12"></label><button class="btn ghost">${W.substitute}</button></form>`
           : `<form class="row" data-add-visit><label class="fld"><span>${W.date_h}</span><input type="date" name="date" required value="${today()}" max="${today()}"></label>
             <label class="fld"><span>${W.time_h}</span><input type="time" name="time"></label>
-          <label class="fld"><span>${W.state_h}</span><select name="state">${Object.keys(STATES).map(x => `<option value="${x}">${name(STATES, x)}</option>`).join('')}</select></label>
-          <label class="fld"><span>${W.damage_h}</span><select name="damage">${Object.keys(DAMAGE).map(x => `<option value="${x}">${name(DAMAGE, x)}</option>`).join('')}</select></label>
+          <label class="fld"><span>${W.state_h}</span><select name="state" required><option value="">—</option>${Object.keys(STATES).map(x => `<option value="${x}">${name(STATES, x)}</option>`).join('')}</select></label>
+          <label class="fld"><span>${W.damage_h}</span><select name="damage" required><option value="">—</option>${Object.keys(DAMAGE).map(x => `<option value="${x}">${name(DAMAGE, x)}</option>`).join('')}</select></label>
           <button class="btn ghost">${W.add_visit}</button></form>
           <form class="row" data-lose><label class="fld"><span>${W.date_h}</span><input type="date" name="date" required value="${confirmLose.id === s.id ? esc(confirmLose.date) : today()}" max="${today()}"></label>
             <button class="btn ghost">${confirmLose.id === s.id ? esc(W.lose_confirm_d.replace('{d}', fmtDate(confirmLose.date, lang))) : W.lose}</button></form>`}
@@ -1473,6 +1511,9 @@ function wireViriditas() {
       e.preventDefault(); const s = field.series[f.closest('[data-series]').dataset.series];
       const ok = viriditasVisitAllowed(s, f.date.value);
       if (!ok.ok) return tell(ok.why === 'visita_tras_perdida' ? W.after_loss.replace('{d}', fmtDate(s.closed.date, lang)) : W.bad_date || '');
+      // Review 5 (N6): nothing is preselected; a stage and a damage are recorded only when the person chose them.
+      const missing = [!STATES[f.state.value] && f.state, !DAMAGE[f.damage.value] && f.damage].filter(Boolean);
+      if (missing.length) { missing[0].focus(); return tell(`${W.invalid}${COLON} ${missing.map(x => x.name === 'state' ? W.state_h : W.damage_h).join(', ')} (${W.required})`); }
       const visit = {date: f.date.value, ...(f.time.value ? {time: f.time.value} : {}), state: f.state.value, damage: f.damage.value};
       keep(() => { field.series[s.id].visits.push(visit); }, W.vir_saved.replace('{d}', fmtDate(visit.date, lang)));
     };
@@ -1652,6 +1693,12 @@ function followHTML(visits, acc) {
 // press. Any change of identity (switchIdentity) or of the visit itself asks again.
 let confirmVisit = null;
 const visitStamp = v => JSON.stringify(effortOf(v));
+// Review 5 (N7): closing or deleting an outing also waits for a second press, bound to the identity, the outing, the
+// action and what the outing holds at the first press (its plan and its records). Anything else pressed asks again.
+let confirmPlan = null;
+const planStamp = p => JSON.stringify([planData(p), p.state, ((field.visits['v' + p.id] || {}).stops || []).length]);
+const planHasRecords = p => ((field.visits['v' + p.id] || {}).stops || []).some(s => s.record && !s.omitted);
+const asksPlan = (p, action) => !!(confirmPlan && confirmPlan.id === p.id && confirmPlan.action === action && confirmPlan.identity === identity);
 function renderMine() {
   const host = $('main');
   let box = $('#mundo');
@@ -1670,10 +1717,12 @@ function renderMine() {
       ${p.state === 'planned' ? `<form class="row" data-move="${esc(p.id)}"><label class="fld"><span>${lang === 'fr' ? 'Date' : 'Fecha'}</span><input type="date" name="date" value="${esc(p.date)}"></label>
         <button class="btn ghost">${lang === 'fr' ? 'Reprogrammer' : 'Reprogramar'}</button></form>` : ''}
       <p class="row">${p.state === 'planned' ? `<a class="btn" href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?plan=' + encodeURIComponent(p.id))}">${W.open}</a>
-        <button class="btn ghost" type="button" data-close="${esc(p.id)}">${W.close_visit}</button>` : ''}
+        <button class="btn ghost" type="button" data-close="${esc(p.id)}">${asksPlan(p, 'close') ? (planHasRecords(p) ? W.close_confirm : W.close_none_confirm) : W.close_visit}</button>` : ''}
         ${d ? `<button class="btn ghost" type="button" data-undl="${esc(p.id)}">${W.remove_download}</button>` : `<button class="btn ghost" type="button" data-dl="${esc(p.id)}">${W.download}</button>`}
         ${p.state === 'done' ? `<button class="btn ghost" type="button" data-next="${esc(p.id)}">${W.next}</button>` : ''}
-        <button class="btn ghost" type="button" data-del="${esc(p.id)}">${W.del}</button><span class="small" role="status" data-row-state></span></p></li>`;
+        <button class="btn ghost" type="button" data-del="${esc(p.id)}">${asksPlan(p, 'del') ? W.del_plan_confirm : W.del}</button>
+        ${asksPlan(p, 'close') || asksPlan(p, 'del') ? `<button class="btn ghost" type="button" data-plan-cancel>${W.cancel}</button><span class="small" data-plan-scope>${asksPlan(p, 'del') ? W.del_plan_scope : planHasRecords(p) ? W.close_scope : W.close_none_scope}</span>` : ''}
+        <span class="small" role="status" data-row-state></span></p></li>`;
   };
   const visitRow = (v, i) => {
     const prev = visits.slice(i + 1).find(w => w.place === v.place && w.protocol === v.protocol);
@@ -1703,8 +1752,21 @@ function renderMine() {
     field.topics = [...tf.querySelectorAll('input:checked')].map(i => i.value).filter(t => CONTRACT.vocab.topic.includes(t));
     commit(); queueAll(); say($('[data-topics-say]', box), plural(field.topics.length, W.topic_one, W.topic_many, lang));
   };
+  // First press: ask (with what the second press will do); second press on the same outing, action and content: do it.
+  const secondPress = (pid, action, sel) => {
+    const p = field.plans[pid];
+    const ok = p && confirmPlan && confirmPlan.id === pid && confirmPlan.action === action && confirmPlan.identity === identity && confirmPlan.stamp === planStamp(p);
+    if (ok) { confirmPlan = null; return true; }
+    confirmPlan = p ? {id: pid, action, identity, stamp: planStamp(p)} : null; renderMine();
+    const again = $(`[${sel}="${CSS.escape(pid)}"]`); if (again) again.focus();
+    return false;
+  };
+  const pc = $('[data-plan-cancel]', box);
+  if (pc) pc.onclick = () => { const c = confirmPlan; confirmPlan = null; renderMine();
+    const b2 = c && $(`[${c.action === 'del' ? 'data-del' : 'data-close'}="${CSS.escape(c.id)}"]`); if (b2) b2.focus(); };
   for (const b of $$('[data-close]', box)) b.onclick = async () => {
     const pid = b.dataset.close, st = $('[data-row-state]', b.closest('li'));
+    if (!secondPress(pid, 'close', 'data-close')) return;
     let closed = null, noRecords = false;
     try {
       await durably(() => {
@@ -1750,6 +1812,7 @@ function renderMine() {
   const dvc = $('[data-del-visit-cancel]', box);
   if (dvc) dvc.onclick = () => { const id = confirmVisit && confirmVisit.id; confirmVisit = null; renderMine(); const b2 = id && $(`[data-del-visit="${CSS.escape(id)}"]`); if (b2) b2.focus(); };
   for (const b of $$('[data-del]', box)) b.onclick = async () => {
+    if (!secondPress(b.dataset.del, 'del', 'data-del')) return;
     const p = field.plans[b.dataset.del]; p.deleted = true;           // a tombstone, so it never comes back
     await caches.delete(DOWNLOAD_PREFIX + p.id); commit(); queueAll(); renderMine();
   };

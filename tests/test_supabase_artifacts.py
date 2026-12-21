@@ -104,7 +104,7 @@ class SupabaseArtifacts(unittest.TestCase):
         seed = generate.render()
         for t, values in VOCAB.items():
             for v in values:
-                self.assertIn(f"insert into public.sync_vocab(type, value) values ('{t}', '{v}');", seed)
+                self.assertIn(f"insert into public.sync_vocab(type, value) values ('{t}', '{v}') on conflict (type, value) do nothing;", seed)   # review 5, N1: insert or keep
 
     # ---- second independent review (R2) ----
 

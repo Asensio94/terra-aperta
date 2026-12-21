@@ -74,7 +74,7 @@ const T = lang === 'fr' ? {
   changeOutcome: 'Changer le résultat',
   draftBack: 'Brouillon retrouvé sur cet appareil',
   draftDrop: 'Écarter le brouillon',
-  draftElse: 'Un brouillon de ce formulaire a été commencé dans un autre contexte ({ctx}). Il n’est pas chargé ici : rien n’est enregistré sans ton choix.',
+  draftElse: 'Un brouillon de ce formulaire a été commencé dans un autre contexte ({ctx}). Il n’est ni chargé ni modifié ici : ce que tu saisis maintenant est gardé à part.',
   draftThere: 'Le reprendre à {p}',
   draftToday: 'Le reprendre avec la date d’aujourd’hui',
   draftFresh: 'Recommencer à zéro', refCopied: 'Référence copiée.', refFailed: 'Copie impossible : sélectionne le texte et copie-le.',
@@ -134,7 +134,7 @@ const T = lang === 'fr' ? {
   changeOutcome: 'Cambiar el resultado',
   draftBack: 'Borrador recuperado en este dispositivo',
   draftDrop: 'Descartar el borrador',
-  draftElse: 'Hay un borrador de este formulario empezado en otro contexto ({ctx}). No se carga aquí: no se guarda nada sin que elijas.',
+  draftElse: 'Hay un borrador de este formulario empezado en otro contexto ({ctx}). Aquí no se carga ni se toca: lo que escribas ahora se guarda aparte.',
   draftThere: 'Recuperarlo en {p}',
   draftToday: 'Recuperarlo con la fecha de hoy',
   draftFresh: 'Empezar de cero', refCopied: 'Referencia copiada.', refFailed: 'No se pudo copiar: selecciona el texto y cópialo.',
@@ -304,7 +304,17 @@ function needPlace() {
 // the same identity as the rest, and goes when the record is saved or the person discards it.
 const DRAFT_KEY = 'terra-aperta.observe.draft.v1';
 const draftStore = () => DRAFT_KEY + (window.TerraAperta && window.TerraAperta.identity ? '@' + window.TerraAperta.identity : '');
-const draftId = form => form.dataset.record + '|' + (new URLSearchParams(location.search).get('plan') || '');
+// Review 5 (N4): one draft per context (form, outing, place, day, protocol version), not one per form. A draft of
+// another context never blocks this one and is never overwritten or deleted by it; it waits for the person's choice.
+const draftBase = form => form.dataset.record + '|' + (new URLSearchParams(location.search).get('plan') || '');
+const draftId = (form, c = draftCtx(form)) => draftBase(form) + '|' + [c.place || '', c.date || '', c.version || ''].join('|');
+// The most recent draft of this form and outing made in another context, if any.
+function heldDraft(form) {
+  const base = draftBase(form), mine = draftId(form), d = drafts();
+  const others = Object.entries(d).filter(([k]) => k !== mine && (k === base || k.startsWith(base + '|')));
+  others.sort((a, b) => ((b[1] && b[1].at) || 0) - ((a[1] && a[1].at) || 0));
+  return others.length ? {key: others[0][0], ...others[0][1]} : null;
+}
 function drafts() { try { const x = JSON.parse(localStorage.getItem(draftStore()) || '{}'); return x && typeof x === 'object' ? x : {}; } catch { return {}; } }
 function putDrafts(d) { try { if (Object.keys(d).length) localStorage.setItem(draftStore(), JSON.stringify(d)); else localStorage.removeItem(draftStore()); } catch {} }
 // Where a draft belongs: the place it is for, the protocol version, the day it would be dated and the outing. A draft
@@ -320,7 +330,6 @@ function draftFits(draft, now) {
   return {place: !c.place || c.place === now.place, version: c.version === now.version, date: c.date === now.date};
 }
 function saveDraft(form) {
-  if (form.dataset.boDraftHeld === 'true') return;       // a draft of another context waits for the person's choice
   const values = {};
   for (const c of form.elements) if (c.name && c.value !== '') values[c.name] = c.value;
   const d = drafts();
@@ -355,9 +364,9 @@ function enhanceForm(form) {
   const actionsRow = form.querySelector('p.row');
   const stateEl = form.querySelector('[data-record-state]');
   const reqSet = REQUIRED_FIELDS[protoId] || new Set();
-  const stored = drafts()[draftId(form)], fits = draftFits(stored, draftCtx(form));
-  const draft = stored && fits.place && fits.version && fits.date ? stored : null;
-  const held = stored && !draft ? stored : null;
+  const own = drafts()[draftId(form)];
+  const draft = own && draftFits(own, draftCtx(form)).place ? own : null;
+  const held = draft ? null : heldDraft(form), fits = draftFits(held, draftCtx(form));
   if (held) form.dataset.boDraftHeld = 'true';
   if (draft) for (const [k, v] of Object.entries(draft.values || {})) { const e = originalLabels[k]; if (e) e.ctrl.value = v; }
   form.addEventListener('input', () => saveDraft(form));
@@ -759,11 +768,12 @@ function enhanceForm(form) {
     const today = $('[data-bo-draft-today]', note);
     if (today) today.onclick = () => {
       // the same values, now dated today: stored with today's provenance, then the form is drawn again from them
-      const d = drafts(); d[draftId(form)] = {values: held.values || {}, at: Date.now(), ctx: draftCtx(form)}; putDrafts(d);
+      const d = drafts(); delete d[held.key]; d[draftId(form)] = {values: held.values || {}, at: Date.now(), ctx: draftCtx(form)}; putDrafts(d);
       const start = document.querySelector(`[data-start="${protoId}"]`);
       if (start) start.click();
     };
-    $('[data-bo-draft-fresh]', note).onclick = () => { clearDraft(form); delete form.dataset.boDraftHeld; note.remove(); };
+    // «start from scratch» discards the other context's draft, on purpose; what was typed here meanwhile stays
+    $('[data-bo-draft-fresh]', note).onclick = () => { const d = drafts(); delete d[held.key]; putDrafts(d); delete form.dataset.boDraftHeld; note.remove(); };
   }
   if (draft) {
     form.dataset.boDirty = 'true';

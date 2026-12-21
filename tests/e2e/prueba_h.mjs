@@ -167,7 +167,7 @@ const visiblePlans = b => b.eval(`[...document.querySelectorAll('[data-plan-id]'
       set('outcome', 'searched_not_detected'); f.requestSubmit(); return true; })()`);
     await waitFor(() => phone.eval(`/Guardado/.test(document.querySelector('[data-record-state]').textContent)`), {what: 'record saved'});
     await phone.go(BASE + 'lugares/'); await phone.ready();
-    await phone.click(`[data-close="${plan.id}"]`);
+    await phone.click(`[data-close="${plan.id}"]`); await sleep(300); await phone.click(`[data-close="${plan.id}"]`); // review 5 (N7): two presses
     const fPhone = await field(phone); const visit = fPhone.visits['v' + plan.id];
     check('H3 visita cerrada sin cobertura: esfuerzo y paradas omitidas', visit && visit.closed && visit.minutes === 10 && visit.stops.length === 3
           && visit.stops.filter(s => s.omitted).length === 2, `min=${visit && visit.minutes}`);
@@ -216,7 +216,7 @@ const visiblePlans = b => b.eval(`[...document.querySelectorAll('[data-plan-id]'
     // A second visit of the same place and protocol: the comparison is computed, not invented.
     await desk.click(`[data-next="${plan.id}"]`);
     const second = Object.values((await field(desk)).plans).find(p => p.next_of === plan.id && p.id !== next.id);
-    await desk.click(`[data-close="${second.id}"]`);
+    await desk.click(`[data-close="${second.id}"]`); await sleep(300); await desk.click(`[data-close="${second.id}"]`); // review 5 (N7): two presses
     await waitFor(() => desk.eval(`!!document.querySelector('[data-visit-id="v${second.id}"]')`), {what: 'second visit'});
     const cmpText = await desk.text(`[data-visit-id="v${second.id}"]`);
     check('H5 segunda visita comparable: comparativa con la anterior', /Comparada con la visita anterior: Minutos 10 → 0/.test(cmpText),
@@ -240,7 +240,7 @@ const visiblePlans = b => b.eval(`[...document.querySelectorAll('[data-plan-id]'
     check('H6 resolución propagada al escritorio', deskNext.date === '2027-04-25', deskNext.date);
 
     // 7 · Deletion propagates and never resurrects.
-    await desk.click(`[data-del="${next.id}"]`);
+    await desk.click(`[data-del="${next.id}"]`); await sleep(300); await desk.click(`[data-del="${next.id}"]`); // review 5 (N7): two presses
     await syncNow(desk);
     await syncNow(phone);
     await syncNow(phone); await syncNow(desk);

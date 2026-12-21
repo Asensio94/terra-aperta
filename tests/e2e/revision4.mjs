@@ -136,7 +136,7 @@ try {
       other: [...document.querySelectorAll('[data-start]')].filter(x => x.dataset.start !== 'birds-timed' && !x.hidden && x.offsetParent).length})`);
     check('C4.1 con una salida, solo su protocolo y versión, y cada toma elige su parada', o.lock && o.stop && o.other === 0, JSON.stringify(o));
     await open('lugares/'); await waitFor(() => b.eval(`!!document.querySelector('[data-close="p41"]')`), {what: 'close button'});
-    await b.click('[data-close="p41"]'); await sleep(700);
+    await b.click('[data-close="p41"]'); await sleep(300); await b.click('[data-close="p41"]'); await sleep(700); // review 5 (N7): two presses
     const e = await b.eval(`(() => { const v = TerraAperta.field.visits.vp41; const e = v && TerraAperta.Core.effortOf(v); return e && {done: e.stops_done, omitted: e.stops_omitted, complete: e.complete, conditions: e.conditions}; })()`);
     check('C4.2 tres tomas de la misma parada: una parada hecha, dos omitidas, incompleta', e && e.done === 1 && e.omitted === 2 && e.complete === false, JSON.stringify(e));
   });
@@ -216,7 +216,7 @@ try {
     await waitFor(() => b.eval(`!!document.querySelector('[data-new-series]')`), {what: 'viriditas form'});
     await b.eval(`(() => { const f = document.querySelector('[data-new-series]'); f.code.value = 'LUE-T1'; f.place.value = 'es-luena'; f.plot.value = 'PL'; f.tree.value = 'H01'; f.branch.value = 'R1'; f.requestSubmit(); return true; })()`);
     await waitFor(() => b.eval(`!!document.querySelector('[data-series="LUE-T1"] [data-add-visit]')`), {what: 'series LUE-T1'});
-    await b.eval(`(() => { const f = document.querySelector('[data-series="LUE-T1"] [data-add-visit]'); f.date.value = '2026-12-01'; f.state.value = f.state.options[1] ? f.state.options[1].value : f.state.value; f.requestSubmit(); return true; })()`); await sleep(500);
+    await b.eval(`(() => { const f = document.querySelector('[data-series="LUE-T1"] [data-add-visit]'); f.date.value = '2026-12-01'; f.state.value = f.state.options[1] ? f.state.options[1].value : f.state.value; f.damage.value = 'ninguno'; f.requestSubmit(); return true; })()`); await sleep(500);
     const lose = () => b.eval(`(() => { const f = document.querySelector('[data-series="LUE-T1"] [data-lose]'); f.date.value = '2026-12-05'; f.date.dispatchEvent(new Event('input', {bubbles: true})); f.requestSubmit(); return true; })()`);
     await lose(); await sleep(300); await lose(); await sleep(500);
     await b.eval(`(() => { const f = document.querySelector('[data-series="LUE-T1"] [data-substitute]'); f.code.value = 'LUE-T1B'; f.branch.value = 'R2'; f.requestSubmit(); return true; })()`); await sleep(500);

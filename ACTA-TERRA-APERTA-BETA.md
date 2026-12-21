@@ -387,3 +387,37 @@ pulsar «Salir».
 29 ok y `e2e/servicio.mjs` 23 ok. Copia desechable de `supabase/` en 55340–55344: seis migraciones aplicadas (también
 `20261221000001`), pgTAP 202 de 202 (114 + 88). `fin_de_semana.mjs supabase` no se lanzó: lleva fijo el buzón de
 prueba en 55324, que ahora ocupa la pila local del Cuaderno, ajena. Nada de esto acredita el proyecto gestionado.
+
+## 17. Adenda: revisión 5 (Fable) corregida (2026-12-21)
+
+Dictamen: `revision-fable-5/DICTAMEN.md` (APTA CON CONDICIONES), conservado intacto. Encargo de Pablo: «N1 a N7»
+antes de fusionar el PR #12. Matriz por hallazgo: adenda de `documentacion/MATRIZ-REQUISITOS.md`.
+
+**Antes y después.** Las pruebas nuevas (`tests/test_revision5.py`, `tests/revision5.test.js`,
+`tests/e2e/revision5.mjs`) se ejecutaron también en una copia del árbol congelado 3376e694
+(`terra-aperta-ensayo-claude-base5`): núcleo 1 de 2, navegador 4 de 15, Python falla en N1; cada fallo por la causa
+del hallazgo (la visita de Ana acaba en el almacén anónimo; dos tomas y 20 minutos tras dos «Guardar»; borradores
+perdidos; «A/helada» sin elegir; la salida se cierra al primer toque). En la candidata: 2/2, 19/19 y verde. Salidas
+en `informe/revision5-antes/`.
+
+**N1 sobre Postgres real** (copia desechable, 55340–55344): partiendo de la lista de campos tal como la dejó la
+semilla del 20-dic, faltaban 2 campos y 3 valores; tras `20261221000002` no falta ni sobra nada, y aplicarla dos veces
+no cambia nada. Una pila nueva (siete migraciones y luego la semilla, ahora con `on conflict`) arranca sin colisión.
+
+**Cambios de pruebas existentes (dichos):**
+- `tests/e2e/campo.mjs` C8, `prueba_h.mjs`, `dos_pestanas.mjs` y `revision4.mjs` C4: cerrar o borrar una salida pide
+  ahora dos toques (N7); `campo.mjs` comprueba además que el primero solo pregunta (dos aserciones nuevas, 137).
+- `tests/e2e/revision4.mjs` I9: elige el daño de la visita Viriditas, que ya no viene preseleccionado (N6).
+- `tests/test_supabase_artifacts.py`: la semilla inserta vocabulario con `on conflict do nothing` (N1).
+- `tests/test_atlas.py`: fija las ediciones del 2026-12-19 en lugar de «las dos últimas», porque el robot añadió la
+  del 20 (ya corregido así en la rama del PR).
+
+**Batería sobre el árbol quieto** (`informe/bateria-revision5-2026-12-21.txt`): pytest 419; 16 ficheros de núcleo;
+fin de semana SQLite 49; navegador: revisión 5 19, revisión 4 30, recuperación 3, atlas 98, campo 137, observar 27,
+accesibilidad 27, integridad 21, aislamiento 20, dos pestañas 21, prueba H 40, análisis 25, Hoy/Viriditas 25,
+auditoría sin huecos; Gemini 7, 5, 4, 4; servicio local: gestionado 29, servicio 23; pgTAP 202 de 202. Primera
+pasada de pgTAP fallida por un defecto propio: la lista del 20-dic estaba bajo `supabase/tests/`, que `supabase test
+db` ejecuta entera; se trasladó a `tests/fixtures/`.
+
+**Pendiente en destino:** `20261221000001` y `20261221000002`, juntas, con un `db push` sin `--include-seed` que
+lanza Pablo. Mejoras de usabilidad del dictamen (cinco principales) y la portada pública: para un PR aparte.

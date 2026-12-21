@@ -200,3 +200,18 @@ Cada fila es un fallo del dictamen (`revision-codex-4/DICTAMEN.md`). La prueba d
 | M3 `/favicon.ico` | identificado: lo pide el documento de imagen que abren las pruebas | `revision4.mjs` M3.1 | **ejecutado** |
 | B3 (Gemini) días de caza | `catalog.py` (`sgl-fixed-point.closures`); `plataforma.js` (`planRoutes`) | `test_revision4.py`; `recorrido_b.mjs` B3 | **ejecutado** |
 | F4_2 (Gemini) referencia copiable | `pages.py` (`_protocol_card`); `beta-observar.js` (`wireRefs`) | `revision4.mjs` F4_2; `referencia_cuaderno.mjs` | **ejecutado** |
+
+## Adenda 2026-12-21 · revisión 5 (Fable) corregida
+
+Cada fila es un hallazgo del dictamen independiente (`revision-fable-5/DICTAMEN.md`). La prueba falla en una copia del
+árbol congelado `3376e694…` y pasa en la candidata; el «antes» está en `informe/revision5-antes/`.
+
+| Hallazgo | Dónde se corrige | Prueba | Estado |
+|---|---|---|---|
+| N1 lista de campos permitidos desfasada en el proyecto alojado | migración `20261221000002_sync_contract_r4.sql`; `supabase/generate.py` (semilla con `on conflict`) | `test_revision5.py` (lista del 20-dic + migraciones = contrato de hoy; pila nueva sin colisión); Postgres real: actualización sobre la lista del 20-dic | **ejecutado** |
+| N2 escritura en curso restaurada en otra identidad | `plataforma.js` (`durably`: deshace solo en el almacén de quien escribió) | `revision5.mjs` N2.1–N2.4 | **ejecutado** |
+| N3 doble «Guardar» duplica toma y minutos | `plataforma.js` (`protocolForm`: firma de lo guardado, «Registrar otra toma», foco al aviso) | `revision5.mjs` N3.1–N3.3 | **ejecutado** |
+| N4 borrador de otro contexto bloquea o se pierde | `beta-observar.js` (un borrador por contexto: formulario, salida, lugar, día, versión) | `revision5.mjs` N4.1–N4.3 | **ejecutado** |
+| N5 cambio sin red marcado como enviado | `plataforma.js` (`SyncClient._push`: sin red no hay «quizá llegó») | `revision5.test.js` N5.1–N5.2 | **ejecutado** |
+| N6 daño «helada» y estadio «A» preseleccionados | `plataforma.js` (Viriditas, «Añadir visita»: opción vacía obligatoria) | `revision5.mjs` N6.1–N6.3 | **ejecutado** |
+| N7 cerrar y borrar una salida de un toque | `plataforma.js` (`confirmPlan`: dos toques, con alcance y «Cancelar»; sin tomas, «¿Cerrar sin registrar nada?») | `revision5.mjs` N7.1–N7.5; `campo.mjs` C8 | **ejecutado** |

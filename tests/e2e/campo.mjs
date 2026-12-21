@@ -280,11 +280,16 @@ try {
   await b.eval(`(() => { const f = document.querySelector('#mundo [data-move]'); f.date.value = ${JSON.stringify(newDate)}; f.requestSubmit(); return true; })()`); await sleep(400);
   check('C8 una salida pendiente se puede reprogramar (cambia su fecha)', await b.eval(`Object.values(TerraAperta.field.plans).find(p => p.id === ${JSON.stringify(plan.id)}).date`) === newDate);
   const vBefore = (await visits(b)).length;
-  await realClick(b, '#mundo [data-close]', 'Cerrar la visita (salida)'); await sleep(500);
+  await realClick(b, '#mundo [data-close]', 'Cerrar la visita (salida)'); await sleep(400);
+  const asked = await b.eval(`({state: TerraAperta.field.plans[${JSON.stringify(plan.id)}].state, scope: !!document.querySelector('#mundo [data-plan-scope]'), cancel: !!document.querySelector('#mundo [data-plan-cancel]')})`);
+  check('C8 el primer toque de «Cerrar» solo pide confirmación (revisión 5, N7)', asked.state === 'planned' && asked.scope && asked.cancel, JSON.stringify(asked));
+  await realClick(b, '#mundo [data-close]', 'Confirmar el cierre'); await sleep(500);
   const closed = await b.eval(`(() => { const p = TerraAperta.field.plans[${JSON.stringify(plan.id)}], v = TerraAperta.field.visits['v' + p.id]; return {state: p.state, visit: !!v, closed: v && v.closed, stops: v && v.stops.map(s => s.omitted + ':' + s.outcome), rows: document.querySelectorAll('#mundo [data-visit-id]').length}; })()`);
   check('C8 cerrar la salida crea una visita cerrada con las paradas no hechas como omitidas («no buscado»)', closed.state === 'done' && closed.visit && closed.closed && closed.stops.length > 0 && closed.stops.every(s => s === 'true:not_searched') && closed.rows === vBefore + 1, JSON.stringify(closed));
   const dnow = await b.eval(`document.querySelectorAll('#mundo [data-plan-id] button').length`);
-  await realClick(b, '#mundo [data-del]', 'Borrar la salida'); await sleep(500);
+  await realClick(b, '#mundo [data-del]', 'Borrar la salida'); await sleep(400);
+  check('C8 el primer toque de «Borrar» solo pide confirmación (revisión 5, N7)', await b.eval(`!TerraAperta.field.plans[${JSON.stringify(plan.id)}].deleted && !!document.querySelector('#mundo [data-plan-scope]')`));
+  await realClick(b, '#mundo [data-del]', 'Confirmar el borrado de la salida'); await sleep(500);
   const deleted = await b.eval(`({plan: TerraAperta.field.plans[${JSON.stringify(plan.id)}].deleted, planRows: document.querySelectorAll('#mundo [data-plan-id]').length, visitKept: !!TerraAperta.field.visits['v' + ${JSON.stringify(plan.id)}]})`);
   check('C8 borrar una salida la retira de la lista (lápida) y la visita ya cerrada se conserva', deleted.plan === true && deleted.planRows === 0 && deleted.visitKept, JSON.stringify(deleted));
   // Observar → Comparar

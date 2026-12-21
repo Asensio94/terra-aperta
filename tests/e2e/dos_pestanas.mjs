@@ -246,7 +246,7 @@ let server = null;
 
     // 8 bis · a link to an outing of one's own that was deleted
     const gone = await savePlan(B, '2027-05-16');
-    await mine(B); await B.click(`[data-del="${gone}"]`);
+    await mine(B); await B.click(`[data-del="${gone}"]`); await sleep(300); await B.click(`[data-del="${gone}"]`); // review 5 (N7): two presses
     await B.go(BASE + `observar/?plan=${gone}`); await B.ready();
     const rd = await B.eval(`({warn: !!document.querySelector('[data-plan-missing]'), starts: [...document.querySelectorAll('[data-start]')].filter(b => !b.hidden).length,
                                visits: Object.keys(window.TerraAperta.field.visits).length})`);

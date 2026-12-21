@@ -73,10 +73,12 @@ def render(lab: bool = True) -> str:
         out.append(f"insert into atlas.protocols(id, version, definition) values ({q(p['id'])}, {q(p['version'])}, {j(p)});")
     for kind, spec in KINDS.items():
         for field, t in spec["fields"].items():
-            out.append(f"insert into public.sync_contract_fields(kind, field, type) values ({q(kind)}, {q(field)}, {q(t)});")
+            # insert or update: a migration may already have added the row (review 5, N1)
+            out.append(f"insert into public.sync_contract_fields(kind, field, type) values ({q(kind)}, {q(field)}, {q(t)}) "
+                       "on conflict (kind, field) do update set type = excluded.type;")
     for t, values in VOCAB.items():
         for v in values:
-            out.append(f"insert into public.sync_vocab(type, value) values ({q(t)}, {q(v)});")
+            out.append(f"insert into public.sync_vocab(type, value) values ({q(t)}, {q(v)}) on conflict (type, value) do nothing;")
     if lab:
         out.append("insert into public.gw_campaigns(id, title, protocol, protocol_version, zones) values "
                    "('lab-aves-2027', 'Campaña de ensayo · aves a tiempo fijo', 'birds-timed', '1.0', '[\"zona-a\", \"zona-b\"]'::jsonb);")

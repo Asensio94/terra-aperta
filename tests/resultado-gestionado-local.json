@@ -1,7 +1,7 @@
 {
  "motor": "supabase local (árbol gestionado de prepare.py)",
  "nota": "Pila local con cuentas ficticias. No es el servicio gestionado.",
- "arbol": "8 archivos",
+ "arbol": "9 archivos",
  "ok": 29,
  "fallos": 0,
  "comprobaciones": [
