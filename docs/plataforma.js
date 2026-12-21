@@ -1632,6 +1632,20 @@ function wireToday() {
   };
   drawQuestion();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') drawQuestion(); });
+  // The outing planned here that comes next (or the latest overdue one): one tap from the place to the field form.
+  const nextBox = $('[data-hoy-next]');
+  if (nextBox) {
+    const t0 = today(), acc = sync && sync.session ? sync.session.account : null;
+    const mine = Object.values(field.plans).filter(p => p.place === id && p.state === 'planned' && !p.deleted && mineFor(p, acc))
+      .sort((x, y) => x.date.localeCompare(y.date) || x.id.localeCompare(y.id));
+    const p = mine.find(x => x.date >= t0) || mine[mine.length - 1];
+    if (p) {
+      nextBox.innerHTML = `<h2>${esc(nextBox.dataset.title)}</h2><p><b>${planTitle(p)}</b> · <time datetime="${esc(p.date)}">${esc(fmtDate(p.date, lang))}</time><br>
+        <span class="small">${esc(protoName(p.protocol))}</span></p>
+        <p><a class="btn" data-hoy-open href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?plan=' + encodeURIComponent(p.id))}">${lang === 'fr' ? 'Ouvrir la sortie' : 'Abrir la salida'}</a></p>`;
+      nextBox.hidden = false;
+    }
+  }
   const last = field.seen[id];
   const since = $('[data-since]');
   if (since) {

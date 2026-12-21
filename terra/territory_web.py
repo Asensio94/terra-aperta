@@ -742,26 +742,45 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
     from .platform.today import RULE, lead
     from .platform import pages as _pp
     ld = lead(place, ed, lang, Path(__file__).resolve().parents[1] / "docs", evidence_for, up)
+    from .platform.minimap import place_map
+    docs_dir = Path(__file__).resolve().parents[1] / "docs"
     W = {"es": ("Desde tu última visita", "Una pregunta para el camino", "Preparar una salida", "Evidencia · curva, tabla y cita",
-                "Biblioteca del paisaje", "Primera visita: aún no hay con qué comparar."),
+                "Biblioteca del paisaje", "Primera visita: aún no hay con qué comparar.", "Observar aquí", "Lo que se sabe hoy",
+                "Sin contorno acreditado: este lugar todavía no se dibuja en el mapa.", "Tu próxima salida aquí", "Hoy en"),
          "fr": ("Depuis ta dernière visite", "Une question pour le chemin", "Préparer une sortie", "Preuve · courbe, tableau et citation",
-                "Bibliothèque du paysage", "Première visite : rien à comparer pour l’instant.")}[lang]
-    body = f"""<main class="hoy atlas-hoy" id="main" data-place="{place.id}">
-<div class="agrid">
-<div class="lead">
+                "Bibliothèque du paysage", "Première visite : rien à comparer pour l’instant.", "Observer ici", "Ce que l’on sait aujourd’hui",
+                "Sans contour accrédité : ce lieu n’est pas encore dessiné sur la carte.", "Ta prochaine sortie ici", "Aujourd’hui à")}[lang]
+    observe = f'{up}{path_of("observe", lang)}?lugar={place.id}'
+    plan = f'{up}{path_of("explore", lang)}?lugar={place.id}#salidas'
+    figure = place_map(place, lang, docs_dir, up) or f'<p class="hoy-nomap small">{W[8]}</p>'
+    # Review 6 (redesign): the page of a place is where an outing starts. The place is the title, its map says where it
+    # is, and the two things one comes here to do are in sight; what is known (question, evidence) comes after.
+    body = f"""<main class="hoy hoy2" id="main" data-place="{place.id}">
+<header class="hoy-head">
 <p class="eyebrow">{escape(c1)} <span>/</span> {escape(c2)}</p>
-<h1 class="q">{escape(ld["question"])}</h1>
-<p class="lede">{escape(ld["lede"])}</p>
-{ld["svg"]}
-<p class="row"><a class="btn" href="{up}{path_of("explore", lang)}?lugar={place.id}#salidas" data-prepare>{W[2]}</a><span class="small">{ld["source"]}</span></p>
-</div>
-<aside class="lat">
-<p class="eyebrow">{W[0]}</p><p data-since>{W[5]}</p>
-<h2>{W[1]}</h2><div data-question><p class="small">—</p></div>
-<p class="placename"><b>{escape(place.name[lang])}</b>{when}</p>
+<h1>{escape(place.name[lang])}</h1>
+{when}
+</header>
+<div class="hoy-grid">
+<div class="hoy-where">{figure}</div>
+<div class="hoy-do">
+<p class="hoy-cta"><a class="btn" href="{observe}" data-observe-here>{W[6]}</a>
+<a class="btn ghost" href="{plan}" data-prepare>{W[2]}</a></p>
+<section class="hoy-next" data-hoy-next data-title="{W[9]}" hidden></section>
+<section class="hoy-q"><h2>{W[1]}</h2><div data-question><p class="small">—</p></div></section>
+<section class="hoy-since"><p class="eyebrow">{W[0]}</p><p data-since>{W[5]}</p></section>
 {actions}
-</aside>
 </div>
+</div>
+<section class="hoy-known">
+<p class="eyebrow">{W[7]}</p>
+<div class="hoy-known-grid">
+<div><h2 class="q">{escape(ld["question"])}</h2>
+<p class="lede">{escape(ld["lede"])}</p>
+<p class="small">{ld["source"]}</p></div>
+{ld["svg"] if ld["kind"] == "evidence" else ""}
+</div>
+</section>
 <details class="evidence" id="evidencia"><summary>{W[3]}</summary>
 <p class="small rule">{escape(RULE[lang])}</p>
 <div class="grid">
@@ -774,10 +793,6 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
 {_around(place, ed, lang)}
 </details>
 <details class="evidence"><summary>{W[4]}</summary>{_pp.guide_html(place.id, lang, up)}</details>
-<section class="blocks">
-<div class="block"><p class="eyebrow">{L["outing"]}</p><h3>{L["since"]}</h3><p class="small">{L["field"]}</p>
-<p class="links"><a href="{CUADERNO}" target="_blank" rel="noopener noreferrer">{L["cuaderno"]}</a></p></div>
-</section>
 {_since_values(place, ed)}
 </main>"""
     return _shell(lang, page, other, "hoy", L["title_place"].format(p=place.name[lang]), body, _edition_foot(lang, up, ed))
