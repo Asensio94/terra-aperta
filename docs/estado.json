@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T15:12Z",
+ "generated": "2026-12-21T16:14Z",
  "projects": [
   {
    "slug": "sub-nocte",
@@ -179,7 +179,7 @@
      "fr": "zones humides espagnoles sur 6 avec une mesure d'eau récente"
     }
    ],
-   "updated": "2026-12-20T12:34:00+00:00",
+   "updated": "2026-12-21T15:43:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -217,16 +217,16 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/acuiferos-francia/fr/",
-   "signals": 692,
+   "signals": 687,
    "figures": [
     {
      "country": "FR",
-     "value": 692,
-     "es": "piezómetros con el nivel bajo o muy bajo en noviembre de 2026, frente a los demás noviembres; 400 de ellos, muy bajo",
-     "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 400 très bas"
+     "value": 687,
+     "es": "piezómetros con el nivel bajo o muy bajo en noviembre de 2026, frente a los demás noviembres; 396 de ellos, muy bajo",
+     "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 396 très bas"
     }
    ],
-   "updated": "2026-12-20T12:57:00+00:00",
+   "updated": "2026-12-21T16:03:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "FR"
