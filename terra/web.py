@@ -16,8 +16,26 @@ from .projects import MENU, PROJECTS, Page, Project
 COMMON_CSS = (Path(__file__).with_name("common.css")).read_text(encoding="utf-8")
 ACCENT, ACCENT_DARK = "#a8432a", "#f08d6e"
 REPO = "https://github.com/Asensio94/terra-aperta"
-FONTS = ("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700"
-         "&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap")
+# No remote fonts: the pages use the fallbacks of common.css (Arial Narrow, Georgia, ui-monospace), so nothing is
+# requested outside the site and the first load works with no network.
+
+# The look of the places pages on the general pages, with the fonts every device already has: nothing is requested
+# outside the site. common.css stays the family's literal copy; this block only overrides its tokens, in both themes.
+SKIN = """
+:root,:root[data-theme="dark"]{--ground:#faf9f2;--paper:#fffdf8;--ink:#163d34;--muted:#52695f;--line:#cbd6cc;
+  --accent:#ac4723;--natura:#24594b;--shadow:0 1px 0 rgba(22,61,52,.05),0 6px 18px -12px rgba(22,61,52,.25);
+  --font-title:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-text:Georgia,"Times New Roman",serif;--font-data:ui-monospace,Consolas,"Courier New",monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#faf9f2;--paper:#fffdf8;--ink:#163d34;--muted:#52695f;
+  --line:#cbd6cc;--accent:#ac4723;--natura:#24594b;--shadow:0 1px 0 rgba(22,61,52,.05),0 6px 18px -12px rgba(22,61,52,.25);color-scheme:light}}
+.site-header h1{font:400 clamp(38px,6vw,66px)/1.05 var(--font-text);text-transform:none;letter-spacing:-.02em}
+main h2{font:400 30px/1.15 var(--font-text);text-transform:none;letter-spacing:-.01em}
+.card h3{font:400 25px/1.1 var(--font-text);text-transform:none;letter-spacing:-.01em}
+.card.lead h3{font-size:36px}
+.tn{font:600 14px/1 var(--font-title);text-transform:none;letter-spacing:0}
+.tn .brand{font:400 22px/1 var(--font-text);letter-spacing:-.01em}
+.tn .brand span{font-style:italic}
+"""
 
 T = {
     "es": {
@@ -41,7 +59,7 @@ T = {
             "El <b>menú</b> de arriba lleva a cada web y a cada una de sus páginas. Si una página está en otro idioma, "
             "lo indica con <small class=\"lg\">ES</small> o <small class=\"lg\">FR</small>.",
             "Cada ficha presenta la <b>pregunta</b> de un proyecto, su <b>última cifra disponible</b> y la frase "
-            "que dice exactamente qué cuenta. Un robot la lee cada mañana del fichero de señales que publica el proyecto "
+            "que dice exactamente qué cuenta. Un proceso automático la lee cada mañana del fichero público de señales del proyecto "
             "(<a href=\"#glosario\">glosario</a>). Las cifras no se suman entre proyectos: cada uno cuenta una cosa "
             "distinta.",
             "La <b>fecha</b> es la de su última actualización. Si lleva más tiempo del normal sin actualizarse, la ficha "
@@ -71,7 +89,7 @@ T = {
         "method_h": "Cómo se hace esta página",
         "method": [
             "Los textos de cada ficha (pregunta, método, países) se escriben a mano en <code>terra/projects.py</code>.",
-            "Cada día, un robot de GitHub Actions lee de cada proyecto su fichero de señales (<code>signals.json</code>), "
+            "Cada día, un proceso automático lee el fichero público de señales de cada proyecto (<code>signals.json</code>), "
             "la línea de estado de su README y si tiene página en francés.",
             "Con esas señales calcula la cifra de cada ficha, siempre con una regla escrita en el mismo fichero: por "
             "ejemplo, para el vigía de incendios, cuántos de los incendios publicados tocan algún espacio Natura 2000.",
@@ -129,8 +147,8 @@ T = {
             "Le <b>menu</b> du haut mène à chaque site et à chacune de ses pages. Si une page est dans une autre langue, "
             "il l'indique par <small class=\"lg\">ES</small> ou <small class=\"lg\">FR</small>.",
             "Chaque fiche est un projet indépendant : la <b>question</b> à laquelle il répond, son <b>dernier chiffre disponible</b> "
-            "et la phrase qui dit exactement ce qu'il compte. Un robot le lit chaque matin dans le fichier de signaux que "
-            "publie le projet (<a href=\"#glossaire\">glossaire</a>). On n'additionne pas les chiffres d'un projet à "
+            "et la phrase qui dit exactement ce qu'il compte. Un processus automatique le lit chaque matin dans le fichier public de signaux "
+            "du projet (<a href=\"#glossaire\">glossaire</a>). On n'additionne pas les chiffres d'un projet à "
             "l'autre : chacun compte autre chose.",
             "La <b>date</b> est celle de sa dernière mise à jour. S'il reste plus longtemps que d'habitude sans mise à "
             "jour, la fiche le signale au lieu de le cacher.",
@@ -162,7 +180,7 @@ T = {
         "method": [
             "Les textes de chaque fiche (question, méthode, pays) sont écrits à la main dans "
             "<code>terra/projects.py</code>.",
-            "Chaque jour, un robot GitHub Actions lit pour chaque projet son fichier de signaux "
+            "Chaque jour, un processus automatique lit le fichier public de signaux de chaque projet "
             "(<code>signals.json</code>), la ligne d'état de son README et s'il a une page en français.",
             "À partir de ces signaux, il calcule le chiffre de chaque fiche, toujours avec une règle écrite dans le "
             "même fichier : par exemple, pour la vigie des incendies, combien des incendies publiés touchent un site "
@@ -204,7 +222,8 @@ T = {
 }
 
 
-BAR = {"bg": "#221d1a", "panel": "#2c2521", "line": "#41362f", "ink": "#efe7df", "dim": "#cbbfb5", "muted": "#a2958b"}
+# The bar and the skin below follow the places pages (terra/lugares.css): light ground, dark green ink, tile accent.
+BAR = {"bg": "#faf9f2", "panel": "#fffdf8", "line": "#cbd6cc", "ink": "#163d34", "dim": "#3f5f56", "muted": "#5d756d"}
 
 CSS = """
 .tn{position:sticky;top:0;z-index:30;background:%(bg)s;color:%(ink)s;border-bottom:1px solid %(line)s;
@@ -220,17 +239,17 @@ CSS = """
 .tn .top,.tn summary{display:block;padding:13px 10px 11px;white-space:nowrap;border-bottom:3px solid transparent;color:%(dim)s;cursor:pointer;list-style:none}
 .tn summary::-webkit-details-marker{display:none}
 .tn summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:2px}
-.tn .top:hover,.tn summary:hover,.tn details[open] summary{color:#fff}
-.tn details[open] summary,.tn .top[aria-current=page]{color:#fff;border-bottom-color:%(accent)s}
+.tn .top:hover,.tn summary:hover,.tn details[open] summary{color:%(ink)s}
+.tn details[open] summary,.tn .top[aria-current=page]{color:%(ink)s;border-bottom-color:%(accent)s}
 .tn .dd{position:absolute;left:0;top:100%%;min-width:260px;background:%(panel)s;border:1px solid %(line)s;
-  box-shadow:0 12px 28px rgba(0,0,0,.35);padding:6px 0;display:grid;text-transform:none;letter-spacing:0;font:500 16px/1.25 var(--font-text)}
+  box-shadow:0 12px 28px rgba(22,61,52,.18);padding:6px 0;display:grid;text-transform:none;letter-spacing:0;font:500 16px/1.25 var(--font-text)}
 .tn li:nth-last-child(-n+3) .dd{left:auto;right:0}
 .tn .dd a{padding:8px 14px;color:%(ink)s}
 .tn .dd a:hover,.tn .dd a:focus-visible{background:%(line)s}
 .tn .dd-h{margin:10px 14px 2px;font:600 12px/1 var(--font-title);text-transform:uppercase;letter-spacing:.09em;color:%(muted)s}
 .tn .dd-h:first-child{margin-top:6px}
 .tn .lang{padding:6px 9px 5px;border:1.5px solid %(line)s;font-size:13px;white-space:nowrap;color:%(dim)s}
-.tn .lang:hover{border-color:%(accent)s;color:#fff}
+.tn .lang:hover{border-color:%(accent)s;color:%(ink)s}
 .tn a:focus-visible,.tn summary:focus-visible{outline:2px solid %(accent)s;outline-offset:-2px}
 .lg{display:inline-block;font:600 10.5px/1 var(--font-title);letter-spacing:.06em;padding:2px 4px 1px;border:1px solid currentColor;margin-left:6px;opacity:.7;vertical-align:1px}
 @media (max-width:820px){
@@ -275,7 +294,7 @@ dl.gloss{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;gap:8p
 dl.gloss dt{font:600 15px/1.35 var(--font-title);text-transform:uppercase;letter-spacing:.05em}
 dl.gloss dd{margin:0}
 @media (max-width:640px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:6px}}
-""" % {**BAR, "accent": ACCENT_DARK}
+""" % {**BAR, "accent": "#ac4723"}
 
 # Closes the open menu on a click elsewhere or on Escape, so only one is open at a time.
 JS = """<script>
@@ -411,7 +430,7 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#221d1a">
+<meta name="theme-color" content="#faf9f2">
 <link rel="manifest" href="{root}app.webmanifest">
 <link rel="apple-touch-icon" href="{root}icon-192.png">
 <script defer src="{root}app.js"></script>
@@ -420,13 +439,12 @@ def _page(lang: str, here: str, title: str, body: str) -> str:
 <meta name="description" content="{escape(L["meta"])}">
 <link rel="alternate" hreflang="{other}" href="{alt}">
 {favicon_link(ACCENT, ACCENT_DARK)}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
 <style>
 {COMMON_CSS}
 :root{{--accent:{ACCENT};--accent-dark:{ACCENT_DARK}}}
 {CSS}
 {Path(__file__).with_name("app.css").read_text(encoding="utf-8")}
+{SKIN}
 </style>
 </head>
 <body data-page="{"general" if here == "home" else here}">

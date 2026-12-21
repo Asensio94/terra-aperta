@@ -1,0 +1,710 @@
+/* Terra Aperta Beta · Observar (campo rápido, bilingüe ES/FR, progresivo)
+ * Se carga al final de <head>, después del estilo base del Atlas.
+ * No altera .th, .sub ni .tf (encabezado común, navegación global y pie).
+ */
+
+main.observe.beta-obs {
+  padding-top: 18px;
+  padding-bottom: 48px;
+}
+
+/* Ocultar secciones fuera de la tarea activa manteniendo el DOM original intacto */
+main.observe.beta-obs [data-bo-hidden="true"] {
+  display: none !important;
+}
+
+/* Cabecera compacta de Observar */
+main.observe.beta-obs .title {
+  margin-bottom: 14px;
+  gap: 10px 20px;
+}
+main.observe.beta-obs .title h1 {
+  font-size: clamp(1.7rem, 5.2vw, 2.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+main.observe.beta-obs .title .lede {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+  color: #35564c;
+  max-width: 38em;
+}
+
+/* Navegación de salto antigua reemplazada en modo interactivo por el selector visual */
+main.observe.beta-obs nav.jump {
+  display: none;
+}
+
+/* Píldora de lugar conocido / salida activa */
+.bo-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  font: 14px/1.35 var(--sans);
+  color: var(--ink);
+}
+.bo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  font: 600 13px/1.25 var(--sans);
+  color: var(--ink);
+}
+.bo-pill--plan {
+  background: #f3e1cc;
+  border-color: #d9b58c;
+  color: #5b2a12;
+}
+.bo-pill svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Nota inmediata compacta en la primera pantalla */
+main.observe.beta-obs.bo-view-home #anotar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+main.observe.beta-obs.bo-view-home #anotar > .block:first-child {
+  border-top: 2px solid var(--ink);
+  background: #fffefa;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+main.observe.beta-obs.bo-view-home #anotar > .block:first-child .eyebrow {
+  display: none;
+}
+main.observe.beta-obs.bo-view-home #anotar > .block:first-child h3 {
+  font-size: 1.12rem;
+  margin: 0 0 4px;
+}
+main.observe.beta-obs.bo-view-home #anotar > .block:first-child > p.small {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+main.observe.beta-obs.bo-view-home #anotar [data-free-note] textarea {
+  min-height: 60px;
+  padding: 8px 10px;
+  font: 15px/1.4 var(--sans);
+  width: 100%;
+  resize: vertical;
+}
+main.observe.beta-obs.bo-view-home #anotar [data-free-note] .row {
+  margin: 8px 0 0;
+  gap: 10px;
+}
+main.observe.beta-obs.bo-view-home #anotar > .block:nth-child(2),
+main.observe.beta-obs.bo-view-home #anotar > .block:nth-child(3) {
+  display: none;
+}
+
+/* Accesos secundarios (Repetir visita, Cuaderno, Ficha PDF) bajo el selector */
+.bo-extras {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.bo-extras > summary {
+  font: 600 14px/1.3 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.bo-extras > summary::-webkit-details-marker {
+  display: none;
+}
+.bo-extras > summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid #9fb3a8;
+  color: var(--tile);
+  font-weight: 700;
+  flex: none;
+}
+.bo-extras[open] > summary::before {
+  content: "−";
+}
+.bo-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 10px 0 4px;
+}
+.bo-extras-grid .block {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  margin: 0;
+}
+.bo-extras-grid .block .eyebrow {
+  display: none;
+}
+.bo-extras-grid .block h3 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+/* Selector visual de tareas */
+.bo-hub-title {
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tile);
+  margin: 0 0 10px;
+}
+.bo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 700px) {
+  .bo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (min-width: 1040px) {
+  .bo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.bo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 112px;
+  padding: 12px 12px 14px;
+  background: #fffefa;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+}
+.bo-tile:hover {
+  background: var(--soft);
+  border-top-color: var(--tile);
+}
+.bo-tile:active {
+  transform: translateY(1px);
+}
+.bo-tile--featured {
+  border-top-color: var(--tile);
+  background: #fdfbf2;
+}
+.bo-tile-art {
+  width: 40px;
+  height: 32px;
+  display: block;
+  color: var(--ink);
+  flex: none;
+}
+.bo-tile--featured .bo-tile-art {
+  color: var(--tile);
+}
+.bo-tile-name {
+  font: 400 1.12rem/1.18 var(--serif);
+  color: var(--ink);
+  word-break: break-word;
+}
+.bo-tile-sub {
+  font: 13px/1.3 var(--sans);
+  color: #466a5f;
+}
+
+/* Barra superior dentro de una tarea activa */
+.bo-taskbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 0 14px;
+  margin: 0 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.bo-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  border: 1px solid #9fb3a8;
+  background: #fffefa;
+  color: var(--ink);
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
+}
+.bo-back:hover {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+.bo-taskbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.bo-taskbar-art {
+  width: 34px;
+  height: 28px;
+  flex: none;
+  color: var(--tile);
+}
+.bo-taskbar-title {
+  margin: 0;
+  font: 400 clamp(1.35rem, 4vw, 1.85rem)/1.12 var(--serif);
+  color: var(--ink);
+}
+.bo-taskbar-title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Aviso inline si se intenta salir con cambios sin guardar */
+.bo-leave-guard {
+  width: 100%;
+  background: #f3e1cc;
+  border: 1px solid #d49c6a;
+  color: #4b210d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font: 14px/1.4 var(--sans);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.bo-leave-guard p {
+  margin: 0;
+  flex: 1 1 220px;
+  font-weight: 600;
+}
+.bo-leave-guard .bo-leave-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* En vista de protocolo individual, ocultar cabecera redundante de #protocolos */
+main.observe.beta-obs.bo-single-proto #protocolos > h2,
+main.observe.beta-obs.bo-single-proto #protocolos > p.small {
+  display: none;
+}
+main.observe.beta-obs.bo-single-proto #protocolos .cards {
+  display: block;
+}
+main.observe.beta-obs.bo-single-proto .card.proto {
+  border-top: 0;
+  padding-top: 0;
+  max-width: 720px;
+}
+main.observe.beta-obs.bo-single-proto .card.proto > h3,
+main.observe.beta-obs.bo-single-proto .card.proto > ul.plain {
+  display: none;
+}
+main.observe.beta-obs.bo-single-proto .card.proto > p:not(.row):not(.eyebrow):not(.small) {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+.bo-proto-details {
+  margin: 10px 0 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.bo-proto-details > summary {
+  font: 600 13px/1.3 var(--sans);
+  color: #466a5f;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* En vista Viriditas, separar bien series y protocolo formal */
+main.observe.beta-obs.bo-view-viriditas #viriditas > h2,
+main.observe.beta-obs.bo-view-fotos #fotos > h2,
+main.observe.beta-obs.bo-view-comparar #comparar > h2,
+main.observe.beta-obs.bo-view-hallazgo #hallazgo > h2 {
+  display: none;
+}
+main.observe.beta-obs.bo-view-viriditas #protocolos {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ============================================================
+ * Formularios de campo mejorados (reutilizan DOM y validaciones)
+ * ============================================================ */
+form.bo-enhanced {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.bo-section {
+  background: #fffefa;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-section--effort {
+  background: var(--soft);
+}
+.bo-section-head {
+  margin: 0;
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tile);
+}
+.bo-section--effort .bo-section-head {
+  color: #35564c;
+}
+
+/* Cada campo envuelto */
+.bo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 0;
+}
+.bo-field-label {
+  font: 600 15px/1.3 var(--sans);
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.bo-field-hint {
+  font: 13px/1.35 var(--sans);
+  color: #466a5f;
+  margin: 0;
+}
+.bo-req {
+  font: 600 11px/1.2 var(--sans);
+  color: var(--tile);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Ocultar el control nativo cuando hay pastillas táctiles sincronizadas */
+.bo-field .bo-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  pointer-events: none;
+}
+
+/* Opciones humanas en botones táctiles (nunca preseleccionadas) */
+.bo-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bo-choice {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #9fb3a8;
+  background: #fffefa;
+  color: var(--ink);
+  font: 600 14px/1.25 var(--sans);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.bo-choice:hover {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+.bo-choice[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.bo-choices--outcome {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 520px) {
+  .bo-choices--outcome {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.bo-choices--outcome .bo-choice {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bo-choices--outcome .bo-choice[aria-pressed="true"]::after {
+  content: "✓";
+  font-weight: 700;
+}
+
+/* Contador grande + / - con entrada directa */
+.bo-stepper {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  gap: 8px;
+  align-items: stretch;
+  max-width: 280px;
+}
+.bo-step-btn {
+  min-height: 50px;
+  min-width: 48px;
+  border-radius: 8px;
+  border: 1.5px solid var(--ink);
+  background: #fffefa;
+  color: var(--ink);
+  font: 700 24px/1 var(--sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.bo-step-btn:hover {
+  background: var(--soft);
+}
+.bo-step-btn:active {
+  background: var(--ink);
+  color: #fff;
+}
+.bo-stepper input[type="number"] {
+  min-height: 50px;
+  width: 100%;
+  text-align: center;
+  font: 700 22px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #9fb3a8;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+/* Entrada de texto normal mejorada */
+.bo-field input[type="text"] {
+  min-height: 46px;
+  width: 100%;
+  max-width: 420px;
+  font: 16px/1.3 var(--sans);
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #9fb3a8;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+/* Cronómetro opcional junto a minutos manuales */
+.bo-timer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+}
+.bo-timer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.bo-timer-readout {
+  font: 700 20px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 66px;
+}
+.bo-timer-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: #fffefa;
+  color: var(--ink);
+  font: 600 13px/1 var(--sans);
+  cursor: pointer;
+}
+.bo-timer-btn--active {
+  background: var(--tile);
+  border-color: var(--tile);
+  color: #fff;
+}
+.bo-quick-mins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bo-quick-min {
+  min-height: 38px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #9fb3a8;
+  background: #fffefa;
+  color: var(--ink);
+  font: 600 13px/1 var(--sans);
+  cursor: pointer;
+}
+.bo-quick-min:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+/* Errores junto al campo */
+.bo-field[data-bo-invalid="true"] {
+  border-left: 3px solid var(--tile);
+  padding-left: 10px;
+}
+.bo-field[data-bo-invalid="true"] input {
+  border-color: var(--tile);
+}
+.bo-err {
+  margin: 2px 0 0;
+  font: 600 13px/1.35 var(--sans);
+  color: #8f2d11;
+}
+
+/* Pie del formulario: confirmar guardado */
+form.bo-enhanced .bo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 4px 0 0;
+}
+form.bo-enhanced .bo-actions .btn {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+form.bo-enhanced [data-record-state] {
+  margin: 4px 0 0;
+  font: 600 14px/1.4 var(--sans);
+  color: var(--ink);
+}
+form.bo-enhanced [data-record-state][data-bo-state="error"] {
+  color: #8f2d11;
+}
+form.bo-enhanced [data-record-state][data-bo-state="saved"] {
+  color: #163d34;
+  background: #e4efe7;
+  border: 1px solid #9bc0a8;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.bo-post-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Enlace rápido de Agua hacia Fotos */
+.bo-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font: 600 14px/1.2 var(--sans);
+  color: var(--tile);
+}
+
+/* Ajustes 320 px para cero desbordamiento */
+@media (max-width: 420px) {
+  main.observe.beta-obs .bo-grid {
+    gap: 8px;
+  }
+  .bo-tile {
+    padding: 10px;
+    min-height: 104px;
+  }
+  .bo-tile-name {
+    font-size: 1.02rem;
+  }
+  .bo-tile-sub {
+    font-size: 12px;
+  }
+  .bo-section {
+    padding: 12px;
+  }
+  .bo-stepper {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-tile,
+  .bo-choice {
+    transition: none;
+  }
+  .bo-tile:active {
+    transform: none;
+  }
+}
+
+/* --- place always in sight; back to the map; folded result; recovered draft --- */
+main.observe.beta-obs .bo-context{position:sticky;top:0;z-index:6;background:#faf9f2;padding:8px 0;margin:0 0 10px;border-bottom:1px solid var(--rule)}
+main.observe.beta-obs .bo-context--missing{background:#f3e1cc;padding:8px 10px;border-radius:6px;border-bottom:0}
+.bo-place-change,.bo-map-link{font:600 13px/1 var(--sans);min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid #9fb3a8;
+ border-radius:999px;background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.bo-map-link{margin-left:auto}
+.bo-place-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;font:600 14px/1.3 var(--sans)}
+.bo-place-pick[hidden]{display:none}
+.bo-place-pick select{min-height:44px;font:16px/1.2 var(--sans);padding:0 10px;border:1px solid #9fb3a8;border-radius:6px;background:#fff;max-width:100%}
+.bo-choice-change{display:none;font:600 13px/1 var(--sans);min-height:44px;align-items:center;padding:0 12px;border:0;background:none;color:var(--ink);
+ text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bo-choices--outcome.bo-picked .bo-choice[aria-pressed="false"]{display:none}
+.bo-choices--outcome.bo-picked .bo-choice-change{display:inline-flex}
+.bo-draft-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:14px/1.35 var(--sans);background:var(--soft);border:1px solid var(--rule);
+ border-radius:6px;padding:8px 12px;margin:0 0 12px}
+@media(max-width:720px){
+ main.observe.beta-obs .bo-context{gap:6px 8px;padding:6px 0}
+ main.observe.beta-obs .bo-taskbar{margin-top:0}
+}

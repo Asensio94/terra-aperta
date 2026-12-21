@@ -1,0 +1,133 @@
+{
+ "when": "2026-12-21T13:06:49.939Z",
+ "phone": "emulated (Edge device metrics, 390 px)",
+ "ok": 25,
+ "total": 25,
+ "results": [
+  {
+   "step": "H0 la página lleva las cifras de las ediciones archivadas y la vigente",
+   "ok": true,
+   "detail": "2026-12-18/r1,2026-12-19/r1,2026-12-19/r2 · vigente 2026-12-19/r2"
+  },
+  {
+   "step": "H1 desde la última visita compara valores de la misma medida y dice el solape de las ventanas",
+   "ok": true,
+   "detail": "compared | Carandía: 7 de 30 días (del 18 de noviembre al 17 de diciembre de 2026) → 6 de 30 días (del 19 de noviembre al 18 de diciembre de 2026). Las dos ventanas comparten 29 días. Último dato: 6,646 → 9,597 m³/s (17 de diciembre → 18 de diciembre)."
+  },
+  {
+   "step": "H2 la rama de Viriditas del lugar aparece en Hoy con su última visita y el intervalo de su año",
+   "ok": true,
+   "detail": "{\"text\":\"PAS-T1 · última visita 28 de abril de 2025 (D · primera lámina abierta) · Primera hoja abierta (estado D): después del 14 de abril de 2025 y no más tarde del 28 de abril de 2025.\",\"href\":\"http://127.0.0.1:18842/observar/#viriditas\"}"
+  },
+  {
+   "step": "H3 Hoy a 390 px sin desbordamiento",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "Q1 la pregunta del día se puede dejar para otro día y aparece la siguiente compatible, con el foco en su botón",
+   "ok": true,
+   "detail": "[{\"q\":\"¿Qué oyes en diez minutos de escucha?\",\"zone\":\"Panel fijo esta semana: Z-D. Sugerida: Z-D. (sin resultados colectivos: la misma zona que el panel)\",\"skip\":\"q-birds-timed\"},{\"q\":\"¿Cómo se ve hoy el tramo de siempre?\",\"zone\":\"Panel fijo esta semana: Z-B. Sugerida: Z-B. (sin resultados colectivos: la misma zona que el panel)\",\"skip\":\"q-water-photo\"}]"
+  },
+  {
+   "step": "Q2 lo apartado hoy sigue apartado al recargar",
+   "ok": true,
+   "detail": "{\"q\":\"¿Cómo se ve hoy el tramo de siempre?\",\"zone\":\"Panel fijo esta semana: Z-B. Sugerida: Z-B. (sin resultados colectivos: la misma zona que el panel)\",\"skip\":\"q-water-photo\"}"
+  },
+  {
+   "step": "Q3 Participar dice el panel fijo de la semana y la zona sugerida, y que sin resultados colectivos es la misma",
+   "ok": true,
+   "detail": "q-viriditas Z-A, Z-B, Z-C · Panel fijo esta semana: Z-C. Sugerida: Z-C. (sin resultados colectivos: la misma zona que el panel) / q-birds-timed Z-A, Z-B, Z-C, Z-D · Panel fijo esta semana: Z-D. Sugerida: Z-D. (sin resultados colectivos: la misma zona que el panel) / q-water-photo Z-A, Z-B · Panel fijo esta semana: Z-B. Sugerida: Z-B. (sin resultados colectivos: la misma zona que el panel) / q-flowers Z-A, Z-C · Panel fijo esta semana: Z-C. Sugerida: Z-C. (sin resultados colectivos: la misma zona que el panel)"
+  },
+  {
+   "step": "V1 una campaña por año, cada una con su intervalo completo (no una serie retenida por mezclar primaveras)",
+   "ok": true,
+   "detail": "{\"years\":[\"2024\",\"2025\"],\"types\":[\"completo\",\"completo\"],\"width\":\"Primera hoja abierta (estado D): después del 6 de abril de 2024 y no más tarde del 13 de abril de 2024. Amplitud: 7 días.\",\"cmp\":[\"despues 2025: la hoja se abrió después que en 2024.\"]}"
+  },
+  {
+   "step": "V2 la comparación entre años solo ordena intervalos que no se solapan",
+   "ok": true,
+   "detail": "despues 2025: la hoja se abrió después que en 2024."
+  },
+  {
+   "step": "V3 una sola rama fija por árbol: otra serie principal en el mismo árbol se rechaza y se dice",
+   "ok": true,
+   "detail": "{\"say\":\"Ese árbol ya tiene la serie PAS-T1: una sola rama fija por árbol.\",\"made\":false}"
+  },
+  {
+   "step": "V4 Francia desactivada para trabajo real de Viriditas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "V5 cerrar por rama perdida pide confirmación",
+   "ok": true,
+   "detail": "{\"closed\":false,\"label\":\"Confirmar la pérdida de la rama el 2 de mayo de 2025\",\"focus\":\"Confirmar la pérdida de la rama el 2 de mayo de 2025\"}"
+  },
+  {
+   "step": "V6 la rama perdida cierra la serie: sin formulario de visita",
+   "ok": true,
+   "detail": "{\"closed\":{\"date\":\"2025-05-02\",\"reason\":\"rama_perdida\"},\"form\":false,\"note\":\"Serie cerrada el 2 de mayo de 2025: rama perdida. No admite más visitas.\"}"
+  },
+  {
+   "step": "V7 la sustituta enlaza con la serie previa, mismo árbol, análisis aparte",
+   "ok": true,
+   "detail": "{\"s\":{\"id\":\"PAS-T1B\",\"visits\":[],\"created\":\"2026-12-21\",\"previous\":\"PAS-T1\",\"analysis\":\"aparte\",\"place\":\"es-pas\",\"plot\":\"PB\",\"tree\":\"B01\",\"branch\":\"R2\"},\"note\":\"Sustituta de PAS-T1: se analiza aparte y no cuenta como árbol nuevo.\"}"
+  },
+  {
+   "step": "V8 tras recargar, serie cerrada y sustituta siguen ahí",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "V9 Observar a 390 px sin desbordamiento",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "V10 en francés, la tarjeta no deja texto español",
+   "ok": true,
+   "detail": "Vallée du PasPAS-T1 Parcelle PB · Arbre B01 · Rameau R1 Série close le 2 mai 2025 : rameau perdu. Plus aucune visite. Campagne 2024 DateStadeDégâtsPhotos 30 mars 2024B · écailles écartéesAucun—6 avril 2024C · pointe verteAucun—13 avril 2024D · premier limbe étaléAucun— Première feuille étalée (stade D) : après le 6 avril 2024 et au plus tard le 13 avril 2024. Amplitude : 7 jours. Plus longue attente entre deux visites : 7 jours (30 mars → 6 avril).Campagne 2025 DateStadeDégâtsPhotos 14 avril 2025C · pointe verteAucun—28 avril 2025D · premier limbe étaléAucun— Première feuille étalée (stade D) : après le 14 avril 2025 et au plus tard le 28 avril 2025. Amplitude : 14 jours. Plus longue attente"
+  },
+  {
+   "step": "M1 reordenar con botones: el orden cambia, se anuncia, se guarda y el foco sigue al lugar",
+   "ok": true,
+   "detail": "{\"order\":\"Luena | Valle del Pas\",\"say\":\"Valle del Pas: posición 2 de 2.\",\"focus\":\"Subir: Valle del Pas\",\"stored\":\"{\\\"v\\\":1,\\\"places\\\":[\\\"es-luena\\\",\\\"es-pas\\\"],\\\"principal\\\":\\\"es-pas\\\"}\"}"
+  },
+  {
+   "step": "M2 los botones de reordenar miden al menos 44 px (teléfono emulado)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "M3 elegir un tema lo guarda con el nombre del catálogo",
+   "ok": true,
+   "detail": "{\"t\":[\"forest\"],\"say\":\"1 tema elegido\",\"label\":\"Bosque\"}"
+  },
+  {
+   "step": "M4 seguimiento: la serie abierta con su última visita y cuánto hace; la cerrada no aparece",
+   "ok": true,
+   "detail": "Viriditas PAS-T1B · Valle del Pas · sin visitas válidas todavía. · Seguir la serie en Observar →"
+  },
+  {
+   "step": "M5 Mi mundo a 390 px sin desbordamiento",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "M6 borrar una visita guardada: resultado legible, dos pulsaciones y lápida (no desaparece del almacén, no vuelve)",
+   "ok": true,
+   "detail": "{\"mid\":{\"deleted\":false,\"label\":\"Confirmar el borrado\",\"focus\":\"vdel\"},\"end\":{\"deleted\":true,\"row\":false}}"
+  },
+  {
+   "step": "Z1 ninguna petición fuera del propio sitio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "Z2 ningún error de script",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

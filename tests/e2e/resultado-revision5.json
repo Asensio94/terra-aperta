@@ -1,0 +1,101 @@
+{
+ "total": 19,
+ "passed": 19,
+ "results": [
+  {
+   "step": "N2.1 tras salir con el borrado en curso, la visita de Ana no aparece en el almacén anónimo",
+   "ok": true,
+   "detail": "{\"id\":\"null\",\"keys\":[\"vanon\"],\"shown\":[\"vanon\"],\"say\":\"Sin conexión · Se muestra la copia guardada de esta página. | Solo durante esta visita | Visita borrada. Para rectificarla, regístrala de nuevo.\"}"
+  },
+  {
+   "step": "N2.2 no se anuncia «no guardado» por un borrado que sí llegó al disco",
+   "ok": true,
+   "detail": "Sin conexión · Se muestra la copia guardada de esta página. | Solo durante esta visita | Visita borrada. Para rectificarla, regístrala de nuevo."
+  },
+  {
+   "step": "N2.3 al recargar sin sesión, el almacén anónimo sigue sin datos de Ana",
+   "ok": true,
+   "detail": "{\"id\":\"null\",\"keys\":[\"vanon\"]}"
+  },
+  {
+   "step": "N2.4 el borrado confirmado queda en el almacén de Ana",
+   "ok": true,
+   "detail": "{\"deleted\":true,\"minutes\":33}"
+  },
+  {
+   "step": "N3.1 pulsar «Guardar» otra vez sin tocar nada no duplica la toma ni los minutos",
+   "ok": true,
+   "detail": "{\"stops\":1,\"minutes\":10} · botón: disabled"
+  },
+  {
+   "step": "N3.2 tras guardar, el foco va al aviso y se ofrece «Registrar otra toma»",
+   "ok": true,
+   "detail": "foco en el aviso: true"
+  },
+  {
+   "step": "N3.3 «Registrar otra toma» permite, a propósito, una segunda toma igual",
+   "ok": true,
+   "detail": "{\"stops\":2,\"minutes\":20}"
+  },
+  {
+   "step": "N4.1 con el aviso de otro borrador a la vista, lo escrito aquí se conserva al reabrir",
+   "ok": true,
+   "detail": "{\"held\":true,\"minutes\":\"20\",\"heldOnReopen\":false}"
+  },
+  {
+   "step": "N4.2 guardar aquí funciona",
+   "ok": true,
+   "detail": "Guardado en este dispositivo. · es-luena:20"
+  },
+  {
+   "step": "N4.3 el borrador del otro lugar no se ha borrado: vuelve en su lugar",
+   "ok": true,
+   "detail": "{\"count\":\"7\",\"minutes\":\"15\"}"
+  },
+  {
+   "step": "N6.1 «Añadir visita» no trae estadio ni daño elegidos de antemano",
+   "ok": true,
+   "detail": "{\"state\":\"\",\"damage\":\"\"}"
+  },
+  {
+   "step": "N6.2 sin elegir, no se guarda ninguna visita (y nunca «helada» por defecto)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "step": "N6.3 con estadio y daño elegidos, se guarda exactamente lo elegido",
+   "ok": true,
+   "detail": "[\"B/ninguno\"]"
+  },
+  {
+   "step": "N7.1 un toque en «Cerrar» sin tomas solo pregunta «¿Cerrar sin registrar nada?»",
+   "ok": true,
+   "detail": "{\"state\":\"planned\",\"label\":\"¿Cerrar sin registrar nada?\",\"scope\":\"No hay ninguna toma: todas las paradas constarán como no buscadas. Una salida cerrada no se reabre.\",\"focus\":\"p7\"}"
+  },
+  {
+   "step": "N7.2 «Cancelar» deja la salida como estaba",
+   "ok": true,
+   "detail": "Cerrar la visita"
+  },
+  {
+   "step": "N7.3 pedir cerrar y pulsar «Borrar» no hace ninguna de las dos cosas: pregunta por el borrado",
+   "ok": true,
+   "detail": "{\"state\":\"planned\",\"deleted\":false}"
+  },
+  {
+   "step": "N7.4 el segundo toque en «Borrar» borra la salida",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "N7.5 el segundo toque en «Cerrar» cierra la salida",
+   "ok": true,
+   "detail": "{\"state\":\"done\",\"visit\":true}"
+  },
+  {
+   "step": "sin errores de script en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

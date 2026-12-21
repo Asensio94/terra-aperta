@@ -259,8 +259,12 @@ async function snapshot(w) {
   await w.lifecycle('install');
   await w.lifecycle('activate');
   const set = w.stores.get(RELEASE);
-  assert.deepEqual([...set.keys()].sort(), ['app.js','app.webmanifest','estado.json','fr/index.html','fr/methode.html',
-    'icon-192.png','icon-512.png','index.html','metodo.html']);
+  assert.deepEqual([...set.keys()].sort(), ['analisis.js','app.js','app.webmanifest','atlas.js','estado.json','fr/index.html','fr/methode.html',
+    'icon-192.png','icon-512.png','index.html','metodo.html',
+    'seguimiento.js','plataforma.js','plataforma/catalogo.json','plataforma/contrato-sincronizacion.json','plataforma/servicio.json',
+    // an outing with no network, before any visit: the destinations, their layers and the favourites module
+    'lugares.js','beta-mapa.js','beta-mapa.css','beta-observar.js','beta-observar.css','beta-geo/fuentes.json',
+    'lugares/index.html','explorar/index.html','observar/index.html','fr/lieux/index.html','fr/explorer/index.html','fr/observer/index.html'].sort());
   const home = await w.cache(RELEASE).match('index.html');
   assert.ok(home.headers.get('x-terra-saved'), 'install copies carry their date');
   assert.equal(home.headers.get('x-terra-release'), RELEASE);

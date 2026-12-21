@@ -1,0 +1,3 @@
+prediccion_id,region,franja,emitida,modelo_version,huella_entradas,fuente_meteo,d_predicho,valida,motivo_exclusion
+P-01,PAS,baja,2027-03-20T10:00,ficticio-0,67aec4065b9a849a657f5a9b66466a0900c57eaa9df0ddc03c00ae38c114111f,AEMET (ficticio),2027-04-10,si,
+P-02,PAS,alta,2027-04-27T09:00,ficticio-0,9c833a7de108176b763cb411f917b80443ad29e95c70afbeb16277219ae6f472,AEMET (ficticio),2027-04-28,no,emitida tras el primer D de la franja

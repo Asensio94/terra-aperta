@@ -1,0 +1,498 @@
+{
+ "when": "2026-12-21T13:02:05.171Z",
+ "phone": "emulated (Edge device metrics)",
+ "ok": 98,
+ "total": 98,
+ "results": [
+  {
+   "step": "A1 es 320 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 es 320 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 431 a 631 px, ancho 280"
+  },
+  {
+   "step": "A1 es 320 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A1 es 390 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 es 390 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 385 a 635 px, ancho 350"
+  },
+  {
+   "step": "A1 es 390 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A1 es 800 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 es 800 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 498 a 816 px, ancho 445"
+  },
+  {
+   "step": "A1 es 800 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A1 es 1220 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 es 1220 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 373 a 823 px, ancho 761"
+  },
+  {
+   "step": "A1 es 1220 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A1 fr 320 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 fr 320 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 481 a 681 px, ancho 280"
+  },
+  {
+   "step": "A1 fr 320 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A1 fr 390 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 fr 390 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 467 a 717 px, ancho 350"
+  },
+  {
+   "step": "A1 fr 390 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A1 fr 800 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 fr 800 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 548 a 866 px, ancho 445"
+  },
+  {
+   "step": "A1 fr 800 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A1 fr 1220 px: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "A1 fr 1220 px: el mapa entra entero en la primera pantalla",
+   "ok": true,
+   "detail": "de 445 a 895 px, ancho 761"
+  },
+  {
+   "step": "A1 fr 1220 px: controles de al menos 44 px de alto",
+   "ok": true,
+   "detail": "0 por debajo "
+  },
+  {
+   "step": "A2a ES, lugar principal Saint-Germain: abre Île-de-France",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2a ES: el encuadre es el de Saint-Germain, menor que la vista completa",
+   "ok": true,
+   "detail": "86.9,72.4,53.4,38.2"
+  },
+  {
+   "step": "A2a ES: el botón «Saint-Germain-en-Laye» es el único marcado (aria-pressed)",
+   "ok": true,
+   "detail": "fr-saint-germain"
+  },
+  {
+   "step": "A2a FR, lugar principal Luena: abre Cantabria",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2a FR: encuadrada sobre Luena y con su botón marcado",
+   "ok": true,
+   "detail": "187.4,124.1,94.2,67.3"
+  },
+  {
+   "step": "A2a es: sin favoritos ni dirección no hay nada seleccionado (ficha con la indicación)",
+   "ok": true,
+   "detail": "{\"sel\":null,\"hint\":true,\"on\":false,\"sels\":0,\"reg\":\"cantabria\"}"
+  },
+  {
+   "step": "A2a es: sin favoritos se abre la región por defecto (cantabria) con el encuadre del lugar por defecto",
+   "ok": true,
+   "detail": "es-luena 187.4,124.1,94.2,67.3"
+  },
+  {
+   "step": "A2a fr: sin favoritos ni dirección no hay nada seleccionado (ficha con la indicación)",
+   "ok": true,
+   "detail": "{\"sel\":null,\"hint\":true,\"on\":false,\"sels\":0,\"reg\":\"idf\"}"
+  },
+  {
+   "step": "A2a fr: sin favoritos se abre la región por defecto (idf) con el encuadre del lugar por defecto",
+   "ok": true,
+   "detail": "fr-saint-germain 86.9,72.4,53.4,38.2"
+  },
+  {
+   "step": "A2a «Toda la región»: el encuadre es la vista completa, más ancho que el del lugar",
+   "ok": true,
+   "detail": "53.4 → 420"
+  },
+  {
+   "step": "A2a «Toda la región»: el contorno de la región cabe entero en el mapa",
+   "ok": true,
+   "detail": "dentro"
+  },
+  {
+   "step": "A2a «Toda la región»: la escala gráfica cambia con el encuadre",
+   "ok": true,
+   "detail": "5 km → 50 km"
+  },
+  {
+   "step": "A2a «Toda la región»: es el botón marcado",
+   "ok": true,
+   "detail": "*"
+  },
+  {
+   "step": "A2a volver al lugar devuelve exactamente su encuadre inicial",
+   "ok": true,
+   "detail": "5 km"
+  },
+  {
+   "step": "A2a elegir la otra pestaña la muestra y la recuerda para la visita (sessionStorage)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2a al recargar manda la elección de la visita sobre el lugar principal",
+   "ok": true,
+   "detail": "cantabria"
+  },
+  {
+   "step": "A2a una dirección #map-<región> manda sobre la elección y sobre el lugar principal",
+   "ok": true,
+   "detail": "idf"
+  },
+  {
+   "step": "A2a #map-cantabria manda aunque la visita eligiera Île-de-France",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2a tocar un lugar abre su ficha y lo marca",
+   "ok": true,
+   "detail": "{\"sel\":\"es-luena\",\"on\":true,\"name\":\"Luena\",\"href\":\"http://127.0.0.1:18842/observar/?lugar=es-luena\",\"sels\":3}"
+  },
+  {
+   "step": "A2a «Observar» lleva ?lugar=<id> y nada más (ES)",
+   "ok": true,
+   "detail": "http://127.0.0.1:18842/observar/?lugar=es-luena"
+  },
+  {
+   "step": "A2a Escape: no queda nada seleccionado y el encuadre no cambia",
+   "ok": true,
+   "detail": "{\"sel\":null,\"sels\":0,\"hint\":true}"
+  },
+  {
+   "step": "A2a la × de la ficha también deselecciona",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2a «Observer» lleva ?lugar=<id> y nada más (FR)",
+   "ok": true,
+   "detail": "http://127.0.0.1:18842/fr/observer/?lugar=fr-saint-germain"
+  },
+  {
+   "step": "A2a Île-de-France: Saint-Germain y Champigny tienen cada uno su botón y su encuadre",
+   "ok": true,
+   "detail": "Saint-Germain-en-Laye | Acuífero de Champigny | Toda la región · 87,72,53,38 / 54,8,366,261"
+  },
+  {
+   "step": "A2a Cantabria: Luena tiene encuadre propio, menor que el valle entero, y el Pas no tiene botón ni trazo (sin geometría acreditada)",
+   "ok": true,
+   "detail": "Luena | Toda la región · {\"anchors\":0,\"row\":true,\"frame\":false}"
+  },
+  {
+   "step": "A2a el Pas, elegido en la lista, dice que no se dibuja y su ficha sigue enlazando a Observar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2 «Toda la región» da la vista completa y «vista completa» queda desactivada",
+   "ok": true,
+   "detail": "escala 20 km"
+  },
+  {
+   "step": "A2 acercar reduce el encuadre y la escala gráfica cambia con él",
+   "ok": true,
+   "detail": "128,91,164,117 · 20 km → 10 km"
+  },
+  {
+   "step": "A2 los rótulos mantienen su tamaño en pantalla al acercar",
+   "ok": true,
+   "detail": "21.8 px"
+  },
+  {
+   "step": "A2 teclado: flechas desplazan",
+   "ok": true,
+   "detail": "x 128→155, y 91→119"
+  },
+  {
+   "step": "A2 teclado: − aleja, + acerca, 0 vuelve a la vista completa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2 zoom máximo acotado y dentro del dibujo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A3 apagar una capa la retira del mapa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A3 una capa sin fuente verificada no se puede encender",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A3 «capas iniciales» devuelve el mapa a su estado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A3 cada capa dice su fuente o por qué no se dibuja",
+   "ok": true,
+   "detail": "0 sin decirlo"
+  },
+  {
+   "step": "A4 al abrir: lo publicado hasta hoy, con la edición vigente",
+   "ok": true,
+   "detail": "Lo publicado hasta el 21 de diciembre de 2026. Edición del 19 de diciembre de 2026, revisión 2."
+  },
+  {
+   "step": "A4 hoy: el Pas dice su caudal y su fecha",
+   "ok": true,
+   "detail": "Carandía, 18 de diciembre de 2026: 9,60 m³/s de media diaria (mínimo de referencia 2,65)"
+  },
+  {
+   "step": "A4 publicado hasta el 18: la edición de ese día, no la corrección posterior",
+   "ok": true,
+   "detail": "Lo publicado hasta el 18 de diciembre de 2026. Edición del 18 de diciembre de 2026, revisión 1."
+  },
+  {
+   "step": "A4 publicado hasta el 18: la cifra es la de entonces",
+   "ok": true,
+   "detail": "Carandía, 17 de diciembre de 2026: 6,65 m³/s de media diaria (mínimo de referencia 2,65)"
+  },
+  {
+   "step": "A4 antes de la primera edición: se dice que no había nada publicado",
+   "ok": true,
+   "detail": "Ninguna edición publicada hasta ese día."
+  },
+  {
+   "step": "A4 «edición anterior» desactivada cuando no hay ninguna antes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A4 «edición siguiente» salta de edición en edición",
+   "ok": true,
+   "detail": "2026-12-18, 2026-12-19"
+  },
+  {
+   "step": "A4 observado el 18: la última revisión que describe ese día",
+   "ok": true,
+   "detail": "Lo observado del 19 de noviembre al 18 de diciembre de 2026: la última revisión que describe ese día y tus visitas de ese periodo."
+  },
+  {
+   "step": "A4 observado: el acuífero dice que nadie describe ese día",
+   "ok": true,
+   "detail": "Ninguna edición describe ese día."
+  },
+  {
+   "step": "A4 observado el 15 de noviembre: el acuífero sí, con su mes",
+   "ok": true,
+   "detail": "2 bajos y 2 muy bajos de 15 piezómetros clasificados (22 puntos), noviembre de 2026"
+  },
+  {
+   "step": "A4 observado: aparece el selector de periodo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A4 «hoy» vuelve al día de hoy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A4 lugares sin medida propia no heredan cifra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A5 sin visitas: cero y sin símbolos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A5 la lista cuenta las visitas cerradas y su esfuerzo por lugar",
+   "ok": true,
+   "detail": "2 visitas · 1 h 5 min · Pas: 1 visita"
+  },
+  {
+   "step": "A5 el mapa las dibuja por lugar, solo donde hay geometría",
+   "ok": true,
+   "detail": "effort:es-luena:Luena: 1 h 5 min | visits:es-luena:Luena: 2 visitas"
+  },
+  {
+   "step": "A5 ninguna coordenada de visita en la página",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A5 observado en 7 días: solo las visitas de ese periodo",
+   "ok": true,
+   "detail": "20 min"
+  },
+  {
+   "step": "A5 publicado hasta una fecha anterior: las visitas posteriores no cuentan",
+   "ok": true,
+   "detail": "1 visita"
+  },
+  {
+   "step": "A6 elegir en el mapa marca la fila y abre la ficha del lugar",
+   "ok": true,
+   "detail": "Luena → http://127.0.0.1:18842/lugares/es-luena/"
+  },
+  {
+   "step": "A6 la ficha repite geometría, agua y visitas propias",
+   "ok": true,
+   "detail": "MunicipioLuena GeometríaLímite verificado AguaSin medida propia en la edición Mis visitas2 visitas · 1 h 5 min Solo en este dispositivo, por lugar, sin posición"
+  },
+  {
+   "step": "A6 elegir en la lista un lugar sin geometría también lo describe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A7 la pestaña cambia de mapa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A7 en francés se abre por Île-de-France",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A7 fechas, cifras y plurales en francés",
+   "ok": true,
+   "detail": "Ce qui était publié au 21 décembre 2026. Édition du 19 décembre 2026, révision 2. · 2 visites"
+  },
+  {
+   "step": "A7 la semana del calendario, en francés",
+   "ok": true,
+   "detail": "Semaine du 21 au 27 décembre 2026 · 3 phénomènes dans la fenêtre générale"
+  },
+  {
+   "step": "A7 en el teléfono las capas empiezan plegadas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A8 la marca del calendario está en el día de hoy",
+   "ok": true,
+   "detail": "x=354.5, día 355"
+  },
+  {
+   "step": "A8 al planificar el 20 de abril de 2027 el calendario se mueve a esa semana",
+   "ok": true,
+   "detail": "Semana del 19 al 25 de abril de 2027 · 4 fenómenos dentro de su ventana general"
+  },
+  {
+   "step": "A8 cada ficha dice si está en su ventana ese día",
+   "ok": true,
+   "detail": "haya: en su ventana; agua: fuera de ventana"
+  },
+  {
+   "step": "A8 cada parada de una salida dice qué mirar, qué fotografiar y qué hacer si no aparece",
+   "ok": true,
+   "detail": "3 paradas"
+  },
+  {
+   "step": "A8 duraciones y motivos legibles",
+   "ok": true,
+   "detail": "20 min · Motivo: 2 paradas de temporada · cabe en el tiempo (20 min)"
+  },
+  {
+   "step": "A8 cada fenómeno lleva una ilustración propia, sin recursos de terceros",
+   "ok": true,
+   "detail": "6 fichas"
+  },
+  {
+   "step": "A9 ninguna petición fuera del propio origen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A9 ningún error de script en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A10 sin red: el mapa, sus herramientas y el tiempo siguen funcionando",
+   "ok": true,
+   "detail": "61 trazos"
+  },
+  {
+   "step": "A10 sin red: las visitas del dispositivo siguen en el mapa",
+   "ok": true,
+   "detail": "2 visitas"
+  },
+  {
+   "step": "A10 sin red: el zum responde",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

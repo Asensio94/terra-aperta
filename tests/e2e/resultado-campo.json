@@ -1,0 +1,742 @@
+{
+ "when": "2026-12-21T13:03:29.564Z",
+ "phone": "emulated (Edge device metrics + touch emulation)",
+ "ok": 137,
+ "total": 137,
+ "results": [
+  {
+   "step": "C1 es 390 px explorar/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 390 px explorar/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":371,\"vw\":390,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 es 390 px explorar/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 es 390 px explorar/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 390 px explorar/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 390 px explorar/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":390,\"vw\":390,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 es 390 px explorar/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 es 390 px explorar/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 es 390 px explorar/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px explorar/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px explorar/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":301,\"vw\":320,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 es 320 px explorar/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 es 320 px explorar/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px explorar/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px explorar/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":320,\"vw\":320,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 es 320 px explorar/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 es 320 px explorar/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 es 320 px explorar/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 390 px observar/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 390 px observar/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":371,\"vw\":390,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 es 390 px observar/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 es 390 px observar/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 390 px observar/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 390 px observar/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":390,\"vw\":390,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 es 390 px observar/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 es 390 px observar/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 es 390 px observar/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px observar/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px observar/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":301,\"vw\":320,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 es 320 px observar/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 es 320 px observar/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px observar/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 es 320 px observar/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":320,\"vw\":320,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 es 320 px observar/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 es 320 px observar/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 es 320 px observar/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":371,\"vw\":390,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":390,\"vw\":390,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 fr 390 px fr/explorer/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":301,\"vw\":320,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":320,\"vw\":320,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 fr 320 px fr/explorer/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":371,\"vw\":390,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":390,\"vw\":390,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 fr 390 px fr/observer/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: el botón «Más» se ve y los accesos secundarios no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: pulsar «Más» abre los accesos (aria-expanded=true) y ningún acceso queda cortado",
+   "ok": true,
+   "detail": "{\"exp\":\"true\",\"vis\":true,\"left\":19,\"right\":301,\"vw\":320,\"cut\":0,\"scrollCut\":0,\"n\":10,\"bottom\":294,\"vh\":844}"
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: Escape cierra y devuelve el foco al botón",
+   "ok": true,
+   "detail": "{\"exp\":\"false\",\"focus\":true}"
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: pulsar fuera cierra los accesos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: pulsar «Más» dos veces lo abre y lo cierra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: la barra de los cinco destinos está fija abajo y dentro de la pantalla",
+   "ok": true,
+   "detail": "{\"pos\":\"fixed\",\"n\":5,\"bottomGap\":0,\"left\":0,\"right\":320,\"vw\":320,\"vh\":844,\"outside\":0,\"minH\":54,\"over\":0}"
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: sigue fija al final de la página",
+   "ok": true,
+   "detail": "hueco 0 px"
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 fr 320 px fr/observer/: ningún elemento de la cabecera (con los accesos abiertos) es más ancho que la pantalla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C2 390 px: tocar Luena en el mapa abre su ficha con «Observar»",
+   "ok": true,
+   "detail": "{\"sel\":\"es-luena\",\"name\":\"Luena\",\"href\":\"http://127.0.0.1:18842/observar/?lugar=es-luena\"}"
+  },
+  {
+   "step": "C2 el botón «Observar» de la ficha lleva a Observar con ese lugar a la vista",
+   "ok": true,
+   "detail": "{\"url\":\"/observar/?lugar=es-luena\",\"name\":\"Lugar: Luena\",\"sess\":\"es-luena\",\"favs\":[],\"back\":\"../explorar/#mapa\"}"
+  },
+  {
+   "step": "C2 los favoritos del dispositivo siguen intactos (ausentes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C2 hay un enlace de vuelta al mapa",
+   "ok": true,
+   "detail": "../explorar/#mapa"
+  },
+  {
+   "step": "C3 Detectado: el campo de conteo queda dentro de la pantalla y sobre la barra inferior",
+   "ok": true,
+   "detail": "{\"top\":371,\"bottom\":474,\"vh\":844,\"barTop\":789,\"focus\":true,\"val\":\"\",\"picked\":true,\"change\":true}"
+  },
+  {
+   "step": "C3 Detectado: el foco está en «+» y el conteo sigue vacío (nunca un cero supuesto)",
+   "ok": true,
+   "detail": "foco true, valor «»"
+  },
+  {
+   "step": "C3 Detectado: los demás resultados se pliegan, con botón para cambiarlo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C3 pulsar «+» dos veces da 2",
+   "ok": true,
+   "detail": "«2»"
+  },
+  {
+   "step": "C3 el resto de campos se pueden rellenar con los botones",
+   "ok": true,
+   "detail": "{\"list_type\":true,\"origin\":true,\"conditions\":true,\"complete\":true}"
+  },
+  {
+   "step": "C3 guardar: «Guardado en este dispositivo»",
+   "ok": true,
+   "detail": "Guardado en este dispositivo."
+  },
+  {
+   "step": "C3 la visita lleva el lugar del mapa, el día local de hoy y el conteo 2",
+   "ok": true,
+   "detail": "{\"place\":\"es-luena\",\"date\":\"2026-12-21\",\"count\":2,\"today\":\"2026-12-21\"}"
+  },
+  {
+   "step": "C3 sigue sin haber favoritos tras guardar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C3 sin borrador tras guardar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C4 Detectado con el conteo vacío: no se guarda y el error está en el campo del conteo",
+   "ok": true,
+   "detail": "{\"state\":\"Falta 1 campo por completar. El primero está enfocado.\",\"err\":\"Indica cuántos individuos has contado si el resultado es «Detectado».\",\"inv\":\"true\",\"val\":\"\",\"n\":1}"
+  },
+  {
+   "step": "C4 el conteo sigue vacío tras el rechazo (no se rellena con 0)",
+   "ok": true,
+   "detail": "«»"
+  },
+  {
+   "step": "C4 «Busqué y no detecté» se guarda sin conteo",
+   "ok": true,
+   "detail": "Guardado en este dispositivo."
+  },
+  {
+   "step": "C4 el conteo guardado no es 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C5 sin lugar alguno: la barra de contexto lo dice y no inventa ninguno",
+   "ok": true,
+   "detail": "{\"ctx\":true,\"pickHidden\":false,\"name\":false}"
+  },
+  {
+   "step": "C5 sin lugar: no se guarda",
+   "ok": true,
+   "detail": "{\"state\":\"Elige antes el lugar: no se presupone ninguno.\",\"n\":0,\"pickHidden\":false,\"focus\":true,\"vis\":true}"
+  },
+  {
+   "step": "C5 sin lugar: aparece el selector de lugar, enfocado y a la vista",
+   "ok": true,
+   "detail": "{\"state\":\"Elige antes el lugar: no se presupone ninguno.\",\"n\":0,\"pickHidden\":false,\"focus\":true,\"vis\":true}"
+  },
+  {
+   "step": "C5 al elegir un lugar queda en la barra, sin tocar favoritos",
+   "ok": true,
+   "detail": "{\"name\":\"Lugar: Valle del Pas\",\"fav\":0,\"dirty\":\"true\"}"
+  },
+  {
+   "step": "C5 con lugar elegido se guarda, con ese lugar",
+   "ok": true,
+   "detail": "[\"es-pas\"]"
+  },
+  {
+   "step": "C6 lo escrito se guarda como borrador en el dispositivo",
+   "ok": true,
+   "detail": "terra-aperta.observe.draft.v1"
+  },
+  {
+   "step": "C6 «← Mapa» lleva al mapa",
+   "ok": true,
+   "detail": "/explorar/#mapa"
+  },
+  {
+   "step": "C6 al volver, los valores se recuperan con su aviso y el lugar sigue",
+   "ok": true,
+   "detail": "{\"note\":true,\"outcome\":\"detected\",\"count\":\"1\",\"minutes\":\"15\",\"origin\":\"spontaneous\",\"name\":\"Lugar: Luena\"}"
+  },
+  {
+   "step": "C6 «Descartar el borrador» vacía el formulario y borra el borrador",
+   "ok": true,
+   "detail": "{\"note\":false,\"form\":true,\"outcome\":\"\",\"count\":\"\",\"minutes\":\"\",\"draft\":0}"
+  },
+  {
+   "step": "C6 un registro guardado no deja borrador (había uno mientras se escribía)",
+   "ok": true,
+   "detail": "{\"withDraft\":1,\"saved\":true,\"draft\":0}"
+  },
+  {
+   "step": "C7 la salida se crea desde Explorar → Salidas con el lugar de su ruta",
+   "ok": true,
+   "detail": "{\"id\":\"pe2b74e94b428\",\"place\":\"es-pas\",\"state\":\"planned\",\"route\":\"pas-fixed-point\",\"date\":\"2026-12-21\"}"
+  },
+  {
+   "step": "C7 plan + otro lugar: aparece la pregunta con sus dos salidas",
+   "ok": true,
+   "detail": "Esta salida está prevista en Valle del Pas, pero vienes del mapa con Luena. No se registra nada hasta que elijas. Seguir con la salida en Va"
+  },
+  {
+   "step": "C7 mientras no se responda no se puede empezar ningún registro",
+   "ok": true,
+   "detail": "{\"starts\":0,\"forms\":0}"
+  },
+  {
+   "step": "C7 «mantener la salida»: sin pregunta, con el lugar de la salida, sin poder cambiarlo y con el formulario disponible",
+   "ok": true,
+   "detail": "{\"url\":\"?plan=pe2b74e94b428\",\"clash\":false,\"name\":\"Lugar: Valle del Pas\",\"plan\":true,\"change\":false,\"form\":true}"
+  },
+  {
+   "step": "C7 «dejar la salida»: sin pregunta, con el otro lugar, sin la salida, cambiable, y la salida sigue pendiente",
+   "ok": true,
+   "detail": "{\"url\":\"?lugar=es-luena\",\"clash\":false,\"name\":\"Lugar: Luena\",\"plan\":false,\"change\":true,\"form\":true,\"stillPlanned\":\"planned\"}"
+  },
+  {
+   "step": "C8 «Mi mundo» (lugares/) lista las visitas cerradas y las salidas",
+   "ok": true,
+   "detail": "{\"rows\":1,\"plans\":1}"
+  },
+  {
+   "step": "C8 la única acción sobre una visita guardada en «Mi mundo» es borrarla (ni corregir ni reabrir)",
+   "ok": true,
+   "detail": "[[\"del\"]]"
+  },
+  {
+   "step": "C8 una salida pendiente se puede reprogramar (cambia su fecha)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C8 el primer toque de «Cerrar» solo pide confirmación (revisión 5, N7)",
+   "ok": true,
+   "detail": "{\"state\":\"planned\",\"scope\":true,\"cancel\":true}"
+  },
+  {
+   "step": "C8 cerrar la salida crea una visita cerrada con las paradas no hechas como omitidas («no buscado»)",
+   "ok": true,
+   "detail": "{\"state\":\"done\",\"visit\":true,\"closed\":true,\"stops\":[\"true:not_searched\",\"true:not_searched\",\"true:not_searched\"],\"rows\":2}"
+  },
+  {
+   "step": "C8 el primer toque de «Borrar» solo pide confirmación (revisión 5, N7)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C8 borrar una salida la retira de la lista (lápida) y la visita ya cerrada se conserva",
+   "ok": true,
+   "detail": "{\"plan\":true,\"planRows\":0,\"visitKept\":true}"
+  },
+  {
+   "step": "C8 Comparar no ofrece corregir, reabrir ni borrar ninguna visita (solo lectura)",
+   "ok": true,
+   "detail": "{\"tables\":1,\"ctl\":[],\"repeat\":\"#p-birds-timed\",\"rowsCtl\":0}"
+  },
+  {
+   "step": "C10 con pantalla táctil aparece el botón «Mover el mapa» y el mapa deja pasar el dedo vertical (pan-y)",
+   "ok": true,
+   "detail": "{\"pts\":5,\"grab\":true,\"ta\":\"pan-y\"}"
+  },
+  {
+   "step": "C10 mapa ampliado, un dedo arrastrando en vertical SIN el modo: no mueve el encuadre",
+   "ok": true,
+   "detail": "216.05 144.58 36.79 26.28 → 216.05 144.58 36.79 26.28; la página se desplazó 125 px"
+  },
+  {
+   "step": "C10 «Mover el mapa» activado: aria-pressed=true y touch-action none",
+   "ok": true,
+   "detail": "{\"pressed\":\"true\",\"ta\":\"none\"}"
+  },
+  {
+   "step": "C10 con el modo activado, un dedo arrastrando en vertical SÍ mueve el encuadre",
+   "ok": true,
+   "detail": "216.05 144.58 36.79 26.28 → 216.05 150.89 36.79 26.28"
+  },
+  {
+   "step": "C10 desactivar el modo devuelve pan-y",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C11 a las 00:30 locales del 1 de julio (22:30 UTC del 30 de junio) TerraAperta.today() es 2026-07-01",
+   "ok": true,
+   "detail": "{\"today\":\"2026-07-01\",\"iso\":\"2026-06-30T22:30:00.657Z\",\"local\":\"1/7 0:30\",\"tz\":\"Europe/Paris\"}"
+  },
+  {
+   "step": "C11 la visita guardada lleva el día local (2026-07-01), no el UTC (2026-06-30)",
+   "ok": true,
+   "detail": "[\"2026-07-01\"]"
+  },
+  {
+   "step": "C11 el planificador propone el día local",
+   "ok": true,
+   "detail": "2026-07-01"
+  },
+  {
+   "step": "C9 el service worker se registra y se activa en Edge headless",
+   "ok": true,
+   "detail": "{\"scope\":\"http://127.0.0.1:18842/\",\"active\":\"activated\",\"installing\":false,\"waiting\":false}"
+  },
+  {
+   "step": "C9 la copia de la versión guarda todos los archivos instalados (sin haber visitado explorar ni observar)",
+   "ok": true,
+   "detail": "{\"files\":28,\"kept\":28,\"missing\":[],\"controller\":true}"
+  },
+  {
+   "step": "C9 las copias de páginas visitadas no contienen explorar ni observar (solo la copia de instalación las trae)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C9 un toque en una página servida desde la copia (explorar/) no oculta la página entera",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C9 sin red, sin haberla visitado: explorar/ abre con su capa beta (mapa visible, botones de encuadre y espacios)",
+   "ok": true,
+   "detail": "{\"copy\":\"offline\",\"title\":\"Explorar · Terra Aperta\",\"ready\":true,\"beta\":true,\"chips\":5,\"svg\":350,\"paths\":61,\"views\":4}"
+  },
+  {
+   "step": "C9 un toque en una página servida desde la copia (fr/explorer/) no oculta la página entera",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C9 sin red, sin haberla visitado: fr/explorer/ abre con su capa beta (mapa visible, botones de encuadre y espacios)",
+   "ok": true,
+   "detail": "{\"copy\":\"offline\",\"title\":\"Explorer · Terra Aperta\",\"ready\":true,\"beta\":true,\"chips\":5,\"svg\":350,\"paths\":61,\"views\":4}"
+  },
+  {
+   "step": "C9 un toque en una página servida desde la copia (observar/#aves) no oculta la página entera",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C9 sin red: observar/#aves abre con la capa beta y el formulario de aves usable",
+   "ok": true,
+   "detail": "{\"copy\":\"offline\",\"title\":\"Observar · Terra Aperta\",\"ready\":true,\"beta\":true,\"form\":true,\"opts\":5,\"plus\":true}"
+  },
+  {
+   "step": "C9 sin red: se guarda un registro (es)",
+   "ok": true,
+   "detail": "Guardado en este dispositivo."
+  },
+  {
+   "step": "C9 un toque en una página servida desde la copia (fr/observer/?lugar=fr-saint-germain#aves) no oculta la página entera",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C9 sin red: fr/observer/?lugar=fr-saint-germain#aves abre con la capa beta y el formulario de aves usable",
+   "ok": true,
+   "detail": "{\"copy\":\"offline\",\"title\":\"Observer · Terra Aperta\",\"ready\":true,\"beta\":true,\"form\":true,\"opts\":5,\"plus\":true}"
+  },
+  {
+   "step": "C9 sin red: se guarda un registro (fr)",
+   "ok": true,
+   "detail": "Enregistré sur cet appareil."
+  },
+  {
+   "step": "C9 tras recargar sin red, las dos visitas siguen ahí",
+   "ok": true,
+   "detail": "es-pas:2026-12-21:true:1 | fr-saint-germain:2026-12-21:true:1"
+  },
+  {
+   "step": "C12 ninguna petición fuera del propio origen en las pantallas de campo (mapa, Observar, Mi mundo, Salidas)",
+   "ok": true,
+   "detail": "0 peticiones, p. ej. "
+  },
+  {
+   "step": "C12 la entrada por «/» (portada que redirige a Lugares) no pide nada fuera del propio origen",
+   "ok": true,
+   "detail": "0 peticiones:  (desde el documento , antes de la redirección de lugares.js)"
+  },
+  {
+   "step": "C12 ningún error de script en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "notes": [
+  {
+   "what": "C4 lo guardado como conteo en «Busqué y no detecté» (literal)",
+   "detail": "record.count = undefined (clave ausente); outcome = \"searched_not_detected\"; stops[0].outcome = \"searched_not_detected\""
+  },
+  {
+   "what": "C8 controles dentro de cada fila de visita cerrada en «Mi mundo» (botones, campos o enlaces)",
+   "detail": "[1]"
+  },
+  {
+   "what": "C8 acciones sí disponibles sobre una salida (plan) en «Mi mundo»",
+   "detail": "move, close, dl, del"
+  },
+  {
+   "what": "C8 Observar → Comparar: tabla de visitas y sus controles",
+   "detail": "{\"tables\":1,\"ctl\":[],\"repeat\":\"#p-birds-timed\",\"rowsCtl\":0}"
+  },
+  {
+   "what": "C8 lo único que enlaza a una visita pasada desde Observar",
+   "detail": "[data-repeat] a → #p-birds-timed (empezar OTRO registro del mismo protocolo; no abre ni corrige la visita anterior)"
+  },
+  {
+   "what": "C8 NO existe",
+   "detail": "corregir/rectificar una visita ya guardada; reabrir una visita cerrada; editar sus campos (borrarla sí, desde Mi mundo: ver hoy_viriditas M6). Existe: reprogramar, cerrar y borrar SALIDAS (planes) desde «Mi mundo»; importar/exportar copia."
+  },
+  {
+   "what": "C10 desplazamiento de la página con el arrastre sin modo",
+   "detail": "125 px (si es 0, Edge headless no sintetizó el gesto de desplazamiento: solo se verifica que el mapa no se movió)"
+  },
+  {
+   "what": "C9 mensaje «An unknown error occurred when fetching the script» en Edge",
+   "detail": "no aparece en Edge headless (avisos de consola del SW: ninguno)"
+  },
+  {
+   "what": "C9 errores/avisos de consola en el navegador sin red (todo el recorrido)",
+   "detail": "ninguno"
+  },
+  {
+   "what": "C12 errores de consola (sin los de «sin red» esperados)",
+   "detail": "[{\"tag\":\"campo\",\"type\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:18842/favicon.ico\"}]"
+  }
+ ],
+ "consoleMsgs": [
+  {
+   "tag": "campo",
+   "type": "error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:18842/favicon.ico"
+  }
+ ]
+}

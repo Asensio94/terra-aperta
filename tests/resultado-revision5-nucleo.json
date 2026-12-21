@@ -1,0 +1,16 @@
+{
+ "total": 2,
+ "passed": 2,
+ "results": [
+  {
+   "id": "N5.1",
+   "ok": true,
+   "what": "sin red, un tema retirado antes de recuperar la conexión no llega nunca a la cuenta"
+  },
+  {
+   "id": "N5.2",
+   "ok": true,
+   "what": "con red y respuesta perdida, el cambio sigue como «quizá llegó» y la lista vacía lo cubre después"
+  }
+ ]
+}

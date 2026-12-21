@@ -1,0 +1,21 @@
+{
+ "total": 3,
+ "passed": 3,
+ "results": [
+  {
+   "step": "I8.2 la respuesta tardía de recuperación no escribe en el panel de quien ya inició sesión",
+   "ok": true,
+   "detail": "Servicio no disponible: todo sigue en este dispositivo. · —"
+  },
+  {
+   "step": "I8.3 al cerrar sesión no reaparece el aviso de recuperación anterior ni su dirección",
+   "ok": true,
+   "detail": "{\"text\":\"\",\"email\":\"\"}"
+  },
+  {
+   "step": "I8.4 la página pidió la recuperación y el inicio de sesión al servicio simulado",
+   "ok": true,
+   "detail": "POST /auth/v1/recover, POST /auth/v1/token, POST /rest/v1/rpc/sync_changes, POST /auth/v1/logout"
+  }
+ ]
+}

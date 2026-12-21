@@ -1,0 +1,2 @@
+visita_id,serie_id,fecha,hora_local,zona_horaria,origen,minutos,visibilidad,estado,motivo_i,dano,rama_perdida,foto_general_id,foto_detalle_id,observador
+V001,F-PAS-B01,2027-03-29,10:30,Europe/Madrid,turno,8,buena,E,,ninguno,no,F001G,F001D,OBS-01

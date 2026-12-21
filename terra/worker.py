@@ -18,6 +18,9 @@ RELEASE = re.compile(r"const release = 'terra-aperta-release-([^']*)';")
 FILES = re.compile(r"const files = \[([^\]]*)\];")
 PLACEHOLDER = "const release = 'terra-aperta-release-?';"
 
+HEALTH_PAGES = ("estado-servicio/index.html", "fr/etat-du-service/index.html")
+SHOWN = re.compile(r"<code data-release>[^<]*</code>")
+
 
 def installed(sw: str) -> list[str]:
     return re.findall(r"'([^']+)'", FILES.search(sw).group(1))
@@ -43,4 +46,13 @@ def stamp(docs: Path) -> str:
     new = RELEASE.sub(f"const release = 'terra-aperta-release-{name}';", sw)
     if new != sw:
         path.write_bytes(new.encode("utf-8"))
+    # The service-state pages print this name. They are written before the seal and are not part of the installed
+    # set (the name does not depend on them), so they are told here.
+    for page in HEALTH_PAGES:
+        f = docs / page
+        if f.exists():
+            html = f.read_bytes().decode("utf-8")
+            told = SHOWN.sub(f"<code data-release>{name}</code>", html)
+            if told != html:
+                f.write_bytes(told.encode("utf-8"))
     return name

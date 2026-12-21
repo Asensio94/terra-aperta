@@ -157,28 +157,300 @@ details.series summary::after{content:" →"}
 .bars .bar{fill:#2f6f5b}.bars .bar.last{fill:var(--tile)}
 .bars figcaption{font:13px/1.4 var(--sans);color:#56655f;margin-top:6px}
 
+/* --- platform (terra/platform): five destinations, atlas, cards, forms, tables; same tokens as above --- */
+.platform h2{font:400 28px/1.2 var(--serif);margin:40px 0 12px}
+.platform h3{font:600 18px/1.3 var(--serif);margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cards .card{padding:16px}
+.card.dim{opacity:.62}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:4px 8px;border:1px solid var(--rule);border-radius:999px;margin:0 0 8px}
+.tag.st-verified,.tag.st-habitual{border-color:var(--ink)}
+.tag.st-to_verify,.tag.st-to_confirm{border-color:var(--tile);color:var(--tile)}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+dl.facts dt{font-weight:600}
+dl.facts dd{margin:0}
+.filters-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}
+.fld{display:flex;flex-direction:column;gap:4px;font:14px/1.3 var(--sans);min-width:0;max-width:100%}
+.fld input,.fld select,.fld textarea{font:16px/1.3 var(--sans);min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font:15px/1.3 var(--sans)}
+.chk input{width:22px;height:22px}
+.tbl{overflow-x:auto;position:relative;max-width:100%}
+table.data{border-collapse:collapse;width:100%;font:14px/1.4 var(--sans)}
+table.data th,table.data td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}
+table.data caption{text-align:left;font-weight:600;padding:6px 0}
+ul.plain{list-style:none;padding:0}
+ul.plain>li{margin:0 0 10px}
+.atl-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.maps{display:grid;gap:12px}
+figure.map{margin:0;border:1px solid var(--rule);border-radius:8px;background:#fff;padding:8px}
+figure.map svg{width:100%;height:auto;display:block}
+figure.map path.t{fill:#e3ebe4;stroke:var(--ink);stroke-width:1}
+figure.map path.w{fill:#dfe8ee;stroke:#2c5d73;stroke-width:1}
+figure.map a:focus path,figure.map a:hover path{stroke:var(--tile);stroke-width:2.5}
+figure.map text{font:600 12px var(--sans);fill:var(--ink)}
+figure.map text.sch{font:italic 12px var(--sans);fill:var(--tile)}
+figure.map .scale line{stroke:var(--ink);stroke-width:3}
+ul.lay{list-style:none;padding:0}
+ul.lay li{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+ul.lay label{display:flex;gap:8px;align-items:center;min-height:44px;font:600 15px var(--sans)}
+.blocks.three{grid-template-columns:repeat(3,1fr)}
+.today-plus{margin:24px 0}
+.lab-band{position:sticky;top:0;z-index:50;margin:0;padding:8px 16px;background:var(--tile);color:#fff;font:700 14px/1.3 var(--sans);text-align:center}
+.band-inline{display:inline-block;background:var(--tile);color:#fff;font:700 13px var(--sans);padding:4px 10px;border-radius:4px}
+pre.small{white-space:pre-wrap;background:#fff;border:1px solid var(--rule);padding:8px;border-radius:6px}
+fieldset{border:1px solid var(--rule);border-radius:8px;padding:8px 14px}
+@media(max-width:800px){.atl-grid,.blocks.three{grid-template-columns:1fr}}
+@media print{.th,.sub,.tf,.lab-band,[data-print],[data-start]{display:none!important}
+ .noprint{display:none!important}}
+
+/* --- Atlas.html composition (ATLAS-ARQUITECTURA §1): question and illustration lead, lateral #e8ede2, 1.6 : 1 --- */
+:root{--accent:#a44021;--lat:#e8ede2;--soft-rule:#afc0b5}
+.agrid{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start;margin:24px 0}
+.atlas-hoy h1.q{font:400 clamp(38px,6vw,67px)/1.04 var(--serif);letter-spacing:-.04em;margin:14px 0}
+.atlas-hoy .lede{font-size:20px}
+.atlas-hoy .eyebrow,.atlas-hoy .lat .eyebrow{color:var(--accent)}
+svg.illus{width:100%;height:auto;display:block;margin:8px 0 16px}
+svg.illus .note{font:600 16px var(--sans);fill:#163d34}
+aside.lat{background:var(--lat);padding:22px;align-self:start}
+aside.lat h2{font:400 28px/1.1 var(--serif);margin:14px 0}
+.atlas-hoy .btn{background:var(--accent);border-color:var(--accent)}
+.atlas-hoy .btn.ghost{background:transparent;color:var(--ink);border-color:var(--soft-rule)}
+details.evidence{border-top:1px solid var(--soft-rule);padding:15px 0}
+details.evidence>summary{font:600 15px var(--sans);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.rule{opacity:.85}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ac4723;outline-offset:2px}
+@media(max-width:720px){.agrid{grid-template-columns:1fr;gap:16px}}
+/* Phone (Atlas.html at ≤720 px): the five destinations share one line; the secondary links keep every option
+   but scroll sideways on one line, so the question and its illustration come before any list. */
+@media(max-width:720px){
+ .th .main{display:flex;justify-content:space-between;gap:0;flex-wrap:nowrap;width:100%;margin:0}
+ .th .main a{font-size:13px;padding:0 3px;white-space:nowrap}
+ .sub{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+ .sub a{white-space:nowrap}
+ .atlas-hoy h1.q{margin-top:8px}
+}
+
+/* --- Explorar: the atlas leads (map, layers, time), then the calendar, the outings and the library --- */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:0 0 8px;font:600 14px var(--sans)}
+.explore .title{margin-bottom:14px;align-items:flex-end}
+.explore .title .lede{margin:0;max-width:26em;font-size:16px}
+.explore h1{font-size:clamp(34px,4.4vw,54px)}
+.platform details>summary{min-height:44px;cursor:pointer}
+.jump a{min-height:44px;display:inline-flex;align-items:center}
+.explore .agrid{margin:14px 0 22px}
+.region-tabs{display:flex;gap:8px;margin:0 0 10px}
+.region-tabs .tabbtn[aria-selected=true]{background:var(--ink);color:#fff}
+figure.map{position:relative;padding:8px}
+figure.map figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:600 15px var(--sans);padding:2px 4px 8px}
+.map-tools{display:flex;gap:6px;margin:0}
+.btn.sq{padding:0;width:44px;font-size:20px}
+.btn[disabled]{opacity:.45;cursor:default}
+.map-frame{position:relative;background:#f4f6f1;border-radius:6px;overflow:hidden}
+svg.map-draw{width:100%;height:auto;max-height:max(180px,calc(100vh - 450px));display:block;cursor:grab;touch-action:pan-y}
+svg.map-over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+figure.map path.t,figure.map path.w{vector-effect:non-scaling-stroke}
+figure.map path.w{fill-opacity:.85}
+figure.map a.sel path{stroke:var(--accent);stroke-width:3}
+figure.map text.lab{font:600 12px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.map-over .scale line{stroke:var(--ink);stroke-width:3}
+.map-over text{font:600 12px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#f4f6f1;stroke-width:3px}
+.map-over .north path{fill:var(--ink)}
+.sym-v{fill:var(--accent);fill-opacity:.92;stroke:#fff;stroke-width:1.5}
+.sym-e{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.sym-t{font:700 11px var(--sans);fill:#fff;pointer-events:none}
+.sym-t.e{fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.unmapped{margin:8px 4px 2px}
+.timebar fieldset{margin:14px 0 6px;background:#fff}
+.timebar legend{font:600 14px var(--sans);padding:0 6px}
+.timebar .modes,.when-row{display:flex;flex-wrap:wrap;gap:0 18px}
+.when-row{gap:12px;margin:4px 0}
+.fld.slider input{width:100%;min-height:44px;padding:0;border:0;background:transparent;accent-color:var(--accent)}
+.row.tight{margin:6px 0 6px;gap:8px}
+aside.lat.layers h3{font:600 16px var(--sans);margin:16px 0 6px}
+details.fold>summary{font:600 16px var(--sans);min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:22px;line-height:1;padding:0 6px}
+details.fold[open]>summary::after{content:"\2212"}
+.sel dl.facts{font-family:var(--sans);font-size:15px}
+.sw{display:inline-block;width:18px;height:14px;border-radius:3px;border:1.5px solid var(--ink);flex:none}
+.sw-territory{background:#e3ebe4}
+.sw-water{background:#dfe8ee;border-color:#2c5d73}
+.sw-visits{background:var(--accent);border-color:var(--accent);border-radius:50%;width:14px}
+.sw-effort{border-style:dashed;border-radius:50%;width:14px;background:transparent}
+.sw-habitat,.sw-pressures,.sw-pnoa-orto,.sw-topage,.sw-meso-2019,.sw-onf-forets{background:repeating-linear-gradient(45deg,#fff,#fff 3px,var(--rule) 3px,var(--rule) 6px);border-color:var(--rule)}
+ul.lay li.off label{color:#466a5f;font-weight:400}
+.sel h4{font:400 24px/1.15 var(--serif);margin:2px 0 8px}
+table.atlas-list tr.sel>*{background:var(--lat)}
+table.atlas-list tr[data-entity-row]{cursor:pointer}
+table.cal-year{width:100%;border-collapse:collapse;margin:8px 0 18px;table-layout:fixed}
+table.cal-year th,table.cal-year td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:middle;text-align:left}
+table.cal-year thead th{font:600 12px var(--sans);color:#466a5f}
+table.cal-year th[scope=row],table.cal-year thead th:first-child{width:40%}
+table.cal-year th[scope=row]{font:600 15px/1.3 var(--sans)}
+table.cal-year th[scope=row] .tag{margin:6px 8px 4px 0;display:inline-block}
+table.cal-year{position:relative}
+.win-text{display:block}
+.months{display:grid;grid-template-columns:repeat(12,1fr);text-align:center}
+svg.ribbon{display:block;width:100%;height:22px}
+.ribbon .tick{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.ribbon .win{fill:#76967f}
+.ribbon .win.st-expected{fill:#c9a05a}
+.ribbon .win.st-recent{fill:var(--accent)}
+.ribbon .win.st-to_confirm{fill:#fff;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.ribbon .mark{stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+tr.dim .ribbon .win{opacity:.4}
+tr.elsewhere th a{color:#466a5f}
+.cal-cards{align-items:start}
+details.card.cal>summary{cursor:pointer;display:block;min-height:44px}
+details.card.cal>summary .eyebrow{display:block}
+details.card.cal>summary h3{margin:0 0 6px}
+.inwin{display:block;margin-top:4px}
+figure.art{margin:12px 0;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px}
+svg.art-svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+figure.art figcaption{text-align:center}
+ol.stops{padding-left:22px;margin:8px 0;font:15px/1.4 var(--sans)}
+ol.stops summary{min-height:44px;padding:10px 0;cursor:pointer}
+ol.stops summary .small{white-space:nowrap}
+[data-plan-out]>details{grid-column:1/-1}
+@media(max-width:720px){
+ /* the equivalent list as one card per place: nothing to scroll sideways on a phone */
+ table.atlas-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.atlas-list,table.atlas-list tbody,table.atlas-list tr,table.atlas-list th,table.atlas-list td{display:block;width:auto}
+ table.atlas-list tr{border:1px solid var(--rule);border-radius:8px;background:#fff;padding:10px 12px;margin:0 0 10px}
+ table.atlas-list th,table.atlas-list td{border:0;padding:3px 0}
+ table.atlas-list th{font-size:16px}
+ table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
+ table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
+ .explore h1{font-size:clamp(28px,8vw,40px)}
+ .explore .title{gap:6px}
+ .explore .title .lede{font-size:15px;line-height:1.35}
+ .region-tabs{margin-bottom:6px}
+ figure.map figcaption{padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:350px){.th .main{flex-wrap:wrap;justify-content:flex-start;gap:0 12px}}
+
+/* --- Observar: photographic monitoring and comparison between visits and years --- */
+.observe .title{margin-bottom:10px}
+.observe .title .lede{margin:0;max-width:26em;font-size:16px}
+.observe h1{font-size:clamp(30px,4.4vw,54px)}
+ol.method{padding-left:22px;margin:8px 0 14px;max-width:46em}
+.pseries-list{align-items:start;margin:14px 0}
+.card.pseries{grid-column:1/-1;min-width:0}
+.fld.wide{flex:1 1 280px}
+.fld.wide input{width:100%}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.thumb{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:72px;padding:3px;border:2px solid transparent;border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.thumb img{width:66px;height:50px;object-fit:cover;border-radius:5px;display:block}
+.thumb.on{border-color:var(--accent)}
+figure.shot{margin:10px 0}
+figure.shot img{max-width:100%;max-height:60vh;height:auto;width:auto;border-radius:6px;display:block}
+.cmp{position:relative;margin:10px 0;border-radius:6px;overflow:hidden;background:#fff}
+.cmp figure{margin:0}
+.cmp img{display:block;width:100%;height:100%;object-fit:contain;background:#f4f6f1}
+.cmp figcaption{padding:4px 6px}
+.cmp-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:transparent}
+.cmp-side img{aspect-ratio:var(--ratio)}
+.cmp-curtain,.cmp-blend{aspect-ratio:var(--ratio);max-height:70vh;margin-inline:auto}
+.cmp-curtain figure,.cmp-blend figure{position:absolute;inset:0}
+.cmp-curtain figcaption,.cmp-blend figcaption{position:absolute;bottom:0;left:0;background:rgba(255,255,255,.88);border-radius:0 6px 0 0}
+.cmp-curtain .top figcaption,.cmp-blend .top figcaption{left:auto;right:0;border-radius:6px 0 0 0}
+.cmp-curtain .top{clip-path:inset(0 0 0 var(--pos))}
+.cmp-curtain::after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--accent)}
+.cmp-blend .top{opacity:var(--pos)}
+.cmp-tools{align-items:flex-end}
+.cmp-tools fieldset.modes{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0 14px}
+.observe .cmp-tools fieldset.modes label.check{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.observe label.btn{position:relative}
+.observe label.btn:has(input:focus-visible){outline:3px solid #ac4723;outline-offset:2px}
+.block.copy{margin-top:18px}
+figure.art.stages{max-width:520px}
+figure.art.stages svg.art-svg{max-width:420px}
+ul.stage-names{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 14px;margin:6px 4px}
+tr.chg>*{background:var(--lat)}
+tr.chg td:last-child{font-weight:700}
+.strip12{display:inline-grid;grid-template-columns:repeat(12,16px);gap:2px;vertical-align:middle;margin-right:8px}
+.strip12 i{font:600 9px/16px var(--sans);font-style:normal;text-align:center;color:var(--ink);border:1px solid var(--rule);border-radius:2px;
+ background:color-mix(in srgb,var(--accent) calc(var(--v)*70%),#fff)}
+@media(max-width:720px){
+ .cmp-side{grid-template-columns:1fr}
+ .add-photo .btn{flex:1 1 auto}
+}
+
+/* Análisis: own visits by place and month */
+table.cov td,table.cov thead th{text-align:center;padding-inline:.3rem}
+table.cov td.has{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:600}
+table.cov tbody th{text-align:left;white-space:nowrap}
+ul.gaps li{margin-block:.35rem}
+#faltan{margin-top:1.6rem}
+p.origin a{font-weight:600}
+p.origin code{overflow-wrap:anywhere}
+label.check{display:flex;gap:.6rem;align-items:flex-start;min-height:44px;padding-block:.5rem}
+label.check input{inline-size:1.25rem;block-size:1.25rem;flex:none;margin-top:.15rem}
+
+/* --- Phone: the secondary links fold into one «Más» menu (the button exists only with scripts; without them the
+   links stay as a wrapping list), and the five destinations sit at the bottom edge, within reach of the thumb. --- */
+.more{display:none;font:600 14px/1 var(--sans);color:var(--ink);background:none;border:1px solid #9fb3a8;border-radius:999px;
+ min-height:44px;padding:0 16px;cursor:pointer}
+.more[aria-expanded=true]{background:var(--ink);color:#faf9f2}
+@media(max-width:720px){
+ .more:not([hidden]){display:inline-flex;align-items:center}
+ .sub{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}
+ .sub.menu{display:none}
+ .sub.menu.open{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-bottom:1px solid var(--rule)}
+ .sub.menu.open a{white-space:normal}
+ .th{flex-wrap:nowrap;min-height:60px}
+ .th .main{position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;margin:0;order:0;background:#faf9f2;
+  border-top:1px solid var(--rule);padding:0 4px env(safe-area-inset-bottom);justify-content:space-around}
+ .th .main a{flex:1;justify-content:center;min-height:54px;font-size:13px;padding:0 2px}
+ .th .main a[aria-current=page]{box-shadow:inset 0 2px 0 var(--tile)}
+ body.terr{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+ body.terr.typing .th .main{display:none}
+ body.terr.typing{padding-bottom:0}
+}
+@media print{.more{display:none!important}}
+/* Mis lugares: reorder without dragging — two buttons per saved place, 44 px targets */
+ul.places li:has(.reorder){display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+ul.places .reorder{display:flex;gap:6px}
+ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
+ul.places .reorder .btn[disabled]{opacity:.35}
+#mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
+
 </style>
 <script defer src="../../app.js"></script>
 
+<script defer src="../../plataforma.js"></script>
 <script defer src="../../lugares.js"></script>
 </head>
 <body class="terr" data-page="hoy">
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../?general"><b>Terra</b> <i>Aperta</i></a>
-<nav class="main" aria-label="Navegación principal"><a data-nav="hoy" href="../../lugares/" aria-current="page">Hoy</a><a href="../../atlas/">Atlas</a><a href="../../aqui/">Estoy aquí</a><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Cuaderno ↗</a></nav>
-<a class="mine" href="../../lugares/">Mis lugares</a>
+<nav class="main" aria-label="Navegación principal"><a data-nav="hoy" href="../../lugares/" aria-current="page">Hoy</a><a href="../../explorar/">Explorar</a><a href="../../observar/">Observar</a><a href="../../participar/">Participar</a><a data-nav="mine" href="../../lugares/">Mi mundo</a></nav>
+<button class="more" type="button" aria-expanded="false" aria-controls="subnav" data-more hidden>Más</button>
 </header>
-<nav class="sub" aria-label="Accesos secundarios"><a href="../../ediciones/">Ediciones</a><a href="../../#guardados">Guardados</a><a href="../../metodo.html">Método</a><a href="../../fr/lieux/es-pas/" hreflang="fr" lang="fr" data-switch>Français</a></nav>
+<nav class="sub" id="subnav" aria-label="Accesos secundarios"><a href="../../ediciones/">Ediciones</a><a href="../../?general">Directorio</a><a href="../../metodo.html">Método</a><a href="../../fuentes/">Fuentes</a><a href="../../estado-servicio/">Estado del servicio</a><a href="../../analisis/">Análisis</a><a href="../../atlas/">Atlas del Pas</a><a href="../../aqui/">Estoy aquí</a><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Cuaderno de Campo ↗</a><a href="../../fr/lieux/es-pas/" hreflang="fr" lang="fr" data-switch>Français</a></nav>
 <p id="offline" class="notice" role="status" data-offline="Sin conexión · Se muestra la copia guardada de esta página." data-error="Copia guardada · No se ha podido actualizar esta ficha"
    data-saved="guardada el {d}" hidden>Sin conexión · Se muestra la copia guardada de esta página.</p>
 <p id="session" class="notice" role="status" hidden>Solo durante esta visita</p>
-<main class="hoy" id="main" data-place="es-pas">
-<div class="title">
-<div><p class="eyebrow">Cantabria <span>/</span> Cuenca del Pas-Pisueña</p><h1>Valle del Pas</h1></div>
-<p class="when"><b>20 de diciembre de 2026</b><span>Emitida a las 13:45 UTC · Revisión 1</span></p>
+<main class="hoy atlas-hoy" id="main" data-place="es-pas">
+<div class="agrid">
+<div class="lead">
+<p class="eyebrow">Cantabria <span>/</span> Cuenca del Pas-Pisueña</p>
+<h1 class="q">¿Cuánta agua bajó por el Pas en Carandía el 19 de diciembre de 2026?</h1>
+<p class="lede">Media diaria: 7,54 m³/s, con un mínimo de referencia de 2,65. Es la estación, no cada arroyo del valle.</p>
+<svg class="illus" viewBox="0 0 600 205" role="img" aria-label="¿Cuánta agua bajó por el Pas en Carandía el 19 de diciembre de 2026?"><path fill="#dbe4d1" d="M0 126Q99 70 180 106T351 63L520 9L600 22V205H0Z"/><path fill="#76967f" d="M0 170Q149 154 253 120T441 87L600 25V205H0Z"/><path fill="#163d34" d="M0 199Q116 154 197 172T392 135L600 62V205H0Z"/><path fill="none" stroke="#7fb3c8" stroke-width="5" d="M0 196Q60 190 120 194"/><g font-family="Georgia" font-size="19" fill="#163d34"><text x="130" y="186" fill="#faf9f2">Ribera</text><text x="250" y="108">Prado</text><text x="440" y="60">Ladera</text></g><text x="14" y="24" class="note">Carandía · 7,54 m³/s</text></svg>
+<p class="row"><a class="btn" href="../../explorar/">Preparar una salida</a><span class="small"><a href="#evidencia">Ver la evidencia</a></span></p>
 </div>
+<aside class="lat">
+<p class="eyebrow">Desde tu última visita</p><p data-since>Primera visita: sin comparativa inventada.</p>
+<h2>Una pregunta para el camino</h2><div data-question><p class="small">—</p></div>
+<p class="placename"><b>Valle del Pas</b><p class="when"><b>20 de diciembre de 2026</b><span>Emitida a las 13:45 UTC · Revisión 1</span></p></p>
 <div class="actions" data-actions="es-pas" hidden><button type="button" class="btn" data-act="save">Guardar lugar</button><button type="button" class="btn ghost" data-act="principal">Hacer principal</button><button type="button" class="btn ghost" data-act="remove">Quitar</button><span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>
+</aside>
+</div>
+<details class="evidence" id="evidencia"><summary>Evidencia · curva, tabla y cita</summary>
+<p class="small rule">Pregunta elegida por regla: evidencia propia medida en la edición vigente; si no la hay, pregunta de paisaje con fuente.</p>
 <div class="grid">
 <article class="card"><div class="ch"><p class="crumbs">El río <span>/</span> Carandía</p><span class="badge">Dato provisional</span></div><h2 class="headline">El Pas en Carandía, por encima del caudal mínimo</h2><p class="lede">La media diaria del 19 de diciembre de 2026 fue de 7,54 m³/s. El caudal ecológico mínimo es de 2,65 m³/s.</p><p class="figure"><span class="big">7,54</span> <span class="u">m³/s</span><span class="fl">Media diaria · 19 dic</span></p><svg class="curve" viewBox="0 0 620 220" role="img" aria-label="Medias diarias en Carandía del 10 de diciembre al 19 de diciembre. La serie de 30 días da cada valor."><polygon class="area" points="14.0,186.0 14.0,163.2 79.8,163.0 145.6,43.1 211.3,76.7 277.1,117.1 342.9,133.3 408.7,144.3 474.4,123.0 540.2,95.0 606.0,114.5 606.0,186.0"/><polyline class="line" points="14.0,163.2 79.8,163.0 145.6,43.1 211.3,76.7 277.1,117.1 342.9,133.3 408.7,144.3 474.4,123.0 540.2,95.0 606.0,114.5"/><polyline class="minline" points="14.0,160.9 79.8,160.9 145.6,160.9 211.3,160.9 277.1,160.9 342.9,160.9 408.7,160.9 474.4,160.9 540.2,160.9 606.0,160.9"/><polyline class="marginline" points="14.0,162.1 79.8,162.1 145.6,162.1 211.3,162.1 277.1,162.1 342.9,162.1 408.7,162.1 474.4,162.1 540.2,162.1 606.0,162.1"/><text class="minlab" x="606" y="154.9" text-anchor="end">Mínimo · 2,65</text><text class="marginlab" x="606" y="176.1" text-anchor="end">Margen del proyecto (−5 %) · 2,52</text><circle class="pt below" cx="14.0" cy="163.2" r="3.5"/><circle class="pt below" cx="79.8" cy="163.0" r="3.5"/><circle class="pt" cx="145.6" cy="43.1" r="3.5"/><circle class="pt" cx="211.3" cy="76.7" r="3.5"/><circle class="pt" cx="277.1" cy="117.1" r="3.5"/><circle class="pt" cx="342.9" cy="133.3" r="3.5"/><circle class="pt" cx="408.7" cy="144.3" r="3.5"/><circle class="pt" cx="474.4" cy="123.0" r="3.5"/><circle class="pt partial" cx="540.2" cy="95.0" r="3.5"/><circle class="pt" cx="606.0" cy="114.5" r="6"/><text class="peak" x="153.6" y="47.1">15,07</text><text class="xlab" x="14.0" y="212" text-anchor="start">10 dic</text><text class="xlab" x="211.3" y="212" text-anchor="middle">13 dic</text><text class="xlab" x="408.7" y="212" text-anchor="middle">16 dic</text><text class="xlab" x="606.0" y="212" text-anchor="end">19 dic</text></svg><p class="note">En 30 días, el caudal medio quedó 6 días bajo el mínimo y 5 si se aplica el margen del 5 %. 0 días sin dato y 1 parcial en la serie: no se interpolan. Regla: Días con media diaria &lt; 0,95 × caudal mínimo del plan (margen del 5 % por error de medida). Un día por debajo es un indicio, no un incumplimiento. Datos provisionales del SAIH.</p><details class="series"><summary>Ver la serie de 30 días</summary><table class="tab days"><thead><tr><th scope="col">Día</th><th scope="col">Media (m³/s)</th><th scope="col">Lecturas</th><th scope="col">Mínimo (m³/s)</th><th scope="col">Estado</th></tr></thead><tbody><tr><th scope="row">19 dic</th><td class="num">7,5373</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">18 dic</th><td class="num">9,5966</td><td class="num">287 / 288</td><td class="num">2,65</td><td>Parcial</td></tr><tr><th scope="row">17 dic</th><td class="num">6,6462</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">16 dic</th><td class="num">4,3988</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">15 dic</th><td class="num">5,5638</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">14 dic</th><td class="num">7,2716</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">13 dic</th><td class="num">11,5310</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">12 dic</th><td class="num">15,0689</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">11 dic</th><td class="num">2,4237</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">10 dic</th><td class="num">2,4099</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">9 dic</th><td class="num">2,4692</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">8 dic</th><td class="num">2,5946</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">7 dic</th><td class="num">2,8592</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">6 dic</th><td class="num">3,0575</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">5 dic</th><td class="num">3,5690</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">4 dic</th><td class="num">3,8959</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">3 dic</th><td class="num">4,7006</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">2 dic</th><td class="num">5,7172</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">1 dic</th><td class="num">7,5103</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">30 nov</th><td class="num">9,7679</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">29 nov</th><td class="num">9,2947</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">28 nov</th><td class="num">10,7900</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">27 nov</th><td class="num">17,8689</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">26 nov</th><td class="num">44,7599</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">25 nov</th><td class="num">6,0621</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">24 nov</th><td class="num">2,8990</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">23 nov</th><td class="num">3,9122</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">22 nov</th><td class="num">4,0213</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">21 nov</th><td class="num">1,9951</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr><tr><th scope="row">20 nov</th><td class="num">1,9938</td><td class="num">288 / 288</td><td class="num">2,65</td><td>Completo</td></tr></tbody></table><p class="small">Serie: Caudal Ecológico, a partir de los datos provisionales del SAIH de la Confederación Hidrográfica del Cantábrico. Revisión 1fab3bb del repositorio, huella SHA-256 e91939144d0f… <a href="https://github.com/Asensio94/caudal-ecologico/blob/1fab3bb1295d1ac2d1aef86b560628b706401f2c/data/flows/cantabrico-1216.csv">Fichero en esa revisión</a> · <a href="https://github.com/Asensio94/caudal-ecologico/blob/635ddd8/README.md">Licencia de los datos derivados</a></p></details><p class="links"><a href="https://asensio94.github.io/caudal-ecologico/#cantabrico-1216">Fuente y método ↗</a><a href="../../ediciones/2026-12-20/r1/">Edición citable →</a></p></article>
 <aside class="side">
@@ -187,10 +459,13 @@ details.series summary::after{content:" →"}
 </aside>
 </div>
 
+</details>
+<details class="evidence"><summary>Biblioteca del paisaje</summary><details class="guide" data-guide="pas-water"><summary>Agua <span class="tag st-verified">Fuente verificada</span></summary><p>La estación de aforo de Carandía recoge el agua de 562 de los 619 km² de la cuenca vertiente hasta Pas IV. Su cifra describe la estación, no cada arroyo: no es el caudal de Vejorís. Hay dos delimitaciones distintas: la de la Confederación (masa de agua del plan 2022–2027) y la capa de cauces que usa Flumina; no se mezclan.</p><p class="small">Fuente: <a href="../../ediciones/">Edición citable de Terra Aperta</a> <span class="small">(verificada)</span> · Ámbito: Estación cantabrico-1216 y su masa de agua · Autoría: Terra Aperta · Revisado el 19 de diciembre de 2026 · Derechos: CC BY 4.0</p></details><details class="guide" data-guide="pas-relief"><summary>Relieve <span class="tag st-to_verify">Por verificar</span></summary><p>Lectura propuesta, sin afirmación verificada: desde un camino, identifica la vertiente, el fondo de valle y las cabeceras. El modelo digital del terreno del Instituto Geográfico Nacional (IGN) permite contrastarlo en casa.</p><p class="small">Fuente: <a href="https://centrodedescargas.cnig.es/CentroDescargas/home" rel="noopener noreferrer">Instituto Geográfico Nacional (IGN) · Centro de Descargas del Centro Nacional de Información Geográfica (CNIG)</a> <span class="small">(verificada)</span> · Ámbito: Valle del Pas, escala de paseo · Autoría: Terra Aperta · Revisado el 19 de diciembre de 2026 · Derechos: CC BY 4.0</p></details><details class="guide" data-guide="pas-habitats"><summary>Hábitats <span class="tag st-verified">Fuente verificada</span></summary><p>El río Pas es el espacio Natura 2000 ES1300010: una banda de 25 m a cada lado del cauce, 957 ha según su formulario oficial de 2012. Ese formulario lista seis hábitats de interés europeo, entre ellos el bosque de ribera de alisos y fresnos (91E0). La lista describe el espacio entero: no dice qué hay en cada orilla.</p><p class="small">Fuente: <a href="https://rednatura2000cantabria.ihcantabria.com/ESPACIOS/9_FLUVIALES/FORMULARIOS%20OFICIALES%20FLUVIALES/ES1300010_PAs.pdf" rel="noopener noreferrer">Natura 2000 · ES1300010 Río Pas · formulario normalizado (09-2012, copia del Gobierno de Cantabria)</a> <span class="small">(verificada)</span> · Ámbito: Espacio ES1300010 completo, datos de 2012 · Autoría: Terra Aperta · Revisado el 20 de diciembre de 2026 · Derechos: Sin licencia declarada; citar Gobierno de Cantabria</p></details><details class="guide" data-guide="pas-history"><summary>Historia del paisaje <span class="tag st-to_verify">Por verificar</span></summary><p>Los vuelos fotogramétricos históricos y la ortofoto actual del Centro Nacional de Información Geográfica (CNIG) permiten comparar setos y prados. La comparación exige medir antes el error de alineación (línea Palimpsesto, en cartera).</p><p class="small">Fuente: <a href="https://centrodedescargas.cnig.es/CentroDescargas/home" rel="noopener noreferrer">Instituto Geográfico Nacional (IGN) · Centro de Descargas del Centro Nacional de Información Geográfica (CNIG)</a> <span class="small">(verificada)</span> · Ámbito: Fotointerpretación, no medida · Autoría: Terra Aperta · Revisado el 19 de diciembre de 2026 · Derechos: CC BY 4.0</p></details><details class="guide" data-guide="pas-season"><summary>Cambio estacional <span class="tag st-verified">Fuente verificada</span></summary><p>En primavera, el reverdecimiento sube por la ladera. Viriditas propone seguir una rama fija de haya desde un camino permitido. Una guía general no fecha la brotación local.</p><p class="small">Fuente: <a href="https://spot.creamontblanc.org/fiches-especes/hetre-fagus-sylvatica" rel="noopener noreferrer">Centre de Recherches sur les Écosystèmes d’Altitude (CREA) Mont-Blanc · Ficha del haya (Phénoclim)</a> <span class="small">(verificada)</span> · Ámbito: Rama de referencia, no copa ni rodal · Autoría: Terra Aperta · Revisado el 19 de diciembre de 2026 · Derechos: Consulta; sin reutilización de imágenes</p></details><details class="guide" data-guide="pas-questions"><summary>Preguntas de campo <span class="tag st-verified">Fuente verificada</span></summary><p>¿Ha abierto la primera hoja la rama que viste? ¿Se ve continuidad de agua en el tramo de siempre? Anota también «miré y no vi» y el tiempo que miraste.</p><p class="small">Fuente: <a href="../../ediciones/">Edición citable de Terra Aperta</a> <span class="small">(verificada)</span> · Ámbito: Preguntas abiertas del piloto · Autoría: Terra Aperta · Revisado el 19 de diciembre de 2026 · Derechos: CC BY 4.0</p></details><details class="guide" data-guide="pas-habitats-map"><summary>Hábitats <span class="tag st-verified">Fuente verificada</span></summary><p>La cartografía del plan de gestión identifica 18 hábitats de interés europeo en el espacio del río Pas; el mayor es la aliseda-fresneda de ribera, con unas 178 ha. El resto de lo cartografiado son sobre todo prados de siega, cauce y robledales no incluidos en la directiva. Este documento da 978 ha y el formulario, 957.</p><p class="small">Fuente: <a href="https://rednatura2000cantabria.ihcantabria.com/ESPACIOS/9_FLUVIALES/PLANES%20DE%20CADA%20LIC/Anejo%20VII_PAS.pdf" rel="noopener noreferrer">Gobierno de Cantabria · Anejo VII-D, Lugar de Importancia Comunitaria (LIC) Río Pas</a> <span class="small">(verificada)</span> · Ámbito: Espacio ES1300010 completo; sin fecha en el documento · Autoría: Terra Aperta · Revisado el 20 de diciembre de 2026 · Derechos: Sin licencia declarada; citar Gobierno de Cantabria</p></details><details class="guide" data-guide="pas-relief-glacial"><summary>Relieve <span class="tag st-verified">Fuente verificada</span></summary><p>La memoria de la hoja geológica 84 (Espinosa de los Monteros, 1978) describe morrenas glaciares a 1.000–1.300 m y cita otras más antiguas a 550–600 m en la hoja vecina de Villacarriedo. Son edades e interpretaciones de 1978 y hablan de la hoja, no de una ladera concreta del valle.</p><p class="small">Fuente: <a href="https://info.igme.es/cartografiadigital/datos/magna50/memorias/MMagna0084.pdf" rel="noopener noreferrer">Instituto Geológico y Minero de España (IGME) · Mapa Geológico Nacional 1:50.000, hoja 84 Espinosa de los Monteros, memoria (1978)</a> <span class="small">(verificada)</span> · Ámbito: Hojas 84 y 59 del mapa geológico, no el valle entero · Autoría: Terra Aperta · Revisado el 20 de diciembre de 2026 · Derechos: Condiciones de uso del Instituto Geológico y Minero de España (IGME) por verificar</p></details><details class="guide" data-guide="pas-water-flows"><summary>Agua <span class="tag st-to_verify">Por verificar</span></summary><p>El plan hidrológico 2022-2027 divide el Pas en cuatro masas de agua (Pas I a Pas IV) y fija un caudal ecológico mínimo para cada una. En Pas IV, con 619 km² de cuenca, son 3,77 m³/s de enero a abril y 1,78 m³/s de julio a octubre. Es un mínimo legal en el extremo de la masa, no una medida del día.</p><p class="small">Fuente: <a href="https://www.chcantabrico.es/documents/d/guest/normativa-1-" rel="noopener noreferrer">Confederación Hidrográfica del Cantábrico · Normativa del Plan Hidrológico 2022-2027 (RD 35/2023)</a> <span class="small">(verificada)</span> · Ámbito: Masa de agua Río Pas IV; cifras reconstruidas del PDF, pendientes de cotejo con el Boletín Oficial del Estado (BOE) · Autoría: Terra Aperta · Revisado el 20 de diciembre de 2026 · Derechos: Reutilización citando la fuente (nota legal de la Confederación Hidrográfica del Cantábrico, CHC)</p></details><details class="guide" data-guide="pas-season-scope"><summary>Cambio estacional <span class="tag st-verified">Fuente verificada</span></summary><p>La Agencia Estatal de Meteorología (AEMET) cifra las fases de las plantas con la escala fenológica estándar (código BBCH) y las de las aves como llegada y partida. Ninguna de sus seis estaciones fenológicas seleccionadas está en Cantabria, y el calendario de Aves y Clima de la Sociedad Española de Ornitología (SEO/BirdLife) es un agregado de España. Sirven para aprender qué mirar, no para fechar el valle.</p><p class="small">Fuente: <a href="https://www.aemet.es/documentos/es/datos_abiertos/Estadisticas/Estadisticas_meteorofenologicas/evmf_generalidades.pdf" rel="noopener noreferrer">Agencia Estatal de Meteorología (AEMET) · Datos fenológicos abiertos (generalidades, 07-03-2024)</a> <span class="small">(verificada)</span> · Ámbito: España; sin datos locales · Autoría: Terra Aperta · Revisado el 20 de diciembre de 2026 · Derechos: Uso autorizado citando a la Agencia Estatal de Meteorología (AEMET)</p></details></details>
 <section class="blocks">
 <div class="block"><p class="eyebrow">Para la salida</p><h3>¿Qué ha cambiado desde tu última visita?</h3><p class="small">Una invitación a observar, no una tarea.</p>
-<p class="links"><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Abrir el Cuaderno ↗</a></p></div>
+<p class="links"><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Abrir el Cuaderno de Campo ↗</a></p></div>
 </section>
+<script type="application/json" id="since-data">{"schema":"terra-aperta/desde-tu-visita/1","place":"es-pas","editions":{"2026-12-18/r1":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":7,"of":30,"unit":"días","period_start":"2026-11-18","period_end":"2026-12-17","month":null,"provisional":true,"last":{"date":"2026-12-17","value":6.6462,"unit":"m³/s","minimum":2.65}}},"2026-12-19/r1":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":6,"of":30,"unit":"días","period_start":"2026-11-19","period_end":"2026-12-18","month":null,"provisional":true,"last":{"date":"2026-12-18","value":9.5966,"unit":"m³/s","minimum":2.65}}},"2026-12-19/r2":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":6,"of":30,"unit":"días","period_start":"2026-11-19","period_end":"2026-12-18","month":null,"provisional":true,"last":{"date":"2026-12-18","value":9.5966,"unit":"m³/s","minimum":2.65}}},"2026-12-20/r1":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":5,"of":30,"unit":"días","period_start":"2026-11-20","period_end":"2026-12-19","month":null,"provisional":true,"last":{"date":"2026-12-19","value":7.5373,"unit":"m³/s","minimum":2.65}}}}}</script>
 </main>
 </div>
 <footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-20/r1/">Edición del 20 de diciembre de 2026 · Revisión 1</a> · <a href="../../?general">Ver edición general</a></p><p class="small">Para volver a la edición general sin borrar tus lugares, usa «Ver edición general» o el logotipo: los lugares guardados se conservan.</p><p>Hecha con datos públicos por un particular. Código y método en <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>

@@ -1,0 +1,66 @@
+# Local development only (supabase start). Nothing here creates a remote project, and no key is stored in the
+# repository: `supabase status -o env` prints the local keys of the running stack; the anon key goes to the lab
+# client configuration, the service role key only to the contract runner's environment.
+project_id = "terra-aperta-candidata"
+
+[api]
+enabled = true
+port = 55321
+schemas = ["public", "atlas"]
+extra_search_path = ["public", "extensions"]
+max_rows = 500
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = false
+
+# Test mail captured locally (Mailpit web UI on 55324). No external mail. Ports sit in 553xx because Windows may
+# reserve 54252-54351 (seen on 2026-12-20: "ports are not available ... forbidden by its access permissions").
+[local_smtp]
+enabled = true
+port = 55324
+
+[storage]
+enabled = true
+file_size_limit = "300KiB"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:8767"
+additional_redirect_urls = ["http://127.0.0.1:8767"]
+# Short access tokens so expiry and refresh are exercised in the trials.
+jwt_expiry = 600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+# The contract runner (tests/fin_de_semana.mjs supabase) creates six trial accounts, each with its confirmation mail,
+# and signs in about twenty times in one run. The CLI passes these limits to Auth as they are: its defaults (2 mails
+# an hour, 30 sign-ups and sign-ins per 5 minutes) would stop the third sign-up, or a second run started at once.
+# Local stack only: this file is never pushed to a hosted project.
+[auth.rate_limit]
+email_sent = 600
+sign_in_sign_ups = 600
+token_verifications = 600
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+
+[auth.sessions]
+# One session per device; revoking one does not close the others.
+timebox = "720h"
+inactivity_timeout = "168h"
+
+[analytics]
+enabled = false

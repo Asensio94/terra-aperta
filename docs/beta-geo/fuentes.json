@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "transformations": "selección por nombre, código o contacto con el lugar; simplificación Douglas–Peucker (shapely 2.0.6) con tolerancia entre 0,0002° y 0,0015° según la capa; el Sena y los ríos se recortan al marco dibujado; proyección de la página (terra/platform/atlas.py)",
+ "not_drawn": "cuenca del Pas (sin geometría autorizada), estación de Carandía (sin coordenadas en la copia), hábitats Natura 2000 (sin licencia declarada), sendas y rutas",
+ "scale_check": {
+  "idf": [
+   {
+    "from": [
+     2.0,
+     48.9
+    ],
+    "to": [
+     3.4,
+     48.9
+    ],
+    "great_circle_km": 102.33,
+    "drawn_km": 102.8,
+    "error_pct": 0.46
+   },
+   {
+    "from": [
+     2.5,
+     48.2
+    ],
+    "to": [
+     2.5,
+     49.1
+    ],
+    "great_circle_km": 100.08,
+    "drawn_km": 100.19,
+    "error_pct": 0.11
+   }
+  ],
+  "cantabria": [
+   {
+    "from": [
+     -4.6,
+     43.2
+    ],
+    "to": [
+     -3.3,
+     43.2
+    ],
+    "great_circle_km": 105.37,
+    "drawn_km": 105.65,
+    "error_pct": 0.26
+   },
+   {
+    "from": [
+     -3.9,
+     42.8
+    ],
+    "to": [
+     -3.9,
+     43.4
+    ],
+    "great_circle_km": 66.72,
+    "drawn_km": 66.79,
+    "error_pct": 0.11
+   }
+  ]
+ },
+ "sources": {
+  "fr-region-11.json": {
+   "producer": "Institut national de l’information géographique et forestière (IGN)",
+   "product": "ADMIN EXPRESS COG 2026, région",
+   "attribution": "IGN – ADMIN EXPRESS COG 2026",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "request": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&TYPENAMES=ADMINEXPRESS-COG.2026:region&CQL_FILTER=code_insee='11'",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "0afbd3e3cd5c075dc98b076f676a2f7b67ffb6a4eadde8f5de822b37216c9e8c",
+   "raw_bytes": 673537,
+   "features_drawn": 1
+  },
+  "fr-departements-idf.json": {
+   "producer": "Institut national de l’information géographique et forestière (IGN)",
+   "product": "ADMIN EXPRESS COG 2026, département",
+   "attribution": "IGN – ADMIN EXPRESS COG 2026",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "request": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&TYPENAMES=ADMINEXPRESS-COG.2026:departement&CQL_FILTER=code_insee_de_la_region='11'",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "874b09898e8801355a3d9c4189cb23077537fb7f624e10dfb404b2d9712121c8",
+   "raw_bytes": 1492943,
+   "features_drawn": 1
+  },
+  "fr-communes-voisines.json": {
+   "producer": "Institut national de l’information géographique et forestière (IGN)",
+   "product": "ADMIN EXPRESS COG 2026, commune",
+   "attribution": "IGN – ADMIN EXPRESS COG 2026",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "request": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&TYPENAMES=ADMINEXPRESS-COG.2026:commune&BBOX=48.86,1.98,48.99,2.17,urn:ogc:def:crs:EPSG::4326",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "49619a9f06b97aedbf08148655fdc6193d6a45024c7cff6772d16a2996ea3ff9",
+   "raw_bytes": 399469,
+   "features_drawn": 39
+  },
+  "fr-seine.json": {
+   "producer": "Institut national de l’information géographique et forestière (IGN)",
+   "product": "BD TOPO® (BDTOPO_V3), cours d’eau",
+   "attribution": "IGN – BD TOPO®",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "request": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&TYPENAMES=BDTOPO_V3:cours_d_eau&CQL_FILTER=toponyme='la Seine'",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "8a242baa7d4ffa884b460e539e6346f0a25f23d8bd3093abb5744666e64ba33f",
+   "raw_bytes": 711408,
+   "features_drawn": 2
+  },
+  "fr-foret.json": {
+   "producer": "Institut national de l’information géographique et forestière (IGN); source de l’objet: Office national des forêts (ONF)",
+   "product": "BD TOPO® (BDTOPO_V3), forêt publique",
+   "attribution": "IGN – BD TOPO® (forêts publiques, ONF)",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "request": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&TYPENAMES=BDTOPO_V3:foret_publique&BBOX=48.89,2.02,48.97,2.13,urn:ogc:def:crs:EPSG::4326",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "22a220e05ca6b4d7a0eef2faf52a37128e8a594a8790bc0732e24cb3c229937f",
+   "raw_bytes": 88577,
+   "features_drawn": 2
+  },
+  "es-cantabria.json": {
+   "producer": "Instituto Geográfico Nacional (IGN)",
+   "product": "Divisiones Administrativas de España, servicio WFS INSPIRE de Unidades Administrativas",
+   "attribution": "BDLJE Continua CC-BY 4.0 ign.es",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "request": "https://www.ign.es/wfs-inspire/unidades-administrativas?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/geo+json&srsName=EPSG:4326&resourceID=AU_ADMINISTRATIVEUNIT_34060000000",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "83f46dbe9f5dd90b6be69b4ea0d6032d9012a8674a32cc01c44015ec984c35f8",
+   "raw_bytes": 1815397,
+   "features_drawn": 1
+  },
+  "es-vecinos-luena.json": {
+   "producer": "Instituto Geográfico Nacional (IGN)",
+   "product": "Divisiones Administrativas de España, servicio WFS INSPIRE de Unidades Administrativas",
+   "attribution": "BDLJE Continua CC-BY 4.0 ign.es",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "request": "https://www.ign.es/wfs-inspire/unidades-administrativas?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/geo+json&srsName=EPSG:4326&typeNames=au:AdministrativeUnit&BBOX=42.98,-4.05,43.25,-3.70,urn:ogc:def:crs:EPSG::4326&count=200",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "475b8770381b8e6ffeacd3cb15ca2f8946356b5c07ed93a92d509d34f006c31e",
+   "raw_bytes": 90159011,
+   "features_drawn": 10
+  },
+  "es-cursos-pas.gml": {
+   "producer": "Sistema Cartográfico Nacional (SCNE) · Instituto Geográfico Nacional",
+   "product": "Información Geográfica de Referencia de Hidrografía (IGR-HI), servicio WFS INSPIRE, hy-p:Watercourse",
+   "attribution": "IGR_HIDROGRAFIA v1 2023 CC-BY 4.0 scne.es",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "licence_note": "«CC BY 4.0 scne.es» es el texto de AccessConstraints en la descripción del servicio; Fees: «No se aplican condiciones»",
+   "request": "https://servicios.idee.es/wfs-inspire/hidrografia?service=WFS&version=2.0.0&request=GetFeature&typeNames=hy-p:Watercourse&BBOX=42.98,-4.10,43.45,-3.70,urn:ogc:def:crs:EPSG::4326",
+   "downloaded": "2026-12-20",
+   "crs": "EPSG:4326 (EPSG:4258 en el servicio de hidrografía, tratado como equivalente a esta escala)",
+   "raw_sha256": "e6b2badb77df1ff370ec5da5be2fc226b62d505c3df29a1ee298c90c1cc47c6c",
+   "raw_bytes": 9573208,
+   "features_drawn": 3
+  }
+ },
+ "licence_check": {
+  "date": "2026-12-20",
+  "france": {
+   "finding": "IGN publishes BD TOPO® and ADMIN EXPRESS on data.gouv.fr with licence 'lov2' (Licence Ouverte / Open Licence 2.0)",
+   "read": "https://www.data.gouv.fr/api/1/datasets/?q=BD%20TOPO and ?q=ADMIN%20EXPRESS, field 'license'; WFS GetCapabilities of data.geopf.fr: Fees 'none', AccessConstraints pointing to https://cartes.gouv.fr/cgu"
+  },
+  "spain": {
+   "finding": "Use is free with acknowledgement (Orden FOM/2807/2015, compatible with CC-BY 4.0); the acknowledgement of each product is fixed by the product table of the Sistema Cartográfico Nacional",
+   "read": "http://www.scne.es/productos_info.html and http://www.scne.es/tablaProductos.php: 'BDLJE Continua CC-BY 4.0 ign.es', 'IGR_HIDROGRAFIA v1 2023 CC-BY 4.0 scne.es'; derived works are named 'Obra derivada de …'"
+  },
+  "seine_arms": "The double line of the Seine is the source's own geometry: BD TOPO's «la Seine» closes 12 loops around islands near Saint-Germain-en-Laye, plus 27 short connectors that all touch the main object. Nothing was added or removed."
+ }
+}

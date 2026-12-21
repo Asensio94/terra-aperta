@@ -1,5 +1,6 @@
 """The service worker's set name follows what it installs (terra/worker.py; GUIA-CLAUDE-TERRA-APERTA.md §2:
 the generation must notice a change in the installed files even when sw.js's logic does not change)."""
+import re
 import shutil
 import tempfile
 import unittest
@@ -56,6 +57,14 @@ class WorkerRelease(unittest.TestCase):
             name = worker.stamp(d)
             (d / "sw.js").write_bytes((d / "sw.js").read_bytes() + b"\n// changed\n")
             self.assertNotEqual(worker.release_of(d), name)
+
+    def test_service_state_pages_show_the_name_sealed_in_the_same_run(self):
+        sealed = re.search(r"terra-aperta-release-([0-9a-f]{12})", (DOCS / "sw.js").read_text(encoding="utf-8")).group(1)
+        for page in worker.HEALTH_PAGES:
+            shown = re.search(r"<code data-release>([^<]*)</code>", (DOCS / page).read_text(encoding="utf-8"))
+            self.assertIsNotNone(shown, page)
+            self.assertEqual(shown.group(1), sealed, page)
+        self.assertEqual(worker.release_of(DOCS), sealed, "telling the pages does not move the name")
 
 
 if __name__ == "__main__":

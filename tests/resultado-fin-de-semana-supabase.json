@@ -1,0 +1,11 @@
+{
+ "motor": "supabase",
+ "fecha": "2026-12-19T22:28:15.898Z",
+ "estado": "pendiente",
+ "motivo": "supabase CLI: no instalado; Docker: CLI presente, motor no arrancado; variables SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY: ausentes",
+ "nota": "Pila local de Supabase (Auth, PostgREST, PostgreSQL/PostGIS, Storage).",
+ "superadas": 0,
+ "fallidas": 0,
+ "pendientes": 0,
+ "resultados": []
+}

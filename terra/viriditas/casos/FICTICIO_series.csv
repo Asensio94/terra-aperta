@@ -1,0 +1,12 @@
+serie_id,region,franja,orientacion,borde,parcela,arbol,rama,foto_referencia_id,reconocimiento_previo,fecha_alta,fecha_cierre,motivo_cierre,serie_previa,analisis
+F-PAS-B01,PAS,baja,[local],no,PB,B01,R1,REF-PAS-B01,reconocida,2027-02-15,2027-04-12,D observado,,principal
+F-PAS-B02,PAS,baja,[local],no,PB,B02,R1,REF-PAS-B02,reconocida,2027-02-15,2027-04-01,D observado,,principal
+F-PAS-B03,PAS,baja,[local],no,PB,B03,R1,REF-PAS-B03,reconocida,2027-02-15,2027-04-05,D observado,,principal
+F-PAS-M01,PAS,media,[local],no,PM,M01,R1,REF-PAS-M01,reconocida,2027-02-15,2027-04-15,D observado,,principal
+F-PAS-M02,PAS,media,[local],no,PM,M02,R1,REF-PAS-M02,reconocida,2027-02-15,2027-04-05,rama perdida,,principal
+F-PAS-M02b,PAS,media,[local],no,P0,02b,R2,REF-PAS-M02b,reconocida,2027-04-08,2027-04-12,D observado,F-PAS-M02,aparte
+F-PAS-A01,PAS,alta,[local],no,PA,A01,R1,REF-PAS-A01,reconocida,2027-02-15,2027-04-30,fecha de cierre,,principal
+F-PAS-A02,PAS,alta,[local],no,PA,A02,R1,REF-PAS-A02,reconocida,2027-02-15,2027-04-26,D observado,,principal
+F-PAS-A03,PAS,alta,[local],no,PA,A03,R1,REF-PAS-A03,reconocida,2027-02-15,2027-04-26,retenida,,principal
+F-PAS-A04,PAS,alta,[local],no,PA,A04,R1,REF-PAS-A04,reconocida,2027-02-15,2027-04-30,fecha de cierre,,principal
+F-SGL-U01,SGL,unica,[local],no,PU,U01,R1,REF-SGL-U01,reconocida,2027-02-15,2027-04-08,D observado,,replica

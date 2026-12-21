@@ -1,0 +1,156 @@
+{
+ "total": 30,
+ "passed": 30,
+ "results": [
+  {
+   "step": "C1.1 escritura abortada: no dice «Guardado» y avisa de que no se ha guardado",
+   "ok": true,
+   "detail": "No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar."
+  },
+  {
+   "step": "C1.2 lo escrito sigue en el formulario para volver a guardar",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "step": "C1.3 al recargar no aparece una visita que no llegó a guardarse",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "C1.4a tras recargar, el borrador conserva lo que no se pudo guardar",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "step": "C1.4 sin aborto, «Guardado» y la visita persiste al recargar",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "step": "C2.1 el borrador de Pas no rellena el formulario de Saint-Germain",
+   "ok": true,
+   "detail": "{\"held\":true,\"minutes\":\"\",\"there\":\"/observar/?lugar=es-pas#p-birds-timed\"}"
+  },
+  {
+   "step": "C2.2 ofrece volver al lugar del borrador",
+   "ok": true,
+   "detail": "/observar/?lugar=es-pas#p-birds-timed"
+  },
+  {
+   "step": "C2.3 el enlace de la pregunta de Hoy lleva el lugar a Observar",
+   "ok": true,
+   "detail": "http://127.0.0.1:18842/observar/?lugar=es-pas#p-birds-timed"
+  },
+  {
+   "step": "C3.1 hay que elegir el tipo de copia (privada o para compartir), sin opción por defecto",
+   "ok": true,
+   "detail": "{\"radios\":2,\"picked\":false,\"go\":true,\"pos\":true}"
+  },
+  {
+   "step": "C3.2 la cuadrícula MGRS de la nota se avisa como posible posición",
+   "ok": true,
+   "detail": "{\"radios\":2,\"picked\":false,\"go\":true,\"pos\":true}"
+  },
+  {
+   "step": "C3.3 para compartir: notas y códigos fuera por defecto, y el resumen lo dice por tipo",
+   "ok": true,
+   "detail": "{\"notes\":false,\"codes\":false,\"rows\":{\"photos\":\"0/0\",\"pseries\":\"0/0\",\"notes\":\"0/1\",\"vseries\":\"1/0\",\"texts\":\"0/0\",\"codes\":\"0/1\"}}"
+  },
+  {
+   "step": "C3.4 si lo guardado cambia tras el panel, se vuelve a preguntar antes de descargar",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "step": "C3.5 la copia para compartir no lleva notas, códigos de árbol ni la serie original",
+   "ok": true,
+   "detail": "terra-aperta-copia-para-compartir-2026-12-21.json · 317 B"
+  },
+  {
+   "step": "C4.1 con una salida, solo su protocolo y versión, y cada toma elige su parada",
+   "ok": true,
+   "detail": "{\"lock\":true,\"stop\":true,\"other\":0}"
+  },
+  {
+   "step": "C4.2 tres tomas de la misma parada: una parada hecha, dos omitidas, incompleta",
+   "ok": true,
+   "detail": "{\"done\":1,\"omitted\":2,\"complete\":false,\"conditions\":\"good\"}"
+  },
+  {
+   "step": "I3.1 tras la primera pulsación la fecha elegida sigue en el campo",
+   "ok": true,
+   "detail": "2026-12-10"
+  },
+  {
+   "step": "I3.2 cambiar la fecha entre pulsaciones pide confirmar de nuevo",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "step": "I3.3 se cierra con la fecha confirmada, no con la de hoy",
+   "ok": true,
+   "detail": "{\"date\":\"2026-12-12\",\"reason\":\"rama_perdida\"}"
+  },
+  {
+   "step": "I8.1 la confirmación pendiente no sobrevive a un cambio de identidad",
+   "ok": true,
+   "detail": "{\"label0\":\"Borrar la visita\",\"asking\":\"Confirmar el borrado\",\"back\":\"Borrar la visita\"}"
+  },
+  {
+   "step": "I1.1 el panel del laboratorio abre sin «TA is not defined»",
+   "ok": true,
+   "detail": "Rol: coordinator\n      Escucha 1 · birds-timed v1.0 · Campaña v1 · open\n      Agregado: Z-A 0 · Z-B 0 · Z-C 0 · Z-D 0 · "
+  },
+  {
+   "step": "I2.1 la pregunta se cruza solo con la campaña de su protocolo, versión y zonas exactas",
+   "ok": true,
+   "detail": "{\"campaign\":\"aves-1\",\"cells\":[{\"zone\":\"Z-A\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-B\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-C\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-D\",\"n\":0,\"suppressed\":false}]}"
+  },
+  {
+   "step": "I2.2 dos campañas para la misma pregunta: ambigua, sin sugerencia por cobertura",
+   "ok": true,
+   "detail": "{\"ambiguous\":[\"aves-1\",\"aves-3\"]}"
+  },
+  {
+   "step": "M1.1 una escritura abortada sin cuota no se atribuye a falta de espacio y no aconseja borrar",
+   "ok": true,
+   "detail": "No se ha guardado: este dispositivo no confirmó la escritura y no dijo que falte espacio. Vuelve a intentarlo; no hace falta borrar nada."
+  },
+  {
+   "step": "I9.1 Luena: serie, visita, pérdida confirmada en su fecha y sustituta aparte en el mismo árbol",
+   "ok": true,
+   "detail": "{\"v\":1,\"closed\":{\"date\":\"2026-12-05\",\"reason\":\"rama_perdida\"},\"sub\":{\"prev\":\"LUE-T1\",\"place\":\"es-luena\",\"tree\":\"H01\",\"analysis\":\"aparte\"}}"
+  },
+  {
+   "step": "I9.2 una segunda sustituta de la misma serie se rechaza",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "I9.3 Hoy en Luena sigue la sustituta y no la serie cerrada",
+   "ok": true,
+   "detail": "{\"sub\":true,\"closed\":false}"
+  },
+  {
+   "step": "F4_2 referencia copiable por teclado: protocolo, versión, edición y lugar público, sin datos privados",
+   "ok": true,
+   "detail": "{\"focused\":true,\"t\":\"Terra Aperta · Aves · escucha de duración conocida (birds-timed) · v1.0 · catálogo 2026-12-20.1 · Valle del Pas\"}"
+  },
+  {
+   "step": "I7.3 «Hoy no» en una pestaña desfasada se une a lo apartado en otra y no devuelve una pregunta ya apartada",
+   "ok": true,
+   "detail": "{\"first\":\"q-birds-timed\",\"second\":\"q-water-photo\",\"bShows\":\"q-birds-timed\",\"next\":null,\"kept\":[\"q-birds-timed\",\"q-water-photo\"]}"
+  },
+  {
+   "step": "M3.1 las páginas declaran su icono en línea y ninguna página HTML pide /favicon.ico",
+   "ok": true,
+   "detail": "2 peticiones en todo el recorrido; documentos: http://127.0.0.1:18842/icon-192.png http://127.0.0.1:19842/icon-192.png; al abrir icon-192.png ahora: 0"
+  },
+  {
+   "step": "sin errores de script en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

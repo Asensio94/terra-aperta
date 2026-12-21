@@ -1,0 +1,133 @@
+{
+ "when": "2026-12-21T13:06:28.690Z",
+ "phone": "emulated (Edge device metrics)",
+ "ok": 25,
+ "total": 25,
+ "results": [
+  {
+   "step": "A1 cuencas con nombre legible y fecha de conocimiento sin formato de máquina",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A1 cada fila suma su total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "A2 published: la orden del manifiesto reproduce tablas y manifiesto byte a byte",
+   "ok": true,
+   "detail": "python -m terra.platform.export 2026-12-19 1 --mode published · r1 · 2886e62ffd2e"
+  },
+  {
+   "step": "A2 published: sumas del manifiesto y revisión esperada",
+   "ok": true,
+   "detail": "revisión 1"
+  },
+  {
+   "step": "A2 observed: la orden del manifiesto reproduce tablas y manifiesto byte a byte",
+   "ok": true,
+   "detail": "python -m terra.platform.export 2026-12-19 2 --mode observed · r2 · 2886e62ffd2e"
+  },
+  {
+   "step": "A2 observed: sumas del manifiesto y revisión esperada",
+   "ok": true,
+   "detail": "revisión 2"
+  },
+  {
+   "step": "A3 la consulta sensible queda bloqueada y lo dice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "B1 sin visitas ni lugares: estado vacío, sin tabla y sin descarga posible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "B2 cobertura por lugar y mes del año en curso",
+   "ok": true,
+   "detail": "[\"Valle del Pas:000000000010\",\"Luena:001010000000\"]"
+  },
+  {
+   "step": "B3 «¿Dónde faltan visitas?»: meses transcurridos sin visita, el que más falta primero",
+   "ok": true,
+   "detail": "[\"es-pas=11 de 12\",\"es-luena=10 de 12\"]"
+  },
+  {
+   "step": "B4 la descarga exige confirmar antes qué lleva la tabla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "B5 tabla propia: tres visitas cerradas de 2026 y suma del manifiesto",
+   "ok": true,
+   "detail": "3 filas · 95 min"
+  },
+  {
+   "step": "B5 manifiesto: ámbito, periodo, protocolo con versión, cobertura y exclusiones con su motivo",
+   "ok": true,
+   "detail": "{\"open\":1,\"deleted\":0,\"other_account\":0,\"out_of_scope\":1,\"summary_only_included\":0,\"never_exported\":[\"positions\",\"free notes\",\"photos\",\"account\",\"record fields\"],\"outcome_meaning\":{\"viriditas\":\"detected = unfolded leaf (stage D). Visits closed before 2026-12-20 may carry detected for stages A, B or C: they are not recoded.\"}}"
+  },
+  {
+   "step": "B6 ni la tabla ni el manifiesto llevan notas, posiciones ni cuenta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "B7 filtrar por lugar deja una fila y retira la confirmación previa no",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "B8 dos periodos del mismo protocolo y versión se comparan, una visita en cada uno, y el foco va al resultado",
+   "ok": true,
+   "detail": "{\"rows\":2,\"ok\":\"true\",\"cells\":\"1,1\",\"focus\":true}"
+  },
+  {
+   "step": "B9 un periodo sin visitas en ese lugar no se compara ni muestra proporciones",
+   "ok": true,
+   "detail": "{\"ok\":\"false\",\"text\":\"Uno de los dos periodos no tiene visitas cerradas con ese protocolo: no hay comparación.\",\"share\":\"—,—\"}"
+  },
+  {
+   "step": "C1 es 390 px: sin desbordamiento horizontal con datos",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 es 1220 px: sin desbordamiento horizontal con datos",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 fr 390 px: sin desbordamiento horizontal con datos",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C1 fr 1220 px: sin desbordamiento horizontal con datos",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "C2 francés: la sección propia no deja texto español",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C3 controles táctiles de al menos 44 px en el teléfono (emulado)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "Z1 ninguna petición fuera del propio sitio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "Z2 ningún error de script",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

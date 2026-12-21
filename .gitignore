@@ -1,3 +1,8 @@
 __pycache__/
 *.pyc
 .venv/
+lab/build/
+lab/data/
+
+# Edge profiles left by browser tests (local paths): never published
+tests/gemini/perfiles/

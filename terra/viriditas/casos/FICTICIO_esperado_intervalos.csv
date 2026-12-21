@@ -1,0 +1,12 @@
+serie_id,ultimo_sin_d,primero_con_d,tipo,visitas_validas,visitas_i,turnos_sv,dano,retenida,motivo_retencion
+F-PAS-B01,2027-04-05,2027-04-12,completo,4,0,1,no,no,
+F-PAS-B02,,2027-03-29,censura_izquierda,2,0,0,no,no,
+F-PAS-B03,2027-04-01,2027-04-05,completo,3,0,0,no,si,retroceso
+F-PAS-M01,2027-04-12,2027-04-15,completo,5,1,0,no,no,
+F-PAS-M02,2027-04-01,,censura_derecha,2,1,0,si,no,
+F-PAS-M02b,2027-04-08,2027-04-12,completo,2,0,0,no,no,
+F-PAS-A01,2027-04-29,,censura_derecha,5,0,1,no,no,
+F-PAS-A02,2027-04-19,2027-04-26,completo,4,0,1,si,no,
+F-PAS-A03,2027-04-12,2027-04-19,completo,3,0,0,no,si,incoherencia_post_d
+F-PAS-A04,,,sin_informacion,0,2,1,no,no,
+F-SGL-U01,2027-04-05,2027-04-08,completo,3,0,0,no,no,

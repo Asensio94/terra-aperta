@@ -1,0 +1,305 @@
+{
+ "motor": "sqlite",
+ "fecha": "2026-12-21T13:00:20.074Z",
+ "estado": "ejecutada",
+ "nota": "SQLite no acredita PostGIS, permisos de Postgres ni Storage.",
+ "superadas": 49,
+ "fallidas": 0,
+ "pendientes": 0,
+ "resultados": [
+  {
+   "prueba": "Viernes",
+   "comprobacion": "el teléfono abre la salida del escritorio",
+   "ok": true,
+   "detalle": "[\"winter-water\",\"riparian-song\",\"beech-budburst\"]"
+  },
+  {
+   "prueba": "Viernes",
+   "comprobacion": "versión confirmada (catálogo y protocolo)",
+   "ok": true,
+   "detalle": "2026-12-20.1"
+  },
+  {
+   "prueba": "Viernes",
+   "comprobacion": "descarga íntegra del catálogo (sha256)",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Sábado",
+   "comprobacion": "red cortada de verdad: el envío falla y la cola queda",
+   "ok": true,
+   "detalle": "cola=2"
+  },
+  {
+   "prueba": "Sábado",
+   "comprobacion": "contrato: un título de texto libre no viaja (el cliente lo deja en el dispositivo)",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Sábado",
+   "comprobacion": "reinicio sin red: la cola persiste",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Sábado",
+   "comprobacion": "confirmación perdida y reintento sin duplicados",
+   "ok": true,
+   "detalle": "registros 2→2"
+  },
+  {
+   "prueba": "Domingo",
+   "comprobacion": "una sola visita, dos paradas hechas y una pendiente",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Domingo",
+   "comprobacion": "esfuerzo conciliado y salida cerrada",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Domingo",
+   "comprobacion": "vuelta programada",
+   "ok": true,
+   "detalle": "2027-04-17"
+  },
+  {
+   "prueba": "Domingo",
+   "comprobacion": "cero aportaciones sin consentimiento aparte",
+   "ok": true,
+   "detalle": "entregas=0"
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "copia ficticia enviada con recibo",
+   "ok": true,
+   "detalle": "R-c760f2010e96"
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "reenvío idempotente",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "sin revisar no cuenta: agregado a cero con tres recibidas",
+   "ok": true,
+   "detalle": "{\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}"
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "cada revisión responde: primera en revisión, segunda aceptada",
+   "ok": true,
+   "detalle": "sub-ficticia-1/revisor-1:in_review sub-ficticia-1/coordinador-1:accepted sub-ficticia-2/revisor-1:in_review sub-ficticia-2/coordinador-1:accepted sub-ficticia-3/revisor-1:in_review sub-ficticia-3/coordinador-1:accepted"
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "agregado: tres aceptadas con consentimiento y autorización (solo en el laboratorio)",
+   "ok": true,
+   "detalle": "{\"zone\":\"zona-a\",\"n\":3,\"suppressed\":false}"
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "indicadores operativos aparte, solo para coordinación",
+   "ok": true,
+   "detalle": "{\"accepted\":3}"
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "retirada y recálculo (bajo el umbral se suprime)",
+   "ok": true,
+   "detalle": "{\"zone\":\"zona-a\",\"n\":null,\"suppressed\":true}"
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "la visita privada permanece",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Ciencia",
+   "comprobacion": "nadie revisa dos veces el mismo envío",
+   "ok": true,
+   "detalle": "HTTP 400"
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "otra cuenta no lee ni enumera",
+   "ok": true,
+   "detalle": "visibles=0"
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "otra cuenta no cambia: mismo id queda en su propio espacio",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "evidencia propia: enlace temporal válido",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "otra cuenta no descarga",
+   "ok": true,
+   "detalle": "denegado"
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "enlace falso denegado",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "el mismo enlace, válido y después caducado",
+   "ok": true,
+   "detalle": "vida pedida 3 s · HTTP 200 → 401; un enlace nuevo vuelve a abrir"
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "dos clientes sin conexión: conflicto con ambas versiones",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "recuperación: resuelto y propagado",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "cursor caducado: la instantánea reconcilia y la cola sigue intacta",
+   "ok": true,
+   "detalle": "reconciliaciones=1, cola=1, registros=3"
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "tras reconciliar, lo pendiente se envía",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "Storage: archivo propio accesible antes de revocar la sesión y no después",
+   "ok": true,
+   "detalle": "antes HTTP 200; después denegado"
+  },
+  {
+   "prueba": "Aislamiento",
+   "comprobacion": "revocación (por cuenta en el laboratorio)",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Francia",
+   "comprobacion": "ninguna ruta sin acceso verificado en Saint-Germain",
+   "ok": true,
+   "detalle": "ofrecidas: sgl-fixed-point"
+  },
+  {
+   "prueba": "Francia",
+   "comprobacion": "fecha local intacta el día del cambio de hora (28-mar)",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Francia",
+   "comprobacion": "acceso anónimo a la lectura pública",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "cuota: subida por encima del límite rechazada; lectura sigue",
+   "ok": true,
+   "detalle": "HTTP 400"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "metadatos EXIF rechazados en el servidor",
+   "ok": true,
+   "detalle": "HTTP 400"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · identidad: ninguna sesión anterior sigue viva (ni la cerrada después de la copia ni las abiertas)",
+   "ok": true,
+   "detalle": "sesión abierta: 401; sesión cerrada tras la copia: HTTP 401"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · generación nueva de la base de datos",
+   "ok": true,
+   "detalle": "be169ba6bc195f26 → 7db9e9b58d2eae60"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · archivos: la evidencia retirada no vuelve",
+   "ok": true,
+   "detalle": "enlace=no"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · archivos: la evidencia que seguía en pie se descarga igual tras restaurar los archivos",
+   "ok": true,
+   "detalle": "HTTP 200"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · consentimientos: retirada de envío, de consentimiento y de publicación siguen retiradas; el agregado es el de antes de restaurar",
+   "ok": true,
+   "detalle": "antes de restaurar {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}; después {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · reenviar un envío antiguo no reactiva nada",
+   "ok": true,
+   "detalle": "HTTP 200; {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · registros: el servidor no tiene lo posterior a la copia y lo borrado sigue borrado",
+   "ok": true,
+   "detalle": "plan-borrado: {\"deleted\":true}"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · recuperación automática: el plan posterior a la copia vuelve solo, sin edición manual",
+   "ok": true,
+   "detalle": "fecha=2027-05-01, rev=1, recuperados=1, generación del cliente=7db9e9b58d2eae60"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "restauración · permisos: las categorías elegidas siguen siendo las del dispositivo y nada se duplica",
+   "ok": true,
+   "detalle": "permitidas=4/4; registros 7 → 7; rev 1 → 1"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "servicio de sincronización parado: el Atlas abre desde un servidor estático",
+   "ok": true,
+   "detalle": "/ 200, /atlas/ 200, /lugares/es-pas/ 200, /plataforma/catalogo.json 200"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "parada y arranque reales: nada se pierde (mismos recuentos y la evidencia sigue), lo pendiente se entrega una vez y repetir no duplica",
+   "ok": true,
+   "detalle": "antes de parar {\"sync_records\":7,\"sync_ops\":{\"applied\":11,\"conflict\":1},\"gateway_submissions\":3}; tras arrancar {\"sync_records\":7,\"sync_ops\":{\"applied\":11,\"conflict\":1},\"gateway_submissions\":3}; tras entregar {\"sync_records\":8,\"sync_ops\":{\"applied\":12,\"conflict\":1},\"gateway_submissions\":3}; tras repetir {\"sync_records\":8,\"sync_ops\":{\"applied\":12,\"conflict\":1},\"gateway_submissions\":3}; evidencia HTTP 200"
+  },
+  {
+   "prueba": "Operación",
+   "comprobacion": "árbol público docs/ sin cambios tras el fin de semana (hash)",
+   "ok": true,
+   "detalle": ""
+  }
+ ]
+}

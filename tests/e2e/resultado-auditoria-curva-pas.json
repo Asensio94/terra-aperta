@@ -1,0 +1,51 @@
+{
+ "when": "2026-12-21T13:06:55.751Z",
+ "edition": "2026-12-19/r2",
+ "ok": 6,
+ "total": 6,
+ "edition_stats": {
+  "days": 30,
+  "gaps": 0,
+  "partial": 1,
+  "zeros": 0,
+  "margin_band_in_10d_curve": 0
+ },
+ "missing_cases": [
+  "0 días con hueco (q=null) en los 30 días de la edición local 2026-12-19/r2",
+  "0 días con caudal exacto 0 m³/s para contrastar frente a huecos",
+  "0 días dentro de la banda del margen 5 % (2,52–2,65 m³/s) en la ventana de 10 días de la curva (8 dic queda fuera)"
+ ],
+ "findings": [],
+ "results": [
+  {
+   "step": "PAS es: teclado abre evidencia y tabla de 30 días con foco visible",
+   "ok": true,
+   "detail": "ev=true/true, ser=true/true"
+  },
+  {
+   "step": "PAS es: día, valor, unidad y 30 filas coinciden entre curva, tabla y edición local",
+   "ok": true,
+   "detail": "filas=30, mismatches=0, peak=15,07, unidad=m³/s"
+  },
+  {
+   "step": "PAS es: procedencia coincide con la edición local (commit y SHA-256)",
+   "ok": true,
+   "detail": "commit=7bbe4cf, sha=035e268a4250"
+  },
+  {
+   "step": "PAS fr: teclado abre evidencia y tabla de 30 días con foco visible",
+   "ok": true,
+   "detail": "ev=true/true, ser=true/true"
+  },
+  {
+   "step": "PAS fr: día, valor, unidad y 30 filas coinciden entre curva, tabla y edición local",
+   "ok": true,
+   "detail": "filas=30, mismatches=0, peak=15,07, unidad=m³/s"
+  },
+  {
+   "step": "PAS fr: procedencia coincide con la edición local (commit y SHA-256)",
+   "ok": true,
+   "detail": "commit=7bbe4cf, sha=035e268a4250"
+  }
+ ]
+}

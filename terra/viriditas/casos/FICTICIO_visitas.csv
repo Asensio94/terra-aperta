@@ -1,0 +1,38 @@
+visita_id,serie_id,fecha,hora_local,zona_horaria,origen,minutos,visibilidad,estado,motivo_i,dano,rama_perdida,foto_general_id,foto_detalle_id,observador
+V001,F-PAS-B01,2027-03-29,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F001G,F001D,OBS-01
+V002,F-PAS-B01,2027-04-01,10:30,Europe/Madrid,turno,8,buena,B,,ninguno,no,F002G,F002D,OBS-01
+V003,F-PAS-B01,2027-04-05,10:30,Europe/Madrid,turno,8,buena,C,,ninguno,no,F003G,F003D,OBS-01
+V005,F-PAS-B01,2027-04-12,10:30,Europe/Madrid,turno,8,buena,D,,ninguno,no,F005G,F005D,OBS-01
+V006,F-PAS-B02,2027-03-29,10:30,Europe/Madrid,turno,8,buena,D,,ninguno,no,F006G,F006D,OBS-01
+V007,F-PAS-B02,2027-04-01,10:30,Europe/Madrid,turno,8,buena,D,,ninguno,no,F007G,F007D,OBS-01
+V008,F-PAS-B03,2027-03-29,10:30,Europe/Madrid,turno,8,buena,B,,ninguno,no,F008G,F008D,OBS-01
+V009,F-PAS-B03,2027-04-01,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F009G,F009D,OBS-01
+V010,F-PAS-B03,2027-04-05,10:30,Europe/Madrid,turno,8,buena,D,,ninguno,no,F010G,F010D,OBS-01
+V011,F-PAS-M01,2027-03-29,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F011G,F011D,OBS-02
+V012,F-PAS-M01,2027-04-01,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F012G,F012D,OBS-02
+V013,F-PAS-M01,2027-04-05,10:30,Europe/Madrid,turno,8,buena,B,,ninguno,no,F013G,F013D,OBS-02
+V014,F-PAS-M01,2027-04-08,10:30,Europe/Madrid,turno,8,nula,I,niebla: rama no visible,ninguno,no,,,OBS-02
+V015,F-PAS-M01,2027-04-12,10:30,Europe/Madrid,turno,8,buena,C,,ninguno,no,F015G,F015D,OBS-02
+V016,F-PAS-M01,2027-04-15,10:30,Europe/Madrid,turno,8,buena,D,,ninguno,no,F016G,F016D,OBS-02
+V017,F-PAS-M02,2027-03-29,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F017G,F017D,OBS-02
+V018,F-PAS-M02,2027-04-01,10:30,Europe/Madrid,turno,8,buena,B,,ninguno,no,F018G,F018D,OBS-02
+V019,F-PAS-M02,2027-04-05,10:30,Europe/Madrid,turno,8,buena,I,"rama rota, no reconocible",rotura,si,F019G,F019D,OBS-02
+V020,F-PAS-M02b,2027-04-08,10:30,Europe/Madrid,turno,8,buena,C,,ninguno,no,F020G,F020D,OBS-02
+V021,F-PAS-M02b,2027-04-12,10:30,Europe/Madrid,turno,8,buena,D,,ninguno,no,F021G,F021D,OBS-02
+V022,F-PAS-A01,2027-04-12,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F022G,F022D,OBS-03
+V023,F-PAS-A01,2027-04-15,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F023G,F023D,OBS-03
+V024,F-PAS-A01,2027-04-19,10:30,Europe/Madrid,turno,8,buena,B,,ninguno,no,F024G,F024D,OBS-03
+V026,F-PAS-A01,2027-04-26,10:30,Europe/Madrid,turno,8,buena,C,,ninguno,no,F026G,F026D,OBS-03
+V027,F-PAS-A01,2027-04-29,10:30,Europe/Madrid,turno,8,buena,C,,ninguno,no,F027G,F027D,OBS-03
+V028,F-PAS-A02,2027-04-12,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F028G,F028D,OBS-03
+V029,F-PAS-A02,2027-04-15,10:30,Europe/Madrid,turno,8,buena,B,,ninguno,no,F029G,F029D,OBS-03
+V030,F-PAS-A02,2027-04-19,10:30,Europe/Madrid,turno,8,buena,C,,helada,no,F030G,F030D,OBS-03
+V032,F-PAS-A02,2027-04-26,10:30,Europe/Madrid,turno,8,buena,D,,helada,no,F032G,F032D,OBS-03
+V033,F-PAS-A03,2027-04-12,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F033G,F033D,OBS-03
+V034,F-PAS-A03,2027-04-19,10:30,Europe/Madrid,turno,8,buena,D,,ninguno,no,F034G,F034D,OBS-03
+V035,F-PAS-A03,2027-04-26,10:30,Europe/Madrid,turno,8,buena,C,,ninguno,no,F035G,F035D,OBS-03
+V036,F-PAS-A04,2027-04-12,10:30,Europe/Madrid,turno,8,nula,I,niebla: rama no visible,ninguno,no,,,OBS-03
+V038,F-PAS-A04,2027-04-19,10:30,Europe/Madrid,turno,8,nula,I,niebla: rama no visible,ninguno,no,,,OBS-03
+V039,F-SGL-U01,2027-04-01,10:30,Europe/Paris,turno,8,buena,B,,ninguno,no,F039G,F039D,OBS-04
+V040,F-SGL-U01,2027-04-05,10:30,Europe/Paris,turno,8,buena,C,,ninguno,no,F040G,F040D,OBS-04
+V041,F-SGL-U01,2027-04-08,10:30,Europe/Paris,turno,8,buena,D,,ninguno,no,F041G,F041D,OBS-04

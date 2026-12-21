@@ -1,0 +1,113 @@
+{
+ "fecha": "2026-12-21T13:05:40.734Z",
+ "perfil": "un solo perfil de Edge con dos pestañas reales; servidor 127.0.0.1:19842; datos sintéticos",
+ "resultados": [
+  {
+   "step": "P1 la segunda pestaña abre con la misma identidad y la misma salida",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P2 dos pestañas de la misma identidad: el cambio de una no lo pisa la otra",
+   "ok": true,
+   "detail": "fecha en disco 2027-04-20, temas forest"
+  },
+  {
+   "step": "P3 traza de la entrega retenida: aplicada en el servidor, recibida con el plan, retenida y entregada tras el cambio de cuenta",
+   "ok": true,
+   "detail": "aplicada=applied; retenida={\"received\":true,\"delivered\":true,\"carries\":true}; sesión en disco=ensayo-bruno"
+  },
+  {
+   "step": "P3 respuesta tardía de Ana en la pestaña 1, con Bruno ya dentro en la pestaña 2: nada se escribe",
+   "ok": true,
+   "detail": "sesión en disco=ensayo-bruno; la pestaña 1 aún mostraba ensayo-ana; aplicada=applied; retenida={\"received\":true,\"delivered\":true,\"carries\":true}; en estado de Ana=false; en almacén de Ana=false; en el de Bruno=false"
+  },
+  {
+   "step": "P3 escritura tardía de la pestaña antigua rechazada; la pestaña se recarga con la identidad vigente",
+   "ok": true,
+   "detail": "commit=false"
+  },
+  {
+   "step": "P3 la pestaña antigua pulsa «cerrar sesión»: no cierra la sesión de la cuenta vigente, solo se recarga",
+   "ok": true,
+   "detail": "sesión en disco=ensayo-ana; token vigente HTTP 200"
+  },
+  {
+   "step": "P4 cambio de cuenta en una pestaña: la otra invalida su vista y se recarga sola",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P5 favoritos aislados por identidad: guardado con la cuenta, sin sesión la página no lo da por guardado",
+   "ok": true,
+   "detail": "anónima={\"v\":1,\"places\":[],\"principal\":null}; de la cuenta={\"v\":1,\"places\":[\"es-luena\"],\"principal\":\"es-luena\"}"
+  },
+  {
+   "step": "P6 la siguiente cuenta no adopta sola las notas ni las series anónimas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P6 traslado pedido: series con el mismo código se unen, la respuesta de la cuenta se conserva y se informa",
+   "ok": true,
+   "detail": "Movidos a esta cuenta: 2 · series unidas: S-1 · respuestas de la cuenta conservadas: 1"
+  },
+  {
+   "step": "P6 traslado reversible: deshacer devuelve ambos almacenes a su estado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P7 desmarcar una categoría con cambios en cola: no se envían",
+   "ok": true,
+   "detail": "en cola antes=1; en servidor=false"
+  },
+  {
+   "step": "P8 enlace ?plan= de otra cuenta: se avisa y no se crea una visita independiente",
+   "ok": true,
+   "detail": "{\"warn\":true,\"starts\":0,\"visits\":0}"
+  },
+  {
+   "step": "P8 enlace ?plan= inexistente: se avisa y no se crea una visita independiente",
+   "ok": true,
+   "detail": "{\"warn\":true,\"starts\":0,\"visits\":0}"
+  },
+  {
+   "step": "P8 enlace ?plan= a una salida propia ya borrada: se avisa y no se crea una visita independiente",
+   "ok": true,
+   "detail": "{\"warn\":true,\"starts\":0,\"visits\":0}"
+  },
+  {
+   "step": "P9 fallo de escritura inducido: aviso visible en la página",
+   "ok": true,
+   "detail": "El último cambio no se ha podido guardar en este dispositivo. Exporta un paquete desde Mi mundo antes de cerrar esta página."
+  },
+  {
+   "step": "P10 Cuaderno ficticio en el mismo origen: base de datos, caché y ajustes intactos tras todo el recorrido",
+   "ok": true,
+   "detail": "trabajadores registrados: /"
+  },
+  {
+   "step": "P11 migración con fallo de escritura: el original se conserva en su sitio y se avisa",
+   "ok": true,
+   "detail": "aviso=true"
+  },
+  {
+   "step": "P11 al reintentar: escrito, confirmado y releído antes de retirar el original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P11 discrepancia entre almacenes: IndexedDB conserva lo suyo y lo otro queda guardado al lado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P12 deshacer importación: la copia es de la cuenta y de esa fusión; sin sesión ni se ofrece ni toca lo anónimo",
+   "ok": true,
+   "detail": "copia de ensayo-bruno, operación 7419fe3c-39d3-4f1e-9c17-9c0809fbcf5b"
+  }
+ ],
+ "superadas": 21,
+ "total": 21
+}

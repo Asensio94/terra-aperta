@@ -4,6 +4,14 @@
 (() => {
 'use strict';
 const KEY = 'terra-aperta.places.v1';
+// One list per identity. Without the trial lab there is no identity and the key is the one above, as always. When a
+// trial account is signed in (plataforma.js writes who, in 'terra-aperta.identity.v1'), its list lives under
+// KEY + '@' + account, so signing out, or another account on this device, never sees it.
+const IDENT = 'terra-aperta.identity.v1';
+function keyFor(identRaw) {
+  try { const x = JSON.parse(identRaw || 'null'); return x && typeof x.account === 'string' && x.account ? `${KEY}@${x.account}` : KEY; }
+  catch { return KEY; }
+}
 
 // ---- pure state functions (also exercised by tests/places.test.mjs) ----
 function normalize(text) {
@@ -29,8 +37,15 @@ function remove(s, id) {
   const principal = s.principal === id ? (places[0] || null) : s.principal;
   return {v: 1, places, principal};
 }
+// Move a saved place one step up (-1) or down (+1); the order is the person's, the principal does not change.
+function move(s, id, d) {
+  const i = s.places.indexOf(id), j = i + d;
+  if (i < 0 || j < 0 || j >= s.places.length) return s;
+  const places = s.places.slice(); [places[i], places[j]] = [places[j], places[i]];
+  return {v: 1, places, principal: s.principal};
+}
 function matches(words, query) { const q = normalize(query); return !q || words.includes(q); }
-if (typeof module === 'object') { module.exports = {normalize, sanitize, add, makePrincipal, remove, matches}; }
+if (typeof module === 'object') { module.exports = {normalize, sanitize, add, makePrincipal, remove, move, matches, keyFor, KEY}; }
 if (typeof document === 'undefined') return;
 const docsRoot = new URL('./', document.currentScript.src);
 const catEl = document.getElementById('catalogue');
@@ -42,28 +57,30 @@ const T = cat.lang === 'fr'
   ? {principal: 'Lieu principal', saved: 'Enregistré', back: 'Retour à ', copied: 'Référence copiée',
      removed: p => `Retiré. Votre lieu principal est désormais ${p}.`, removedLast: 'Retiré. Aucun lieu enregistré.',
      removedOne: 'Retiré de vos lieux.', added: 'Enregistré dans vos lieux.', made: 'C’est désormais votre lieu principal.',
-     count: n => n === 1 ? '1 lieu' : `${n} lieux`}
+     count: n => n === 1 ? '1 lieu' : `${n} lieux`, up: 'Monter', down: 'Descendre', moved: (p, n, of) => `${p} : position ${n} sur ${of}.`}
   : {principal: 'Lugar principal', saved: 'Guardado', back: 'Volver a ', copied: 'Cita copiada',
      removed: p => `Quitado. Tu lugar principal es ahora ${p}.`, removedLast: 'Quitado. No queda ningún lugar guardado.',
      removedOne: 'Quitado de tus lugares.', added: 'Guardado en tus lugares.', made: 'Ahora es tu lugar principal.',
-     count: n => n === 1 ? '1 lugar' : `${n} lugares`};
+     count: n => n === 1 ? '1 lugar' : `${n} lugares`, up: 'Subir', down: 'Bajar', moved: (p, n, of) => `${p}: posición ${n} de ${of}.`};
 const byId = new Map(cat.places.map(p => [p.id, p]));
 const known = new Set(byId.keys());
 const href = rel => new URL(rel, docsRoot).href;
 let memoryOnly = false;
 let addOpen = false;
 
+const key = () => { try { return keyFor(localStorage.getItem(IDENT)); } catch { return KEY; } };
 function load() {
   let raw;
-  try { raw = localStorage.getItem(KEY); } catch { memoryOnly = true; return sanitize(null, known); }
+  try { raw = localStorage.getItem(key()); } catch { memoryOnly = true; return sanitize(null, known); }
   try { return sanitize(JSON.parse(raw || 'null'), known); } catch { return sanitize(null, known); }
 }
 let state = load();
 function commit(next) {
   state = next;
   if (!memoryOnly) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { memoryOnly = true; }
+    try { localStorage.setItem(key(), JSON.stringify(state)); } catch { memoryOnly = true; }
   }
+  document.dispatchEvent(new CustomEvent('terra:places'));   // the platform queues the favourites for synchronisation
   const s = document.getElementById('session');
   if (s) s.hidden = !memoryOnly;
   render();
@@ -85,8 +102,10 @@ function render() {
 const page = document.body.dataset.page;
 // Only on entering the site: a link from one of its own pages (archive, language, a place) is respected.
 const fromInside = document.referrer.startsWith(docsRoot.origin + docsRoot.pathname);
-if (page === 'general' && !state.places.length && !fromInside && !new URLSearchParams(location.search).has('general')) {
-  location.replace(href(cat.routes.places));
+// Entering the site opens Hoy of the principal place (or the welcome when there is none), never the directory,
+// unless the directory was asked for (?general), a fragment was given or the visit comes from inside.
+if (page === 'general' && !fromInside && !location.hash && !new URLSearchParams(location.search).has('general')) {
+  location.replace(href(state.principal && byId.get(state.principal) ? byId.get(state.principal).href : cat.routes.places));
   return;
 }
 
@@ -167,8 +186,27 @@ function renderMine() {
     const k = document.createElement('span'); k.className = 'pk';
     k.textContent = `${p.kind} · ${p.region}` + (id === state.principal ? ` · ${T.principal}` : '');
     a.append(n, k); li.append(a);
+    if (state.places.length > 1) {
+      const tools = document.createElement('span'); tools.className = 'reorder';
+      for (const [d, label, glyph] of [[-1, T.up, '↑'], [1, T.down, '↓']]) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.dataset.move = String(d);
+        b.setAttribute('aria-label', `${label}: ${p.name}`); b.textContent = glyph;
+        const i = state.places.indexOf(id); b.disabled = d < 0 ? i === 0 : i === state.places.length - 1;
+        b.onclick = () => {
+          commit(move(state, id, d));
+          const pos = state.places.indexOf(id), live = mine.querySelector('[data-reorder-say]');
+          if (live) live.textContent = T.moved(p.name, pos + 1, state.places.length);
+          const again = mine.querySelector(`[data-saved-list] li:nth-child(${pos + 1}) button[data-move="${d}"]:not([disabled])`)
+            || mine.querySelector(`[data-saved-list] li:nth-child(${pos + 1}) button[data-move]:not([disabled])`);
+          if (again) again.focus();
+        };
+        tools.append(b);
+      }
+      li.append(tools);
+    }
     return li;
   }));
+  if (!mine.querySelector('[data-reorder-say]')) { const sr = document.createElement('p'); sr.className = 'vh'; sr.setAttribute('role', 'status'); sr.dataset.reorderSay = ''; list.after(sr); }
   mine.querySelector('[data-empty]').hidden = !empty;
   if (!addOpen) mine.querySelector('[data-addzone]').hidden = !empty;   // the catalogue opens with «Añadir lugar»
   const panel = mine.querySelector('[data-principal]');
@@ -200,7 +238,7 @@ function renderBack() {
 }
 
 // ---- copy the citation; the text stays selectable when there is no clipboard ----
-for (const b of document.querySelectorAll('[data-copy]')) {
+for (const b of document.querySelectorAll('button[data-copy]')) {
   if (!(navigator.clipboard && window.isSecureContext)) continue;
   b.hidden = false;
   b.onclick = async () => {
@@ -248,6 +286,11 @@ if (aquiBox && window.TerraAqui && cat) {
   for (const e of document.querySelectorAll('main.here .lede, [data-noscript-reason]')) e.hidden = true;
   window.TerraAqui.mount(aquiBox, {catalogue: cat, lang: cat.lang, base: docsRoot});
 }
+
+// The identity changed (in this tab, or in another one): show the favourites of the identity that is now current.
+const reload = () => { state = load(); render(); };
+document.addEventListener('terra:identity', reload);
+addEventListener('storage', e => { if (e.key === IDENT || (e.key && e.key.startsWith(KEY))) reload(); });
 
 render();
 })();
