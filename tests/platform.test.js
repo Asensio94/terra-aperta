@@ -14,12 +14,15 @@ const contract = JSON.parse(fs.readFileSync(path.join(docs, 'plataforma', 'contr
   // --- Itinera: unknown is not accessible; reasons on both sides ---
   let r = C.planRoutes(cat, {place: 'es-pas', date: '2027-04-10', minutes: 60, mobility: 'any', habitat: 'forest', group: 'plants'});
   assert.deepEqual(r.ok.map(x => x.route.id), ['pas-fixed-point']);
-  assert.deepEqual(r.discarded.map(x => [x.route.id, x.reasons]), [['pas-river-forest', ['unverified']]]);
+  assert.deepEqual(r.discarded.find(x => x.route.id === 'pas-river-forest').reasons, ['unverified']);
+  // the documented walks of the valley need more than an hour: discarded for that reason alone, never for being unknown
+  for (const id of ['pas-ruyemas-beechwood', 'pas-toranzo-corvera']) assert.deepEqual(r.discarded.find(x => x.route.id === id).reasons, ['too_long']);
   assert.ok(r.ok[0].why.some(([k]) => k === 'season'), 'beech card in its window in April');
   r = C.planRoutes(cat, {place: 'fr-saint-germain', date: '2027-04-10', minutes: 20, mobility: 'reduced', habitat: 'any', group: 'any'});
   assert.equal(r.ok.length, 0, 'reduced mobility: surface not known, so not offered');
   assert.ok(r.discarded.find(x => x.route.id === 'sgl-fixed-point').reasons.includes('access_unproven'));
-  r = C.planRoutes(cat, {place: 'es-pas', date: '2027-08-01', minutes: 10, mobility: 'any', habitat: 'any', group: 'any'});
+  // three minutes: no stop fits (effort is that of the accepted plan since the review of 21-12-2026, not a constant of the route)
+  r = C.planRoutes(cat, {place: 'es-pas', date: '2027-08-01', minutes: 3, mobility: 'any', habitat: 'any', group: 'any'});
   assert.ok(r.discarded.find(x => x.route.id === 'pas-fixed-point').reasons.includes('expired'));
   assert.ok(r.discarded.find(x => x.route.id === 'pas-fixed-point').reasons.includes('too_long'));
   assert.ok(C.inWindow({from: '11-01', to: '03-15'}, '2027-01-10') && !C.inWindow({from: '11-01', to: '03-15'}, '2027-06-01'));

@@ -105,7 +105,7 @@
   {
    "step": "I2.1 la pregunta se cruza solo con la campaña de su protocolo, versión y zonas exactas",
    "ok": true,
-   "detail": "{\"campaign\":\"aves-1\",\"cells\":[{\"zone\":\"Z-A\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-B\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-C\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-D\",\"n\":0,\"suppressed\":false}]}"
+   "detail": "{\"campaign\":\"aves-1\",\"policy\":{\"name\":\"Política de supresión del laboratorio (ensayo, no científica)\",\"min_cell\":3},\"cells\":[{\"zone\":\"Z-A\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false},{\"zone\":\"Z-B\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false},{\"zone\":\"Z-C\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false},{\"zone\":\"Z-D\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false}]}"
   },
   {
    "step": "I2.2 dos campañas para la misma pregunta: ambigua, sin sugerencia por cobertura",

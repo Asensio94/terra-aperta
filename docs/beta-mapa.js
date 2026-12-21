@@ -59,7 +59,7 @@ const views = A.maps.map(m => {
   for (const l of G.layers) ctx.append(svgEl('path', {class: `bm-${l.k}`, d: l.d, 'data-z': l.z || 0}));
   const first = svg.firstElementChild;
   svg.insertBefore(ctx, first); svg.insertBefore(wrap, first);
-  for (const g of $$(':scope > g[data-layer="water"], :scope > g[data-layer="territory"]', svg)) wrap.append(g);
+  for (const g of $$(':scope > g[data-layer="water"], :scope > g[data-layer="territory"], :scope > g[data-layer="walks"]', svg)) wrap.append(g);
   for (const a of $$('a[data-entity]', svg)) { a.dataset.cx = (+a.dataset.cx * s + tx).toFixed(2); a.dataset.cy = (+a.dataset.cy * s + ty).toFixed(2); }
   m.fig.dataset.kmpx = String(G.kmpx);
   // Labels and scale live in the overlay, in screen terms: they never grow with the zoom and never take a tap.
@@ -76,6 +76,17 @@ const views = A.maps.map(m => {
   v.frames = [];
   for (const p of places.filter(x => x.region === id && x.drawn && G.frames[FILE[x.id]])) v.frames.push({id: p.id, label: p.name, box: fit(G.frames[FILE[p.id]])});
   v.frames.sort((a, b) => a.box.w - b.box.w);
+  // Each documented walk drawn in it has its own frame (its line would be a dot at the scale of the region). They go in
+  // a row of their own under the map: the row above frames places, and the map keeps its place on the first screen.
+  v.walks = [];
+  for (const a of $$('a[data-walk]', svg)) {
+    // from the path's own numbers: a region that is not on screen has no layout to measure
+    const n = ($('path', a).getAttribute('d').match(/-?\d+(?:\.\d+)?/g) || []).map(Number); if (n.length < 4) continue;
+    const xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
+    const bb = {x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys)};
+    const name = ($('title', a).textContent || '').split(' · ')[0];
+    v.walks.push({id: 'walk:' + a.dataset.walk, label: name, box: fit([bb.x * G.tr[0] + G.tr[1], bb.y * G.tr[0] + G.tr[2], bb.width * G.tr[0], bb.height * G.tr[0]], 3)});
+  }
   v.frames.push({id: '*', label: T.whole, box: {...FULL}});
   for (const f of v.frames) {
     f.btn = el('button', {type: 'button', class: 'bm-chip', 'aria-pressed': 'false'}, esc(f.label));
@@ -83,6 +94,11 @@ const views = A.maps.map(m => {
     bar.append(f.btn);
   }
   $('.map-frame', m.fig).before(bar);
+  if (v.walks.length) {
+    const wb = el('p', {class: 'bm-walks', role: 'group', 'aria-label': fr ? 'Cadrer une promenade' : 'Encuadrar un paseo'});
+    for (const f of v.walks) { f.btn = el('button', {type: 'button', class: 'bm-chip', 'aria-pressed': 'false'}, esc(f.label)); f.btn.onclick = () => go(v, f.box); wb.append(f.btn); }
+    $('.map-frame', m.fig).after(wb);
+  }
   const tools = $('[data-map-tools]', m.fig); if (tools) $('.map-frame', m.fig).append(tools);   // zoom buttons on the map itself, as on any map
   // Touch: one finger scrolls the page and a pinch zooms; dragging the map with one finger is a mode the person turns on.
   if (tools && navigator.maxTouchPoints > 0) {
@@ -111,7 +127,7 @@ function draw(v) {
   const sb = A.Core.scaleBar(G.kmpx, b.w), g = $('[data-scale]', over), line = $('line', g), x1 = +line.getAttribute('x1');
   line.setAttribute('x2', (x1 + sb.units).toFixed(1));
   $('text', g).textContent = `${String(sb.km).replace('.', ',')} km`;
-  for (const f of v.frames) f.btn.setAttribute('aria-pressed', same(f.box, b));
+  for (const f of [...v.frames, ...(v.walks || [])]) f.btn.setAttribute('aria-pressed', same(f.box, b));
   // labels: the places first, then rivers, forests, departments, municipalities; none over another
   const small = px < 480, taken = [[0, 262 * 1, 150, 300]];     // the scale bar's corner is never written on
   taken[0] = [0, 264, x1 + sb.units + 34, 300];
@@ -287,11 +303,55 @@ function drawCard() {
     ${visits && visits.textContent.trim() !== '—' ? `<dt>${esc(T.mine)}</dt><dd>${esc(visits.textContent)}</dd>` : ''}</dl>
     <p class="bm-acts"><a class="btn" href="${esc(new URL(p.href, ROOT).href)}">${esc(T.open)}</a>
     <a class="btn ghost" data-bm-observe href="${esc(new URL(T.observePath + '?lugar=' + encodeURIComponent(id), ROOT).href)}">${esc(T.observe)}</a>
-    ${f ? `<button type="button" class="btn ghost" data-bm-frame>${esc(T.frame)}</button>` : ''}</p>`;
+    ${f ? `<button type="button" class="btn ghost" data-bm-frame>${esc(T.frame)}</button>` : ''}</p>${linksHTML(id)}`;
   $('.bm-x', card).onclick = clear;
+  for (const b of $$('[data-bm-walk]', card)) b.onclick = () => { const a = $(`a[data-walk="${b.dataset.bmWalk}"]`, atlas); if (a) a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); };
+  const pl = $('[data-bm-plan]', card);
+  if (pl) pl.onclick = () => { const form = $('form[data-plan]'); if (form && form.place.value !== id) { form.place.value = id; form.requestSubmit(); } setView('salidas'); };
+  for (const a of $$('[data-bm-cal]', card)) a.onclick = () => setView('calendario');
   const fb = $('[data-bm-frame]', card);
   if (fb) fb.onclick = () => { setView('mapa'); showRegion(v.id); go(v, f.box); };
 }
+// What the place links to: this week's calendar there, its outings and what the portfolio's projects know about it.
+const LT = fr ? {week: 'Cette semaine ici', none: 'Rien de signalé au calendrier pour cette date.', more: 'tout le calendrier', outings: 'Sorties', walk: 'promenade documentée', fixed: 'observation fixe',
+                 plan: 'Préparer une sortie', noData: 'Aucun projet ne publie de donnée propre à ce lieu.', region: 'Contexte de la région ou du département', noOut: 'Aucune sortie vérifiée ici pour l’instant.', projects: 'Ce qu’en savent les projets', ctx: 'contexte', read: 'lu le', also: 'Sans donnée ici',
+                 here: 'ici'}
+              : {week: 'Esta semana aquí', none: 'El calendario no señala nada para esta fecha.', more: 'todo el calendario', outings: 'Salidas', walk: 'paseo documentado', fixed: 'observación fija',
+                 plan: 'Preparar una salida', noData: 'Ningún proyecto publica un dato propio de este lugar.', region: 'Contexto de la región o del departamento', noOut: 'Aún no hay salidas verificadas aquí.', projects: 'Qué saben los proyectos', ctx: 'contexto', read: 'leído el', also: 'Sin dato aquí',
+                 here: 'aquí'};
+let PORT = null;
+// The portfolio's file is read by the platform, as the catalogue is: this layer asks for nothing by itself.
+const loadPort = () => { const TA = window.TerraAperta; if (TA && TA.portfolio && !PORT) TA.portfolio().then(j => { if (j) { PORT = j; drawCard(); } }); };
+loadPort(); document.addEventListener('terra:ready', loadPort);
+const inWin = (w, date) => { if (!w || !date) return true; const d = date.slice(5); return w.from <= w.to ? d >= w.from && d <= w.to : d >= w.from || d <= w.to; };
+const tx = o => (o && typeof o === 'object' ? o[fr ? 'fr' : 'es'] || o.es || '' : o || '');
+const dmy = d => (d ? d.split('-').reverse().join('-') : '');
+function linksHTML(id) {
+  const TA = window.TerraAperta, cat = TA && TA.catalog; if (!cat) return '';
+  const date = (A.explore && A.explore.date) || A.state.date;
+  const cards = cat.cards.filter(k => (k.places || []).includes(id) && inWin(k.window, date));
+  const week = cards.slice(0, 4).map(k => `<li><a data-bm-cal href="#card-${esc(k.id)}">${esc(tx(k.name))}</a> <span class="small">${esc(tx(cat.groups[k.group]))}</span></li>`).join('');
+  const routes = cat.routes.filter(r => r.place === id && r.access !== 'unknown' && r.trace_source && r.reviewed);
+  const outs = routes.map(r => { const drawn = $(`a[data-walk="${r.id}"]`, atlas);
+    return `<li>${drawn ? `<button type="button" class="bm-link" data-bm-walk="${esc(r.id)}">${esc(tx(r.name))}</button>` : esc(tx(r.name))} <span class="small">${r.kind === 'fixed' ? LT.fixed : LT.walk}${r.km ? ` · ${String(r.km).replace('.', ',')} km` : ''}</span></li>`; }).join('');
+  let proj = '';
+  const rows = PORT && PORT.places[id];
+  if (rows) {
+    const line = r => `<li data-bm-project="${esc(r.project)}" data-relation="${esc(r.relation)}"><a href="${esc(r.url || '#')}" rel="noopener">${esc(tx(r.name))}</a>${r.relation === 'context' ? ` <span class="bm-tag">${LT.ctx}</span>` : ''}
+      ${r.figure ? `<b class="bm-fig">${esc(String(r.figure.value).replace('.', ','))}</b> <span class="small">${esc(tx(r.figure))}</span>` : ''}
+      <span class="bm-say">${esc(tx(r))}</span>${r.scope || r.as_of ? `<span class="small">${esc([tx(r.scope), r.as_of ? dmy(r.as_of) : ''].filter(Boolean).join(' · '))}</span>` : ''}</li>`;
+    const some = rows.filter(r => r.relation === 'data'), ctx = rows.filter(r => r.relation === 'context'), none = rows.filter(r => r.relation === 'none');
+    proj = `<h4>${LT.projects}</h4>${some.length ? `<ul class="bm-list bm-projects">${some.map(line).join('')}</ul>` : `<p class="small">${LT.noData}</p>`}
+      ${ctx.length ? `<details class="bm-none"><summary>${LT.region} (${ctx.length})</summary><ul class="bm-list bm-projects">${ctx.map(line).join('')}</ul></details>` : ''}
+      ${none.length ? `<details class="bm-none"><summary>${LT.also} (${none.length})</summary><ul class="bm-list">${none.map(r => `<li data-bm-project="${esc(r.project)}" data-relation="none"><b>${esc(tx(r.name))}</b> <span class="bm-say">${esc(tx(r))}</span></li>`).join('')}</ul></details>` : ''}
+      <p class="small">${LT.read} ${esc(dmy(PORT.read_on))}.</p>`;
+  }
+  return `<div class="bm-links" data-bm-links="${esc(id)}"><h4>${LT.week} <span class="small">${esc(dmy(date))}</span></h4>
+    ${week ? `<ul class="bm-list" data-bm-week>${week}</ul>${cards.length > 4 ? `<p class="small"><a data-bm-cal href="#calendario">+${cards.length - 4} · ${LT.more}</a></p>` : ''}` : `<p class="small">${LT.none}</p>`}
+    <h4>${LT.outings}</h4>${outs ? `<ul class="bm-list" data-bm-outings>${outs}</ul><p><button type="button" class="btn ghost" data-bm-plan>${LT.plan}</button></p>` : `<p class="small">${LT.noOut}</p>`}
+    ${proj}</div>`;
+}
+document.addEventListener('terra:ready', () => drawCard());
 function clear() {
   A.state.selected = null;
   for (const n of $$('a[data-entity].sel, [data-entity-row].sel')) n.classList.remove('sel');

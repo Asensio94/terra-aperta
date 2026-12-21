@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T18:03:58.774Z",
+ "when": "2026-12-21T22:33:46.838Z",
  "phone": "emulated (Edge device metrics + touch emulation)",
  "ok": 137,
  "total": 137,
@@ -502,12 +502,12 @@
   {
    "step": "C7 la salida se crea desde Explorar → Salidas con el lugar de su ruta",
    "ok": true,
-   "detail": "{\"id\":\"p46a7da8f5cf1\",\"place\":\"es-pas\",\"state\":\"planned\",\"route\":\"pas-fixed-point\",\"date\":\"2026-12-21\"}"
+   "detail": "{\"id\":\"p567754fe615f\",\"place\":\"fr-saint-germain\",\"state\":\"planned\",\"route\":\"sgl-beaumont-trail\",\"date\":\"2026-12-21\"}"
   },
   {
    "step": "C7 plan + otro lugar: aparece la pregunta con sus dos salidas",
    "ok": true,
-   "detail": "Esta salida está prevista en Valle del Pas, pero vienes del mapa con Luena. No se registra nada hasta que elijas. Seguir con la salida en Va"
+   "detail": "Esta salida está prevista en Saint-Germain-en-Laye, pero vienes del mapa con Luena. No se registra nada hasta que elijas. Seguir con la sali"
   },
   {
    "step": "C7 mientras no se responda no se puede empezar ningún registro",
@@ -517,7 +517,7 @@
   {
    "step": "C7 «mantener la salida»: sin pregunta, con el lugar de la salida, sin poder cambiarlo y con el formulario disponible",
    "ok": true,
-   "detail": "{\"url\":\"?plan=p46a7da8f5cf1\",\"clash\":false,\"name\":\"Lugar: Valle del Pas\",\"plan\":true,\"change\":false,\"form\":true}"
+   "detail": "{\"url\":\"?plan=p567754fe615f\",\"clash\":false,\"name\":\"Lugar: Saint-Germain-en-Laye\",\"plan\":true,\"change\":false,\"form\":true}"
   },
   {
    "step": "C7 «dejar la salida»: sin pregunta, con el otro lugar, sin la salida, cambiable, y la salida sigue pendiente",
@@ -592,7 +592,7 @@
   {
    "step": "C11 a las 00:30 locales del 1 de julio (22:30 UTC del 30 de junio) TerraAperta.today() es 2026-07-01",
    "ok": true,
-   "detail": "{\"today\":\"2026-07-01\",\"iso\":\"2026-06-30T22:30:00.654Z\",\"local\":\"1/7 0:30\",\"tz\":\"Europe/Paris\"}"
+   "detail": "{\"today\":\"2026-07-01\",\"iso\":\"2026-06-30T22:30:00.649Z\",\"local\":\"1/7 0:30\",\"tz\":\"Europe/Paris\"}"
   },
   {
    "step": "C11 la visita guardada lleva el día local (2026-07-01), no el UTC (2026-06-30)",
@@ -612,7 +612,7 @@
   {
    "step": "C9 la copia de la versión guarda todos los archivos instalados (sin haber visitado explorar ni observar)",
    "ok": true,
-   "detail": "{\"files\":28,\"kept\":28,\"missing\":[],\"controller\":true}"
+   "detail": "{\"files\":31,\"kept\":31,\"missing\":[],\"controller\":true}"
   },
   {
    "step": "C9 las copias de páginas visitadas no contienen explorar ni observar (solo la copia de instalación las trae)",
@@ -627,7 +627,7 @@
   {
    "step": "C9 sin red, sin haberla visitado: explorar/ abre con su capa beta (mapa visible, botones de encuadre y espacios)",
    "ok": true,
-   "detail": "{\"copy\":\"offline\",\"title\":\"Explorar · Terra Aperta\",\"ready\":true,\"beta\":true,\"chips\":5,\"svg\":350,\"paths\":61,\"views\":4}"
+   "detail": "{\"copy\":\"offline\",\"title\":\"Explorar · Terra Aperta\",\"ready\":true,\"beta\":true,\"chips\":5,\"svg\":350,\"paths\":70,\"views\":4}"
   },
   {
    "step": "C9 un toque en una página servida desde la copia (fr/explorer/) no oculta la página entera",
@@ -637,7 +637,7 @@
   {
    "step": "C9 sin red, sin haberla visitado: fr/explorer/ abre con su capa beta (mapa visible, botones de encuadre y espacios)",
    "ok": true,
-   "detail": "{\"copy\":\"offline\",\"title\":\"Explorer · Terra Aperta\",\"ready\":true,\"beta\":true,\"chips\":5,\"svg\":350,\"paths\":61,\"views\":4}"
+   "detail": "{\"copy\":\"offline\",\"title\":\"Explorer · Terra Aperta\",\"ready\":true,\"beta\":true,\"chips\":5,\"svg\":350,\"paths\":70,\"views\":4}"
   },
   {
    "step": "C9 un toque en una página servida desde la copia (observar/#aves) no oculta la página entera",

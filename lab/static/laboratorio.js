@@ -292,7 +292,7 @@ async function panel(G, out) {
         $('[data-agg]', li).textContent = `${T.agg}: ` + (a.cells || []).map(c => `${c.zone} ${c.suppressed ? '<' + a.policy.min_cell : c.n}`).join(' · ') +
           ` · ${a.policy.name}`;
         for (const q of questions.filter(q => servesQuestion(TA, q, camp, a.cells || [])))
-          (served[q.id] = served[q.id] || []).push({campaign: cid, cells: (a.cells || []).filter(c => q.zones.includes(c.zone))});
+          (served[q.id] = served[q.id] || []).push({campaign: cid, policy: a.policy, cells: (a.cells || []).filter(c => q.zones.includes(c.zone))});
       }
       const ex = $('[data-export]', li);
       if (ex) ex.onclick = async () => { const j = await G.export(cid);

@@ -310,6 +310,44 @@ figure.art{margin:12px 0;background:#fff;border:1px solid var(--rule);border-rad
 svg.art-svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
 figure.art figcaption{text-align:center}
 ol.stops{padding-left:22px;margin:8px 0;font:15px/1.4 var(--sans)}
+/* a stop told as the mock-up tells it: number and habitat above, what to do, and the two controls that shape the plan */
+/* A proposed outing read as the Atlas tells a route: the stops narrated on the left, «before leaving» on the right. */
+[data-plan-out]{display:block}
+.route-read{border-top:1px solid var(--ink);padding:26px 0 30px;margin:0}
+.route-read .route-head .eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.route-read .route-head h3{font:400 clamp(34px,5.2vw,64px)/1 var(--serif,Georgia,serif);letter-spacing:-.01em;margin:0 0 14px;color:var(--ink);max-width:17ch}
+.route-read .route-lead{font:400 clamp(19px,2.2vw,24px)/1.4 var(--serif,Georgia,serif);margin:0 0 10px;max-width:42ch}
+.route-read .route-sum{margin:0 0 6px}
+.route-read .route-open{display:none;margin:10px 0 0}
+.route-read.collapsed{padding:18px 0}
+.route-read.collapsed .route-head h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px;max-width:none}
+.route-read.collapsed .route-grid,.route-read.collapsed .route-lead{display:none}
+.route-read.collapsed .route-open{display:flex}
+.route-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:18px}
+@media(min-width:900px){.route-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:56px}}
+.route-aside{border-top:6px solid var(--ink);padding-top:14px;align-self:start}
+.route-aside .eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.route-aside>p{font:17px/1.45 var(--serif,Georgia,serif);margin:0 0 12px}
+.route-aside>p.small,.route-aside [data-route-source]{font:14px/1.5 var(--sans);overflow-wrap:anywhere}
+.route-aside details{border-top:1px solid var(--soft-rule,#afc0b5);border-bottom:1px solid var(--soft-rule,#afc0b5);padding:12px 0;margin:0 0 14px}
+.route-aside details summary{font:600 15px var(--sans);cursor:pointer;min-height:32px}
+.route-aside details p{font:16px/1.45 var(--serif,Georgia,serif);margin:8px 0}
+.route-read:not(.editing) .stop-edit{display:none}
+.stop-art{margin:0 0 10px;max-width:260px;background:var(--paper-2,#f1efe4);border-radius:4px;padding:6px}
+.stop-art svg{display:block;width:100%;height:auto}
+@media(min-width:620px){.plan-card ol.stops>li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px}.plan-card ol.stops>li>*{grid-column:2}.plan-card ol.stops>li>.stop-art{grid-column:1;grid-row:1/span 6;align-self:start;margin:4px 0 0}}
+.plan-card ol.stops{list-style:none;padding:0;margin:14px 0 6px}
+.plan-card ol.stops>li{border-top:1px solid var(--soft-rule,#afc0b5);padding:14px 0 10px}
+.plan-card ol.stops h4{font:400 clamp(26px,3vw,34px)/1.08 var(--serif,Georgia,serif);margin:4px 0 8px;color:var(--ink)}
+.plan-card ol.stops>li>p{font:17px/1.45 var(--serif,Georgia,serif);margin:0 0 6px}
+.plan-card ol.stops>li>p.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.plan-card .stop-edit{gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 0}
+.plan-card .stop-swap{display:inline-flex;gap:8px;align-items:center;font:14px var(--sans)}
+.plan-card .stop-swap select{min-height:44px;max-width:100%}
+.btn.sm{min-height:44px;padding:0 14px;font-size:13px}
+.optional-stops li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--soft-rule,#afc0b5)}
+.optional-stops li span{color:var(--muted,#51675f)}
+[data-plan-over]{color:var(--accent)}
 ol.stops summary{min-height:44px;padding:10px 0;cursor:pointer}
 ol.stops summary .small{white-space:nowrap}
 [data-plan-out]>details{grid-column:1/-1}
@@ -543,6 +581,56 @@ main.is-welcome>#mundo,main.is-welcome>[data-next-outings],main.is-welcome>[data
 .app-copy dl.facts dt{margin-top:6px;font-weight:700}
 .app-copy dl.facts dd{margin:0;overflow-wrap:anywhere}
 
+/* Observar with an outing open: the stop first (plate, question, answers), as the Atlas mock-up stands before a branch. */
+.outing{border-top:6px solid var(--ink);padding:18px 0 26px;margin:0 0 26px}
+.outing .eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.outing h1{font:400 clamp(36px,6vw,68px)/1 var(--serif,Georgia,serif);letter-spacing:-.01em;margin:0 0 12px;color:var(--ink);max-width:16ch}
+.outing h1:focus{outline:none}
+.outing .outing-name{font:600 15px/1.4 var(--sans);margin:0 0 8px;color:var(--ink)}
+.outing .lead{font:400 clamp(18px,2.1vw,22px)/1.45 var(--serif,Georgia,serif);margin:0 0 12px;max-width:46ch}
+.outing dl.facts{display:block;margin:0 0 14px;max-width:60ch}
+.outing dl.facts dt{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#51675f);margin:10px 0 2px}
+.outing dl.facts dd{margin:0;font:16px/1.45 var(--serif,Georgia,serif)}
+.outing-steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 18px}
+.outing-steps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:1px solid var(--soft-rule,#afc0b5);border-radius:999px;background:transparent;font:14px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.outing-steps .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--paper-2,#e8ede3);font-weight:600}
+.outing-steps .current button{border-color:var(--ink);background:var(--ink);color:#fff}
+.outing-steps .current .n{background:#fff;color:var(--ink)}
+.outing-steps .done .n{background:var(--accent);color:#fff}
+.outing-stop{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.outing-stop .stop-art{max-width:420px;margin:0}
+@media(min-width:900px){.outing-stop{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start}.outing-stop .stop-art{max-width:none}}
+[data-outing-form] form{border-top:1px solid var(--soft-rule,#afc0b5);margin-top:18px;padding-top:16px}
+[data-outing-state]:empty{display:none}
+/* Choices answered with one touch */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.tile{min-height:48px;padding:8px 16px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:15px/1.25 var(--sans);cursor:pointer;text-align:left;max-width:100%}
+.tile[aria-pressed=true]{background:var(--ink);color:#fff}
+.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label.has-tiles{display:block}
+
+/* Documented walks on the map */
+.map-draw path.walk{fill:none;stroke:var(--accent,#a44021);stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.map-draw path.walk-start{fill:none;stroke:var(--accent,#a44021);stroke-width:11;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.map-draw path.walk-start.in{stroke:#fff;stroke-width:6}
+.map-draw a[data-walk]{cursor:pointer}
+.map-draw a[data-walk]:hover path.walk,.map-draw a[data-walk]:focus path.walk{stroke-width:4}
+
+/* Participar: the return of the collective result */
+.q-results{border-top:1px solid var(--soft-rule,#afc0b5);margin-top:14px;padding-top:12px}
+.q-results h4{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.q-table{width:100%;border-collapse:collapse;font:15px/1.35 var(--sans)}
+.q-table th,.q-table td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--soft-rule,#afc0b5);vertical-align:baseline}
+.q-table thead th{font:600 11.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#51675f)}
+.q-bar{display:inline-block;height:10px;width:calc(var(--w) * .6);min-width:2px;max-width:90px;background:var(--accent);vertical-align:middle;border-radius:2px}
+
+/* On the phone the question and its button come within the first screen: a short plate, the rest folded. */
+@media(max-width:899px){.outing{padding-top:12px}.outing-stop .stop-art{max-width:none}.outing-stop .stop-art svg{display:block;width:100%;height:118px}
+  .outing h1{font-size:34px;margin-bottom:8px}.outing-steps{margin-bottom:12px;gap:6px}.outing-steps button{min-height:44px;padding-right:10px;font-size:13px}
+  .outing-steps li:not(.current) button span:not(.n){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .outing-steps li:not(.current) button{padding:0 6px}}
+.outing-more{margin-top:10px;max-width:60ch}.outing-more summary{cursor:pointer;font:600 14px var(--sans);min-height:44px;display:flex;align-items:center}
+
 </style>
 <script defer src="../../app.js"></script>
 
@@ -606,17 +694,17 @@ main.is-welcome>#mundo,main.is-welcome>[data-next-outings],main.is-welcome>[data
 <p class="eyebrow">Ton lieu principal</p>
 <h2 data-pname></h2>
 <p data-psum></p>
-<div data-chart="es-pas" hidden><figure class="bars"><svg viewBox="0 0 470 118" role="img" aria-label="Carandía · Débit moyen journalier du 11 décembre au 20 décembre"><rect class="bar" x="0.0" y="115.4" width="41.6" height="2.6"/><rect class="bar" x="47.6" y="101.7" width="41.6" height="16.3"/><rect class="bar" x="95.2" y="105.5" width="41.6" height="12.5"/><rect class="bar" x="142.8" y="110.1" width="41.6" height="7.9"/><rect class="bar" x="190.4" y="112.0" width="41.6" height="6.0"/><rect class="bar" x="238.0" y="113.2" width="41.6" height="4.8"/><rect class="bar" x="285.6" y="110.8" width="41.6" height="7.2"/><rect class="bar" x="333.2" y="107.6" width="41.6" height="10.4"/><rect class="bar" x="380.8" y="109.8" width="41.6" height="8.2"/><rect class="bar last" x="428.4" y="6.0" width="41.6" height="112.0"/></svg><figcaption>Carandía · Débit moyen journalier du 11 décembre au 20 décembre</figcaption></figure></div>
+<div data-chart="es-pas" hidden><figure class="bars"><svg viewBox="0 0 470 118" role="img" aria-label="Carandía · Débit moyen journalier du 9 décembre au 18 décembre"><rect class="bar" x="0.0" y="99.6" width="41.6" height="18.4"/><rect class="bar" x="47.6" y="100.1" width="41.6" height="17.9"/><rect class="bar" x="95.2" y="100.0" width="41.6" height="18.0"/><rect class="bar" x="142.8" y="6.0" width="41.6" height="112.0"/><rect class="bar" x="190.4" y="32.3" width="41.6" height="85.7"/><rect class="bar" x="238.0" y="64.0" width="41.6" height="54.0"/><rect class="bar" x="285.6" y="76.6" width="41.6" height="41.4"/><rect class="bar" x="333.2" y="85.3" width="41.6" height="32.7"/><rect class="bar" x="380.8" y="68.6" width="41.6" height="49.4"/><rect class="bar last" x="428.4" y="46.7" width="41.6" height="71.3"/></svg><figcaption>Carandía · Débit moyen journalier du 9 décembre au 18 décembre</figcaption></figure></div>
 <p><a class="btn" data-popen href="#">Ouvrir l’édition →</a></p>
 <p class="small">Favoris enregistrés dans ce navigateur. Les favoris de projets de l’accueil ne changent pas.</p>
 </aside>
 </div>
 <p class="small"><a href="../../fr/?general">Voir l’édition générale</a></p>
 </section>
-<script type="application/json" id="summaries">{"es-pas": "103,39 m³/s en moyenne le 20 décembre. La veille, 7,54 m³/s.", "es-luena": "Cette édition ne contient aucune mesure attribuable à la commune.", "es-pisuena": "Pas de relevé propre dans cet échantillon.", "fr-saint-germain": "Aucune mesure communale identifiée dans cet échantillon.", "fr-hg103": "4 piézomètres classés sur 15, bas ou très bas en novembre 2026"}</script>
+<script type="application/json" id="summaries">{"es-pas": "9,60 m³/s en moyenne le 18 décembre. La veille, 6,65 m³/s.", "es-luena": "Cette édition ne contient aucune mesure attribuable à la commune.", "es-pisuena": "Pas de relevé propre dans cet échantillon.", "fr-saint-germain": "Aucune mesure communale identifiée dans cet échantillon.", "fr-hg103": "4 piézomètres classés sur 15, bas ou très bas en novembre 2026"}</script>
 </main>
 </div>
-<footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-21/r2/fr/">Édition du 21 décembre 2026 · Révision 2</a> · <a href="../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer tes lieux, utilise « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
+<footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-19/r2/fr/">Édition du 19 décembre 2026 · Révision 2</a> · <a href="../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer tes lieux, utilise « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
 <script type="application/json" id="catalogue">{"key":"terra-aperta.places.v1","lang":"fr","places":[{"id":"es-pas","name":"Vallée du Pas","kind":"Bassin versant","region":"Vejorís · Cantabrie","href":"fr/lieux/es-pas/","words":"valle del pas | vallee du pas | vejoris | santiurde de toranzo | pas pisuena | pas | cantabria | espana | espagne | vejoris · cantabria | vejoris · cantabrie | cuenca | bassin versant"},{"id":"es-luena","name":"Luena","kind":"Commune","region":"Cantabrie · 39039","href":"fr/lieux/es-luena/","words":"luena | luena | 39039 | cantabria | espana | espagne | cantabria · 39039 | cantabrie · 39039 | municipio | commune"},{"id":"es-pisuena","name":"Rivière Pisueña","kind":"Rivière","region":"Affluent du Pas · Cantabrie","href":"fr/lieux/es-pisuena/","words":"rio pisuena | riviere pisuena | pisuena | cantabria | espana | espagne | afluente del pas · cantabria | affluent du pas · cantabrie | rio | riviere"},{"id":"fr-saint-germain","name":"Saint-Germain-en-Laye","kind":"Commune","region":"Yvelines · France","href":"fr/lieux/fr-saint-germain/","words":"saint germain en laye | saint germain en laye | yvelines | ile de france | francia | france | yvelines · francia | yvelines · france | municipio | commune"},{"id":"fr-hg103","name":"Nappe du Champigny","kind":"Masse d’eau souterraine","region":"HG103 · France","href":"fr/lieux/fr-hg103/","words":"acuifero de champigny | nappe du champigny | champigny | nappe du champigny | hg103 | francia | france | hg103 · francia | hg103 · france | masa de agua subterranea | masse d eau souterraine"}],"routes":{"home":"fr/","places":"fr/lieux/","here":"fr/ici/"}}</script>
 </body>
 </html>

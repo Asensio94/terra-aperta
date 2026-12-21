@@ -17,14 +17,16 @@ const PUBP = process.env.PUBLIC_PORT || '8765', LABP = process.env.LAB_PORT || '
 const PUB = `http://127.0.0.1:${PUBP}/`, LAB = `http://127.0.0.1:${LABP}/`;
 const STATES = [
   ['hoy', PUB + 'lugares/es-pas/', 'Hoy del Valle del Pas: pregunta e ilustración desde la evidencia vigente (Carandía).'],
-  ['ruta', PUB + 'explorar/?lugar=es-pas#salidas', 'Explorar con el Pas elegido: una sola selección para mapa, lista, calendario y salidas; rutas ofrecidas y descartadas con motivo.'],
-  ['campo', PUB + 'observar/?lugar=es-pas', 'Observar en el Pas: lo que cabe buscar esta semana y un botón; después la nota libre y las tareas.'],
+  ['ruta', PUB + 'explorar/?lugar=es-pas&dia=2027-04-10#salidas', 'La misma situación que la maqueta: una salida propuesta para un día de abril en el Pas, con sus paradas del calendario, el esfuerzo y «antes de salir».'],
+  ['campo', PUB + 'observar/?plan={plan}', 'Observar con esa salida abierta: la parada concreta, su lámina y su pregunta, como la maqueta ante la rama.'],
   ['resultado', LAB + 'muestra/#resultado', 'Muestra de laboratorio: visitas ficticias e intervalo calculado por el motor.'],
   ['campana', PUB + 'participar/', 'Participar: preguntas abiertas; la pasarela solo existe en el laboratorio.'],
   ['analisis', LAB + 'muestra/#analisis', '«¿Dónde faltan visitas?» calculado con las series ficticias compartidas.'],
   ['mundo', PUB + 'lugares/#mundo', 'Mi mundo: salidas guardadas, estados, descargas por dispositivo, sincronización y qué copia se está abriendo.'],
   ['francia', PUB + 'fr/lieux/fr-saint-germain/', 'Saint-Germain en francés: pregunta propia, sin Champigny ni manantial ficticio.'],
 ];
+let PLAN = '';                                            // the outing saved in each browser, for the states that start from it
+const U = u => u.replace('{plan}', PLAN);
 const SIZES = [['390', 390, 844, true], ['1220', 1220, 900, false]];
 
 fs.mkdirSync(OUT, {recursive: true});
@@ -36,11 +38,13 @@ try {
     const b = await new Browser({name: tag, profile: fs.mkdtempSync(path.join(os.tmpdir(), 'ta-cap-')), port: +(process.env.EDGE_PORT || 9310) + w % 7, mobile}).launch();
     if (!mobile) await b.page.send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: false});
     // A saved outing so Mi mundo and «Reanudar» show something real (made through the page's own store).
-    await b.go(PUB + 'explorar/'); await b.ready();
-    await b.eval(`(() => { const a = document.querySelector('[data-route-ok]'); if (a) a.querySelector('[data-save-plan]').click(); return true; })()`);
+    await b.go(PUB + 'explorar/?lugar=es-pas&dia=2027-04-10#salidas'); await b.ready(); await sleep(500);
+    await b.eval(`(() => { const a = document.querySelector('[data-route-ok=pas-fixed-point]') || document.querySelector('[data-route-ok]'); if (a) a.querySelector('[data-save-plan]').click(); return true; })()`);
+    await sleep(700);
+    PLAN = await b.eval(`Object.keys(window.TerraAperta.field.plans)[0] || ''`);
     for (const [state, url, note] of STATES) {
       for (const [who, u] of [['maqueta', `${MOCK}#${state}`], ['candidata', url]]) {
-        await b.go(u); await sleep(who === 'candidata' ? 900 : 300);
+        await b.go(U(u)); await sleep(who === 'candidata' ? 900 : 300);
         if (u.includes('#')) await b.eval(`(document.getElementById(location.hash.slice(1)) || document.body).scrollIntoView(); true`);
         const shot = await b.page.send('Page.captureScreenshot', {format: 'png'});
         const file = `${state}-${tag}-${who}.png`;
@@ -61,7 +65,7 @@ try {
     if (mobile) {                                          // control at 320 px: the candidate only, picture and overflow
       await b.page.send('Emulation.setDeviceMetricsOverride', {width: 320, height: 700, deviceScaleFactor: 2, mobile: true});
       for (const [state, url] of STATES) {
-        await b.go(url); await sleep(900);
+        await b.go(U(url)); await sleep(900);
         if (url.includes('#')) await b.eval(`(document.getElementById(location.hash.slice(1)) || document.body).scrollIntoView(); true`);
         const shot = await b.page.send('Page.captureScreenshot', {format: 'png'});
         fs.writeFileSync(path.join(OUT, `${state}-320-candidata.png`), Buffer.from(shot.data, 'base64'));
@@ -73,7 +77,7 @@ try {
     if (!mobile) {                                         // 200 % zoom ≈ half the CSS width; and keyboard focus
       await b.page.send('Emulation.setDeviceMetricsOverride', {width: 610, height: 900, deviceScaleFactor: 2, mobile: false});
       for (const [state, url] of STATES) {
-        await b.go(url); await sleep(500);
+        await b.go(U(url)); await sleep(500);
         const z = await b.eval(`document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1`);
         measures.push({state, size: 'zoom200', who: 'candidata', overflow: !z});
       }

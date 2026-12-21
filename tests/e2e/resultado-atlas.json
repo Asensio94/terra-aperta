@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T17:57:36.357Z",
+ "when": "2026-12-21T22:36:32.815Z",
  "phone": "emulated (Edge device metrics)",
  "ok": 98,
  "total": 98,
@@ -432,7 +432,7 @@
   {
    "step": "A7 la semana del calendario, en francés",
    "ok": true,
-   "detail": "Semaine du 21 au 27 décembre 2026 · 3 phénomènes dans la fenêtre générale"
+   "detail": "Semaine du 21 au 27 décembre 2026 · 17 phénomènes dans la fenêtre générale"
   },
   {
    "step": "A7 en el teléfono las capas empiezan plegadas",
@@ -447,7 +447,7 @@
   {
    "step": "A8 al planificar el 20 de abril de 2027 el calendario se mueve a esa semana",
    "ok": true,
-   "detail": "Semana del 19 al 25 de abril de 2027 · 4 fenómenos dentro de su ventana general"
+   "detail": "Semana del 19 al 25 de abril de 2027 · 20 fenómenos dentro de su ventana general"
   },
   {
    "step": "A8 cada ficha dice si está en su ventana ese día",
@@ -462,12 +462,12 @@
   {
    "step": "A8 duraciones y motivos legibles",
    "ok": true,
-   "detail": "20 min · Motivo: 2 paradas de temporada · cabe en el tiempo (20 min)"
+   "detail": "Esfuerzo del plan: 25 min · 3 paradas · Motivo: 3 paradas de temporada · cabe en el tiempo (25 min)"
   },
   {
    "step": "A8 cada fenómeno lleva una ilustración propia, sin recursos de terceros",
    "ok": true,
-   "detail": "6 fichas"
+   "detail": "49 fichas"
   },
   {
    "step": "A9 ninguna petición fuera del propio origen",
@@ -482,7 +482,7 @@
   {
    "step": "A10 sin red: el mapa, sus herramientas y el tiempo siguen funcionando",
    "ok": true,
-   "detail": "61 trazos"
+   "detail": "70 trazos"
   },
   {
    "step": "A10 sin red: las visitas del dispositivo siguen en el mapa",

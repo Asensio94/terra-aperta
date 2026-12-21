@@ -1,6 +1,6 @@
 {
  "motor": "sqlite",
- "fecha": "2026-12-21T17:57:46.254Z",
+ "fecha": "2026-12-21T22:34:18.154Z",
  "estado": "ejecutada",
  "nota": "SQLite no acredita PostGIS, permisos de Postgres ni Storage.",
  "superadas": 49,
@@ -89,7 +89,7 @@
    "prueba": "Ciencia",
    "comprobacion": "sin revisar no cuenta: agregado a cero con tres recibidas",
    "ok": true,
-   "detalle": "{\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}"
+   "detalle": "{\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false}"
   },
   {
    "prueba": "Ciencia",
@@ -101,7 +101,7 @@
    "prueba": "Ciencia",
    "comprobacion": "agregado: tres aceptadas con consentimiento y autorización (solo en el laboratorio)",
    "ok": true,
-   "detalle": "{\"zone\":\"zona-a\",\"n\":3,\"suppressed\":false}"
+   "detalle": "{\"zone\":\"zona-a\",\"n\":3,\"suppressed\":false,\"minutes\":105,\"outcomes\":{\"detected\":3},\"outcomes_suppressed\":false}"
   },
   {
    "prueba": "Ciencia",
@@ -113,7 +113,7 @@
    "prueba": "Ciencia",
    "comprobacion": "retirada y recálculo (bajo el umbral se suprime)",
    "ok": true,
-   "detalle": "{\"zone\":\"zona-a\",\"n\":null,\"suppressed\":true}"
+   "detalle": "{\"zone\":\"zona-a\",\"n\":null,\"suppressed\":true,\"minutes\":null,\"outcomes\":null,\"outcomes_suppressed\":false}"
   },
   {
    "prueba": "Ciencia",
@@ -203,7 +203,7 @@
    "prueba": "Francia",
    "comprobacion": "ninguna ruta sin acceso verificado en Saint-Germain",
    "ok": true,
-   "detalle": "ofrecidas: sgl-fixed-point"
+   "detalle": "ofrecidas: sgl-beaumont-trail, sgl-val-trail, sgl-fixed-point"
   },
   {
    "prueba": "Francia",
@@ -239,7 +239,7 @@
    "prueba": "Operación",
    "comprobacion": "restauración · generación nueva de la base de datos",
    "ok": true,
-   "detalle": "4e6659469ecdaae9 → e8502b167cf8ef5d"
+   "detalle": "e01085f1bc008de7 → ac88e6571057f1ad"
   },
   {
    "prueba": "Operación",
@@ -257,13 +257,13 @@
    "prueba": "Operación",
    "comprobacion": "restauración · consentimientos: retirada de envío, de consentimiento y de publicación siguen retiradas; el agregado es el de antes de restaurar",
    "ok": true,
-   "detalle": "antes de restaurar {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}; después {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}"
+   "detalle": "antes de restaurar {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false}; después {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false}"
   },
   {
    "prueba": "Operación",
    "comprobacion": "restauración · reenviar un envío antiguo no reactiva nada",
    "ok": true,
-   "detalle": "HTTP 200; {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false}"
+   "detalle": "HTTP 200; {\"zone\":\"zona-a\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false}"
   },
   {
    "prueba": "Operación",
@@ -275,7 +275,7 @@
    "prueba": "Operación",
    "comprobacion": "restauración · recuperación automática: el plan posterior a la copia vuelve solo, sin edición manual",
    "ok": true,
-   "detalle": "fecha=2027-05-01, rev=1, recuperados=1, generación del cliente=e8502b167cf8ef5d"
+   "detalle": "fecha=2027-05-01, rev=1, recuperados=1, generación del cliente=ac88e6571057f1ad"
   },
   {
    "prueba": "Operación",
