@@ -26,7 +26,7 @@ const mime = response => (response.headers.get('content-type') || '').split(';')
 // active worker always serves its own app.js with its own pages, and an update that fails part-way leaves the
 // previous version's set whole. The name is a hash of this file and of every installed file, written by the
 // generator (terra/worker.py): a change to any of them is a new worker with a new set.
-const release = 'terra-aperta-release-72819831452f';
+const release = 'terra-aperta-release-09da10ecd952';
 const releases = 'terra-aperta-release-';
 const legacy = ['terra-aperta-install-1'];   // staging cache of an earlier version of this file
 

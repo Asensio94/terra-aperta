@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T13:02:05.171Z",
+ "when": "2026-12-21T17:57:36.357Z",
  "phone": "emulated (Edge device metrics)",
  "ok": 98,
  "total": 98,
@@ -217,12 +217,12 @@
   {
    "step": "A2a tocar un lugar abre su ficha y lo marca",
    "ok": true,
-   "detail": "{\"sel\":\"es-luena\",\"on\":true,\"name\":\"Luena\",\"href\":\"http://127.0.0.1:18842/observar/?lugar=es-luena\",\"sels\":3}"
+   "detail": "{\"sel\":\"es-luena\",\"on\":true,\"name\":\"Luena\",\"href\":\"http://127.0.0.1:18765/observar/?lugar=es-luena\",\"sels\":3}"
   },
   {
    "step": "A2a «Observar» lleva ?lugar=<id> y nada más (ES)",
    "ok": true,
-   "detail": "http://127.0.0.1:18842/observar/?lugar=es-luena"
+   "detail": "http://127.0.0.1:18765/observar/?lugar=es-luena"
   },
   {
    "step": "A2a Escape: no queda nada seleccionado y el encuadre no cambia",
@@ -237,7 +237,7 @@
   {
    "step": "A2a «Observer» lleva ?lugar=<id> y nada más (FR)",
    "ok": true,
-   "detail": "http://127.0.0.1:18842/fr/observer/?lugar=fr-saint-germain"
+   "detail": "http://127.0.0.1:18765/fr/observer/?lugar=fr-saint-germain"
   },
   {
    "step": "A2a Île-de-France: Saint-Germain y Champigny tienen cada uno su botón y su encuadre",
@@ -402,7 +402,7 @@
   {
    "step": "A6 elegir en el mapa marca la fila y abre la ficha del lugar",
    "ok": true,
-   "detail": "Luena → http://127.0.0.1:18842/lugares/es-luena/"
+   "detail": "Luena → http://127.0.0.1:18765/lugares/es-luena/"
   },
   {
    "step": "A6 la ficha repite geometría, agua y visitas propias",

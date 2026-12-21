@@ -497,3 +497,48 @@ Encargo de Pablo: rehacer la app en torno a su objetivo y entregar portal web y 
 - **App Android** (`android/`, `.github/workflows/android.yml`): actividad única con el visor web del sistema que
   sirve `docs/` desde los archivos de la app. Compilada en GitHub Actions y firmada con clave estable (huella SHA-256
   del certificado `80f6d5…cfb87`, igual a la de la clave generada). **No probada en un teléfono.**
+
+## 20. Adenda: volver al Atlas (2026-12-21, noche)
+
+Encargo de Pablo «Terra Aperta · volver al Atlas». La referencia vinculante (`Atlas.html`, `ATLAS-ARQUITECTURA.md`,
+los encargos) manda sobre las adendas: **§19 queda corregido en lo que la contradecía** (el lugar como título, la
+pregunta y la ilustración bajo un menú, la barra «Hoy · Salidas · Observar · Mi mundo · Mapa»). Se conserva de §19 el
+mapa generado al compilar, «Observar aquí», la próxima salida y la aplicación de Android. El detalle, vuelta a vuelta,
+está en `REGISTRO-BUCLE-ATLAS.md`; aquí, lo que cambia el estado del proyecto.
+
+- **Partida.** Huella del árbol `1bb69795…` (no es la `c3d40803` que probó Codex). Copia recuperable completa en
+  `../terra-aperta-candidata-respaldo-2026-12-21-partida`. Nada confirmado en Git, nada enviado.
+- **Fallos de Codex**, reproducidos aquí antes de corregir (7 de 18): nota «guardada» que no llegaba al disco; recuento
+  empezado en el Pas guardado en Saint-Germain; lo mismo al cambiar de día; traslado de invitado que vaciaba el original
+  con un fallo parcial. Corregidos con confirmación duradera, contexto de captura y una sola transacción.
+- **Hoy, Explorar, Observar, Participar y Mi mundo** rehechos sobre la referencia (cinco vueltas).
+- **Pruebas redeclaradas** (codificaban §19): `tests/test_platform.py`, `tests/test_series.py`,
+  `tests/test_hoy_recorrido.py`. Ninguna se ha rebajado: protegen lo mismo con la referencia como criterio.
+- **Prueba nueva** `tests/e2e/atlas_vuelta.mjs`: 69 comprobaciones en diez secciones (K1 a K4, H1, E1, O1, P1, M1, R1).
+- **Batería** (`informe/bateria-atlas-2026-12-21.txt`): 427 pruebas de Python, 44 de núcleo, 28 de 28 mutaciones
+  detectadas, 16 pruebas de navegador y la galería (`informe/comparativa.html`), todo en verde tras dos correcciones
+  que la propia batería y la galería destaparon (desbordamiento de «Mi mundo» y un botón ilegible).
+
+Qué es cada cosa, sin mezclar:
+
+| Afirmación | Cómo se sabe |
+|---|---|
+| Recorridos en teléfono a 320 y 390 px | **Emulación** (Edge por protocolo de depuración, métricas y agente de Android) |
+| Recorridos en ordenador a 1220 px | Navegador real sin interfaz (Edge), en esta máquina |
+| Aplicación de Android: qué versión abre y cómo se actualiza | **Lectura** de `android/` y de su flujo de compilación; nada compilado ni instalado en esta sesión |
+| Aviso «esta copia» dentro de la aplicación | **Simulación**: solo se inyecta el puente `TerraApertaAndroid` en la página |
+| Método `version()` añadido a `MainActivity.java` | **Lectura**: escrito y repasado, **sin compilar** |
+| Sincronización, cuota, restauración, dos pestañas | Servicios locales propios (laboratorio SQLite), datos ficticios |
+| Servicio gestionado (`tests/e2e/servicio.mjs`, `tests/gestionado_local.mjs`) | **No ejecutado**: requiere la pila local de Supabase |
+| Dispositivo físico, lector de pantalla con una persona | **No hecho** |
+
+Lo que la lectura de Android deja claro: la aplicación lleva dentro una copia de `docs/` del día en que se compiló y
+el flujo no se lanza con la edición diaria, así que **abre siempre esa edición hasta que se instale otra**; su almacén
+es propio (origen fijo de la aplicación) y no es el del navegador. Ahora «Mi mundo» lo dice y «Hoy» avisa pasada una
+semana. Decidir si la aplicación debe recompilarse cada día, o leer la edición del sitio cuando haya red, queda para
+Pablo.
+
+No hecho en esta tanda: acortar o sustituir paradas de una propuesta; rediseño de la comparación paralela y de la
+programación de repeticiones en ordenador; segundo plano del submenú (Ediciones, Directorio, Método, Fuentes…) más
+allá de la barra secundaria que ya tenía. **Esto no es una versión de producción ni una aprobación.**
+

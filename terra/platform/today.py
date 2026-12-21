@@ -60,6 +60,61 @@ def _valley(label_q: str, notes: list[str], lang: str) -> str:
             f'<text x="250" y="108">{mid}</text><text x="440" y="60">{hi}</text></g>{extra}</svg>')
 
 
+_SHORT_M = {"es": "ene feb mar abr may jun jul ago sep oct nov dic".split(),
+            "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()}
+
+
+def _dm(d: str, lang: str) -> str:
+    return f"{int(d[8:10])} {_SHORT_M[lang][int(d[5:7]) - 1]}"
+
+
+def _valley_series(label_q: str, days: list[dict], last: dict, lang: str) -> str:
+    """The Pas question answered in the drawing: the valley of Atlas.html below (habitats named, no data in it) and,
+    in its sky, the daily means of the last days at the Carandía gauge, read from the edition: the day asked about is
+    marked with its figure, the plan's minimum is the dashed line. A day without a reading leaves a gap in the line;
+    nothing is interpolated. The figure is the station's, said in its title: no boundary of the valley is drawn."""
+    lo, mid, hi = (("Ribera", "Prado", "Ladera") if lang == "es" else ("Rive", "Prairie", "Versant"))
+    pts = [d for d in days if isinstance(d.get("date"), str)][-10:]
+    vals = [d["q"] for d in pts if _number(d.get("q"))]
+    top = max(vals + [last["value"], last["minimum"]]) * 1.12 or 1.0
+    x0, x1, y0, y1 = 14.0, 300.0, 112.0, 46.0
+    X = lambda i: x0 + (x1 - x0) * (i / max(1, len(pts) - 1))      # noqa: E731
+    Y = lambda v: y0 - (y0 - y1) * (v / top)                       # noqa: E731
+    runs, run = [], []
+    for i, d in enumerate(pts):
+        if _number(d.get("q")):
+            run.append(f"{X(i):.1f},{Y(d['q']):.1f}")
+        elif run:
+            runs.append(run)
+            run = []
+    if run:
+        runs.append(run)
+    line = "".join(f'<polyline fill="none" stroke="#163d34" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="{" ".join(r)}"/>'
+                   for r in runs if len(r) > 1)
+    li = next((i for i, d in enumerate(pts) if d["date"] == last["date"]), len(pts) - 1)
+    lx, ly = (X(li), Y(last["value"])) if pts else (x1, Y(last["value"]))
+    ym = Y(last["minimum"])
+    title = T("Carandía · media diaria de los últimos días", "Carandía · moyenne journalière des derniers jours")[lang]
+    mn = T("mínimo del plan", "minimum du plan")[lang]
+    first = f'<text x="{x0:.0f}" y="134" class="ax">{escape(_dm(pts[0]["date"], lang))}</text>' if pts else ""
+    lastl = f'<text x="{lx:.0f}" y="134" class="ax" text-anchor="middle">{escape(_dm(last["date"], lang))}</text>'
+    note = f"Carandía · {_num(last['value'], lang)} m³/s"
+    return (f'<svg class="illus illus-answer" viewBox="0 0 600 280" role="img" aria-label="{escape(label_q)} {escape(note)}; '
+            f'{escape(mn)} {_num(last["minimum"], lang)} m³/s.">'
+            '<g transform="translate(0 75)">'
+            '<path fill="#dbe4d1" d="M0 126Q99 70 180 106T351 63L520 9L600 22V205H0Z"/>'
+            '<path fill="#76967f" d="M0 170Q149 154 253 120T441 87L600 25V205H0Z"/>'
+            '<path fill="#163d34" d="M0 199Q116 154 197 172T392 135L600 62V205H0Z"/>'
+            '<path fill="none" stroke="#7fb3c8" stroke-width="5" d="M0 196Q60 190 120 194"/>'
+            f'<g font-family="Georgia" font-size="19" fill="#163d34"><text x="130" y="186" fill="#faf9f2">{lo}</text>'
+            f'<text x="250" y="108">{mid}</text><text x="440" y="60">{hi}</text></g></g>'
+            f'<text x="{x0:.0f}" y="22" class="cap">{escape(title)}</text>'
+            f'<line x1="{x0:.0f}" x2="{x1 + 8:.0f}" y1="{ym:.1f}" y2="{ym:.1f}" stroke="#a44021" stroke-width="1.5" stroke-dasharray="5 4"/>'
+            f'<text x="{x1 + 14:.0f}" y="{(ym + 6 if abs(ly - ym) > 24 else ym + 26):.1f}" class="ax" fill="#a44021">{escape(mn)} {_num(last["minimum"], lang)}</text>'
+            f'{line}<circle cx="{lx:.1f}" cy="{ly:.1f}" r="7.5" fill="#ffd18d" stroke="#163d34" stroke-width="2"/>'
+            f'<text x="{lx + 14:.1f}" y="{ly + 7:.1f}" class="note">{escape(note)}</text>{first}{lastl}</svg>')
+
+
 def _outline(docs: Path, pid: str, label: str) -> str:
     f = docs / "territorios" / f"{DRAWINGS[pid]}.dibujo.json"
     if not f.exists():
@@ -124,8 +179,8 @@ def _pas(rec: dict, lang: str) -> dict | None:
                  "Es la estación, no cada arroyo del valle.",
                  f"Moyenne journalière : {_num(last['value'], 'fr')} m³/s, pour un minimum de référence de {_num(last['minimum'], 'fr')}. "
                  "C’est la station, pas chaque ruisseau de la vallée.")[lang]
-        note = f"Carandía · {_num(last['value'], lang)} m³/s"
-        return {"question": q, "lede": lede, "svg": _valley(q, [note], lang), "kind": "evidence", "source": _evidence_link(lang)}
+        days = (rec.get("series") or {}).get("days") or []
+        return {"question": q, "lede": lede, "svg": _valley_series(q, days, last, lang), "kind": "evidence", "source": _evidence_link(lang)}
     if (isinstance(mag.get("value"), int) and isinstance(mag.get("of"), int) and not isinstance(mag.get("value"), bool)
             and isinstance(tm.get("period_start"), str) and isinstance(tm.get("period_end"), str)):
         a, b = tm["period_start"], tm["period_end"]

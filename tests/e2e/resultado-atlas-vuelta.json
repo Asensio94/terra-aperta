@@ -1,0 +1,351 @@
+{
+ "total": 69,
+ "passed": 69,
+ "results": [
+  {
+   "step": "K1.1 con la escritura abortada, el texto sigue en la caja",
+   "ok": true,
+   "detail": "{\"text\":\"Mirlo acuático bajo el puente\",\"say\":\"No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar.\"}"
+  },
+  {
+   "step": "K1.2 y no se anuncia «guardada»: se dice que no se guardó",
+   "ok": true,
+   "detail": "No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar."
+  },
+  {
+   "step": "K1.3 en el disco no hay nota",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "step": "K1.4 tras recargar, lo escrito se recupera en la caja (borrador), sin darlo por guardado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "K1.5 el reintento guarda una sola nota, en el disco, y entonces limpia la caja",
+   "ok": true,
+   "detail": "[\"Mirlo acuático bajo el puente\"]"
+  },
+  {
+   "step": "K1.6 tras recargar, la nota sigue y la caja está vacía",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "K2.1 cambiar de lugar con el recuento empezado pregunta dentro del formulario",
+   "ok": true,
+   "detail": "Este registro empezó en Valle del Pas. La página está ahora en Saint-Germain-en-Laye.Pasarlo a Saint-Germain-en-Laye\n      Seguir en Valle del Pas"
+  },
+  {
+   "step": "K2.2 el formulario dice a qué lugar pertenece el recuento (Valle del Pas)",
+   "ok": true,
+   "detail": "Registro en: Valle del Pas · 21 de diciembre de 2026"
+  },
+  {
+   "step": "K2.3 sin decidir, el recuento de 11 se guarda donde se empezó: en el Pas, no en Francia",
+   "ok": true,
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":11}]"
+  },
+  {
+   "step": "K2.4 y no queda un borrador huérfano en ningún lugar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "step": "K2.5 «pasarlo» lleva el recuento a Saint-Germain y lo dice",
+   "ok": true,
+   "detail": "Registro en: Saint-Germain-en-Laye · 21 de diciembre de 2026"
+  },
+  {
+   "step": "K2.6 el borrador se muda con él: uno solo, en Saint-Germain",
+   "ok": true,
+   "detail": "[\"birds-timed||fr-saint-germain|2026-12-21|1.0\"]"
+  },
+  {
+   "step": "K2.7 «devolverlo» lo deshace: recuento y borrador vuelven al Pas, y el lugar de la página también",
+   "ok": true,
+   "detail": "[\"birds-timed||es-pas|2026-12-21|1.0\"]"
+  },
+  {
+   "step": "K2.8 tras pasarlo a propósito, se guarda en Saint-Germain y no queda borrador",
+   "ok": true,
+   "detail": "[{\"place\":\"fr-saint-germain\",\"date\":\"2026-12-21\",\"count\":7}]"
+  },
+  {
+   "step": "K2.9 un formulario sin nada escrito sigue al lugar sin preguntar",
+   "ok": true,
+   "detail": "Registro en: Luena · 21 de diciembre de 2026"
+  },
+  {
+   "step": "K3.1 al guardar tras medianoche se pregunta por la fecha, sin guardar todavía",
+   "ok": true,
+   "detail": "2026-12-21 → 2026-12-22 · "
+  },
+  {
+   "step": "K3.2 «mantener» guarda con el día en que se empezó y no deja borrador de ningún día",
+   "ok": true,
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":5}] []"
+  },
+  {
+   "step": "K3.3 «fechar hoy» muda también el borrador: uno solo, del día nuevo",
+   "ok": true,
+   "detail": "[\"birds-timed||es-pas|2026-12-22|1.0\"]"
+  },
+  {
+   "step": "K3.4 y guarda con la fecha nueva",
+   "ok": true,
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":6}]"
+  },
+  {
+   "step": "K4.1 con la escritura abortada, el original de invitado sigue entero en el disco",
+   "ok": true,
+   "detail": "[\"vguest\"]"
+  },
+  {
+   "step": "K4.2 la cuenta no tiene una copia a medias y se dice que no se movió",
+   "ok": true,
+   "detail": "Sin conexión · Se muestra la copia guardada de esta página. | Solo durante esta visita | El último cambio no se ha podido guardar en este dispositivo. Exporta un paquete desde Mi mundo antes de cerrar"
+  },
+  {
+   "step": "K4.3 tras recargar, la oferta de traslado sigue ahí con los dos elementos",
+   "ok": true,
+   "detail": "Este dispositivo guarda 2 elemento(s) y 0 lugar(es) favorito(s) creados sin cuenta. Siguen fuera de esta cuenta mientras no los muevas.\n    Moverlos a esta cuenta"
+  },
+  {
+   "step": "K4.4 el reintento mueve una sola vez: en la cuenta, y el almacén de invitado queda vacío",
+   "ok": true,
+   "detail": "[[\"vguest\"],[]]"
+  },
+  {
+   "step": "K4.5 al salir, lo movido no reaparece en invitado (ni la nota privada)",
+   "ok": true,
+   "detail": "{\"id\":\"null\",\"notes\":[],\"visits\":[]}"
+  },
+  {
+   "step": "H1.1 sin cuenta ni lugar, la primera pantalla dice qué es: un atlas que aprende de las salidas",
+   "ok": true,
+   "detail": "Un atlas que aprende de las salidas al campo"
+  },
+  {
+   "step": "H1.2 y no pide ubicación ni cuenta para seguir: hay lugares que elegir",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H1.3 en el móvil manda la pregunta del lugar, con su nombre y su fecha encima",
+   "ok": true,
+   "detail": "¿Cuánta agua bajó por el Pas en Carandía el 18 de diciembre de 2026?"
+  },
+  {
+   "step": "H1.4 la figura va antes que las listas, y todo cabe en 390 px",
+   "ok": true,
+   "detail": "[344,715]"
+  },
+  {
+   "step": "H1.5 «Hoy» queda marcado en la barra al leer un lugar",
+   "ok": true,
+   "detail": "hoy"
+  },
+  {
+   "step": "H1.6 una acción concreta con el lugar puesto",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H1.7 Luena cuenta otra historia y no hereda el dato de Carandía (ni cifra ni serie)",
+   "ok": true,
+   "detail": "¿Qué parte de Luena vierte al Pas?"
+  },
+  {
+   "step": "H1.8 en francés, Saint-Germain tiene su propia pregunta y no hereda el dato de Champigny",
+   "ok": true,
+   "detail": "Peut-on suivre les mêmes hêtres chaque semaine depuis un chemin ouvert ?"
+  },
+  {
+   "step": "H1.9 a 320 px no hay desbordamiento",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "H1.10 en ordenador, relato y lateral a 1,6 : 1",
+   "ok": true,
+   "detail": "1.60"
+  },
+  {
+   "step": "H1.11 y la acción se ve sin desplazar (800 px de alto)",
+   "ok": true,
+   "detail": "744"
+  },
+  {
+   "step": "H1.13 y su botón se lee: la letra no es del color del fondo",
+   "ok": true,
+   "detail": "{\"color\":\"rgb(22, 61, 52)\",\"bg\":\"rgb(250, 249, 242)\"}"
+  },
+  {
+   "step": "H1.12 con una salida en curso, «Reanudar» está arriba y lleva a ella en un toque",
+   "ok": true,
+   "detail": "{\"href\":\"http://127.0.0.1:18765/observar/?plan=pdae10402083c\",\"y\":211,\"h\":48}"
+  },
+  {
+   "step": "E1.1 llegando con un lugar, el calendario, el planificador y el resumen hablan de él",
+   "ok": true,
+   "detail": "[\"es-luena\",\"Selección Luena · semana del 21 al 27 de diciembre de 2026 Quitar\",\"dim elsewhere\",\"calendario\"]"
+  },
+  {
+   "step": "E1.2 y al pasar al mapa y a la lista, el mismo lugar está seleccionado",
+   "ok": true,
+   "detail": "[[\"es-luena\"],[\"es-luena\"]]"
+  },
+  {
+   "step": "E1.3 elegir otro lugar en la lista cambia el planificador, el calendario, la dirección y las salidas",
+   "ok": true,
+   "detail": "[\"es-pas\",\"Selección Valle del Pas · semana del 21 al 27 de diciembre de 2026 Quitar\",\"dim\",\"?lugar=es-pas#lista\",[\"· Valle del Pas\"]]"
+  },
+  {
+   "step": "E1.4 filtrar por grupo en las salidas también filtra el calendario y se dice",
+   "ok": true,
+   "detail": "[\"Selección Valle del Pas · semana del 21 al 27 de diciembre de 2026 · Aves Quitar\",\"dim off\",\"dim\",\"?lugar=es-pas&grupo=birds#salidas\"]"
+  },
+  {
+   "step": "E1.5 al recargar (o volver con Atrás) la selección sigue: lugar, grupo y vista",
+   "ok": true,
+   "detail": "[\"es-pas\",\"birds\",\"salidas\",[\"es-pas\"]]"
+  },
+  {
+   "step": "E1.6 «Quitar» deshace la selección en todas las vistas",
+   "ok": true,
+   "detail": "[[],\"any\",\"#salidas\",\"dim\"]"
+  },
+  {
+   "step": "E1.7 en francés, desde Saint-Germain: el mismo estado con sus palabras",
+   "ok": true,
+   "detail": "[\"fr-saint-germain\",\"Sélection Saint-Germain-en-Laye · semaine du 21 au 27 décembre 2026 Effacer\",[\"· Saint-Germain-en-Laye\"],\"mapa\"]"
+  },
+  {
+   "step": "O1.1 en el Pas, la primera pantalla propone lo de esta semana (el agua del tramo), antes que la nota",
+   "ok": true,
+   "detail": "Aquí, esta semana El agua del tramo Fíjate enContinuidad aparente, color y restos en las ramas bajas tras una crecida.FotoMismo punto del camino, mismo encuadre"
+  },
+  {
+   "step": "O1.2 con un solo botón grande, al alcance del pulgar y sin desplazar",
+   "ok": true,
+   "detail": "{\"task\":\"agua\",\"h\":56,\"w\":320,\"bottom\":503.640625}"
+  },
+  {
+   "step": "O1.3 y dice que aún no hay visitas propias aquí",
+   "ok": true,
+   "detail": "Aún no hay visitas tuyas aquí: esta será la primera."
+  },
+  {
+   "step": "O1.4 un toque abre el formulario del protocolo que responde, en el Pas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O1.5 en Saint-Germain la propuesta es otra: ni el agua del Pas ni Viriditas",
+   "ok": true,
+   "detail": "Aquí, esta semana El suelo del bosque Fíjate enHojarasca, claros y regeneración visibles desde el camino.FotoEncuadre amplio, sin personas. Ningún protocolo res"
+  },
+  {
+   "step": "O1.6 en francés y en Luena: sus palabras, y la última visita propia con su fecha",
+   "ok": true,
+   "detail": "Ici, cette semaine L’eau du tronçon À regarderContinuité apparente, couleur et débris dans les branches basses après une | Ta dernière visite ici : 14 décembre 2026"
+  },
+  {
+   "step": "O1.7 a 320 px cabe sin desbordar",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "M1.1 en el navegador, Mi mundo dice que es la copia web, de qué edición y que se actualiza sola",
+   "ok": true,
+   "detail": "{\"kind\":\"web\",\"edition\":\"19 de diciembre de 2026 · hace 2 día(s)\",\"version\":\"\",\"update\":\"Se actualiza sola: con conexión, al volver a abrirla se carga la versión nueva. Sin conexión se abre la última guardada.\",\"store\":\"Lo que guardas aquí vive en este navegador. La aplicación de Android, si la usas, guarda lo suyo aparte: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
+  },
+  {
+   "step": "M1.2 en la aplicación de Android (simulada): su versión, que NO se actualiza sola y que su almacén va aparte del navegador",
+   "ok": true,
+   "detail": "{\"kind\":\"android\",\"edition\":\"19 de diciembre de 2026 · hace 2 día(s)\",\"version\":\"2026.12.21.7\",\"update\":\"No se actualiza sola: los datos son los del día en que se compiló. Para una edición más reciente hay que instalar la versión nueva de la aplicación; tus registros se conservan si viene firmada con la misma clave.\",\"store\":\"Lo que guardas aquí vive en la aplicación, aparte de lo que tengas en el navegador: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
+  },
+  {
+   "step": "M1.3 un mes después, «Hoy» en la aplicación avisa de que la edición que lleva dentro puede estar superada",
+   "ok": true,
+   "detail": "Edición que lleva la aplicación (32 días): puede haber una más reciente."
+  },
+  {
+   "step": "M1.4 y en el navegador ese aviso no aparece",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "M1.5 «Mi mundo» con la nota de la copia no desborda a 390 px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "M1.5 «Mi mundo» con la nota de la copia no desborda a 320 px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "P1.1 la pregunta de «Hoy» dice que es voluntaria, lo que cuesta y que no envía nada",
+   "ok": true,
+   "detail": "¿Qué oyes en diez minutos de escucha?Comparar detecciones con el esfuerzo conocido.Voluntaria · unos 10 min · No se envía nada: tu respuesta se queda en este dispositivo.\n      \n      Responder con: Aves · escucha de dur"
+  },
+  {
+   "step": "P1.2 se descarta con un toque y sigue descartada al volver",
+   "ok": true,
+   "detail": "¿Cómo se ve hoy el tramo de siempre?Contrastar lo visible con la serie pública, sin confundirlo con el caudal.Voluntaria"
+  },
+  {
+   "step": "P1.3 cada pregunta de Participar dice qué se enviaría, a quién y cuánto esfuerzo pide",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "P1.4 y el sitio público dice que no envía nada",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P1.5 la muestra ficticia no está en la compilación pública",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "step": "P1.6 en el laboratorio, la muestra recorre ladera, ribera, prado y hayedo y llega a «¿Dónde faltan visitas?», marcada como ficticia",
+   "ok": true,
+   "detail": "Demostración · Datos ficticios · Escenario de primavera\nCantabria / Valle del Pas · escenario ficticio\n¿Hasta dónde ha subido la primavera?En el fondo del valle"
+  },
+  {
+   "step": "P1.7 Análisis no confunde un hueco con una ausencia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "R1.1 al volver al día siguiente, «Hoy» recuerda la visita propia de ayer con su fecha y su protocolo",
+   "ok": true,
+   "detail": "{\"text\":\"Tu última visita aquí: 21 de diciembre de 2026 · Aves · escucha de duración conocida · Repetirla →\",\"dt\":\"2026-12-21\",\"href\":\"http://127.0.0.1:18765/observar/?lugar=es-pas#p-birds-timed\"}"
+  },
+  {
+   "step": "R1.2 y ofrece repetirla con el mismo protocolo en el mismo lugar",
+   "ok": true,
+   "detail": "http://127.0.0.1:18765/observar/?lugar=es-pas#p-birds-timed"
+  },
+  {
+   "step": "R1.3 un toque abre un registro nuevo, de hoy y en ese lugar, sin arrastrar el recuento de ayer",
+   "ok": true,
+   "detail": "{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":\"\"}"
+  },
+  {
+   "step": "R1.4 «Mi mundo» conserva la visita de ayer",
+   "ok": true,
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":7}]"
+  },
+  {
+   "step": "sin errores de script en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

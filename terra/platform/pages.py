@@ -73,6 +73,7 @@ L = {
                   "revisar una copia local, pero no entregarla.",
         "why_q": "Por qué importa", "q_where": "Dónde", "q_when": "Cuándo", "q_zones": "Zonas agregadas", "q_zones_note": "etiquetas de campaña sin trazado: la campaña, cuando se abra, dirá qué abarca cada una", "q_each": "Cada visita", "q_all_year": "todo el año",
         "q_own": "Lo que llevas tú", "q_own_nojs": "Se calcula en este dispositivo.",
+        "q_sent": "Qué se enviaría", "q_sent_text": "Hoy, nada: este sitio no envía. Con una campaña abierta, solo la copia que tú revises de cada visita cerrada: fecha, lugar como territorio (no un punto), protocolo y versión, minutos, condiciones y resultados, también «no detectado» y «no buscado». Nunca posiciones, notas libres ni fotos.",
         "review_h": "Qué pasaría con una aportación",
         "review_lede": "La participación real no está abierta. Este es el recorrido diseñado y ensayado solo con datos ficticios, para que sepas a qué te comprometerías.",
         "review_steps": [
@@ -152,6 +153,7 @@ L = {
                   "relire une copie locale, sans la remettre.",
         "why_q": "Pourquoi c’est utile", "q_where": "Où", "q_when": "Quand", "q_zones": "Zones agrégées", "q_zones_note": "étiquettes de campagne sans tracé : la campagne, à son ouverture, dira ce que couvre chacune", "q_each": "Chaque visite", "q_all_year": "toute l’année",
         "q_own": "Ce que tu as déjà", "q_own_nojs": "Calculé sur cet appareil.",
+        "q_sent": "Ce qui serait envoyé", "q_sent_text": "Aujourd’hui, rien : ce site n’envoie rien. Avec une campagne ouverte, seulement la copie que tu auras relue de chaque visite close : date, lieu comme territoire (pas un point), protocole et version, minutes, conditions et résultats, y compris « non détecté » et « non cherché ». Jamais de positions, de notes libres ni de photos.",
         "review_h": "Ce qu’il adviendrait d’une contribution",
         "review_lede": "La participation réelle n’est pas ouverte. Voici le parcours conçu et essayé uniquement avec des données fictives, pour savoir à quoi tu t’engagerais.",
         "review_steps": [
@@ -380,6 +382,7 @@ def render_participate(lang: str, ed: dict | None) -> str:
                   f'<dt>{T["q_each"]}</dt><dd>{q["minutes"]} min</dd>'
                   f'<dt>{T["q_zones"]}</dt><dd data-zones="{q["id"]}">{", ".join(q["zones"])} · {T["q_zones_note"]}</dd>'
                   f'<dt>{T["q_own"]}</dt><dd data-own-effort="{proto["id"]}">{T["q_own_nojs"]}</dd>'
+                  f'<dt>{T["q_sent"]}</dt><dd data-q-sent>{T["q_sent_text"]}</dd>'
                   f'<dt>{T["dest"]}</dt><dd>{T["dest_none"]}</dd><dt>{T["results"]}</dt><dd>{T["no_results"]}</dd></dl>'
                   f'<p><a href="{up}{path_of("observe", lang)}#p-{proto["id"]}">{tr(proto["name"], lang)} · {T["version"]} {proto["version"]}</a></p>'
                   f'<p class="row" data-commit="{q["id"]}" hidden><button type="button" class="btn" data-answer="accept">{T["accept"]}</button>'

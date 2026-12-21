@@ -214,7 +214,8 @@ class OnThePage(unittest.TestCase):
         self.assertIn("8 días bajo el mínimo y 7 si se aplica el margen del 5 %", t)
         self.assertIn('class="minline"', html)
         self.assertIn('class="marginline"', html)      # the project's margin is its own line
-        self.assertEqual(html.count("<circle"), 10)
+        # the ten points of the evidence curve (the lead figure above it marks the day asked about with one more)
+        self.assertEqual(html.split('id="evidencia"')[1].count("<circle"), 10)
         self.assertEqual(html.count('<tr><th scope="row">'), 30)
         self.assertIn(SHA[:7], html)
         self.assertNotIn("idéntic", t)                   # identical readings are not deduced from the means

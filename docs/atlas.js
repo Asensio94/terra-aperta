@@ -96,6 +96,18 @@ const S = DATA.t;
 const placeOf = id => DATA.places.find(p => p.id === id);
 const state = {mode: 'published', date: today(), span: 30, selected: null, cal: {date: today(), place: ''}};
 let TA = window.TerraAperta || null;
+let SEL0 = null;                                              // what the selection panel says with nothing chosen
+
+// The selection every view of Explorar shares (see «one state…» below).
+const planForm = $('[data-plan]');
+const plannable = id => !!id && !!planForm && [...planForm.place.options].some(o => o.value === id);
+const XT = lang === 'fr' ? {sel: 'Sélection', clear: 'Effacer', week: 'semaine {p}', noplan: 'sans sorties ni calendrier décrits', mainp: 'ton lieu principal'}
+                         : {sel: 'Selección', clear: 'Quitar', week: 'semana {p}', noplan: 'sin salidas ni calendario descritos', mainp: 'tu lugar principal'};
+const X = {place: '', date: today(), habitat: 'any', group: 'any', implicit: false};
+const xbox = document.createElement('p');
+xbox.className = 'explore-state'; xbox.dataset.exploreState = ''; xbox.setAttribute('role', 'status'); xbox.hidden = true;
+{ const host = $('#atlas') || $('main'); if (host) host.prepend(xbox); }
+const optText = (name, v) => { const o = planForm && [...planForm[name].options].find(x => x.value === v); return o ? o.textContent.trim() : v; };
 
 // ---------------------------------------------------------------- map: zoom, pan, keyboard, scale
 const maps = $$('figure.map').map(fig => {
@@ -272,17 +284,26 @@ function drawLocal() {
 }
 
 // ---------------------------------------------------------------- selection: the map and the list say the same
-function select(id, focusRow) {
-  state.selected = id;
-  for (const a of $$('a[data-entity]')) a.classList.toggle('sel', a.dataset.entity === id);
-  for (const tr of $$('[data-entity-row]')) tr.classList.toggle('sel', tr.dataset.entityRow === id);
-  const p = placeOf(id);
+function markSel(id) {
+  state.selected = id || null;
+  for (const a of $$('a[data-entity]')) a.classList.toggle('sel', !!id && a.dataset.entity === id);
+  for (const tr of $$('[data-entity-row]')) tr.classList.toggle('sel', !!id && tr.dataset.entityRow === id);
+  const p = id && placeOf(id);
   if (p && p.drawn && regions.length > 1) showRegion(p.region);
   drawSelection();
+}
+// A choice on the map or in the list is the choice of every view: the planner, the calendar and the address follow.
+function select(id, focusRow) {
+  X.implicit = false;
+  markSel(id);
+  if (plannable(id) && planForm.place.value !== id) { planForm.place.value = id; planForm.requestSubmit(); }
+  else setExplore({place: id});
   if (focusRow) { const row = $(`[data-entity-row="${id}"]`); if (row) row.scrollIntoView({block: 'nearest'}); }
 }
 function drawSelection() {
-  const box = $('[data-selection]'); if (!box || !state.selected) return;
+  const box = $('[data-selection]'); if (!box) return;
+  if (SEL0 === null) SEL0 = box.innerHTML;
+  if (!state.selected) { box.innerHTML = SEL0; return; }
   const p = placeOf(state.selected); if (!p) return;
   const w = waterOf(p.id), loc = local();
   const n = loc.visits[p.id] || 0, min = loc.effort[p.id] || 0;
@@ -306,8 +327,9 @@ function drawCalendar() {
     const w = {from: el.dataset.from, to: el.dataset.to};
     const here2 = !place || el.dataset.places.split(' ').includes(place);
     const on = here2 && Base.inWindow(w, date);
-    el.classList.toggle('dim', !on); el.classList.toggle('elsewhere', !here2);
-    return on;
+    const match = (X.habitat === 'any' || el.dataset.habitat === X.habitat) && (X.group === 'any' || el.dataset.group === X.group);
+    el.classList.toggle('dim', !on); el.classList.toggle('elsewhere', !here2); el.classList.toggle('off', !match);
+    return on && match;
   };
   for (const tr of $$('[data-cal-row]')) if (check(tr)) inside++;
   for (const card of $$('[data-card]')) {
@@ -319,12 +341,57 @@ function drawCalendar() {
   const wk = weekOf(date), el = $('[data-cal-week]');
   if (el) el.textContent = `${S.week.replace('{p}', fmtRange(wk.from, wk.to, lang))} · ${plural(inside, S.phenomenon, S.phenomena, lang)} ${S.in_its_window}`;
 }
-document.addEventListener('terra:plan', e => { state.cal = {date: e.detail.date || today(), place: e.detail.place || ''}; drawCalendar(); });
+// ---------------------------------------------------------------- one state for map, list, calendar and outings
+// Place, day, habitat and group are chosen once and every view shows them; the address carries them (catalogue ids,
+// never a position), so a reload or «Back» finds the same selection. The planner form is where the filters live.
+function drawExplore() {
+  const p = X.place && placeOf(X.place), dflt = (!X.place || X.implicit) && X.date === today() && X.habitat === 'any' && X.group === 'any';
+  xbox.hidden = dflt; if (dflt) { xbox.textContent = ''; return; }
+  const wk = weekOf(X.date), parts = [];
+  if (p) parts.push(`<b>${esc(p.name)}</b>` + (X.implicit ? ` <span class="small">(${XT.mainp})</span>` : '')
+                    + (plannable(X.place) ? '' : ` <span class="small">(${XT.noplan})</span>`));
+  parts.push(esc(XT.week.replace('{p}', fmtRange(wk.from, wk.to, lang))));
+  if (X.habitat !== 'any') parts.push(esc(optText('habitat', X.habitat)));
+  if (X.group !== 'any') parts.push(esc(optText('group', X.group)));
+  xbox.innerHTML = `<span><span class="eyebrow">${XT.sel}</span> ${parts.join(' · ')}</span> <button type="button" class="btn ghost" data-explore-clear>${XT.clear}</button>`;
+  $('[data-explore-clear]', xbox).onclick = clearExplore;
+}
+function writeAddress() {
+  const u = new URL(location.href), put = (k, v, d) => { if (v && v !== d) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+  put('lugar', X.implicit ? '' : X.place, ''); put('dia', X.date, today()); put('habitat', X.habitat, 'any'); put('grupo', X.group, 'any');
+  try { history.replaceState(history.state, '', u); } catch {}
+}
+function setExplore(next, mark = true) {
+  Object.assign(X, next);
+  state.cal = {date: X.date, place: X.place};
+  if (mark && (state.selected || '') !== X.place) markSel(X.place);
+  drawCalendar(); drawExplore(); writeAddress();
+}
+function clearExplore() {
+  if (planForm) {
+    planForm.place.value = 'principal'; planForm.habitat.value = 'any'; planForm.group.value = 'any'; planForm.date.value = today();
+    planForm.requestSubmit();                                  // the planner answers with terra:plan: one path for every change
+  } else setExplore({place: '', date: today(), habitat: 'any', group: 'any'});
+}
+document.addEventListener('terra:plan', e => {
+  // «My main place» is the planner's default, not a choice made here: it fills the calendar and the outings, but it
+  // selects nothing on the map and never moves the region the person was looking at.
+  const implicit = !!e.detail.implicit || (!!planForm && planForm.place.value === 'principal');
+  X.implicit = implicit;
+  setExplore({date: e.detail.date || today(), place: e.detail.place || '',
+              habitat: planForm ? planForm.habitat.value : 'any', group: planForm ? planForm.group.value : 'any'}, !implicit);
+  if (implicit && state.selected) markSel('');
+});
 
 // ---------------------------------------------------------------- start
 function ready() { TA = window.TerraAperta || null; drawTime(); }
 drawTime(); drawCalendar(); applyLayers();
+{ const q = new URLSearchParams(location.search), pl = q.get('lugar'), d = q.get('dia');
+  const pick = (name, v) => (planForm && v && [...planForm[name].options].some(o => o.value === v) ? v : 'any');
+  if (plannable(pl)) planForm.place.value = pl;               // before the address is rewritten: the planner reads it later
+  if ((pl && placeOf(pl)) || q.get('habitat') || q.get('grupo') || d)
+    setExplore({place: pl && placeOf(pl) ? pl : '', date: /^\d{4}-\d\d-\d\d$/.test(d || '') ? d : today(), habitat: pick('habitat', q.get('habitat')), group: pick('group', q.get('grupo'))}); }
 if (!TA) document.addEventListener('terra:ready', ready, {once: true});
 document.addEventListener('terra:identity', () => { TA = window.TerraAperta || TA; drawTime(); });
-window.TerraApertaAtlas = {Core, state, maps, select, setDate, DATA};
+window.TerraApertaAtlas = {Core, state, maps, select, setDate, DATA, explore: X, setExplore, clearExplore};
 })();

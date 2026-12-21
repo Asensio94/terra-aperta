@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T13:03:29.564Z",
+ "when": "2026-12-21T18:03:58.774Z",
  "phone": "emulated (Edge device metrics + touch emulation)",
  "ok": 137,
  "total": 137,
@@ -367,7 +367,7 @@
   {
    "step": "C2 390 px: tocar Luena en el mapa abre su ficha con «Observar»",
    "ok": true,
-   "detail": "{\"sel\":\"es-luena\",\"name\":\"Luena\",\"href\":\"http://127.0.0.1:18842/observar/?lugar=es-luena\"}"
+   "detail": "{\"sel\":\"es-luena\",\"name\":\"Luena\",\"href\":\"http://127.0.0.1:18765/observar/?lugar=es-luena\"}"
   },
   {
    "step": "C2 el botón «Observar» de la ficha lleva a Observar con ese lugar a la vista",
@@ -387,7 +387,7 @@
   {
    "step": "C3 Detectado: el campo de conteo queda dentro de la pantalla y sobre la barra inferior",
    "ok": true,
-   "detail": "{\"top\":371,\"bottom\":474,\"vh\":844,\"barTop\":789,\"focus\":true,\"val\":\"\",\"picked\":true,\"change\":true}"
+   "detail": "{\"top\":370,\"bottom\":473,\"vh\":844,\"barTop\":789,\"focus\":true,\"val\":\"\",\"picked\":true,\"change\":true}"
   },
   {
    "step": "C3 Detectado: el foco está en «+» y el conteo sigue vacío (nunca un cero supuesto)",
@@ -502,7 +502,7 @@
   {
    "step": "C7 la salida se crea desde Explorar → Salidas con el lugar de su ruta",
    "ok": true,
-   "detail": "{\"id\":\"pe2b74e94b428\",\"place\":\"es-pas\",\"state\":\"planned\",\"route\":\"pas-fixed-point\",\"date\":\"2026-12-21\"}"
+   "detail": "{\"id\":\"p46a7da8f5cf1\",\"place\":\"es-pas\",\"state\":\"planned\",\"route\":\"pas-fixed-point\",\"date\":\"2026-12-21\"}"
   },
   {
    "step": "C7 plan + otro lugar: aparece la pregunta con sus dos salidas",
@@ -517,7 +517,7 @@
   {
    "step": "C7 «mantener la salida»: sin pregunta, con el lugar de la salida, sin poder cambiarlo y con el formulario disponible",
    "ok": true,
-   "detail": "{\"url\":\"?plan=pe2b74e94b428\",\"clash\":false,\"name\":\"Lugar: Valle del Pas\",\"plan\":true,\"change\":false,\"form\":true}"
+   "detail": "{\"url\":\"?plan=p46a7da8f5cf1\",\"clash\":false,\"name\":\"Lugar: Valle del Pas\",\"plan\":true,\"change\":false,\"form\":true}"
   },
   {
    "step": "C7 «dejar la salida»: sin pregunta, con el otro lugar, sin la salida, cambiable, y la salida sigue pendiente",
@@ -592,7 +592,7 @@
   {
    "step": "C11 a las 00:30 locales del 1 de julio (22:30 UTC del 30 de junio) TerraAperta.today() es 2026-07-01",
    "ok": true,
-   "detail": "{\"today\":\"2026-07-01\",\"iso\":\"2026-06-30T22:30:00.657Z\",\"local\":\"1/7 0:30\",\"tz\":\"Europe/Paris\"}"
+   "detail": "{\"today\":\"2026-07-01\",\"iso\":\"2026-06-30T22:30:00.654Z\",\"local\":\"1/7 0:30\",\"tz\":\"Europe/Paris\"}"
   },
   {
    "step": "C11 la visita guardada lleva el día local (2026-07-01), no el UTC (2026-06-30)",
@@ -607,7 +607,7 @@
   {
    "step": "C9 el service worker se registra y se activa en Edge headless",
    "ok": true,
-   "detail": "{\"scope\":\"http://127.0.0.1:18842/\",\"active\":\"activated\",\"installing\":false,\"waiting\":false}"
+   "detail": "{\"scope\":\"http://127.0.0.1:18765/\",\"active\":\"activated\",\"installing\":false,\"waiting\":false}"
   },
   {
    "step": "C9 la copia de la versión guarda todos los archivos instalados (sin haber visitado explorar ni observar)",
@@ -729,14 +729,14 @@
   },
   {
    "what": "C12 errores de consola (sin los de «sin red» esperados)",
-   "detail": "[{\"tag\":\"campo\",\"type\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:18842/favicon.ico\"}]"
+   "detail": "[{\"tag\":\"campo\",\"type\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:18765/favicon.ico\"}]"
   }
  ],
  "consoleMsgs": [
   {
    "tag": "campo",
    "type": "error",
-   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:18842/favicon.ico"
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:18765/favicon.ico"
   }
  ]
 }

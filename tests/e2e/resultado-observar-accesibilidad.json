@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T13:04:25.383Z",
+ "when": "2026-12-21T18:04:41.416Z",
  "method": "CDP Input.dispatchKeyEvent + Emulation (no screen reader / physical device)",
  "ok": 27,
  "total": 27,
@@ -17,7 +17,7 @@
   {
    "step": "K2 teclado en miniatura: accesible, activa comparación y recupera foco tras redibujar",
    "ok": true,
-   "detail": "antes=solid 3px rgb(172, 71, 35) · después=BUTTON data-pick=f2422ce705a4b4fd8"
+   "detail": "antes=solid 3px rgb(172, 71, 35) · después=BUTTON data-pick=f82a3775edf3f45f9"
   },
   {
    "step": "K2 teclado cambia modo a cortina con flecha y recupera foco en el radio",
@@ -42,12 +42,12 @@
   {
    "step": "K3 pulsar borrar con Enter pide confirmación y mantiene foco en el botón de confirmación",
    "ok": true,
-   "detail": "reached=true · tras pedir confirmación: BUTTON data-del-photo=f2422ce705a4b4fd8"
+   "detail": "reached=true · tras pedir confirmación: BUTTON data-del-photo=f82a3775edf3f45f9"
   },
   {
    "step": "K3 cancelar borrado con Enter conserva la foto y recupera el foco (no cae a BODY)",
    "ok": true,
-   "detail": "reached=true · tras cancelar: BUTTON data-del-photo=f2422ce705a4b4fd8"
+   "detail": "reached=true · tras cancelar: BUTTON data-del-photo=f82a3775edf3f45f9"
   },
   {
    "step": "K4 botón «Abrir una copia» alcanzable con Tab y foco visible",

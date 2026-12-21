@@ -711,3 +711,17 @@ main.observe.beta-obs .bo-context--missing{background:#f3e1cc;padding:8px 10px;b
 /* usability pass (review 5): tasks that are not part of the open outing */
 .bo-tile--off{opacity:.55}
 .bo-tile--off .bo-tile-sub{font-style:italic}
+
+/* The suggestion of the first screen: the place's question for this week and one large button (beta-observar.js). */
+main.observe.beta-obs .bo-suggest{background:#e8ede2;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+main.observe.beta-obs .bo-suggest .eyebrow{margin:0 0 4px}
+main.observe.beta-obs .bo-suggest-q{font:400 26px/1.12 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+main.observe.beta-obs .bo-suggest-facts{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font:400 15px/1.4 var(--sans)}
+main.observe.beta-obs .bo-suggest-facts dt{font-weight:700}
+main.observe.beta-obs .bo-suggest-facts dd{margin:0}
+main.observe.beta-obs .bo-suggest-go{display:flex;justify-content:center;align-items:center;min-height:56px;width:100%;font-size:17px;text-align:center}
+main.observe.beta-obs .bo-suggest [data-bo-last]{margin:10px 0 0}
+@media(min-width:721px){main.observe.beta-obs .bo-suggest{display:grid;grid-template-columns:1.6fr 1fr;gap:4px 28px;align-items:start}
+ main.observe.beta-obs .bo-suggest>.eyebrow,main.observe.beta-obs .bo-suggest>.bo-suggest-q,main.observe.beta-obs .bo-suggest>.bo-suggest-facts{grid-column:1}
+ main.observe.beta-obs .bo-suggest-go,main.observe.beta-obs .bo-suggest [data-bo-suggest-note]{grid-column:2;grid-row:2/4;align-self:center}
+ main.observe.beta-obs .bo-suggest [data-bo-last]{grid-column:1/3}}
