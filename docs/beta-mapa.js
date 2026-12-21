@@ -23,8 +23,8 @@ const T = fr ? {
   whole: 'Toute la région', frames: 'Cadrer', layers: 'Couches', date: 'Date', context: 'Contexte géographique',
   contextSay: 'Limites administratives, cours d’eau et forêts publiques : repères, pas des lieux du catalogue.',
   sources: 'sources et licences', source: 'Source', attr: 'Fond', open: 'Ouvrir le lieu', observe: 'Observer', frame: 'Cadrer sur la carte', close: 'Fermer la fiche',
-  pick: 'Touchez un lieu sur la carte pour voir sa fiche.', notDrawn: 'Sans géométrie accréditée : il n’est pas dessiné.', water: 'Eau', mine: 'Mes visites',
-  observePath: 'fr/observer/', grab: 'Déplacer la carte', grabSay: 'Un doigt fait défiler la page ; pincez pour agrandir. Activez « Déplacer la carte » pour la faire glisser.', riversSay: 'Les cours d’eau du fond sont un repère cartographique, pas le lieu du catalogue.', derived: 'Œuvre dérivée de', more: 'Bibliothèque et séries'
+  pick: 'Touche un lieu sur la carte pour voir sa fiche.', notDrawn: 'Sans géométrie accréditée : il n’est pas dessiné.', water: 'Eau', mine: 'Mes visites',
+  observePath: 'fr/observer/', grab: 'Déplacer la carte', grabSay: 'Un doigt fait défiler la page ; pince pour agrandir. Active « Déplacer la carte » pour la faire glisser.', riversSay: 'Les cours d’eau du fond sont un repère cartographique, pas le lieu du catalogue.', derived: 'Œuvre dérivée de', more: 'Bibliothèque et séries'
 } : {
   views: {mapa: 'Mapa', lista: 'Lista', calendario: 'Calendario', salidas: 'Salidas'}, viewsLabel: 'Espacio a la vista',
   whole: 'Toda la región', frames: 'Encuadrar', layers: 'Capas', date: 'Fecha', context: 'Contexto geográfico',

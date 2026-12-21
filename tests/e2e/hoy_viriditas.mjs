@@ -62,7 +62,7 @@ try {
   const q2 = await qNow();
   const focusSkip = await b.eval(`document.activeElement && document.activeElement.hasAttribute('data-q-skip')`);
   check('Q1 la pregunta del día se puede dejar para otro día y aparece la siguiente compatible, con el foco en su botón',
-        q1.skip && q2.skip && q1.skip !== q2.skip && focusSkip && /Panel fijo esta semana: Z-[A-D]\. Sugerida: Z-[A-D]\./.test(q1.zone), JSON.stringify([q1, q2]));
+        q1.skip && q2.skip && q1.skip !== q2.skip && focusSkip && q1.zone === '', JSON.stringify([q1, q2]));   // review 5 (design 3): Hoy no longer names zones without a campaign; Participar does (Q3)
   await open('lugares/es-pas/');
   const q3 = await qNow();
   check('Q2 lo apartado hoy sigue apartado al recargar', q3.skip !== q1.skip, JSON.stringify(q3));
@@ -92,6 +92,8 @@ try {
   const first = await b.eval(`({closed: !!window.TerraAperta.field.series['PAS-T1'].closed, label: document.querySelector('[data-series="PAS-T1"] [data-lose] button').textContent, focus: document.activeElement && document.activeElement.textContent})`);
   check('V5 cerrar por rama perdida pide confirmación', !first.closed && /Confirmar/.test(first.label) && /Confirmar/.test(first.focus || ''), JSON.stringify(first));
   await lose();
+  // The close is a durable write: wait for its redraw before reading the page (the assertion is unchanged).
+  await waitFor(() => b.eval(`!!document.querySelector('[data-series="PAS-T1"] [data-closed]')`), {what: 'series closed'}).catch(() => {});
   const closed = await b.eval(`({closed: window.TerraAperta.field.series['PAS-T1'].closed, form: !!document.querySelector('[data-series="PAS-T1"] [data-add-visit]'), note: (document.querySelector('[data-series="PAS-T1"] [data-closed]') || {}).textContent})`);
   check('V6 la rama perdida cierra la serie: sin formulario de visita', closed.closed && closed.closed.reason === 'rama_perdida' && !closed.form && /rama perdida/.test(closed.note), JSON.stringify(closed));
   await b.eval(`(() => { const f = document.querySelector('[data-series="PAS-T1"] [data-substitute]'); f.code.value = 'PAS-T1B'; f.branch.value = 'R2'; f.requestSubmit(); return true; })()`);

@@ -35,5 +35,11 @@ Las dos migraciones de las revisiones 4 y 5 se aplicaron juntas el 2026-12-21 co
 que listó exactamente esas dos. `migration list` muestra las 7 migraciones en local y remoto. No se ha medido todavía
 en destino una visita cerrada con «origen» de extremo a extremo.
 
+La tanda de usabilidad de la revisión 5 (2026-12-21, tarde) no necesita migración: cambia textos de los protocolos
+(etiquetas y una línea de ayuda), no sus identificadores, opciones ni versión, y la web los lee del catálogo estático.
+La tabla `atlas.protocols` del proyecto alojado conserva los textos anteriores; ninguna función la usa. Las páginas
+llevan ahora una política de contenido cuyo `connect-src` nombra `keeueirdoatfkklaojsb.supabase.co`: si cambia el
+servicio, hay que regenerar las páginas.
+
 Antes de que nada llegue al proyecto gestionado (por ejemplo, las migraciones de las revisiones 4 y 5), Claude dirá en
 palabras llanas qué cambia y esperará el visto bueno de Pablo.

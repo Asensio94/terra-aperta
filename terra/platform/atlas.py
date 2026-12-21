@@ -331,7 +331,7 @@ def _time(lang: str, revs: list[dict]) -> str:
     nojs = f'<p class="small" data-time-nojs>{escape(A["nojs_time"].format(d=day(last["date"], lang), r=last["revision"]))}</p>' if last else ""
     spans = "".join(f'<option value="{k}"{" selected" if k == "30" else ""}>{v}</option>' for k, v in A["span_opts"].items())
     first = revs[0]["date"] if revs else ""
-    return (f'{nojs}<form class="timebar" data-time hidden onsubmit="return false"><fieldset><legend>{A["time"]}</legend>'
+    return (f'{nojs}<form class="timebar" data-time hidden><fieldset><legend>{A["time"]}</legend>'
             f'<div class="modes" role="radiogroup" aria-label="{A["time"]}">'
             f'<label class="chk"><input type="radio" name="tmode" value="published" checked> {A["published"]}</label>'
             f'<label class="chk"><input type="radio" name="tmode" value="observed"> {A["observed"]}</label></div>'

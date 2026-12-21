@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../../app.webmanifest">
 <link rel="apple-touch-icon" href="../../icon-192.png">
 <title>Atlas du Pas · Terra Aperta</title>
@@ -322,7 +323,7 @@ ol.stops summary .small{white-space:nowrap}
  table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
  table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
  .explore h1{font-size:clamp(28px,8vw,40px)}
- .explore .title{gap:6px}
+ .explore .title{gap:6px;align-items:flex-start}
  .explore .title .lede{font-size:15px;line-height:1.35}
  .region-tabs{margin-bottom:6px}
  figure.map figcaption{padding-bottom:4px}
@@ -416,6 +417,18 @@ ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
 ul.places .reorder .btn[disabled]{opacity:.35}
 #mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 
+/* usability pass (review 5): help lines, next outings, outing cards in lines */
+.fld .fld-help{display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.next-outings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.next-outings h2{margin-top:0}
+.next-outings li{margin:6px 0}
+.plan-card .plan-what{margin:0 0 4px}
+.plan-card dl.plan-facts{margin:4px 0 6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);border-radius:6px}
+.skip:focus{left:8px}
+.tag:empty{display:none}
+ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;flex:none}
+
 </style>
 <script defer src="../../app.js"></script>
 
@@ -423,6 +436,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <script defer src="../../lugares.js"></script>
 </head>
 <body class="terr" data-page="atlas">
+<a class="skip" href="#main">Aller au contenu</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../fr/?general"><b>Terra</b> <i>Aperta</i></a>
@@ -438,12 +452,12 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <div><p class="eyebrow">Cantabrie <span>/</span> Atlas du Pas</p><h1>Au fil de l’eau</h1></div>
 <nav class="tabs" aria-label="Atlas du Pas" data-tabs><a class="tabbtn" href="#rio-pas" data-tab="pas" id="tab-pas">Pas</a><a class="tabbtn" href="#rio-pisuena" data-tab="pisuena" id="tab-pisuena">Pisueña</a><a class="tabbtn" href="#rio-luena" data-tab="luena" id="tab-luena">Luena</a></nav>
 </div>
-<p class="lede">Choisissez une rivière. La fiche dit ce qui y est mesuré et ce qui ne l’est pas.</p>
+<p class="lede">Choisis une rivière. La fiche dit ce qui y est mesuré et ce qui ne l’est pas.</p>
 <div class="panels"><section class="rio" id="rio-pas" data-panel="pas" aria-labelledby="tab-pas"><p class="eyebrow">Bassin versant · Vejorís · Cantabrie</p><h2>Vallée du Pas</h2><p class="lede">7,54 m³/s en moyenne le 19 décembre. La veille, 9,60 m³/s.</p><details><summary>Que couvrent ces données ?</summary><p>Bassin versant jusqu’à Pas IV selon le plan hydrologique 2022–2027 de la Confédération hydrographique du Cantábrico, sans la ría de Mogro : 619 km², arrondis. La station hydrométrique de Carandía (cantabrico-1216, masse ES018MSPFES092MAR000230) reçoit l’eau de 562 de ces 619 km². Le chiffre décrit la station, pas chaque ruisseau de la vallée : ce n’est pas le débit à Vejorís.</p></details><p><a class="btn" href="../../fr/lieux/es-pas/">Explorer Vallée du Pas →</a></p></section><section class="rio" id="rio-pisuena" data-panel="pisuena" aria-labelledby="tab-pisuena"><p class="eyebrow">Rivière · Affluent du Pas · Cantabrie</p><h2>Rivière Pisueña</h2><p class="lede">Pas de relevé propre dans cet échantillon.</p><details><summary>Que couvrent ces données ?</summary><p>La rivière Pisueña, affluent du Pas, jusqu’à la confluence. Elle n’a pas de relevé propre dans cet échantillon, et le débit de Carandía ne lui est pas attribué.</p></details><p><a class="btn" href="../../fr/lieux/es-pisuena/">Explorer Rivière Pisueña →</a></p></section><section class="rio" id="rio-luena" data-panel="luena" aria-labelledby="tab-luena"><p class="eyebrow">Commune · Cantabrie · 39039</p><h2>Luena</h2><p class="lede">Cette édition ne contient aucune mesure attribuable à la commune.</p><details><summary>Que couvrent ces données ?</summary><p>La commune de Luena (code 39039), pas la rivière de Luena ou de la Magdalena. Une donnée de la commune ne décrit pas le cours d’eau, et une surface brûlée n’est jamais présentée comme celle de la rivière.</p></details><p><a class="btn" href="../../fr/lieux/es-luena/">Explorer Luena →</a></p></section></div>
 <p class="pending">Cartographie en attente : le réseau hydrographique au 1/25 000 de la Confédération hydrographique du Cantábrico n’est pas tracé tant que sa provenance, sa date et sa licence ne sont pas vérifiées. En attendant, le sélecteur est textuel.</p>
 </main>
 </div>
-<footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-21/r1/fr/">Édition du 21 décembre 2026 · Révision 1</a> · <a href="../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer vos lieux, utilisez « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
+<footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-21/r1/fr/">Édition du 21 décembre 2026 · Révision 1</a> · <a href="../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer tes lieux, utilise « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
 <script type="application/json" id="catalogue">{"key":"terra-aperta.places.v1","lang":"fr","places":[{"id":"es-pas","name":"Vallée du Pas","kind":"Bassin versant","region":"Vejorís · Cantabrie","href":"fr/lieux/es-pas/","words":"valle del pas | vallee du pas | vejoris | santiurde de toranzo | pas pisuena | pas | cantabria | espana | espagne | vejoris · cantabria | vejoris · cantabrie | cuenca | bassin versant"},{"id":"es-luena","name":"Luena","kind":"Commune","region":"Cantabrie · 39039","href":"fr/lieux/es-luena/","words":"luena | luena | 39039 | cantabria | espana | espagne | cantabria · 39039 | cantabrie · 39039 | municipio | commune"},{"id":"es-pisuena","name":"Rivière Pisueña","kind":"Rivière","region":"Affluent du Pas · Cantabrie","href":"fr/lieux/es-pisuena/","words":"rio pisuena | riviere pisuena | pisuena | cantabria | espana | espagne | afluente del pas · cantabria | affluent du pas · cantabrie | rio | riviere"},{"id":"fr-saint-germain","name":"Saint-Germain-en-Laye","kind":"Commune","region":"Yvelines · France","href":"fr/lieux/fr-saint-germain/","words":"saint germain en laye | saint germain en laye | yvelines | ile de france | francia | france | yvelines · francia | yvelines · france | municipio | commune"},{"id":"fr-hg103","name":"Nappe du Champigny","kind":"Masse d’eau souterraine","region":"HG103 · France","href":"fr/lieux/fr-hg103/","words":"acuifero de champigny | nappe du champigny | champigny | nappe du champigny | hg103 | francia | france | hg103 · francia | hg103 · france | masa de agua subterranea | masse d eau souterraine"}],"routes":{"home":"fr/","places":"fr/lieux/","here":"fr/ici/"}}</script>
 </body>
 </html>

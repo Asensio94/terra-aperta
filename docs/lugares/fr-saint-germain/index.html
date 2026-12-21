@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../../app.webmanifest">
 <link rel="apple-touch-icon" href="../../icon-192.png">
 <title>Saint-Germain-en-Laye · Terra Aperta</title>
@@ -322,7 +323,7 @@ ol.stops summary .small{white-space:nowrap}
  table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
  table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
  .explore h1{font-size:clamp(28px,8vw,40px)}
- .explore .title{gap:6px}
+ .explore .title{gap:6px;align-items:flex-start}
  .explore .title .lede{font-size:15px;line-height:1.35}
  .region-tabs{margin-bottom:6px}
  figure.map figcaption{padding-bottom:4px}
@@ -416,6 +417,18 @@ ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
 ul.places .reorder .btn[disabled]{opacity:.35}
 #mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 
+/* usability pass (review 5): help lines, next outings, outing cards in lines */
+.fld .fld-help{display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.next-outings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.next-outings h2{margin-top:0}
+.next-outings li{margin:6px 0}
+.plan-card .plan-what{margin:0 0 4px}
+.plan-card dl.plan-facts{margin:4px 0 6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);border-radius:6px}
+.skip:focus{left:8px}
+.tag:empty{display:none}
+ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;flex:none}
+
 </style>
 <script defer src="../../app.js"></script>
 
@@ -423,6 +436,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <script defer src="../../lugares.js"></script>
 </head>
 <body class="terr" data-page="hoy">
+<a class="skip" href="#main">Saltar al contenido</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../?general"><b>Terra</b> <i>Aperta</i></a>
@@ -440,10 +454,10 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <h1 class="q">¿Se pueden seguir las mismas hayas cada semana desde un camino abierto?</h1>
 <p class="lede">Antes de proponer una salida hay que comprobar los árboles, los accesos y la capacidad de volver dos veces por semana. Hasta entonces, Viriditas no abre trabajo real aquí.</p>
 <svg class="illus" viewBox="0 0 600 205" role="img" aria-label="¿Se pueden seguir las mismas hayas cada semana desde un camino abierto?"><path d="M30.4,116.5 32.2,116.0 33.3,117.2 35.8,118.2 36.6,117.6 36.4,116.6 38.9,114.2 38.3,113.7 38.4,112.9 39.9,111.4 41.0,108.6 43.5,106.0 46.4,101.2 47.9,99.9 46.8,98.9 44.6,94.7 46.2,90.1 49.9,85.2 52.2,83.9 53.4,81.4 55.9,79.7 61.2,69.7 60.0,61.2 58.8,57.1 58.5,51.2 64.4,43.5 74.9,35.0 69.8,18.3 70.9,18.0 95.9,23.9 100.7,22.1 101.0,16.7 108.3,15.0 129.9,16.9 139.3,20.7 147.5,25.1 155.5,31.6 159.6,36.4 160.1,38.1 162.9,52.1 134.7,50.0 131.2,59.8 128.8,62.3 126.4,60.5 124.4,62.8 122.1,62.6 122.7,63.7 121.4,66.1 123.0,68.3 118.9,75.1 119.8,75.5 119.6,78.6 117.9,79.8 117.4,81.6 115.7,84.3 115.8,85.2 109.6,86.9 109.0,89.0 107.7,90.0 107.2,95.7 109.6,96.2 106.3,98.8 111.1,101.8 107.3,108.0 105.4,109.5 105.4,110.6 100.9,110.4 100.3,114.7 101.5,115.6 101.0,116.1 101.3,117.4 95.3,119.8 95.1,120.4 96.9,124.3 96.3,125.9 95.8,125.7 87.2,152.1 87.6,153.1 87.0,153.6 87.0,155.4 88.0,155.6 87.6,160.6 86.6,163.3 84.5,163.4 86.3,169.8 85.5,171.1 83.0,172.8 82.8,173.9 83.2,175.3 82.0,175.3 80.0,176.7 77.4,176.7 71.2,180.2 68.3,177.6 63.2,174.5 63.5,174.2 54.8,175.8 57.2,177.9 55.4,179.3 52.6,184.0 48.4,187.7 46.7,189.0 44.0,186.2 34.5,191.1 30.2,195.0 20.0,190.4 29.4,166.6 33.4,168.3 33.1,165.8 33.5,162.9 38.1,158.2 35.8,155.0 38.6,147.4 36.8,146.3 37.4,143.2 22.5,127.3 23.4,127.2 24.0,124.8 25.0,124.3 25.0,122.2 25.9,122.4 26.1,120.4 25.6,118.4 27.8,117.5 28.6,116.3 30.4,116.5Z" fill="#dbe4d1" stroke="#163d34" stroke-width="1.5"/></svg>
-<p class="row"><a class="btn" href="../../explorar/">Preparar una salida</a><span class="small"><a href="../../ediciones/">Edición citable de Terra Aperta</a> <span class="small">(verificada)</span></span></p>
+<p class="row"><a class="btn" href="../../explorar/?lugar=fr-saint-germain#salidas" data-prepare>Preparar una salida</a><span class="small"><a href="../../ediciones/">Edición citable de Terra Aperta</a> <span class="small">(verificada)</span></span></p>
 </div>
 <aside class="lat">
-<p class="eyebrow">Desde tu última visita</p><p data-since>Primera visita: sin comparativa inventada.</p>
+<p class="eyebrow">Desde tu última visita</p><p data-since>Primera visita: aún no hay con qué comparar.</p>
 <h2>Una pregunta para el camino</h2><div data-question><p class="small">—</p></div>
 <p class="placename"><b>Saint-Germain-en-Laye</b><p class="when"><b>21 de diciembre de 2026</b><span>Emitida a las 15:12 UTC · Revisión 1</span></p></p>
 <div class="actions" data-actions="fr-saint-germain" hidden><button type="button" class="btn" data-act="save">Guardar lugar</button><button type="button" class="btn ghost" data-act="principal">Hacer principal</button><button type="button" class="btn ghost" data-act="remove">Quitar</button><span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>

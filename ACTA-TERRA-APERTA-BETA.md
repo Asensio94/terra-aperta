@@ -421,3 +421,62 @@ db` ejecuta entera; se trasladó a `tests/fixtures/`.
 
 **Pendiente en destino:** `20261221000001` y `20261221000002`, juntas, con un `db push` sin `--include-seed` que
 lanza Pablo. Mejoras de usabilidad del dictamen (cinco principales) y la portada pública: para un PR aparte.
+
+## 18. Adenda: diseño, usabilidad y menores de la revisión 5 (2026-12-21, tarde)
+
+Encargo de Pablo tras fusionar el PR #12: «dale caña. Acaba con todo». Alcance: los nueve puntos de «Diseño y
+usabilidad» y los menores M-a…M-f del dictamen (`revision-fable-5/DICTAMEN.md`). Matriz por punto: adenda de la tarde
+en `documentacion/MATRIZ-REQUISITOS.md`. Portada sin cambio, por decisión ya tomada por Pablo
+(`correccion-inicio-terra-aperta.md`: «Sin principal válido, mostrar la bienvenida»).
+
+**Antes y después.** Prueba nueva `tests/e2e/usabilidad5.mjs` (42 comprobaciones). En una copia del árbol fusionado
+antes de esta tanda (`3fed466`, `terra-aperta-ensayo-claude-base6`): 8 de 41, cada fallo por la causa del punto
+(`informe/usabilidad5-antes.txt`; la comprobación 42 se añadió después). En la candidata: 42 de 42.
+
+**Lo que cambia para quien observa.**
+- «Preparar una salida» abre Salidas con el lugar de Hoy; cada propuesta dice su lugar y trae elegido el protocolo
+  de la parada en temporada (en diciembre, la foto del agua en el Pas; en abril, las aves). Viriditas nunca por
+  defecto en Saint-Germain.
+- Origen, condiciones y las dos «completa» llevan una línea de ayuda; «Completitud» pasa a «Observación» y «Lista» a
+  «Lista de aves». Dentro de una salida, la toma siguiente trae origen y condiciones de la anterior y lo dice; nada
+  más se arrastra.
+- Hoy ya no habla de zonas mientras no hay campaña; el enlace dice con qué protocolo se responde; la primera visita
+  dice «aún no hay con qué comparar».
+- Mi mundo empieza por «Tus próximas salidas»; cada salida se lee en líneas (cuándo, dónde, protocolo) y la vigencia
+  es una fecha.
+- Viriditas fuera de salida manda a la serie; el cierre por rama perdida va plegado.
+- Con una salida activa, las tareas de otro protocolo se ven atenuadas y explican cómo observar sin la salida.
+- Sin canal de fauna verificado no se ofrece la tarea «Hallazgo» (la sección y el 112 siguen).
+- Francés de la beta siempre con tuteo; «Saltar al contenido»; casillas de 22 px; recuentos sin plural forzado.
+- Menores: la parada es obligatoria a la vista y se señala al primer intento (M-a); el choque de protocolo se dice
+  como tal (M-b); tomas antiguas sin parada no inflan las paradas hechas (M-c); política de contenido en las páginas
+  de la plataforma, sin manejadores en línea (M-e). M-d queda como riesgo aceptado (`LIMITACIONES.md`).
+- M-f destapó un defecto real: borrar una salida no era duradero (si el dispositivo no confirmaba la escritura, la
+  salida desaparecía en pantalla y volvía al recargar). Ahora se escribe como el cierre y, si falla, se dice.
+
+**Cambios de pruebas existentes (dichos):**
+- `tests/e2e/hoy_viriditas.mjs` Q1: Hoy ya no muestra la línea de zonas (diseño 3); Participar la sigue mostrando (Q3).
+- `tests/e2e/prueba_h.mjs` H2: la vigencia se comprueba como «Recorrido válido hasta el 30 de junio de 2027»; y la
+  primera visita como «aún no hay con qué comparar».
+- `tests/e2e/servicio.mjs`, `tests/e2e/revision4_recuperacion.mjs` y `lab/build.py`: al apuntar su copia a un
+  servicio local reescriben el `connect-src` de la política, que en la compilación pública solo nombra el proyecto
+  alojado (la prueba de exclusiones prohíbe 127.0.0.1 en lo público).
+
+**Proyecto alojado:** sin migraciones. Los textos de `atlas.protocols` siguen siendo los anteriores; nada los lee.
+
+**Revisión independiente del diff** (subagente Sonnet, solo lectura): nada bloqueante en pérdida de datos, política
+de contenido, formularios ni escapado. Cuatro menores, corregidos: dos «Choisissez» sin tutear; salidas vencidas que
+tapaban la próxima en «Tus próximas salidas» (U4.5 nueva); ruta sin protocolo por parada, que dejaba al navegador
+elegir el primero de la lista (ahora nunca Viriditas en Saint-Germain). No corregido, sin consecuencia en datos: si
+la última parada de la salida fue omitida no hay de dónde copiar origen y condiciones.
+
+**Batería sobre el árbol final** (`informe/bateria-usabilidad5-2026-12-21.txt`): pytest 419; 16 ficheros de núcleo;
+fin de semana SQLite 49; navegador: usabilidad 42, revisión 5 19, revisión 4 30, recuperación 3, atlas 98, campo 137,
+observar 27, accesibilidad 27, integridad 21, aislamiento 20, dos pestañas 21, prueba H 40, análisis 25,
+Hoy/Viriditas 25, auditoría sin huecos; Gemini 7, 5, 4, 4. En la primera pasada, `hoy_viriditas` V6 falló una vez y
+pasó tres seguidas en solitario: la prueba leía la página sin esperar a la escritura duradera del cierre. Ahora
+espera al redibujado; la aserción no cambia.
+
+**Servicio local (127.0.0.1:55330–55334, datos sintéticos), con la política de contenido activa:**
+`gestionado_local.mjs` 29 ok y `e2e/servicio.mjs` 23 ok; pila parada sin copia al terminar. pgTAP no se repitió: esta
+tanda no toca migraciones ni funciones. Nada de esto acredita el proyecto alojado.

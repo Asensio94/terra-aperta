@@ -40,7 +40,7 @@ TX = {
         "nav": ("Hoy", "Atlas", "Estoy aquí", "Cuaderno de Campo ↗"), "atlas_fr": "Atlas",
         "dest": ("Hoy", "Explorar", "Observar", "Participar", "Mi mundo"),
         "sub2": ("Directorio", "Fuentes", "Estado del servicio", "Análisis", "Atlas del Pas"),
-        "nav_aria": "Navegación principal", "sub_aria": "Accesos secundarios", "more": "Más",
+        "nav_aria": "Navegación principal", "skip": "Saltar al contenido", "sub_aria": "Accesos secundarios", "more": "Más",
         "mine": "Mis lugares", "sub": ("Ediciones", "Guardados", "Método"), "switch": "Français",
         "search": "Buscar un lugar", "search_ph": "Vejorís, Saint-Germain, Champigny…",
         "add": "Añadir lugar", "change": "Cambiar lugar",
@@ -140,7 +140,7 @@ TX = {
         "nav": ("Aujourd’hui", "Atlas du Pas", "Je suis ici", "Carnet de terrain ↗"), "atlas_fr": "Atlas du Pas",
         "dest": ("Aujourd’hui", "Explorer", "Observer", "Participer", "Mon monde"),
         "sub2": ("Répertoire", "Sources", "État du service", "Analyse", "Atlas du Pas"),
-        "nav_aria": "Navigation principale", "sub_aria": "Accès secondaires", "more": "Plus",
+        "nav_aria": "Navigation principale", "skip": "Aller au contenu", "sub_aria": "Accès secondaires", "more": "Plus",
         "mine": "Mes lieux", "sub": ("Éditions", "Favoris", "Méthode"), "switch": "Español",
         "search": "Rechercher un lieu", "search_ph": "Vejorís, Saint-Germain, Champigny…",
         "add": "Ajouter un lieu", "change": "Changer de lieu",
@@ -154,15 +154,15 @@ TX = {
         "provisional": "Donnée provisoire", "last_valid": "Dernière donnée valide", "failed": "Source indisponible",
         "copy": "Copier la référence", "copied": "Référence copiée", "no_cite": "Aucune édition à citer",
         "outing": "Sur le terrain", "mount": "Milieux naturels", "veg": "Végétation",
-        "since": "Qu’est-ce qui a changé depuis votre dernière visite ?",
-        "welcome_q": "Quel lieu souhaitez-vous", "welcome_q2": "mieux connaître ?",
-        "welcome_lede": "Votre premier choix sera votre lieu principal. Vous pourrez le modifier à tout moment.",
-        "first_steps": "Premiers pas", "yours": "Vos territoires",
-        "mine_lede": "« Aujourd’hui » ramène à votre lieu principal. Explorer un autre lieu ne le remplace pas.",
+        "since": "Qu’est-ce qui a changé depuis ta dernière visite ?",
+        "welcome_q": "Quel lieu veux-tu", "welcome_q2": "mieux connaître ?",
+        "welcome_lede": "Ton premier choix sera ton lieu principal. Tu pourras le modifier à tout moment.",
+        "first_steps": "Premiers pas", "yours": "Tes territoires",
+        "mine_lede": "« Aujourd’hui » ramène à ton lieu principal. Explorer un autre lieu ne le remplace pas.",
         "catalog": "Lieux de la zone pilote", "stored": "Enregistrés dans ce navigateur",
-        "your_principal": "Votre lieu principal", "open": "Ouvrir l’édition →",
+        "your_principal": "Ton lieu principal", "open": "Ouvrir l’édition →",
         "stored_note": "Favoris enregistrés dans ce navigateur. Les favoris de projets de l’accueil ne changent pas.",
-        "how_general": "Pour revenir à l’édition générale sans effacer vos lieux, utilisez « Voir l’édition générale » "
+        "how_general": "Pour revenir à l’édition générale sans effacer tes lieux, utilise « Voir l’édition générale » "
                        "ou le logo : les lieux enregistrés sont conservés.",
         "edition": "Édition du {d} · Révision {r}", "rev": "Révision {r}", "emitted": "Émise à {t} UTC",
         "river": "La rivière", "nappe": "La nappe", "place": "Ce lieu",
@@ -214,15 +214,15 @@ TX = {
         "fr_source": "Acuíferos de Francia ↗",
         "not_in_edition": "L’édition en vigueur ne contient pas cette donnée.",
         "cuaderno": "Ouvrir le Carnet de terrain ↗", "field": "Une invitation à observer, pas une consigne.",
-        "atlas_lede": "Choisissez une rivière. La fiche dit ce qui y est mesuré et ce qui ne l’est pas.",
+        "atlas_lede": "Choisis une rivière. La fiche dit ce qui y est mesuré et ce qui ne l’est pas.",
         "atlas_map": "Cartographie en attente : le réseau hydrographique au 1/25 000 de la Confédération hydrographique "
                      "du Cantábrico n’est pas tracé tant que sa provenance, sa date et sa licence ne sont pas vérifiées. "
                      "En attendant, le sélecteur est textuel.",
         "explore": "Explorer {p} →", "rivers": {"pas": "Pas", "pisuena": "Pisueña", "luena": "Luena"},
         "here_crumb": "Sortie", "here_h": "Je suis ici",
-        "here_lede": "Si vous le demandez, cette page utilise votre position une seule fois, sur cet appareil, pour "
+        "here_lede": "Si tu le demandes, cette page utilise ta position une seule fois, sur cet appareil, pour "
                      "voir quel lieu de la zone pilote la contient. La position n’est ni envoyée ni enregistrée.",
-        "here_reason": "Sans JavaScript, la position n’est pas demandée. Choisissez le lieu à la main.",
+        "here_reason": "Sans JavaScript, la position n’est pas demandée. Choisis le lieu à la main.",
         "bounds_src": "Limites utilisées sur cet appareil : {a}. Coordonnées arrondies à 6 décimales ; le dessin utilise "
                       "une copie simplifiée. Vallée du Pas sans limite publiée : choix manuel.",
         "bounds_link": "Provenance et empreintes",
@@ -232,8 +232,8 @@ TX = {
         "offline": "Hors ligne · Copie enregistrée de cette page.",
         "copy_error": "Copie enregistrée · Impossible de mettre à jour cette fiche",
         "copy_saved": "enregistrée le {d}",
-        "removed": "Retiré. Votre lieu principal est désormais {p}.", "removed_last": "Retiré. Aucun lieu enregistré.",
-        "removed_one": "Retiré de vos lieux.", "added": "Enregistré dans vos lieux.", "made": "C’est désormais votre lieu principal.",
+        "removed": "Retiré. Ton lieu principal est désormais {p}.", "removed_last": "Retiré. Aucun lieu enregistré.",
+        "removed_one": "Retiré de tes lieux.", "added": "Enregistré dans tes lieux.", "made": "C’est désormais ton lieu principal.",
         "title_place": "{p} · Terra Aperta", "title_places": "Mes lieux · Terra Aperta",
         "title_atlas": "Atlas du Pas · Terra Aperta", "title_here": "Je suis ici · Terra Aperta",
         "results": "{n} lieux", "result": "1 lieu",
@@ -291,6 +291,25 @@ def catalogue_json(lang: str) -> str:
 
 # --- page shell --------------------------------------------------------------------------------
 
+def _csp() -> str:
+    """Content security policy of the platform pages (review 5, M-e): scripts only from the site, no inline script
+    or handler, connections only to the site and to the sync service configured at build time (servicio.json). A
+    trial that points a copy of the pages at another service rewrites this policy in its copy as well."""
+    from urllib.parse import urlsplit
+    from .platform import service
+    try:
+        cfg = service.load()
+    except Exception:
+        cfg = {"engine": "none"}
+    conn = ["'self'"]
+    if cfg.get("engine") == "supabase" and cfg.get("url"):
+        u = urlsplit(cfg["url"])
+        conn += [f"{u.scheme}://{u.netloc}", f"{'wss' if u.scheme == 'https' else 'ws'}://{u.netloc}"]
+    return ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+            f"connect-src {' '.join(dict.fromkeys(conn))}; font-src 'self'; object-src 'none'; base-uri 'self'; "
+            "form-action 'self'; manifest-src 'self'; worker-src 'self'")
+
+
 def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, foot: str = "",
            scripts: tuple[str, ...] = (), styles: tuple[str, ...] = ()) -> str:
     """`page` and `other` are paths under docs/ of this page and of its other-language twin; `scripts` are the
@@ -329,6 +348,7 @@ def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, f
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="{_csp()}">
 <link rel="manifest" href="{up}app.webmanifest">
 <link rel="apple-touch-icon" href="{up}icon-192.png">
 <title>{escape(title)}</title>
@@ -343,6 +363,7 @@ def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, f
 {extra}<script defer src="{up}lugares.js"></script>
 {late}</head>
 <body class="terr" data-page="{here}">
+<a class="skip" href="#main">{L["skip"]}</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="{up}{path_of("home", lang)}?general"><b>Terra</b> <i>Aperta</i></a>
@@ -388,7 +409,7 @@ def _place_list(lang: str, up: str, first_choice: bool, label: str) -> str:
 
 def _search(lang: str, n: int) -> str:
     L = TX[lang]
-    return (f'<form class="search" role="search" data-search hidden onsubmit="return false">'
+    return (f'<form class="search" role="search" data-search hidden>'
             f'<label for="q{n}" class="vh">{L["search"]}</label>'
             f'<input id="q{n}" type="search" autocomplete="off" spellcheck="false" placeholder="{L["search_ph"]}">'
             f'<p class="vh" aria-live="polite" data-count></p></form>')
@@ -722,9 +743,9 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
     from .platform import pages as _pp
     ld = lead(place, ed, lang, Path(__file__).resolve().parents[1] / "docs", evidence_for, up)
     W = {"es": ("Desde tu última visita", "Una pregunta para el camino", "Preparar una salida", "Evidencia · curva, tabla y cita",
-                "Biblioteca del paisaje", "Primera visita: sin comparativa inventada."),
+                "Biblioteca del paisaje", "Primera visita: aún no hay con qué comparar."),
          "fr": ("Depuis ta dernière visite", "Une question pour le chemin", "Préparer une sortie", "Preuve · courbe, tableau et citation",
-                "Bibliothèque du paysage", "Première visite : aucune comparaison inventée.")}[lang]
+                "Bibliothèque du paysage", "Première visite : rien à comparer pour l’instant.")}[lang]
     body = f"""<main class="hoy atlas-hoy" id="main" data-place="{place.id}">
 <div class="agrid">
 <div class="lead">
@@ -732,7 +753,7 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
 <h1 class="q">{escape(ld["question"])}</h1>
 <p class="lede">{escape(ld["lede"])}</p>
 {ld["svg"]}
-<p class="row"><a class="btn" href="{up}{path_of("explore", lang)}">{W[2]}</a><span class="small">{ld["source"]}</span></p>
+<p class="row"><a class="btn" href="{up}{path_of("explore", lang)}?lugar={place.id}#salidas" data-prepare>{W[2]}</a><span class="small">{ld["source"]}</span></p>
 </div>
 <aside class="lat">
 <p class="eyebrow">{W[0]}</p><p data-since>{W[5]}</p>

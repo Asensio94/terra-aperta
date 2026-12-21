@@ -23,6 +23,12 @@ const check = (step, ok, detail = '') => { results.push({step, ok: !!ok, detail:
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'ta-r4rec-')), WEB = path.join(TMP, 'web');
 fs.cpSync(path.join(ROOT, 'docs'), WEB, {recursive: true});
 fs.writeFileSync(path.join(WEB, 'plataforma', 'servicio.json'), JSON.stringify({v: 1, engine: 'supabase', url: AUTH, publishable_key: 'sb_publishable_ensayo_local', invite_only: true}));
+// The pages carry a content security policy whose connect-src names the service configured at build time (review 5,
+// M-e). This copy points at another service, so its policy names that one instead: the same rewrite a real build does.
+for (const f of fs.readdirSync(WEB, {recursive: true}).filter(x => String(x).endsWith('.html'))) {
+  const p = path.join(WEB, String(f)), o = new URL(AUTH).origin;
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/connect-src [^;"]*;/, `connect-src 'self' ${o} ${o.replace(/^http/, 'ws')};`));
+}
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json'};
 const site = http.createServer((q, r) => {
   let p = decodeURIComponent(new URL(q.url, SITE).pathname); if (p.endsWith('/')) p += 'index.html';

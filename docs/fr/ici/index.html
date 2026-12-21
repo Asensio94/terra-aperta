@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../../app.webmanifest">
 <link rel="apple-touch-icon" href="../../icon-192.png">
 <title>Je suis ici · Terra Aperta</title>
@@ -322,7 +323,7 @@ ol.stops summary .small{white-space:nowrap}
  table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
  table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
  .explore h1{font-size:clamp(28px,8vw,40px)}
- .explore .title{gap:6px}
+ .explore .title{gap:6px;align-items:flex-start}
  .explore .title .lede{font-size:15px;line-height:1.35}
  .region-tabs{margin-bottom:6px}
  figure.map figcaption{padding-bottom:4px}
@@ -416,6 +417,18 @@ ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
 ul.places .reorder .btn[disabled]{opacity:.35}
 #mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 
+/* usability pass (review 5): help lines, next outings, outing cards in lines */
+.fld .fld-help{display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.next-outings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.next-outings h2{margin-top:0}
+.next-outings li{margin:6px 0}
+.plan-card .plan-what{margin:0 0 4px}
+.plan-card dl.plan-facts{margin:4px 0 6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);border-radius:6px}
+.skip:focus{left:8px}
+.tag:empty{display:none}
+ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;flex:none}
+
 </style>
 <script defer src="../../app.js"></script>
 <script defer src="../../aqui.js"></script>
@@ -423,6 +436,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <script defer src="../../lugares.js"></script>
 </head>
 <body class="terr" data-page="here">
+<a class="skip" href="#main">Aller au contenu</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../fr/?general"><b>Terra</b> <i>Aperta</i></a>
@@ -438,10 +452,10 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <div>
 <p class="eyebrow">Sortie</p>
 <h1>Je suis ici</h1>
-<p class="lede">Si vous le demandez, cette page utilise votre position une seule fois, sur cet appareil, pour voir quel lieu de la zone pilote la contient. La position n’est ni envoyée ni enregistrée.</p>
-<p class="state" data-noscript-reason>Sans JavaScript, la position n’est pas demandée. Choisissez le lieu à la main.</p>
+<p class="lede">Si tu le demandes, cette page utilise ta position une seule fois, sur cet appareil, pour voir quel lieu de la zone pilote la contient. La position n’est ni envoyée ni enregistrée.</p>
+<p class="state" data-noscript-reason>Sans JavaScript, la position n’est pas demandée. Choisis le lieu à la main.</p>
 <div class="aqui" data-aqui hidden></div>
-<form class="search" role="search" data-search hidden onsubmit="return false"><label for="q3" class="vh">Rechercher un lieu</label><input id="q3" type="search" autocomplete="off" spellcheck="false" placeholder="Vejorís, Saint-Germain, Champigny…"><p class="vh" aria-live="polite" data-count></p></form>
+<form class="search" role="search" data-search hidden><label for="q3" class="vh">Rechercher un lieu</label><input id="q3" type="search" autocomplete="off" spellcheck="false" placeholder="Vejorís, Saint-Germain, Champigny…"><p class="vh" aria-live="polite" data-count></p></form>
 <p class="lbl" id="cat-0">Lieux de la zone pilote</p><ul class="places" data-catalogue aria-labelledby="cat-0"><li data-id="es-pas"><a href="../../fr/lieux/es-pas/"><span class="pn">Vallée du Pas</span><span class="pk">Bassin versant · Vejorís · Cantabrie</span></a></li><li data-id="es-luena"><a href="../../fr/lieux/es-luena/"><span class="pn">Luena</span><span class="pk">Commune · Cantabrie · 39039</span></a></li><li data-id="es-pisuena"><a href="../../fr/lieux/es-pisuena/"><span class="pn">Rivière Pisueña</span><span class="pk">Rivière · Affluent du Pas · Cantabrie</span></a></li><li data-id="fr-saint-germain"><a href="../../fr/lieux/fr-saint-germain/"><span class="pn">Saint-Germain-en-Laye</span><span class="pk">Commune · Yvelines · France</span></a></li><li data-id="fr-hg103"><a href="../../fr/lieux/fr-hg103/"><span class="pn">Nappe du Champigny</span><span class="pk">Masse d’eau souterraine · HG103 · France</span></a></li></ul><p class="outside" data-outside hidden>Lieu hors de la zone pilote · <a href="../../fr/?general">Voir l’édition générale</a></p>
 <p class="row"><a class="btn ghost" data-back href="../../fr/lieux/">← Mes lieux</a></p>
 <p class="small">Limites utilisées sur cet appareil : Luena: BDLJE CC-BY 4.0 ign.es · Saint-Germain-en-Laye: IGN – ADMIN EXPRESS COG 2026 · Champigny (HG103): Sandre – Masses d’eau souterraines, État des lieux 2019. Coordonnées arrondies à 6 décimales ; le dessin utilise une copie simplifiée. Vallée du Pas sans limite publiée : choix manuel.
@@ -450,7 +464,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 </div>
 </main>
 </div>
-<footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-21/r1/fr/">Édition du 21 décembre 2026 · Révision 1</a> · <a href="../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer vos lieux, utilisez « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
+<footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-21/r1/fr/">Édition du 21 décembre 2026 · Révision 1</a> · <a href="../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer tes lieux, utilise « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
 <script type="application/json" id="catalogue">{"key":"terra-aperta.places.v1","lang":"fr","places":[{"id":"es-pas","name":"Vallée du Pas","kind":"Bassin versant","region":"Vejorís · Cantabrie","href":"fr/lieux/es-pas/","words":"valle del pas | vallee du pas | vejoris | santiurde de toranzo | pas pisuena | pas | cantabria | espana | espagne | vejoris · cantabria | vejoris · cantabrie | cuenca | bassin versant"},{"id":"es-luena","name":"Luena","kind":"Commune","region":"Cantabrie · 39039","href":"fr/lieux/es-luena/","words":"luena | luena | 39039 | cantabria | espana | espagne | cantabria · 39039 | cantabrie · 39039 | municipio | commune"},{"id":"es-pisuena","name":"Rivière Pisueña","kind":"Rivière","region":"Affluent du Pas · Cantabrie","href":"fr/lieux/es-pisuena/","words":"rio pisuena | riviere pisuena | pisuena | cantabria | espana | espagne | afluente del pas · cantabria | affluent du pas · cantabrie | rio | riviere"},{"id":"fr-saint-germain","name":"Saint-Germain-en-Laye","kind":"Commune","region":"Yvelines · France","href":"fr/lieux/fr-saint-germain/","words":"saint germain en laye | saint germain en laye | yvelines | ile de france | francia | france | yvelines · francia | yvelines · france | municipio | commune"},{"id":"fr-hg103","name":"Nappe du Champigny","kind":"Masse d’eau souterraine","region":"HG103 · France","href":"fr/lieux/fr-hg103/","words":"acuifero de champigny | nappe du champigny | champigny | nappe du champigny | hg103 | francia | france | hg103 · francia | hg103 · france | masa de agua subterranea | masse d eau souterraine"}],"routes":{"home":"fr/","places":"fr/lieux/","here":"fr/ici/"}}</script>
 </body>
 </html>

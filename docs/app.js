@@ -1,4 +1,7 @@
 const root = new URL('./', document.currentScript.src);
+// Forms that only drive the page never navigate (they used inline onsubmit="return false", which the content
+// security policy of the platform pages forbids). Their own handlers still run; only the default is prevented.
+if (document.addEventListener) document.addEventListener('submit', e => { if (e.target.matches('form[data-time], form[data-plan], form[data-analysis], form[data-search], form[data-own-filters]')) e.preventDefault(); }, true);
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(new URL('sw.js', root)).catch(console.warn);
 }

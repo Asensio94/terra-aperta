@@ -904,6 +904,10 @@
   {
    "effort": [
     {
+     "help": {
+      "es": "Turno fijo: la visita que te toca en el calendario de la campaña. Sugerencia: te la propuso Terra Aperta. Iniciativa propia: viniste por tu cuenta.",
+      "fr": "Créneau fixe : la visite prévue au calendrier de la campagne. Suggestion : Terra Aperta te l’a proposée. Initiative personnelle : tu es venu de toi-même."
+     },
      "id": "origin",
      "label": {
       "es": "Origen de la visita",
@@ -939,6 +943,10 @@
      "unit": "min"
     },
     {
+     "help": {
+      "es": "Lo bien que se podía observar: luz, lluvia, viento o niebla.",
+      "fr": "À quel point on pouvait observer : lumière, pluie, vent ou brouillard."
+     },
      "id": "conditions",
      "label": {
       "es": "Condiciones",
@@ -962,10 +970,14 @@
      "type": "choice"
     },
     {
+     "help": {
+      "es": "Completa: la hiciste entera, sin cortarla. Parcial: la cortaste antes de tiempo o te saltaste algo.",
+      "fr": "Complète : faite en entier, sans l’interrompre. Partielle : interrompue avant la fin ou avec un oubli."
+     },
      "id": "complete",
      "label": {
-      "es": "Completitud",
-      "fr": "Complétude"
+      "es": "Observación",
+      "fr": "Observation"
      },
      "options": {
       "complete": {
@@ -1100,6 +1112,10 @@
   {
    "effort": [
     {
+     "help": {
+      "es": "Turno fijo: la visita que te toca en el calendario de la campaña. Sugerencia: te la propuso Terra Aperta. Iniciativa propia: viniste por tu cuenta.",
+      "fr": "Créneau fixe : la visite prévue au calendrier de la campagne. Suggestion : Terra Aperta te l’a proposée. Initiative personnelle : tu es venu de toi-même."
+     },
      "id": "origin",
      "label": {
       "es": "Origen de la visita",
@@ -1135,6 +1151,10 @@
      "unit": "min"
     },
     {
+     "help": {
+      "es": "Lo bien que se podía observar: luz, lluvia, viento o niebla.",
+      "fr": "À quel point on pouvait observer : lumière, pluie, vent ou brouillard."
+     },
      "id": "conditions",
      "label": {
       "es": "Condiciones",
@@ -1158,10 +1178,14 @@
      "type": "choice"
     },
     {
+     "help": {
+      "es": "Completa: la hiciste entera, sin cortarla. Parcial: la cortaste antes de tiempo o te saltaste algo.",
+      "fr": "Complète : faite en entier, sans l’interrompre. Partielle : interrompue avant la fin ou avec un oubli."
+     },
      "id": "complete",
      "label": {
-      "es": "Completitud",
-      "fr": "Complétude"
+      "es": "Observación",
+      "fr": "Observation"
      },
      "options": {
       "complete": {
@@ -1184,10 +1208,14 @@
    },
    "fields": [
     {
+     "help": {
+      "es": "Completa: anotaste todas las aves que detectaste, no solo las que te llamaron la atención. Parcial: solo algunas.",
+      "fr": "Complète : tu as noté tous les oiseaux détectés, pas seulement ceux qui t’ont frappé. Partielle : seulement certains."
+     },
      "id": "list_type",
      "label": {
-      "es": "Lista",
-      "fr": "Liste"
+      "es": "Lista de aves",
+      "fr": "Liste d’oiseaux"
      },
      "options": {
       "complete": {
@@ -1267,6 +1295,10 @@
   {
    "effort": [
     {
+     "help": {
+      "es": "Turno fijo: la visita que te toca en el calendario de la campaña. Sugerencia: te la propuso Terra Aperta. Iniciativa propia: viniste por tu cuenta.",
+      "fr": "Créneau fixe : la visite prévue au calendrier de la campagne. Suggestion : Terra Aperta te l’a proposée. Initiative personnelle : tu es venu de toi-même."
+     },
      "id": "origin",
      "label": {
       "es": "Origen de la visita",
@@ -1302,6 +1334,10 @@
      "unit": "min"
     },
     {
+     "help": {
+      "es": "Lo bien que se podía observar: luz, lluvia, viento o niebla.",
+      "fr": "À quel point on pouvait observer : lumière, pluie, vent ou brouillard."
+     },
      "id": "conditions",
      "label": {
       "es": "Condiciones",
@@ -1325,10 +1361,14 @@
      "type": "choice"
     },
     {
+     "help": {
+      "es": "Completa: la hiciste entera, sin cortarla. Parcial: la cortaste antes de tiempo o te saltaste algo.",
+      "fr": "Complète : faite en entier, sans l’interrompre. Partielle : interrompue avant la fin ou avec un oubli."
+     },
      "id": "complete",
      "label": {
-      "es": "Completitud",
-      "fr": "Complétude"
+      "es": "Observación",
+      "fr": "Observation"
      },
      "options": {
       "complete": {
@@ -1452,6 +1492,10 @@
   {
    "effort": [
     {
+     "help": {
+      "es": "Turno fijo: la visita que te toca en el calendario de la campaña. Sugerencia: te la propuso Terra Aperta. Iniciativa propia: viniste por tu cuenta.",
+      "fr": "Créneau fixe : la visite prévue au calendrier de la campagne. Suggestion : Terra Aperta te l’a proposée. Initiative personnelle : tu es venu de toi-même."
+     },
      "id": "origin",
      "label": {
       "es": "Origen de la visita",
@@ -1487,6 +1531,10 @@
      "unit": "min"
     },
     {
+     "help": {
+      "es": "Lo bien que se podía observar: luz, lluvia, viento o niebla.",
+      "fr": "À quel point on pouvait observer : lumière, pluie, vent ou brouillard."
+     },
      "id": "conditions",
      "label": {
       "es": "Condiciones",
@@ -1510,10 +1558,14 @@
      "type": "choice"
     },
     {
+     "help": {
+      "es": "Completa: la hiciste entera, sin cortarla. Parcial: la cortaste antes de tiempo o te saltaste algo.",
+      "fr": "Complète : faite en entier, sans l’interrompre. Partielle : interrompue avant la fin ou avec un oubli."
+     },
      "id": "complete",
      "label": {
-      "es": "Completitud",
-      "fr": "Complétude"
+      "es": "Observación",
+      "fr": "Observation"
      },
      "options": {
       "complete": {

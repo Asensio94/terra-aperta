@@ -7,6 +7,7 @@ from __future__ import annotations
 import csv
 import base64
 import json
+import re
 import os
 import shutil
 from pathlib import Path
@@ -72,5 +73,8 @@ def build() -> Path:
             html = html.replace(f'<script defer src="{up}plataforma.js"></script>',
                                 f'<script defer src="{up}plataforma.js"></script>\n<script defer src="{up}laboratorio.js"></script>')
             html = html.replace("<title>", "<title>[LAB] ", 1)
+            if cfg.get("engine") == "supabase":                # the local stack, named in the copy's own policy
+                o = cfg["supabase"]["url"].rstrip("/")
+                html = re.sub(r"connect-src [^;\"]*;", f"connect-src 'self' {o} {o.replace('http', 'ws', 1)};", html, count=1)
             page.write_text(html, encoding="utf-8")
     return target

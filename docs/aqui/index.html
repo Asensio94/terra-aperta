@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../app.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <title>Estoy aquí · Terra Aperta</title>
@@ -322,7 +323,7 @@ ol.stops summary .small{white-space:nowrap}
  table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
  table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
  .explore h1{font-size:clamp(28px,8vw,40px)}
- .explore .title{gap:6px}
+ .explore .title{gap:6px;align-items:flex-start}
  .explore .title .lede{font-size:15px;line-height:1.35}
  .region-tabs{margin-bottom:6px}
  figure.map figcaption{padding-bottom:4px}
@@ -416,6 +417,18 @@ ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
 ul.places .reorder .btn[disabled]{opacity:.35}
 #mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 
+/* usability pass (review 5): help lines, next outings, outing cards in lines */
+.fld .fld-help{display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.next-outings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.next-outings h2{margin-top:0}
+.next-outings li{margin:6px 0}
+.plan-card .plan-what{margin:0 0 4px}
+.plan-card dl.plan-facts{margin:4px 0 6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);border-radius:6px}
+.skip:focus{left:8px}
+.tag:empty{display:none}
+ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;flex:none}
+
 </style>
 <script defer src="../app.js"></script>
 <script defer src="../aqui.js"></script>
@@ -423,6 +436,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <script defer src="../lugares.js"></script>
 </head>
 <body class="terr" data-page="here">
+<a class="skip" href="#main">Saltar al contenido</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../?general"><b>Terra</b> <i>Aperta</i></a>
@@ -441,7 +455,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <p class="lede">Si lo pides, esta página usa tu posición una sola vez, en este dispositivo, para ver qué lugar del piloto la contiene. La posición no se envía ni se guarda.</p>
 <p class="state" data-noscript-reason>Sin JavaScript no se pide la posición. Elige el lugar a mano.</p>
 <div class="aqui" data-aqui hidden></div>
-<form class="search" role="search" data-search hidden onsubmit="return false"><label for="q3" class="vh">Buscar un lugar</label><input id="q3" type="search" autocomplete="off" spellcheck="false" placeholder="Vejorís, Saint-Germain, Champigny…"><p class="vh" aria-live="polite" data-count></p></form>
+<form class="search" role="search" data-search hidden><label for="q3" class="vh">Buscar un lugar</label><input id="q3" type="search" autocomplete="off" spellcheck="false" placeholder="Vejorís, Saint-Germain, Champigny…"><p class="vh" aria-live="polite" data-count></p></form>
 <p class="lbl" id="cat-0">Lugares del piloto</p><ul class="places" data-catalogue aria-labelledby="cat-0"><li data-id="es-pas"><a href="../lugares/es-pas/"><span class="pn">Valle del Pas</span><span class="pk">Cuenca · Vejorís · Cantabria</span></a></li><li data-id="es-luena"><a href="../lugares/es-luena/"><span class="pn">Luena</span><span class="pk">Municipio · Cantabria · 39039</span></a></li><li data-id="es-pisuena"><a href="../lugares/es-pisuena/"><span class="pn">Río Pisueña</span><span class="pk">Río · Afluente del Pas · Cantabria</span></a></li><li data-id="fr-saint-germain"><a href="../lugares/fr-saint-germain/"><span class="pn">Saint-Germain-en-Laye</span><span class="pk">Municipio · Yvelines · Francia</span></a></li><li data-id="fr-hg103"><a href="../lugares/fr-hg103/"><span class="pn">Acuífero de Champigny</span><span class="pk">Masa de agua subterránea · HG103 · Francia</span></a></li></ul><p class="outside" data-outside hidden>Lugar fuera del piloto · <a href="../?general">Ver edición general</a></p>
 <p class="row"><a class="btn ghost" data-back href="../lugares/">← Mis lugares</a></p>
 <p class="small">Límites usados en este dispositivo: Luena: BDLJE CC-BY 4.0 ign.es · Saint-Germain-en-Laye: IGN – ADMIN EXPRESS COG 2026 · Champigny (HG103): Sandre – Masses d’eau souterraines, État des lieux 2019. Coordenadas redondeadas a 6 decimales; el dibujo usa una copia simplificada. Valle del Pas sin límite publicado: elección manual.

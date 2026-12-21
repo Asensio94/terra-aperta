@@ -55,8 +55,8 @@ if (!catEl) return;
 const cat = JSON.parse(catEl.textContent);
 const T = cat.lang === 'fr'
   ? {principal: 'Lieu principal', saved: 'Enregistré', back: 'Retour à ', copied: 'Référence copiée',
-     removed: p => `Retiré. Votre lieu principal est désormais ${p}.`, removedLast: 'Retiré. Aucun lieu enregistré.',
-     removedOne: 'Retiré de vos lieux.', added: 'Enregistré dans vos lieux.', made: 'C’est désormais votre lieu principal.',
+     removed: p => `Retiré. Ton lieu principal est désormais ${p}.`, removedLast: 'Retiré. Aucun lieu enregistré.',
+     removedOne: 'Retiré de tes lieux.', added: 'Enregistré dans tes lieux.', made: 'C’est désormais ton lieu principal.',
      count: n => n === 1 ? '1 lieu' : `${n} lieux`, up: 'Monter', down: 'Descendre', moved: (p, n, of) => `${p} : position ${n} sur ${of}.`}
   : {principal: 'Lugar principal', saved: 'Guardado', back: 'Volver a ', copied: 'Cita copiada',
      removed: p => `Quitado. Tu lugar principal es ahora ${p}.`, removedLast: 'Quitado. No queda ningún lugar guardado.',
