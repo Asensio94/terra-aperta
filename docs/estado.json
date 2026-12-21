@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T13:45Z",
+ "generated": "2026-12-21T15:12Z",
  "projects": [
   {
    "slug": "sub-nocte",
@@ -9,9 +9,9 @@
    "fr_url": null,
    "signals": 0,
    "figures": [],
-   "updated": "2026-12-20T11:03:00+00:00",
+   "updated": "2026-12-21T13:12:00+00:00",
    "updated_from": "signals",
-   "night": "2026-12-20",
+   "night": "2026-12-21",
    "unrated": false,
    "countries_v2": [],
    "countries": [
@@ -26,13 +26,13 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/vigia-incendios/fr/",
-   "signals": 2219,
+   "signals": 2224,
    "figures": [
     {
      "country": "ES",
      "value": 218,
-     "es": "incendios que tocan la Red Natura 2000, de 1.788 con focos desde el 29 de septiembre de 2026",
-     "fr": "incendies qui touchent Natura 2000, sur 1 788 avec foyers depuis le 29 septembre 2026"
+     "es": "incendios que tocan la Red Natura 2000, de 1.793 con focos desde el 29 de septiembre de 2026",
+     "fr": "incendies qui touchent Natura 2000, sur 1 793 avec foyers depuis le 29 septembre 2026"
     },
     {
      "country": "FR",
@@ -41,7 +41,7 @@
      "fr": "incendies qui touchent Natura 2000, sur 431 avec foyers depuis le 12 octobre 2026"
     }
    ],
-   "updated": "2026-12-20T13:18:00+00:00",
+   "updated": "2026-12-21T08:53:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -94,7 +94,7 @@
    "fr_url": "https://asensio94.github.io/estado-iba/fr/",
    "signals": null,
    "figures": [],
-   "updated": "2026-12-19T14:13:41+00:00",
+   "updated": "2026-12-20T14:34:55+00:00",
    "updated_from": "repo",
    "countries": [
     "ES",
