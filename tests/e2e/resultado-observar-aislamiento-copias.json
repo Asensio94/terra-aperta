@@ -1,0 +1,107 @@
+{
+ "when": "2026-12-21T10:42:29.980Z",
+ "ok": 20,
+ "total": 20,
+ "results": [
+  {
+   "step": "I1 invitado crea serie y 2 fotos y las exporta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "I1 Ana no ve las series ni miniaturas del invitado",
+   "ok": true,
+   "detail": "{\"series\":[],\"thumbs\":0,\"shots\":0}"
+  },
+  {
+   "step": "I1 Ana no exporta las fotos del invitado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "I1 Ana puede importar copia con mismos IDs que invitado sin colisión entre cuentas",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +1, =0Fotos: +2, =0 Notas libres: +0, =0Series de Viriditas: +0, =2Elementos rechazados por no cumplir el formato: 0«+»"
+  },
+  {
+   "step": "I1 tras salir Ana, el invitado conserva sus 2 fotos intactas y no ve las de Ana",
+   "ok": true,
+   "detail": "{\"series\":[\"Serie Invitado\"],\"thumbs\":2,\"shots\":0}"
+  },
+  {
+   "step": "I1 Bruno no ve ni exporta nada de invitado ni de Ana",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "I1 tras ciclo completo invitado→Ana→salir→Bruno→invitado, las fotos de invitado persisten",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "I2a guarda de [data-copy-apply]: cambio de sello antes del clic aborta con alerta exacta y sin escribir",
+   "ok": true,
+   "detail": "La identidad ha cambiado mientras se completaba la operación. No se ha guardado nada. · ana=1, bruno=0"
+  },
+  {
+   "step": "I2b dos pestañas: cambio de cuenta recarga pestaña 1, descarta vista previa y no escribe en Bruno ni en Ana",
+   "ok": true,
+   "detail": "bruno=0, ana=1"
+  },
+  {
+   "step": "I3 cambio de cuenta mientras se procesa una foto aborta sin guardar en ninguna cuenta",
+   "ok": true,
+   "detail": "La identidad ha cambiado mientras se completaba la operación. No se ha guardado nada. · ana=1, bruno=0"
+  },
+  {
+   "step": "C1 vista previa rechaza /9j/AAAA, JPEG corrupto, miniatura dañada, huérfana y duplicado (promete +1, no +2)",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +1, =0Fotos: +1, =0 Notas libres: +0, =0Series de Viriditas: +0, =0Elementos rechazados por no cumplir el formato: 5«+» se añade; «=» coinc"
+  },
+  {
+   "step": "C1 contraste tras reabrir: queda exactamente 1 serie y 1 foto (lo prometido en la vista previa)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "C2 segunda importación de la misma copia: todo +0, =1 y cero conflictos",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +0, =1Fotos: +0, =1 Notas libres: +0, =1Series de Viriditas: +0, =1Elementos rechazados por no cumplir el formato: 0«+» se añade; «=» coinc"
+  },
+  {
+   "step": "C2 conflicto en ES distingue coincidencia de conflicto (incluye Viriditas con visitas distintas)",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +0, =0, !1Fotos: +0, =0, !1 Notas libres: +0, =0, !1Series de Viriditas: +0, =0, !1Conflictos (mismo identificador con otro contenido, sin sobrescribir): 4Elem"
+  },
+  {
+   "step": "C2 tras aplicar copia con conflictos, no sobrescribe ni pierde serie, nota ni visitas de Viriditas",
+   "ok": true,
+   "detail": "{\"sName\":\"Puente Original\",\"photos\":[\"f_c\",\"f_dup\"],\"note\":\"Nota original\",\"vir\":[{\"date\":\"2026-03-10\",\"state\":\"B\",\"damage\":\"ninguno\"}]}"
+  },
+  {
+   "step": "C2 mensajes de conflicto y regla en francés",
+   "ok": true,
+   "detail": "Aperçu de la copieSéries de photos: +0, =0, !1Photos: +0, =0, !1 Notes libres: +0, =0, !1Séries Viriditas: +0, =0, !1Conflits (même identifiant avec un autre contenu, sans écraser)"
+  },
+  {
+   "step": "C3 falta de espacio a mitad de restauración: aviso de error exacto, sin éxito falso, sin serie huérfana ni pérdidas",
+   "ok": true,
+   "detail": "No queda espacio suficiente en este dispositivo. No se ha guardado. Descarga una copia y borra fotos antiguas antes de seguir. · series=s_c,s_mix"
+  },
+  {
+   "step": "C4 clave aparecida durante la vista previa aborta con copy_stale y no sobrescribe ni añade fotos",
+   "ok": true,
+   "detail": "{\"say\":\"Este almacén ha cambiado mientras mirabas la vista previa: no se ha añadido nada. Vuelve a abrir la copia.\",\"sName\":\"Serie Concurrente\",\"photos\":0}"
+  },
+  {
+   "step": "M1 migración IndexedDB v1 → v2 conserva invitado y cuenta sin pérdidas ni duplicados y aísla vistas",
+   "ok": true,
+   "detail": "{\"ver\":2,\"s\":2,\"p\":2,\"g\":[\"Serie V1 Invitado\"],\"a\":[\"Serie V1 Ana\"]}"
+  },
+  {
+   "step": "Z0 ningún error de script no capturado en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "total": 25,
+ "passed": 25,
+ "results": [
+  {
+   "id": "C3.1",
+   "ok": true,
+   "what": "el detector avisa de cuadrículas MGRS y de decimales con hemisferio"
+  },
+  {
+   "id": "C3.2",
+   "ok": true,
+   "what": "la nota de una foto cuenta como texto libre y como posible posición"
+  },
+  {
+   "id": "C3.3",
+   "ok": true,
+   "what": "para compartir, por defecto: sin notas, sin fotos, sin textos libres ni códigos locales"
+  },
+  {
+   "id": "C3.4",
+   "ok": true,
+   "what": "con fotos pero sin textos: nombres, encuadres y notas de foto se quedan fuera"
+  },
+  {
+   "id": "C3.5",
+   "ok": true,
+   "what": "la copia privada es completa y el informe dice qué entra y qué queda fuera por tipo"
+  },
+  {
+   "id": "C3.6",
+   "ok": true,
+   "what": "la huella cambia si lo guardado cambia entre el panel y la descarga"
+  },
+  {
+   "id": "C4.1",
+   "ok": true,
+   "what": "tres tomas parciales de una misma parada: una parada hecha, dos omitidas, incompleta"
+  },
+  {
+   "id": "C4.2",
+   "ok": true,
+   "what": "paradas fuera de orden cuentan por su identidad; completa solo si todas las tomas lo dicen"
+  },
+  {
+   "id": "C4.3",
+   "ok": true,
+   "what": "cerrar sin ninguna toma no fabrica esfuerzo; las condiciones nunca se presuponen"
+  },
+  {
+   "id": "I2.1",
+   "ok": true,
+   "what": "una zona que la campaña no publica es desconocida, no cero"
+  },
+  {
+   "id": "I2.2",
+   "ok": true,
+   "what": "el esfuerzo conserva el origen de cada toma y el contrato lo admite"
+  },
+  {
+   "id": "I4.1",
+   "ok": true,
+   "what": "favorito y tema vaciados antes del primer envío: el otro dispositivo no recibe nada"
+  },
+  {
+   "id": "I4.2",
+   "ok": true,
+   "what": "respuesta perdida: lo ya enviado se reconoce y después viaja la lista vacía"
+  },
+  {
+   "id": "I5.1",
+   "ok": true,
+   "what": "una sustituta con antecedente ausente se conserva como incompleta"
+  },
+  {
+   "id": "I5.2",
+   "ok": true,
+   "what": "un ciclo S4 ↔ S5 se rechaza"
+  },
+  {
+   "id": "I5.3",
+   "ok": true,
+   "what": "dos sustitutas abiertas de una misma serie: la segunda se rechaza"
+  },
+  {
+   "id": "I5.4",
+   "ok": true,
+   "what": "una sustituta de una serie no cerrada por pérdida, anterior a la pérdida o de otro árbol se rechaza"
+  },
+  {
+   "id": "I5.5",
+   "ok": true,
+   "what": "dos series principales abiertas en un mismo árbol: la que llega se rechaza"
+  },
+  {
+   "id": "I5.6",
+   "ok": true,
+   "what": "una sustituta abierta ocupa el árbol y su serie cerrada no admite otra"
+  },
+  {
+   "id": "I5.7",
+   "ok": true,
+   "what": "las fotos de una rama son solo las de su serie vinculada, no las de una serie con el mismo nombre"
+  },
+  {
+   "id": "I6.1",
+   "ok": true,
+   "what": "un umbral que desaparece no se resta"
+  },
+  {
+   "id": "I6.2",
+   "ok": true,
+   "what": "ventanas de distinta duración no se restan; meses naturales sí se comparan"
+  },
+  {
+   "id": "I7.1",
+   "ok": true,
+   "what": "con dos zonas, las semanas 52 y 1 de 2025-2026 no repiten zona"
+  },
+  {
+   "id": "I7.2",
+   "ok": true,
+   "what": "sin capacidad de revisión la pregunta no invita a remitir; como práctica, se marca local"
+  },
+  {
+   "id": "AN.1",
+   "ok": true,
+   "what": "periodos comparables por protocolo: se avisa de lugares distintos y de esfuerzo nulo"
+  }
+ ]
+}

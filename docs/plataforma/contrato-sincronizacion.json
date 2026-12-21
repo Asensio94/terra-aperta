@@ -1,0 +1,126 @@
+{
+ "kinds": {
+  "effort": {
+   "fields": {
+    "complete": "bool",
+    "conditions": "enum:good|partial|poor?",
+    "date": "date",
+    "minutes": "int",
+    "origins": "map:origin?",
+    "outcomes": "map:outcome",
+    "place": "place",
+    "plan": "ref?",
+    "protocol": "protocol",
+    "protocol_version": "version",
+    "stops_done": "int",
+    "stops_omitted": "int"
+   },
+   "label": {
+    "es": "Resumen de esfuerzo, sin posición",
+    "fr": "Résumé d’effort, sans position"
+   }
+  },
+  "place_fav": {
+   "fields": {
+    "places": "list:place",
+    "principal": "place?"
+   },
+   "label": {
+    "es": "Lugares públicos favoritos",
+    "fr": "Lieux publics favoris"
+   }
+  },
+  "plan": {
+   "fields": {
+    "catalog_version": "catalog",
+    "date": "date",
+    "next_of": "ref?",
+    "place": "place",
+    "protocol": "protocol",
+    "protocol_version": "version",
+    "route": "route",
+    "state": "enum:planned|done|cancelled",
+    "stops": "list:stop"
+   },
+   "label": {
+    "es": "Salidas planificadas y su estado",
+    "fr": "Sorties préparées et leur état"
+   }
+  },
+  "topic": {
+   "fields": {
+    "topics": "list:topic"
+   },
+   "label": {
+    "es": "Temas de interés",
+    "fr": "Thèmes d’intérêt"
+   }
+  }
+ },
+ "limits": {
+  "int": 100000,
+  "list": 50,
+  "map": 20,
+  "ops_per_push": 200,
+  "record_bytes": 4096
+ },
+ "never": {
+  "es": "Notas libres, fotos, trayectos, posiciones, localizaciones de especies y originales del Cuaderno de Campo.",
+  "fr": "Notes libres, photos, traces, positions, localisations d’espèces et originaux du Carnet de terrain."
+ },
+ "places": [
+  "es-pas",
+  "es-luena",
+  "es-pisuena",
+  "fr-saint-germain",
+  "fr-hg103"
+ ],
+ "schema": "terra-aperta/sincronizacion/1",
+ "version": "1",
+ "vocab": {
+  "origin": [
+   "scheduled",
+   "spontaneous",
+   "suggested"
+  ],
+  "outcome": [
+   "detected",
+   "no_visit",
+   "not_determinable",
+   "not_searched",
+   "searched_not_detected"
+  ],
+  "protocol": [
+   "birds-timed",
+   "custody-casual",
+   "flower-visits",
+   "viriditas",
+   "water-photo"
+  ],
+  "route": [
+   "pas-fixed-point",
+   "pas-river-forest",
+   "sgl-fixed-point",
+   "sgl-forest-walk"
+  ],
+  "stop": [
+   "beech-budburst",
+   "flower-visitors",
+   "forest-floor",
+   "riparian-song",
+   "tree-marking",
+   "winter-water"
+  ],
+  "topic": [
+   "beech-budburst",
+   "flower-visitors",
+   "forest",
+   "forest-floor",
+   "meadow",
+   "riparian",
+   "riparian-song",
+   "tree-marking",
+   "winter-water"
+  ]
+ }
+}

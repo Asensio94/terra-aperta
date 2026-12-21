@@ -32,4 +32,14 @@ assert.equal(s.normalize('VEJORÍS'), 'vejoris');
 assert.ok(s.matches('valle del pas | vejoris', 'Vejorís'));
 assert.ok(!s.matches('valle del pas | vejoris', 'santander'));
 assert.ok(s.matches('anything', '   '));
+// reorder: one step, never out of bounds, the principal kept
+{
+  const st = {v: 1, places: ['es-pas', 'es-luena', 'fr-hg103'], principal: 'es-luena'};
+  assert.deepEqual(s.move(st, 'es-pas', 1), {v: 1, places: ['es-luena', 'es-pas', 'fr-hg103'], principal: 'es-luena'});
+  assert.deepEqual(s.move(st, 'fr-hg103', -1).places, ['es-pas', 'fr-hg103', 'es-luena']);
+  assert.equal(s.move(st, 'es-pas', -1), st, 'first cannot go up');
+  assert.equal(s.move(st, 'fr-hg103', 1), st, 'last cannot go down');
+  assert.equal(s.move(st, 'nowhere', 1), st);
+  assert.deepEqual(st.places, ['es-pas', 'es-luena', 'fr-hg103'], 'the state is not mutated');
+}
 console.log('ok');

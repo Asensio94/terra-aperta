@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "total": 4,
+  "passed": 4,
+  "failed": [],
+  "emulated_phone": "Edge headless 390x844 DPR=2 mobile=true (emulado)",
+  "run_at": "2026-12-21T10:44:23.212Z",
+  "commit_tree_note": "terra-aperta-ensayo-gemini-3 (copia de terra-aperta-candidata congelada 2026-12-21)"
+}

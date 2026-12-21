@@ -157,19 +157,279 @@ details.series summary::after{content:" →"}
 .bars .bar{fill:#2f6f5b}.bars .bar.last{fill:var(--tile)}
 .bars figcaption{font:13px/1.4 var(--sans);color:#56655f;margin-top:6px}
 
+/* --- platform (terra/platform): five destinations, atlas, cards, forms, tables; same tokens as above --- */
+.platform h2{font:400 28px/1.2 var(--serif);margin:40px 0 12px}
+.platform h3{font:600 18px/1.3 var(--serif);margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cards .card{padding:16px}
+.card.dim{opacity:.62}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:4px 8px;border:1px solid var(--rule);border-radius:999px;margin:0 0 8px}
+.tag.st-verified,.tag.st-habitual{border-color:var(--ink)}
+.tag.st-to_verify,.tag.st-to_confirm{border-color:var(--tile);color:var(--tile)}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+dl.facts dt{font-weight:600}
+dl.facts dd{margin:0}
+.filters-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}
+.fld{display:flex;flex-direction:column;gap:4px;font:14px/1.3 var(--sans);min-width:0;max-width:100%}
+.fld input,.fld select,.fld textarea{font:16px/1.3 var(--sans);min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font:15px/1.3 var(--sans)}
+.chk input{width:22px;height:22px}
+.tbl{overflow-x:auto;position:relative;max-width:100%}
+table.data{border-collapse:collapse;width:100%;font:14px/1.4 var(--sans)}
+table.data th,table.data td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}
+table.data caption{text-align:left;font-weight:600;padding:6px 0}
+ul.plain{list-style:none;padding:0}
+ul.plain>li{margin:0 0 10px}
+.atl-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.maps{display:grid;gap:12px}
+figure.map{margin:0;border:1px solid var(--rule);border-radius:8px;background:#fff;padding:8px}
+figure.map svg{width:100%;height:auto;display:block}
+figure.map path.t{fill:#e3ebe4;stroke:var(--ink);stroke-width:1}
+figure.map path.w{fill:#dfe8ee;stroke:#2c5d73;stroke-width:1}
+figure.map a:focus path,figure.map a:hover path{stroke:var(--tile);stroke-width:2.5}
+figure.map text{font:600 12px var(--sans);fill:var(--ink)}
+figure.map text.sch{font:italic 12px var(--sans);fill:var(--tile)}
+figure.map .scale line{stroke:var(--ink);stroke-width:3}
+ul.lay{list-style:none;padding:0}
+ul.lay li{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+ul.lay label{display:flex;gap:8px;align-items:center;min-height:44px;font:600 15px var(--sans)}
+.blocks.three{grid-template-columns:repeat(3,1fr)}
+.today-plus{margin:24px 0}
+.lab-band{position:sticky;top:0;z-index:50;margin:0;padding:8px 16px;background:var(--tile);color:#fff;font:700 14px/1.3 var(--sans);text-align:center}
+.band-inline{display:inline-block;background:var(--tile);color:#fff;font:700 13px var(--sans);padding:4px 10px;border-radius:4px}
+pre.small{white-space:pre-wrap;background:#fff;border:1px solid var(--rule);padding:8px;border-radius:6px}
+fieldset{border:1px solid var(--rule);border-radius:8px;padding:8px 14px}
+@media(max-width:800px){.atl-grid,.blocks.three{grid-template-columns:1fr}}
+@media print{.th,.sub,.tf,.lab-band,[data-print],[data-start]{display:none!important}
+ .noprint{display:none!important}}
+
+/* --- Atlas.html composition (ATLAS-ARQUITECTURA §1): question and illustration lead, lateral #e8ede2, 1.6 : 1 --- */
+:root{--accent:#a44021;--lat:#e8ede2;--soft-rule:#afc0b5}
+.agrid{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start;margin:24px 0}
+.atlas-hoy h1.q{font:400 clamp(38px,6vw,67px)/1.04 var(--serif);letter-spacing:-.04em;margin:14px 0}
+.atlas-hoy .lede{font-size:20px}
+.atlas-hoy .eyebrow,.atlas-hoy .lat .eyebrow{color:var(--accent)}
+svg.illus{width:100%;height:auto;display:block;margin:8px 0 16px}
+svg.illus .note{font:600 16px var(--sans);fill:#163d34}
+aside.lat{background:var(--lat);padding:22px;align-self:start}
+aside.lat h2{font:400 28px/1.1 var(--serif);margin:14px 0}
+.atlas-hoy .btn{background:var(--accent);border-color:var(--accent)}
+.atlas-hoy .btn.ghost{background:transparent;color:var(--ink);border-color:var(--soft-rule)}
+details.evidence{border-top:1px solid var(--soft-rule);padding:15px 0}
+details.evidence>summary{font:600 15px var(--sans);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.rule{opacity:.85}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ac4723;outline-offset:2px}
+@media(max-width:720px){.agrid{grid-template-columns:1fr;gap:16px}}
+/* Phone (Atlas.html at ≤720 px): the five destinations share one line; the secondary links keep every option
+   but scroll sideways on one line, so the question and its illustration come before any list. */
+@media(max-width:720px){
+ .th .main{display:flex;justify-content:space-between;gap:0;flex-wrap:nowrap;width:100%;margin:0}
+ .th .main a{font-size:13px;padding:0 3px;white-space:nowrap}
+ .sub{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+ .sub a{white-space:nowrap}
+ .atlas-hoy h1.q{margin-top:8px}
+}
+
+/* --- Explorar: the atlas leads (map, layers, time), then the calendar, the outings and the library --- */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:0 0 8px;font:600 14px var(--sans)}
+.explore .title{margin-bottom:14px;align-items:flex-end}
+.explore .title .lede{margin:0;max-width:26em;font-size:16px}
+.explore h1{font-size:clamp(34px,4.4vw,54px)}
+.platform details>summary{min-height:44px;cursor:pointer}
+.jump a{min-height:44px;display:inline-flex;align-items:center}
+.explore .agrid{margin:14px 0 22px}
+.region-tabs{display:flex;gap:8px;margin:0 0 10px}
+.region-tabs .tabbtn[aria-selected=true]{background:var(--ink);color:#fff}
+figure.map{position:relative;padding:8px}
+figure.map figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:600 15px var(--sans);padding:2px 4px 8px}
+.map-tools{display:flex;gap:6px;margin:0}
+.btn.sq{padding:0;width:44px;font-size:20px}
+.btn[disabled]{opacity:.45;cursor:default}
+.map-frame{position:relative;background:#f4f6f1;border-radius:6px;overflow:hidden}
+svg.map-draw{width:100%;height:auto;max-height:max(180px,calc(100vh - 450px));display:block;cursor:grab;touch-action:pan-y}
+svg.map-over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+figure.map path.t,figure.map path.w{vector-effect:non-scaling-stroke}
+figure.map path.w{fill-opacity:.85}
+figure.map a.sel path{stroke:var(--accent);stroke-width:3}
+figure.map text.lab{font:600 12px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.map-over .scale line{stroke:var(--ink);stroke-width:3}
+.map-over text{font:600 12px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#f4f6f1;stroke-width:3px}
+.map-over .north path{fill:var(--ink)}
+.sym-v{fill:var(--accent);fill-opacity:.92;stroke:#fff;stroke-width:1.5}
+.sym-e{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.sym-t{font:700 11px var(--sans);fill:#fff;pointer-events:none}
+.sym-t.e{fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.unmapped{margin:8px 4px 2px}
+.timebar fieldset{margin:14px 0 6px;background:#fff}
+.timebar legend{font:600 14px var(--sans);padding:0 6px}
+.timebar .modes,.when-row{display:flex;flex-wrap:wrap;gap:0 18px}
+.when-row{gap:12px;margin:4px 0}
+.fld.slider input{width:100%;min-height:44px;padding:0;border:0;background:transparent;accent-color:var(--accent)}
+.row.tight{margin:6px 0 6px;gap:8px}
+aside.lat.layers h3{font:600 16px var(--sans);margin:16px 0 6px}
+details.fold>summary{font:600 16px var(--sans);min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:22px;line-height:1;padding:0 6px}
+details.fold[open]>summary::after{content:"\2212"}
+.sel dl.facts{font-family:var(--sans);font-size:15px}
+.sw{display:inline-block;width:18px;height:14px;border-radius:3px;border:1.5px solid var(--ink);flex:none}
+.sw-territory{background:#e3ebe4}
+.sw-water{background:#dfe8ee;border-color:#2c5d73}
+.sw-visits{background:var(--accent);border-color:var(--accent);border-radius:50%;width:14px}
+.sw-effort{border-style:dashed;border-radius:50%;width:14px;background:transparent}
+.sw-habitat,.sw-pressures,.sw-pnoa-orto,.sw-topage,.sw-meso-2019,.sw-onf-forets{background:repeating-linear-gradient(45deg,#fff,#fff 3px,var(--rule) 3px,var(--rule) 6px);border-color:var(--rule)}
+ul.lay li.off label{color:#466a5f;font-weight:400}
+.sel h4{font:400 24px/1.15 var(--serif);margin:2px 0 8px}
+table.atlas-list tr.sel>*{background:var(--lat)}
+table.atlas-list tr[data-entity-row]{cursor:pointer}
+table.cal-year{width:100%;border-collapse:collapse;margin:8px 0 18px;table-layout:fixed}
+table.cal-year th,table.cal-year td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:middle;text-align:left}
+table.cal-year thead th{font:600 12px var(--sans);color:#466a5f}
+table.cal-year th[scope=row],table.cal-year thead th:first-child{width:40%}
+table.cal-year th[scope=row]{font:600 15px/1.3 var(--sans)}
+table.cal-year th[scope=row] .tag{margin:6px 8px 4px 0;display:inline-block}
+table.cal-year{position:relative}
+.win-text{display:block}
+.months{display:grid;grid-template-columns:repeat(12,1fr);text-align:center}
+svg.ribbon{display:block;width:100%;height:22px}
+.ribbon .tick{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.ribbon .win{fill:#76967f}
+.ribbon .win.st-expected{fill:#c9a05a}
+.ribbon .win.st-recent{fill:var(--accent)}
+.ribbon .win.st-to_confirm{fill:#fff;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.ribbon .mark{stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+tr.dim .ribbon .win{opacity:.4}
+tr.elsewhere th a{color:#466a5f}
+.cal-cards{align-items:start}
+details.card.cal>summary{cursor:pointer;display:block;min-height:44px}
+details.card.cal>summary .eyebrow{display:block}
+details.card.cal>summary h3{margin:0 0 6px}
+.inwin{display:block;margin-top:4px}
+figure.art{margin:12px 0;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px}
+svg.art-svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+figure.art figcaption{text-align:center}
+ol.stops{padding-left:22px;margin:8px 0;font:15px/1.4 var(--sans)}
+ol.stops summary{min-height:44px;padding:10px 0;cursor:pointer}
+ol.stops summary .small{white-space:nowrap}
+[data-plan-out]>details{grid-column:1/-1}
+@media(max-width:720px){
+ /* the equivalent list as one card per place: nothing to scroll sideways on a phone */
+ table.atlas-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.atlas-list,table.atlas-list tbody,table.atlas-list tr,table.atlas-list th,table.atlas-list td{display:block;width:auto}
+ table.atlas-list tr{border:1px solid var(--rule);border-radius:8px;background:#fff;padding:10px 12px;margin:0 0 10px}
+ table.atlas-list th,table.atlas-list td{border:0;padding:3px 0}
+ table.atlas-list th{font-size:16px}
+ table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
+ table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
+ .explore h1{font-size:clamp(28px,8vw,40px)}
+ .explore .title{gap:6px}
+ .explore .title .lede{font-size:15px;line-height:1.35}
+ .region-tabs{margin-bottom:6px}
+ figure.map figcaption{padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:350px){.th .main{flex-wrap:wrap;justify-content:flex-start;gap:0 12px}}
+
+/* --- Observar: photographic monitoring and comparison between visits and years --- */
+.observe .title{margin-bottom:10px}
+.observe .title .lede{margin:0;max-width:26em;font-size:16px}
+.observe h1{font-size:clamp(30px,4.4vw,54px)}
+ol.method{padding-left:22px;margin:8px 0 14px;max-width:46em}
+.pseries-list{align-items:start;margin:14px 0}
+.card.pseries{grid-column:1/-1;min-width:0}
+.fld.wide{flex:1 1 280px}
+.fld.wide input{width:100%}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.thumb{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:72px;padding:3px;border:2px solid transparent;border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.thumb img{width:66px;height:50px;object-fit:cover;border-radius:5px;display:block}
+.thumb.on{border-color:var(--accent)}
+figure.shot{margin:10px 0}
+figure.shot img{max-width:100%;max-height:60vh;height:auto;width:auto;border-radius:6px;display:block}
+.cmp{position:relative;margin:10px 0;border-radius:6px;overflow:hidden;background:#fff}
+.cmp figure{margin:0}
+.cmp img{display:block;width:100%;height:100%;object-fit:contain;background:#f4f6f1}
+.cmp figcaption{padding:4px 6px}
+.cmp-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:transparent}
+.cmp-side img{aspect-ratio:var(--ratio)}
+.cmp-curtain,.cmp-blend{aspect-ratio:var(--ratio);max-height:70vh;margin-inline:auto}
+.cmp-curtain figure,.cmp-blend figure{position:absolute;inset:0}
+.cmp-curtain figcaption,.cmp-blend figcaption{position:absolute;bottom:0;left:0;background:rgba(255,255,255,.88);border-radius:0 6px 0 0}
+.cmp-curtain .top figcaption,.cmp-blend .top figcaption{left:auto;right:0;border-radius:6px 0 0 0}
+.cmp-curtain .top{clip-path:inset(0 0 0 var(--pos))}
+.cmp-curtain::after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--accent)}
+.cmp-blend .top{opacity:var(--pos)}
+.cmp-tools{align-items:flex-end}
+.cmp-tools fieldset.modes{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0 14px}
+.observe .cmp-tools fieldset.modes label.check{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.observe label.btn{position:relative}
+.observe label.btn:has(input:focus-visible){outline:3px solid #ac4723;outline-offset:2px}
+.block.copy{margin-top:18px}
+figure.art.stages{max-width:520px}
+figure.art.stages svg.art-svg{max-width:420px}
+ul.stage-names{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 14px;margin:6px 4px}
+tr.chg>*{background:var(--lat)}
+tr.chg td:last-child{font-weight:700}
+.strip12{display:inline-grid;grid-template-columns:repeat(12,16px);gap:2px;vertical-align:middle;margin-right:8px}
+.strip12 i{font:600 9px/16px var(--sans);font-style:normal;text-align:center;color:var(--ink);border:1px solid var(--rule);border-radius:2px;
+ background:color-mix(in srgb,var(--accent) calc(var(--v)*70%),#fff)}
+@media(max-width:720px){
+ .cmp-side{grid-template-columns:1fr}
+ .add-photo .btn{flex:1 1 auto}
+}
+
+/* Análisis: own visits by place and month */
+table.cov td,table.cov thead th{text-align:center;padding-inline:.3rem}
+table.cov td.has{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:600}
+table.cov tbody th{text-align:left;white-space:nowrap}
+ul.gaps li{margin-block:.35rem}
+#faltan{margin-top:1.6rem}
+p.origin a{font-weight:600}
+p.origin code{overflow-wrap:anywhere}
+label.check{display:flex;gap:.6rem;align-items:flex-start;min-height:44px;padding-block:.5rem}
+label.check input{inline-size:1.25rem;block-size:1.25rem;flex:none;margin-top:.15rem}
+
+/* --- Phone: the secondary links fold into one «Más» menu (the button exists only with scripts; without them the
+   links stay as a wrapping list), and the five destinations sit at the bottom edge, within reach of the thumb. --- */
+.more{display:none;font:600 14px/1 var(--sans);color:var(--ink);background:none;border:1px solid #9fb3a8;border-radius:999px;
+ min-height:44px;padding:0 16px;cursor:pointer}
+.more[aria-expanded=true]{background:var(--ink);color:#faf9f2}
+@media(max-width:720px){
+ .more:not([hidden]){display:inline-flex;align-items:center}
+ .sub{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}
+ .sub.menu{display:none}
+ .sub.menu.open{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-bottom:1px solid var(--rule)}
+ .sub.menu.open a{white-space:normal}
+ .th{flex-wrap:nowrap;min-height:60px}
+ .th .main{position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;margin:0;order:0;background:#faf9f2;
+  border-top:1px solid var(--rule);padding:0 4px env(safe-area-inset-bottom);justify-content:space-around}
+ .th .main a{flex:1;justify-content:center;min-height:54px;font-size:13px;padding:0 2px}
+ .th .main a[aria-current=page]{box-shadow:inset 0 2px 0 var(--tile)}
+ body.terr{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+ body.terr.typing .th .main{display:none}
+ body.terr.typing{padding-bottom:0}
+}
+@media print{.more{display:none!important}}
+/* Mis lugares: reorder without dragging — two buttons per saved place, 44 px targets */
+ul.places li:has(.reorder){display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+ul.places .reorder{display:flex;gap:6px}
+ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
+ul.places .reorder .btn[disabled]{opacity:.35}
+#mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
+
 </style>
 <script defer src="../app.js"></script>
 
+<script defer src="../plataforma.js"></script>
 <script defer src="../lugares.js"></script>
 </head>
 <body class="terr" data-page="atlas">
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../?general"><b>Terra</b> <i>Aperta</i></a>
-<nav class="main" aria-label="Navegación principal"><a data-nav="hoy" href="../lugares/">Hoy</a><a href="../atlas/" aria-current="page">Atlas</a><a href="../aqui/">Estoy aquí</a><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Cuaderno ↗</a></nav>
-<a class="mine" href="../lugares/">Mis lugares</a>
+<nav class="main" aria-label="Navegación principal"><a data-nav="hoy" href="../lugares/">Hoy</a><a href="../explorar/">Explorar</a><a href="../observar/">Observar</a><a href="../participar/">Participar</a><a data-nav="mine" href="../lugares/">Mi mundo</a></nav>
+<button class="more" type="button" aria-expanded="false" aria-controls="subnav" data-more hidden>Más</button>
 </header>
-<nav class="sub" aria-label="Accesos secundarios"><a href="../ediciones/">Ediciones</a><a href="../#guardados">Guardados</a><a href="../metodo.html">Método</a><a href="../fr/atlas/" hreflang="fr" lang="fr" data-switch>Français</a></nav>
+<nav class="sub" id="subnav" aria-label="Accesos secundarios"><a href="../ediciones/">Ediciones</a><a href="../?general">Directorio</a><a href="../metodo.html">Método</a><a href="../fuentes/">Fuentes</a><a href="../estado-servicio/">Estado del servicio</a><a href="../analisis/">Análisis</a><a href="../atlas/" aria-current="page">Atlas del Pas</a><a href="../aqui/">Estoy aquí</a><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Cuaderno de Campo ↗</a><a href="../fr/atlas/" hreflang="fr" lang="fr" data-switch>Français</a></nav>
 <p id="offline" class="notice" role="status" data-offline="Sin conexión · Se muestra la copia guardada de esta página." data-error="Copia guardada · No se ha podido actualizar esta ficha"
    data-saved="guardada el {d}" hidden>Sin conexión · Se muestra la copia guardada de esta página.</p>
 <p id="session" class="notice" role="status" hidden>Solo durante esta visita</p>

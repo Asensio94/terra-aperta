@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f2">
+<meta name="referrer" content="same-origin">
+<link rel="manifest" href="../../app.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<title>Analyse · Terra Aperta</title>
+<link rel="alternate" hreflang="es" href="../../analisis/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3E.b%7Bfill%3A%23221d1a%7D.p%7Bfill%3A%23a8432a%7D.l%7Bstroke%3A%23221d1a%7D%40media%20%28prefers-color-scheme%3Adark%29%7B.b%7Bfill%3A%23ede6e0%7D.p%7Bfill%3A%23f08d6e%7D.l%7Bstroke%3A%23ede6e0%7D%7D%3C/style%3E%3Cg%20class%3D%22b%22%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2231%22%20r%3D%2219%22/%3E%3Cpath%20d%3D%22M19%2040%207%2050.5l3.5%204L25%2046z%22/%3E%3Cpath%20d%3D%22M52%2022l8%202.5-8%202.5z%22/%3E%3C/g%3E%3Cpath%20class%3D%22p%22%20d%3D%22M34%2012a19%2019%200%200%201%2015%2030.8C42%2041%2037%2034%2037%2026c0-6%201.5-10.5%204-12.6A19%2019%200%200%200%2034%2012z%22/%3E%3Cg%20fill%3D%22%23221d1a%22%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2221.5%22%20r%3D%222.1%22/%3E%3C/g%3E%3Cpath%20class%3D%22l%22%20d%3D%22M31%2049.5V60m7-11v11m-10.5.2h6m1.5%200h6%22%20fill%3D%22none%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<style>
+/* Terra Aperta by places (design/07-lugares.md, «Referencia visual vinculante"). */
+:root{--bg:#faf9f2;--ink:#163d34;--tile:#ac4723;--rule:#cbd6cc;--map:#10392f;--map2:#24594b;--soft:#efede0;
+ --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.terr{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--serif)}
+.terr a{color:var(--ink)}
+.terr :focus-visible{outline:3px solid var(--tile);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.th{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;border-bottom:1px solid var(--rule)}
+.brand{font:29px/1 var(--serif);text-decoration:none;letter-spacing:-.01em;min-height:44px;display:inline-flex;align-items:center;gap:.25em}
+.brand b{font-weight:700}.brand i{color:var(--tile);font-weight:400}
+.th .main{display:flex;gap:4px}
+.th .main a,.sub a{font:600 14px/1.2 var(--sans);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+.th .main a[aria-current=page]{color:var(--tile);box-shadow:inset 0 -2px 0 var(--tile)}
+.th .main a:hover,.sub a:hover{text-decoration:underline;text-underline-offset:4px}
+.mine{font:600 14px/1 var(--sans);text-decoration:none;border:1px solid #9fb3a8;border-radius:999px;min-height:44px;
+ padding:0 20px;display:inline-flex;align-items:center}
+.mine[aria-current=page]{color:var(--tile)}
+.sub{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 4px;margin:0 -10px}
+.sub a{font-weight:400;font-size:13px;color:#466a5f}
+.notice{font:14px/1.4 var(--sans);background:#f3e1cc;color:#5b2a12;padding:10px 14px;margin:8px 0 0;border-radius:4px}
+
+/* type */
+.eyebrow,.lbl{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tile);margin:0 0 6px}
+.lbl{color:#466a5f;letter-spacing:.02em;text-transform:none;font-weight:400;font-size:13px;margin-top:20px}
+.eyebrow span{margin:0 10px}
+h1{font:400 66px/1.05 var(--serif);letter-spacing:-.02em;margin:0}
+h1+.lede{margin-top:22px}
+h1 em{color:var(--tile)}
+.headline{font:400 47px/1.1 var(--serif);letter-spacing:-.015em;margin:14px 0 10px;max-width:15em}
+h2{font:400 33px/1.15 var(--serif);margin:6px 0 10px}
+h3{font:400 26px/1.2 var(--serif);margin:4px 0 8px}
+.lede{font-size:18px;line-height:1.5;margin:0 0 14px;max-width:34em}
+.small,.note,.fl,.links,.cite,.when span{font:14px/1.45 var(--sans)}
+.small{color:#466a5f}
+.note{color:var(--ink);border-top:1px solid var(--rule);padding-top:12px;margin-top:16px}
+.state{font:600 15px/1.4 var(--sans);margin:12px 0 6px}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;
+ font:600 14px/1 var(--sans);text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff!important;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)!important;border-color:#9fb3a8}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff!important}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 8px}
+.search{margin:22px 0 0}
+.search input{width:100%;min-height:52px;font:17px var(--sans);color:var(--ink);background:#fffefa;border:1px solid #9fb3a8;
+ border-radius:6px;padding:0 16px 0 48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23163d34' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='7'/%3E%3Cpath d='m14 14 6 6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:16px center}
+ul.places{list-style:none;margin:0;padding:0}
+ul.places a{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:72px;padding:10px 0;
+ border-bottom:1px solid var(--rule);text-decoration:none}
+ul.places a::after{content:"→";color:var(--tile);font-size:22px;grid-row:1/3;grid-column:2}
+.pn{font:400 23px/1.25 var(--serif)}
+.pk{font:13px/1.4 var(--sans);color:#466a5f}
+.outside{font:15px/1.4 var(--sans);margin:14px 0}
+.tag{font:13px var(--sans);color:#466a5f}
+
+/* layout */
+main{padding:30px 0 40px}
+.title{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.when{text-align:right;margin:0}.when b{display:block;font:700 16px var(--sans)}.when span{color:#466a5f}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:40px;align-items:start}
+.card{border-top:3px solid var(--ink);padding-top:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.crumbs{font:14px var(--sans);margin:0}.crumbs span{margin:0 10px}
+.badge{font:13px var(--sans);background:#f3e1cc;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.figure{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.figure .big{font:400 38px/1 var(--serif)}.figure .u{font:16px var(--serif)}
+.figure .fl{margin-left:auto;color:#466a5f}
+.links{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:16px;padding-top:10px}
+.links a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.side details{background:var(--soft);border-radius:6px;padding:20px 22px}
+.side summary,.rio summary{font:600 14px var(--sans);color:var(--tile);cursor:pointer;min-height:44px;display:list-item;padding-top:12px}
+.side details p{font-size:17px}
+.cite{margin-top:22px;border-top:1px solid var(--rule);padding-top:12px}
+.citetext{user-select:all;-webkit-user-select:all;word-break:break-word}
+table.tab{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);margin:12px 0}
+.tab th,.tab td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left;vertical-align:top}
+.tab td.num{text-align:right;font-variant-numeric:tabular-nums}
+/* Four columns at 320 px: narrower type first, then the table scrolls inside its box, never the page */
+.tab-wrap{overflow-x:auto;max-width:100%}
+@media (max-width:400px){.tab-wrap .tab{font-size:13px}.tab-wrap .tab th,.tab-wrap .tab td{padding:6px 4px}}
+.around{margin-top:36px;border-top:1px solid var(--rule);padding-top:16px}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.block{border-top:1px solid var(--rule);padding-top:16px}
+.two{display:grid;grid-template-columns:1fr minmax(0,525px);gap:70px;align-items:start}
+.two>div:only-child{max-width:546px}
+.panel{background:var(--soft);border-radius:6px;padding:40px 30px;margin-top:40px}
+.panel h2{font-size:33px}
+
+/* atlas */
+.tabs{display:flex;gap:12px;flex-wrap:wrap}
+.tabbtn{font:600 14px var(--sans);text-decoration:none;border:1px solid #9fb3a8;border-radius:999px;min-height:44px;min-width:58px;
+ padding:0 16px;display:inline-flex;align-items:center;justify-content:center}
+.tabbtn[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.atlas.js .panels{grid-template-columns:minmax(0,640px)}
+.rio{border-top:3px solid var(--ink);padding-top:14px}
+.pending{font:14px/1.45 var(--sans);color:#466a5f;border-left:3px solid var(--map2);padding:8px 14px;margin-top:32px;max-width:52em}
+
+/* footer */
+.tf{border-top:1px solid var(--rule);margin-top:20px}
+.tf p{font:13px/1.5 var(--sans);color:#466a5f;margin:14px 0}
+
+@media(max-width:800px){
+ .wrap{padding:0 19px}
+ .th{flex-wrap:wrap;padding:10px 0;gap:0 10px}
+ .th .main{order:3;width:100%;justify-content:space-between;margin:0 -8px}
+ .th .main a{padding:0 8px}
+ .brand{font-size:24px}
+ .sub{justify-content:flex-start}
+ h1{font-size:38px}
+ .headline{font-size:33px}
+ body.terr{font-size:17px}.lede{font-size:17px}
+ .grid,.two,.blocks,.panels{grid-template-columns:1fr;gap:28px}
+ .title{align-items:flex-start;flex-direction:column}
+ .when{text-align:left}
+ .panel{margin-top:0;padding:24px 20px}
+}
+@media(max-width:360px){.th .main a{font-size:13px;padding:0 4px}}
+/* The Pas series: curve of ten days (gaps break the line), minimum and project margin as two lines. */
+.curve{display:block;width:100%;height:auto;margin:8px 0 0;font-family:var(--sans)}
+.curve .area{fill:#2f6f5b;fill-opacity:.12}
+.curve .line{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.curve .pt{fill:var(--ink)}.curve .pt.below{fill:var(--tile)}
+.curve .pt.partial{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.curve .minline{fill:none;stroke:var(--tile);stroke-width:1.5;stroke-dasharray:6 5}
+.curve .marginline{fill:none;stroke:#6f7f78;stroke-width:1.2;stroke-dasharray:2 4}
+.curve .minlab{fill:var(--tile);font-size:14px}.curve .marginlab{fill:#56655f;font-size:12px}
+.curve .xlab{fill:#56655f;font-size:15px}.curve .peak{fill:var(--ink);font-size:15px}
+.curve .gap{fill:#56655f;font-size:16px}
+details.series{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+details.series summary{font:600 14px/44px var(--sans);cursor:pointer;min-height:44px}
+details.series summary::after{content:" →"}
+.tab.days{font:14px/1.4 var(--sans);width:100%}
+.tab.days td,.tab.days th{padding:4px 8px 4px 0;text-align:left}.tab.days td.num{text-align:right}
+.bars{margin:14px 0 6px}.bars svg{display:block;width:100%;height:auto}
+.bars .bar{fill:#2f6f5b}.bars .bar.last{fill:var(--tile)}
+.bars figcaption{font:13px/1.4 var(--sans);color:#56655f;margin-top:6px}
+
+/* --- platform (terra/platform): five destinations, atlas, cards, forms, tables; same tokens as above --- */
+.platform h2{font:400 28px/1.2 var(--serif);margin:40px 0 12px}
+.platform h3{font:600 18px/1.3 var(--serif);margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cards .card{padding:16px}
+.card.dim{opacity:.62}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:4px 8px;border:1px solid var(--rule);border-radius:999px;margin:0 0 8px}
+.tag.st-verified,.tag.st-habitual{border-color:var(--ink)}
+.tag.st-to_verify,.tag.st-to_confirm{border-color:var(--tile);color:var(--tile)}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+dl.facts dt{font-weight:600}
+dl.facts dd{margin:0}
+.filters-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}
+.fld{display:flex;flex-direction:column;gap:4px;font:14px/1.3 var(--sans);min-width:0;max-width:100%}
+.fld input,.fld select,.fld textarea{font:16px/1.3 var(--sans);min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font:15px/1.3 var(--sans)}
+.chk input{width:22px;height:22px}
+.tbl{overflow-x:auto;position:relative;max-width:100%}
+table.data{border-collapse:collapse;width:100%;font:14px/1.4 var(--sans)}
+table.data th,table.data td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}
+table.data caption{text-align:left;font-weight:600;padding:6px 0}
+ul.plain{list-style:none;padding:0}
+ul.plain>li{margin:0 0 10px}
+.atl-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.maps{display:grid;gap:12px}
+figure.map{margin:0;border:1px solid var(--rule);border-radius:8px;background:#fff;padding:8px}
+figure.map svg{width:100%;height:auto;display:block}
+figure.map path.t{fill:#e3ebe4;stroke:var(--ink);stroke-width:1}
+figure.map path.w{fill:#dfe8ee;stroke:#2c5d73;stroke-width:1}
+figure.map a:focus path,figure.map a:hover path{stroke:var(--tile);stroke-width:2.5}
+figure.map text{font:600 12px var(--sans);fill:var(--ink)}
+figure.map text.sch{font:italic 12px var(--sans);fill:var(--tile)}
+figure.map .scale line{stroke:var(--ink);stroke-width:3}
+ul.lay{list-style:none;padding:0}
+ul.lay li{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+ul.lay label{display:flex;gap:8px;align-items:center;min-height:44px;font:600 15px var(--sans)}
+.blocks.three{grid-template-columns:repeat(3,1fr)}
+.today-plus{margin:24px 0}
+.lab-band{position:sticky;top:0;z-index:50;margin:0;padding:8px 16px;background:var(--tile);color:#fff;font:700 14px/1.3 var(--sans);text-align:center}
+.band-inline{display:inline-block;background:var(--tile);color:#fff;font:700 13px var(--sans);padding:4px 10px;border-radius:4px}
+pre.small{white-space:pre-wrap;background:#fff;border:1px solid var(--rule);padding:8px;border-radius:6px}
+fieldset{border:1px solid var(--rule);border-radius:8px;padding:8px 14px}
+@media(max-width:800px){.atl-grid,.blocks.three{grid-template-columns:1fr}}
+@media print{.th,.sub,.tf,.lab-band,[data-print],[data-start]{display:none!important}
+ .noprint{display:none!important}}
+
+/* --- Atlas.html composition (ATLAS-ARQUITECTURA §1): question and illustration lead, lateral #e8ede2, 1.6 : 1 --- */
+:root{--accent:#a44021;--lat:#e8ede2;--soft-rule:#afc0b5}
+.agrid{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start;margin:24px 0}
+.atlas-hoy h1.q{font:400 clamp(38px,6vw,67px)/1.04 var(--serif);letter-spacing:-.04em;margin:14px 0}
+.atlas-hoy .lede{font-size:20px}
+.atlas-hoy .eyebrow,.atlas-hoy .lat .eyebrow{color:var(--accent)}
+svg.illus{width:100%;height:auto;display:block;margin:8px 0 16px}
+svg.illus .note{font:600 16px var(--sans);fill:#163d34}
+aside.lat{background:var(--lat);padding:22px;align-self:start}
+aside.lat h2{font:400 28px/1.1 var(--serif);margin:14px 0}
+.atlas-hoy .btn{background:var(--accent);border-color:var(--accent)}
+.atlas-hoy .btn.ghost{background:transparent;color:var(--ink);border-color:var(--soft-rule)}
+details.evidence{border-top:1px solid var(--soft-rule);padding:15px 0}
+details.evidence>summary{font:600 15px var(--sans);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.rule{opacity:.85}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ac4723;outline-offset:2px}
+@media(max-width:720px){.agrid{grid-template-columns:1fr;gap:16px}}
+/* Phone (Atlas.html at ≤720 px): the five destinations share one line; the secondary links keep every option
+   but scroll sideways on one line, so the question and its illustration come before any list. */
+@media(max-width:720px){
+ .th .main{display:flex;justify-content:space-between;gap:0;flex-wrap:nowrap;width:100%;margin:0}
+ .th .main a{font-size:13px;padding:0 3px;white-space:nowrap}
+ .sub{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+ .sub a{white-space:nowrap}
+ .atlas-hoy h1.q{margin-top:8px}
+}
+
+/* --- Explorar: the atlas leads (map, layers, time), then the calendar, the outings and the library --- */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:0 0 8px;font:600 14px var(--sans)}
+.explore .title{margin-bottom:14px;align-items:flex-end}
+.explore .title .lede{margin:0;max-width:26em;font-size:16px}
+.explore h1{font-size:clamp(34px,4.4vw,54px)}
+.platform details>summary{min-height:44px;cursor:pointer}
+.jump a{min-height:44px;display:inline-flex;align-items:center}
+.explore .agrid{margin:14px 0 22px}
+.region-tabs{display:flex;gap:8px;margin:0 0 10px}
+.region-tabs .tabbtn[aria-selected=true]{background:var(--ink);color:#fff}
+figure.map{position:relative;padding:8px}
+figure.map figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:600 15px var(--sans);padding:2px 4px 8px}
+.map-tools{display:flex;gap:6px;margin:0}
+.btn.sq{padding:0;width:44px;font-size:20px}
+.btn[disabled]{opacity:.45;cursor:default}
+.map-frame{position:relative;background:#f4f6f1;border-radius:6px;overflow:hidden}
+svg.map-draw{width:100%;height:auto;max-height:max(180px,calc(100vh - 450px));display:block;cursor:grab;touch-action:pan-y}
+svg.map-over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+figure.map path.t,figure.map path.w{vector-effect:non-scaling-stroke}
+figure.map path.w{fill-opacity:.85}
+figure.map a.sel path{stroke:var(--accent);stroke-width:3}
+figure.map text.lab{font:600 12px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.map-over .scale line{stroke:var(--ink);stroke-width:3}
+.map-over text{font:600 12px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#f4f6f1;stroke-width:3px}
+.map-over .north path{fill:var(--ink)}
+.sym-v{fill:var(--accent);fill-opacity:.92;stroke:#fff;stroke-width:1.5}
+.sym-e{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.sym-t{font:700 11px var(--sans);fill:#fff;pointer-events:none}
+.sym-t.e{fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.unmapped{margin:8px 4px 2px}
+.timebar fieldset{margin:14px 0 6px;background:#fff}
+.timebar legend{font:600 14px var(--sans);padding:0 6px}
+.timebar .modes,.when-row{display:flex;flex-wrap:wrap;gap:0 18px}
+.when-row{gap:12px;margin:4px 0}
+.fld.slider input{width:100%;min-height:44px;padding:0;border:0;background:transparent;accent-color:var(--accent)}
+.row.tight{margin:6px 0 6px;gap:8px}
+aside.lat.layers h3{font:600 16px var(--sans);margin:16px 0 6px}
+details.fold>summary{font:600 16px var(--sans);min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:22px;line-height:1;padding:0 6px}
+details.fold[open]>summary::after{content:"\2212"}
+.sel dl.facts{font-family:var(--sans);font-size:15px}
+.sw{display:inline-block;width:18px;height:14px;border-radius:3px;border:1.5px solid var(--ink);flex:none}
+.sw-territory{background:#e3ebe4}
+.sw-water{background:#dfe8ee;border-color:#2c5d73}
+.sw-visits{background:var(--accent);border-color:var(--accent);border-radius:50%;width:14px}
+.sw-effort{border-style:dashed;border-radius:50%;width:14px;background:transparent}
+.sw-habitat,.sw-pressures,.sw-pnoa-orto,.sw-topage,.sw-meso-2019,.sw-onf-forets{background:repeating-linear-gradient(45deg,#fff,#fff 3px,var(--rule) 3px,var(--rule) 6px);border-color:var(--rule)}
+ul.lay li.off label{color:#466a5f;font-weight:400}
+.sel h4{font:400 24px/1.15 var(--serif);margin:2px 0 8px}
+table.atlas-list tr.sel>*{background:var(--lat)}
+table.atlas-list tr[data-entity-row]{cursor:pointer}
+table.cal-year{width:100%;border-collapse:collapse;margin:8px 0 18px;table-layout:fixed}
+table.cal-year th,table.cal-year td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:middle;text-align:left}
+table.cal-year thead th{font:600 12px var(--sans);color:#466a5f}
+table.cal-year th[scope=row],table.cal-year thead th:first-child{width:40%}
+table.cal-year th[scope=row]{font:600 15px/1.3 var(--sans)}
+table.cal-year th[scope=row] .tag{margin:6px 8px 4px 0;display:inline-block}
+table.cal-year{position:relative}
+.win-text{display:block}
+.months{display:grid;grid-template-columns:repeat(12,1fr);text-align:center}
+svg.ribbon{display:block;width:100%;height:22px}
+.ribbon .tick{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.ribbon .win{fill:#76967f}
+.ribbon .win.st-expected{fill:#c9a05a}
+.ribbon .win.st-recent{fill:var(--accent)}
+.ribbon .win.st-to_confirm{fill:#fff;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.ribbon .mark{stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+tr.dim .ribbon .win{opacity:.4}
+tr.elsewhere th a{color:#466a5f}
+.cal-cards{align-items:start}
+details.card.cal>summary{cursor:pointer;display:block;min-height:44px}
+details.card.cal>summary .eyebrow{display:block}
+details.card.cal>summary h3{margin:0 0 6px}
+.inwin{display:block;margin-top:4px}
+figure.art{margin:12px 0;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px}
+svg.art-svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+figure.art figcaption{text-align:center}
+ol.stops{padding-left:22px;margin:8px 0;font:15px/1.4 var(--sans)}
+ol.stops summary{min-height:44px;padding:10px 0;cursor:pointer}
+ol.stops summary .small{white-space:nowrap}
+[data-plan-out]>details{grid-column:1/-1}
+@media(max-width:720px){
+ /* the equivalent list as one card per place: nothing to scroll sideways on a phone */
+ table.atlas-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.atlas-list,table.atlas-list tbody,table.atlas-list tr,table.atlas-list th,table.atlas-list td{display:block;width:auto}
+ table.atlas-list tr{border:1px solid var(--rule);border-radius:8px;background:#fff;padding:10px 12px;margin:0 0 10px}
+ table.atlas-list th,table.atlas-list td{border:0;padding:3px 0}
+ table.atlas-list th{font-size:16px}
+ table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
+ table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
+ .explore h1{font-size:clamp(28px,8vw,40px)}
+ .explore .title{gap:6px}
+ .explore .title .lede{font-size:15px;line-height:1.35}
+ .region-tabs{margin-bottom:6px}
+ figure.map figcaption{padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:350px){.th .main{flex-wrap:wrap;justify-content:flex-start;gap:0 12px}}
+
+/* --- Observar: photographic monitoring and comparison between visits and years --- */
+.observe .title{margin-bottom:10px}
+.observe .title .lede{margin:0;max-width:26em;font-size:16px}
+.observe h1{font-size:clamp(30px,4.4vw,54px)}
+ol.method{padding-left:22px;margin:8px 0 14px;max-width:46em}
+.pseries-list{align-items:start;margin:14px 0}
+.card.pseries{grid-column:1/-1;min-width:0}
+.fld.wide{flex:1 1 280px}
+.fld.wide input{width:100%}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.thumb{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:72px;padding:3px;border:2px solid transparent;border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.thumb img{width:66px;height:50px;object-fit:cover;border-radius:5px;display:block}
+.thumb.on{border-color:var(--accent)}
+figure.shot{margin:10px 0}
+figure.shot img{max-width:100%;max-height:60vh;height:auto;width:auto;border-radius:6px;display:block}
+.cmp{position:relative;margin:10px 0;border-radius:6px;overflow:hidden;background:#fff}
+.cmp figure{margin:0}
+.cmp img{display:block;width:100%;height:100%;object-fit:contain;background:#f4f6f1}
+.cmp figcaption{padding:4px 6px}
+.cmp-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:transparent}
+.cmp-side img{aspect-ratio:var(--ratio)}
+.cmp-curtain,.cmp-blend{aspect-ratio:var(--ratio);max-height:70vh;margin-inline:auto}
+.cmp-curtain figure,.cmp-blend figure{position:absolute;inset:0}
+.cmp-curtain figcaption,.cmp-blend figcaption{position:absolute;bottom:0;left:0;background:rgba(255,255,255,.88);border-radius:0 6px 0 0}
+.cmp-curtain .top figcaption,.cmp-blend .top figcaption{left:auto;right:0;border-radius:6px 0 0 0}
+.cmp-curtain .top{clip-path:inset(0 0 0 var(--pos))}
+.cmp-curtain::after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--accent)}
+.cmp-blend .top{opacity:var(--pos)}
+.cmp-tools{align-items:flex-end}
+.cmp-tools fieldset.modes{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0 14px}
+.observe .cmp-tools fieldset.modes label.check{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.observe label.btn{position:relative}
+.observe label.btn:has(input:focus-visible){outline:3px solid #ac4723;outline-offset:2px}
+.block.copy{margin-top:18px}
+figure.art.stages{max-width:520px}
+figure.art.stages svg.art-svg{max-width:420px}
+ul.stage-names{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 14px;margin:6px 4px}
+tr.chg>*{background:var(--lat)}
+tr.chg td:last-child{font-weight:700}
+.strip12{display:inline-grid;grid-template-columns:repeat(12,16px);gap:2px;vertical-align:middle;margin-right:8px}
+.strip12 i{font:600 9px/16px var(--sans);font-style:normal;text-align:center;color:var(--ink);border:1px solid var(--rule);border-radius:2px;
+ background:color-mix(in srgb,var(--accent) calc(var(--v)*70%),#fff)}
+@media(max-width:720px){
+ .cmp-side{grid-template-columns:1fr}
+ .add-photo .btn{flex:1 1 auto}
+}
+
+/* Análisis: own visits by place and month */
+table.cov td,table.cov thead th{text-align:center;padding-inline:.3rem}
+table.cov td.has{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:600}
+table.cov tbody th{text-align:left;white-space:nowrap}
+ul.gaps li{margin-block:.35rem}
+#faltan{margin-top:1.6rem}
+p.origin a{font-weight:600}
+p.origin code{overflow-wrap:anywhere}
+label.check{display:flex;gap:.6rem;align-items:flex-start;min-height:44px;padding-block:.5rem}
+label.check input{inline-size:1.25rem;block-size:1.25rem;flex:none;margin-top:.15rem}
+
+/* --- Phone: the secondary links fold into one «Más» menu (the button exists only with scripts; without them the
+   links stay as a wrapping list), and the five destinations sit at the bottom edge, within reach of the thumb. --- */
+.more{display:none;font:600 14px/1 var(--sans);color:var(--ink);background:none;border:1px solid #9fb3a8;border-radius:999px;
+ min-height:44px;padding:0 16px;cursor:pointer}
+.more[aria-expanded=true]{background:var(--ink);color:#faf9f2}
+@media(max-width:720px){
+ .more:not([hidden]){display:inline-flex;align-items:center}
+ .sub{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}
+ .sub.menu{display:none}
+ .sub.menu.open{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-bottom:1px solid var(--rule)}
+ .sub.menu.open a{white-space:normal}
+ .th{flex-wrap:nowrap;min-height:60px}
+ .th .main{position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;margin:0;order:0;background:#faf9f2;
+  border-top:1px solid var(--rule);padding:0 4px env(safe-area-inset-bottom);justify-content:space-around}
+ .th .main a{flex:1;justify-content:center;min-height:54px;font-size:13px;padding:0 2px}
+ .th .main a[aria-current=page]{box-shadow:inset 0 2px 0 var(--tile)}
+ body.terr{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+ body.terr.typing .th .main{display:none}
+ body.terr.typing{padding-bottom:0}
+}
+@media print{.more{display:none!important}}
+/* Mis lugares: reorder without dragging — two buttons per saved place, 44 px targets */
+ul.places li:has(.reorder){display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+ul.places .reorder{display:flex;gap:6px}
+ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
+ul.places .reorder .btn[disabled]{opacity:.35}
+#mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
+
+</style>
+<script defer src="../../app.js"></script>
+
+<script defer src="../../plataforma.js"></script>
+<script defer src="../../analisis.js"></script>
+<script defer src="../../lugares.js"></script>
+</head>
+<body class="terr" data-page="analysis">
+<div class="wrap">
+<header class="th">
+<a class="brand" href="../../fr/?general"><b>Terra</b> <i>Aperta</i></a>
+<nav class="main" aria-label="Navigation principale"><a data-nav="hoy" href="../../fr/lieux/">Aujourd’hui</a><a href="../../fr/explorer/">Explorer</a><a href="../../fr/observer/">Observer</a><a href="../../fr/participer/">Participer</a><a data-nav="mine" href="../../fr/lieux/">Mon monde</a></nav>
+<button class="more" type="button" aria-expanded="false" aria-controls="subnav" data-more hidden>Plus</button>
+</header>
+<nav class="sub" id="subnav" aria-label="Accès secondaires"><a href="../../ediciones/fr/">Éditions</a><a href="../../fr/?general">Répertoire</a><a href="../../fr/methode.html">Méthode</a><a href="../../fr/sources/">Sources</a><a href="../../fr/etat-du-service/">État du service</a><a href="../../fr/analyse/" aria-current="page">Analyse</a><a href="../../fr/atlas/">Atlas du Pas</a><a href="../../fr/ici/">Je suis ici</a><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Carnet de terrain ↗</a><a href="../../analisis/" hreflang="es" lang="es" data-switch>Español</a></nav>
+<p id="offline" class="notice" role="status" data-offline="Hors ligne · Copie enregistrée de cette page." data-error="Copie enregistrée · Impossible de mettre à jour cette fiche"
+   data-saved="enregistrée le {d}" hidden>Hors ligne · Copie enregistrée de cette page.</p>
+<p id="session" class="notice" role="status" hidden>Pour cette visite uniquement</p>
+<main class="platform analysis" id="main">
+<div class="title"><div><p class="eyebrow">Analyse <span>/</span> Édition</p><h1>Couverture de l’eau</h1></div></div>
+<p class="lede">Choisis la date de connaissance et la portée. Chaque chiffre ouvre son origine ; l’export porte un manifeste reproductible.</p>
+<form class="filters-form" data-analysis onsubmit="return false">
+<label class="fld"><span>Date de connaissance</span><select name="rev"><option value="0">18 décembre 2026 · révision 1</option><option value="1">19 décembre 2026 · révision 1</option><option value="2">19 décembre 2026 · révision 2</option><option value="3" selected>20 décembre 2026 · révision 1</option></select></label>
+<label class="fld"><span>Mode</span><select name="mode"><option value="published">Publié jusqu’alors</option>
+<option value="observed">Observé sur cette période</option></select></label></form>
+<p class="small" data-analysis-meta></p>
+<div class="tbl"><table class="data" data-coverage><caption>Couverture de l’eau · Évaluées + Sans données + Exclues = Total</caption>
+<thead><tr><th>Portée</th><th>Évaluées</th><th>Sans données</th><th>Exclues</th><th>Total</th><th>Avec signal</th></tr></thead>
+<tbody><tr><th scope="row">Cantábrico</th><td>30</td><td>3</td><td>75</td><td>108</td><td>11</td></tr><tr><th scope="row">Guadalquivir</th><td>16</td><td>0</td><td>1</td><td>17</td><td>5</td></tr><tr><th scope="row">Guadiana</th><td>13</td><td>0</td><td>22</td><td>35</td><td>6</td></tr><tr><th scope="row">Júcar</th><td>0</td><td>42</td><td>3</td><td>45</td><td>0</td></tr></tbody></table></div>
+<p class="small" data-check>Contrôle : La somme des catégories égale le total</p>
+<div class="tbl"><table class="data" data-hg><caption>Masse d’eau souterraine Champigny (HG103, code du référentiel français)</caption><thead><tr><th>Points</th><th>Classés</th>
+<th>Sans classe</th><th>Bas</th><th>Très bas</th></tr></thead><tbody></tbody></table></div>
+<p class="small origin" data-origin><a href="../../ediciones/2026-12-20/r1/edicion.json">Origine : ediciones/2026-12-20/r1/edicion.json</a> · sha256 <code>a92516e1978b068b…</code></p>
+<p class="row"><button type="button" class="btn" data-export hidden>Télécharger tableaux et manifeste</button></p>
+<p class="small">Uniquement des agrégats publiés par bassin et par masse d’eau souterraine : aucune observation, position ni personne. Le manifeste indique portée, période, méthode, exclusions, sommes de contrôle et la commande qui le reproduit.</p><p class="small" role="status" data-export-say></p>
+<section id="mis-visitas" aria-labelledby="h-own"><h2 id="h-own">Mes visites : couverture et manques</h2><p class="small">Tes visites closes, par lieu et par mois. Cela sert à décider où revenir, pas à dire ce qu’il y a : un mois sans visite est un effort qui manque, jamais une absence.</p><div data-own-analysis><p class="state" data-own-nojs>Cette section travaille avec les visites gardées sur cet appareil et a besoin de JavaScript.</p></div><script type="application/json" id="own-analysis-data">{"schema": "terra-aperta/analisis-propio/1", "lang": "fr", "catalog": "2026-12-20.1", "places": {"es-pas": "Vallée du Pas", "es-luena": "Luena", "es-pisuena": "Rivière Pisueña", "fr-saint-germain": "Saint-Germain-en-Laye", "fr-hg103": "Nappe du Champigny"}, "t": {"months": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.", "year": "Année", "place": "Lieu", "all": "Tous", "visit": "visite close", "visits": "visites closes", "only_here": "Seulement ce qui se trouve sur cet appareil.", "cov_caption": "Visites closes par lieu et par mois, {y}", "effort": "Effort", "gaps_h": "Où manque-t-il des visites ?", "gaps_lede": "Mois de l’année, jusqu’au mois en cours inclus, sans aucune visite close de ta part, dans tes lieux enregistrés et ceux que tu as visités. Ce n’est pas une carte de l’effort collectif.", "missing": "il manque {n} mois sur {of} :", "no_gap": "aucun mois sans visite.", "future": "l’année n’a pas encore commencé.", "empty": "Pas encore de visite close ni de lieu enregistré avec cette identité. Enregistre un lieu ou note une visite dans Observer.", "export_h": "Exporter mes visites", "export_lede": "Un tableau et son manifeste : portée, période, protocoles et versions, effort, couverture par mois, exclusions et somme de contrôle.", "in_table": "Il contient : date, lieu (un territoire, pas un point), protocole et version, minutes, conditions, complétude, arrêts et résultats.", "not_in_table": "Il ne contient jamais : positions, notes libres, photos, compte ni les champs de chaque relevé.", "confirm": "J’ai vérifié ce que contient le tableau et je veux le télécharger.", "download": "Télécharger tableau et manifeste", "nothing": "Aucune visite close dans cette sélection : rien à exporter.", "done": "{n} lignes téléchargées. Somme du tableau : {h}…", "protocol": "Protocole", "all_versions": "toutes les versions", "no_version": "sans version", "cmp_h": "Comparer deux périodes", "cmp_lede": "Le même protocole, dans la même version, au lieu choisi plus haut. On compte des arrêts par résultat : aucun n’est une preuve d’absence.", "per_a": "Période A", "per_b": "Période B", "from": "du", "to": "au", "cmp_go": "Comparer", "period": "Période", "dates": "Dates", "visits_h": "Visites", "complete_h": "Complètes", "months_h": "Mois avec visite", "detected_h": "Détecté / arrêts cherchés", "share_h": "Proportion avec détection", "cmp_ok": "Comparables : même protocole et même version. La proportion ne compte que les arrêts cherchés (détecté ou cherché sans détecter).", "cmp_effort": "Attention : l’effort n’est pas le même (B a consacré {x} fois les minutes de A) ; une proportion différente peut en venir.", "cmp_c_places": "Les lieux ne sont pas les mêmes sur les deux périodes : le mélange de lieux peut expliquer la différence.", "cmp_c_zero_effort": "Une période n’a aucune minute notée : l’effort ne peut pas être comparé.", "cmp_c_ecology": "Même protocole et même version ne garantissent pas que les périodes soient comparables sur le plan écologique (météo, saison, origine de chaque visite).", "cmp_empty": "L’une des deux périodes n’a aucune visite close avec ce protocole : pas de comparaison.", "cmp_mixed_protocols": "Une période mélange plusieurs protocoles ou versions : pas de comparaison.", "cmp_different_protocols": "Les périodes utilisent des protocoles ou des versions différents : pas de comparaison.", "cmp_no_version": "Les visites ne portent pas de version du protocole : impossible d’assurer qu’elles sont comparables.", "cmp_bad_dates": "Vérifie les dates : chaque période a besoin d’un début et d’une fin, et le début ne peut pas être postérieur."}, "protocols": {"viriditas": "Viriditas · première feuille du hêtre", "birds-timed": "Oiseaux · écoute de durée connue", "flower-visits": "Visites florales chronométrées (pratique libre)", "water-photo": "Eau et paysage · photo répétée du tronçon", "custody-casual": "Garde · découverte fortuite"}}</script></section>
+<section aria-labelledby="h-sens"><h2 id="h-sens">Requête sensible</h2>
+<p class="row"><button type="button" class="btn ghost" data-sensitive hidden>Demander des localisations d’espèces</button></p>
+<p class="state" data-sensitive-out role="status" hidden>Bloquée : Terra Aperta ne garde ni ne publie de localisations d’espèces.</p></section>
+<script type="application/json" id="analysis-data">{"schema": "terra-aperta/analisis/1", "revisions": [{"date": "2026-12-18", "revision": 1, "emitted": "2026-12-18T19:20Z", "file": "ediciones/2026-12-18/r1/edicion.json", "sha256": "9cac4f2e4866cdc908330256275ebb7c2f26a2ac80df72cdd0d7c528ec6080b4", "coverage": null, "hg103": null}, {"date": "2026-12-19", "revision": 1, "emitted": "2026-12-19T13:33Z", "file": "ediciones/2026-12-19/r1/edicion.json", "sha256": "9d4d69b65748cc3ee3167a5ae21296095ea3d59f265703b263c992c5f2fccedf", "coverage": {"by_basin": {"cantabrico": {"evaluated": 30, "no_data": 3, "excluded": 75, "with_signal": 11}, "guadalquivir": {"evaluated": 16, "no_data": 0, "excluded": 1, "with_signal": 5}, "guadiana": {"evaluated": 13, "no_data": 0, "excluded": 22, "with_signal": 6}, "jucar": {"evaluated": 0, "no_data": 42, "excluded": 3, "with_signal": 0}}, "period": ["2026-11-19", "2026-12-18"], "provenance": {"url": "https://asensio94.github.io/caudal-ecologico/", "files": [{"url": "https://asensio94.github.io/caudal-ecologico/evaluated.json", "sha256": "521dcd52376aa0fc593eb768719ad9caf02da2e090beb03c258316987a375ad7"}], "license": "CC BY 4.0", "rule": null}}, "hg103": null}, {"date": "2026-12-19", "revision": 2, "emitted": "2026-12-19T13:58Z", "file": "ediciones/2026-12-19/r2/edicion.json", "sha256": "80d2892c2d24a0514e3dbd047e3ad5e1b8d668ceb31e96c04162f7f981e511e0", "coverage": {"by_basin": {"cantabrico": {"evaluated": 30, "no_data": 3, "excluded": 75, "with_signal": 11}, "guadalquivir": {"evaluated": 16, "no_data": 0, "excluded": 1, "with_signal": 5}, "guadiana": {"evaluated": 13, "no_data": 0, "excluded": 22, "with_signal": 6}, "jucar": {"evaluated": 0, "no_data": 42, "excluded": 3, "with_signal": 0}}, "period": ["2026-11-19", "2026-12-18"], "provenance": {"url": "https://asensio94.github.io/caudal-ecologico/", "files": [{"url": "https://asensio94.github.io/caudal-ecologico/evaluated.json", "sha256": "521dcd52376aa0fc593eb768719ad9caf02da2e090beb03c258316987a375ad7"}], "license": "CC BY 4.0", "rule": null}}, "hg103": {"value": 4, "of": 15, "unit": "piezómetros", "points": 22, "classified": 15, "unclassified": 7, "low": 2, "very_low": 2, "month": "2026-11", "provenance": {"url": "https://asensio94.github.io/acuiferos-francia/fr/", "files": [{"url": "https://asensio94.github.io/acuiferos-francia/evaluated.json", "sha256": "3bbbcd7c82a3356dbc3f2fb1c1ab00d0406fa02f36c01b626bbd2159135b6738"}, {"url": "https://asensio94.github.io/acuiferos-francia/signals.json", "sha256": "40c06f34ff4af7ab11102d3b3ed2070fba59ee262376f386e62f41c7f3dee27f"}], "license": "Licence Ouverte 2.0 (ADES, BRGM)", "rule": "Clase del último mes completo frente al mismo mes de los demás años (al menos 15); señal si la probabilidad es 0,20 o menos (bajo o muy bajo)"}}}, {"date": "2026-12-20", "revision": 1, "emitted": "2026-12-20T13:45Z", "file": "ediciones/2026-12-20/r1/edicion.json", "sha256": "a92516e1978b068b7cf9ca3650b81b2376873098bf647b55a70199c935d51620", "coverage": {"by_basin": {"cantabrico": {"evaluated": 30, "no_data": 3, "excluded": 75, "with_signal": 11}, "guadalquivir": {"evaluated": 16, "no_data": 0, "excluded": 1, "with_signal": 5}, "guadiana": {"evaluated": 13, "no_data": 0, "excluded": 22, "with_signal": 6}, "jucar": {"evaluated": 0, "no_data": 42, "excluded": 3, "with_signal": 0}}, "period": ["2026-11-20", "2026-12-19"], "provenance": {"url": "https://asensio94.github.io/caudal-ecologico/", "files": [{"url": "https://asensio94.github.io/caudal-ecologico/evaluated.json", "sha256": "1c5f43feea1df0d43d916eb9c7dbd70b80c2a28aac1fa5f0650d9aefbd7352bf"}], "license": "CC BY 4.0", "rule": null}}, "hg103": {"value": 4, "of": 15, "unit": "piezómetros", "points": 22, "classified": 15, "unclassified": 7, "low": 2, "very_low": 2, "month": "2026-11", "provenance": {"url": "https://asensio94.github.io/acuiferos-francia/fr/", "files": [{"url": "https://asensio94.github.io/acuiferos-francia/evaluated.json", "sha256": "ed31bed23a93cd94d1aaefc1bfa65701a8e88fc34befa0aef224c96319bd94ee"}, {"url": "https://asensio94.github.io/acuiferos-francia/signals.json", "sha256": "73a06d43e262b2299556d2d9db2e24160325cd57945cba87c68f4f8cef2a4c8f"}], "license": "Licence Ouverte 2.0 (ADES, BRGM)", "rule": "Clase del último mes completo frente al mismo mes de los demás años (al menos 15); señal si la probabilidad es 0,20 o menos (bajo o muy bajo)"}}}], "names": {"cantabrico": "Cantábrico", "guadalquivir": "Guadalquivir", "guadiana": "Guadiana", "jucar": "Júcar"}, "t": {"revision": "révision", "period": "Période"}}</script>
+</main>
+</div>
+<footer class="tf"><div class="wrap"><p><a href="../../ediciones/2026-12-20/r1/fr/">Édition du 20 décembre 2026 · Révision 1</a> · <a href="../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer vos lieux, utilisez « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
+<script type="application/json" id="catalogue">{"key":"terra-aperta.places.v1","lang":"fr","places":[{"id":"es-pas","name":"Vallée du Pas","kind":"Bassin versant","region":"Vejorís · Cantabrie","href":"fr/lieux/es-pas/","words":"valle del pas | vallee du pas | vejoris | santiurde de toranzo | pas pisuena | pas | cantabria | espana | espagne | vejoris · cantabria | vejoris · cantabrie | cuenca | bassin versant"},{"id":"es-luena","name":"Luena","kind":"Commune","region":"Cantabrie · 39039","href":"fr/lieux/es-luena/","words":"luena | luena | 39039 | cantabria | espana | espagne | cantabria · 39039 | cantabrie · 39039 | municipio | commune"},{"id":"es-pisuena","name":"Rivière Pisueña","kind":"Rivière","region":"Affluent du Pas · Cantabrie","href":"fr/lieux/es-pisuena/","words":"rio pisuena | riviere pisuena | pisuena | cantabria | espana | espagne | afluente del pas · cantabria | affluent du pas · cantabrie | rio | riviere"},{"id":"fr-saint-germain","name":"Saint-Germain-en-Laye","kind":"Commune","region":"Yvelines · France","href":"fr/lieux/fr-saint-germain/","words":"saint germain en laye | saint germain en laye | yvelines | ile de france | francia | france | yvelines · francia | yvelines · france | municipio | commune"},{"id":"fr-hg103","name":"Nappe du Champigny","kind":"Masse d’eau souterraine","region":"HG103 · France","href":"fr/lieux/fr-hg103/","words":"acuifero de champigny | nappe du champigny | champigny | nappe du champigny | hg103 | francia | france | hg103 · francia | hg103 · france | masa de agua subterranea | masse d eau souterraine"}],"routes":{"home":"fr/","places":"fr/lieux/","here":"fr/ici/"}}</script>
+</body>
+</html>

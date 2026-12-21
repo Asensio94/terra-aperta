@@ -1,0 +1,9 @@
+{
+ "formato": "viriditas-correcciones",
+ "version": 1,
+ "correcciones": [
+  {"correccion_id": "K-001", "intercambio": "visitas", "clave": "V010", "campo": "estado", "valor_anterior": "B",
+   "valor_nuevo": "C", "motivo": "SINTÉTICO: la foto de detalle muestra punta verde; se anotó B por error de tecla",
+   "autor": "OBS-02", "instante": "2027-04-06T18:00"}
+ ]
+}

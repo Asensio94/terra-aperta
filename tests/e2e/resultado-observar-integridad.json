@@ -1,0 +1,112 @@
+{
+ "when": "2026-12-21T10:42:05.432Z",
+ "ok": 21,
+ "total": 21,
+ "results": [
+  {
+   "step": "R1 vista previa inicial: +1 serie, +1 foto, +1 nota",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +1, =0Fotos: +1, =0 Notas libres: +1, =0Series de Viriditas: +0, =0Elementos rechazados por no cumplir el formato: 0«+»"
+  },
+  {
+   "step": "R1 el fallo de escritura del estado de campo da aviso con role=\"alert\" «Copia añadida solo en parte», sin «1 notas»",
+   "ok": true,
+   "detail": "alert · Copia añadida solo en parte: 1 series de fotos y 1 fotos guardadas. Las notas y las series de Viriditas de la copia NO s"
+  },
+  {
+   "step": "R1 tras recargar: 1 foto y 0 notas de esa copia (la nota no sobrevive en memoria)",
+   "ok": true,
+   "detail": "fotos=1, notas=-"
+  },
+  {
+   "step": "R1 al reabrir la copia: serie =1, foto =1 (ya existente) y nota +1 (nueva)",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +0, =1Fotos: +0, =1 Notas libres: +1, =0Series de Viriditas: +0, =0Elementos rechazados por no cumplir el formato: 0«+»"
+  },
+  {
+   "step": "R1 aplicar sin fallo: la nota queda, sobrevive a otra recarga y no hay series ni fotos duplicadas",
+   "ok": true,
+   "detail": "series=1, fotos=1, notas=n_r1 · Copia añadida: 0 series de fotos, 0 fotos, 1 notas y 0 series de Viriditas nueva"
+  },
+  {
+   "step": "R2 borrar serie con una foto añadida por otra conexión durante la confirmación: 0 series y 0 fotos de esa serie",
+   "ok": true,
+   "detail": "antes=2, con extra=3, tras borrar: series=0, fotos=0"
+  },
+  {
+   "step": "R3 foto a una serie borrada por otra conexión: aviso role=\"alert\" exacto y 0 fotos de esa serie",
+   "ok": true,
+   "detail": "alert · Esa serie ya no existe en este dispositivo. No se ha guardado la foto. · fotos=0"
+  },
+  {
+   "step": "R4 foto con segmento de comentario JPEG (0xFE) tras SOI: rechazada en la vista previa (rechazados ≥ 1, fotos +0)",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +1, =0Fotos: +0, =0 Notas libres: +0, =0Series de Viriditas: +0, =0Elementos rechazados por no cumplir el formato: 1«+» se añade; «=» coincide exactamente en e"
+  },
+  {
+   "step": "R5 [es] serie reutilizada borrada antes de aplicar: aviso de almacén cambiado y, tras recargar, ni foto huérfana ni serie resucitada",
+   "ok": true,
+   "detail": "vista previa series +0 =1, fotos +1; alert · Este almacén ha cambiado mientras mirabas la vista previa: no se ha añ; tras recargar series=0, fotos=0"
+  },
+  {
+   "step": "R5 [es] serie sustituida por otra con el mismo identificador: mismo aviso, no se añade la foto y la serie nueva no se toca",
+   "ok": true,
+   "detail": "alert · Este almacén ha cambiado mientras mirabas la vista previa: n; tras recargar series=1 («Otra serie con el mismo identificador»), fotos=0"
+  },
+  {
+   "step": "R5 [es] control sin cambios entre vista previa y aplicación: la foto entra en su serie",
+   "ok": true,
+   "detail": "status · Copia añadida: 0 series de fotos, 1 fotos, 0 notas y 0 series de Virid"
+  },
+  {
+   "step": "R6 [es] solo memoria: la copia con serie, foto, nota y serie de Viriditas se anuncia en parte (alerta) y dice lo guardado; tras recargar, nota y Viriditas no están",
+   "ok": true,
+   "detail": "almacén=memory; alert · Copia añadida solo en parte: 1 series de fotos y 1 fotos guardadas. Las notas y las series; tras recargar notas=-, Viriditas=F-PAS-B01,F-SGL-U01, series=1, fotos=1"
+  },
+  {
+   "step": "R6 [es] solo memoria: una copia solo de notas tampoco se da por añadida",
+   "ok": true,
+   "detail": "alert · Copia añadida solo en parte: 0 series de fotos y 0 fotos guardadas. Las notas y las series; tras recargar notas=-"
+  },
+  {
+   "step": "R6 [es] vuelve el almacenamiento: la misma copia añade solo lo que faltaba (serie =1, foto =1, nota +1, Viriditas +1) y, tras recargar, todo está una vez",
+   "ok": true,
+   "detail": "almacén=indexeddb; vista previa [[0,1],[0,1],[1,0],[1,0]]; status · Copia añadida: 0 series de fotos, 0 fotos, 1 notas y 1 series de Viriditas nueva; series=1, fotos=1"
+  },
+  {
+   "step": "R5 [fr] serie reutilizada borrada antes de aplicar: aviso de almacén cambiado y, tras recargar, ni foto huérfana ni serie resucitada",
+   "ok": true,
+   "detail": "vista previa series +0 =1, fotos +1; alert · Ce stockage a changé pendant l’aperçu : rien n’a été ajouté. Rouvre la; tras recargar series=0, fotos=0"
+  },
+  {
+   "step": "R5 [fr] serie sustituida por otra con el mismo identificador: mismo aviso, no se añade la foto y la serie nueva no se toca",
+   "ok": true,
+   "detail": "alert · Ce stockage a changé pendant l’aperçu : rien n’a été ajouté.; tras recargar series=1 («Otra serie con el mismo identificador»), fotos=0"
+  },
+  {
+   "step": "R5 [fr] control sin cambios entre vista previa y aplicación: la foto entra en su serie",
+   "ok": true,
+   "detail": "status · Copie ajoutée : 0 séries de photos, 1 photos, 0 notes et 0 séries Viri"
+  },
+  {
+   "step": "R6 [fr] solo memoria: la copia con serie, foto, nota y serie de Viriditas se anuncia en parte (alerta) y dice lo guardado; tras recargar, nota y Viriditas no están",
+   "ok": true,
+   "detail": "almacén=memory; alert · Copie ajoutée en partie seulement : 1 séries de photos et 1 photos enregistrées. Les notes; tras recargar notas=-, Viriditas=F-PAS-B01,F-SGL-U01, series=1, fotos=1"
+  },
+  {
+   "step": "R6 [fr] solo memoria: una copia solo de notas tampoco se da por añadida",
+   "ok": true,
+   "detail": "alert · Copie ajoutée en partie seulement : 0 séries de photos et 0 photos enregistrées. Les notes; tras recargar notas=-"
+  },
+  {
+   "step": "R6 [fr] vuelve el almacenamiento: la misma copia añade solo lo que faltaba (serie =1, foto =1, nota +1, Viriditas +1) y, tras recargar, todo está una vez",
+   "ok": true,
+   "detail": "almacén=indexeddb; vista previa [[0,1],[0,1],[1,0],[1,0]]; status · Copie ajoutée : 0 séries de photos, 0 photos, 1 notes et 1 séries Viriditas nouv; series=1, fotos=1"
+  },
+  {
+   "step": "Z0 ningún error de script no capturado en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

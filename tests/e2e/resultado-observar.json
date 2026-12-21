@@ -1,0 +1,143 @@
+{
+ "when": "2026-12-21T10:40:53.637Z",
+ "phone": "emulated (Edge device metrics)",
+ "ok": 27,
+ "total": 27,
+ "results": [
+  {
+   "step": "O1 es 390 px: sin desbordamiento horizontal y secciones presentes",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O1 es 1220 px: sin desbordamiento horizontal y secciones presentes",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O1 fr 390 px: sin desbordamiento horizontal y secciones presentes",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O1 fr 1220 px: sin desbordamiento horizontal y secciones presentes",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O2 serie fotográfica creada",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O2 dos fotos con fechas distintas muestran tira y comparación",
+   "ok": true,
+   "detail": "2 miniaturas · Entre las dos fotos: 36 días."
+  },
+  {
+   "step": "O2 la foto guardada en IndexedDB no conserva EXIF",
+   "ok": true,
+   "detail": "entrada con EXIF, guardadas=2, EXIF encontrado=false"
+  },
+  {
+   "step": "O3 modo lado a lado activo por defecto y deslizador oculto",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O3 modo cortina y deslizador actualizan --pos",
+   "ok": true,
+   "detail": "30%"
+  },
+  {
+   "step": "O3 modo transparencia y deslizador actualizan --pos",
+   "ok": true,
+   "detail": "75%"
+  },
+  {
+   "step": "O4 fecha futura rechazada sin guardar foto",
+   "ok": true,
+   "detail": "La fecha de la foto no es válida o es posterior a hoy."
+  },
+  {
+   "step": "O5 borrar foto pide confirmación antes de borrar",
+   "ok": true,
+   "detail": "Confirmar el borrado"
+  },
+  {
+   "step": "O5 borrar serie pide confirmación antes de borrar",
+   "ok": true,
+   "detail": "Confirmar el borrado"
+  },
+  {
+   "step": "O6a la copia muestra antes qué sale del dispositivo y no descarga nada sin confirmar",
+   "ok": true,
+   "detail": "{\"conf\":{\"boxes\":[\"photos:false\",\"notes:false:off\",\"viriditas:false:off\",\"texts:false\",\"codes:false:off\"],\"focused\":\"mode\",\"visible\":true},\"mode0\":{\"radios\":2,\"picked\":false,\"go\":true},\"conf2\":[\"photos:true\",\"notes:false:off\",\"viriditas:false:off\"]}"
+  },
+  {
+   "step": "O6 copia local descargada",
+   "ok": true,
+   "detail": "terra-aperta-copia-local-2026-12-21.json"
+  },
+  {
+   "step": "O6 perfil limpio: vista previa muestra conteos exactos (+1 serie, +2 fotos, 0 rechazados)",
+   "ok": true,
+   "detail": "Vista previa de la copiaSeries de fotos: +1, =0Fotos: +2, =0 Notas libres: +0, =0Series de Viriditas: +0, =0Elementos rechazados por no cumplir el formato: 0«+»"
+  },
+  {
+   "step": "O6 tras añadir la copia, la serie y las dos fotos están en el perfil limpio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O6 copia alterada rechazada con aviso exacto de suma de comprobación",
+   "ok": true,
+   "detail": "La copia está alterada o incompleta: su suma de comprobación no coincide. No se añade nada."
+  },
+  {
+   "step": "O7 dos visitas con protocolo muestran tabla de visitas, comparación campo a campo (exactamente 4 cambios) y tabla anual",
+   "ok": true,
+   "detail": "2 visitas, 4 campos distintos, 1 años"
+  },
+  {
+   "step": "O7b enlace [data-photos-of] crea la serie fotográfica de la rama una sola vez y no la duplica",
+   "ok": true,
+   "detail": "Rama del haya norte | Viriditas · HAYA-01"
+  },
+  {
+   "step": "O8 es 390 px con fotos y visitas: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O8 es 1220 px con fotos y visitas: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O8 fr 390 px con fotos y visitas: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O8 fr 1220 px con fotos y visitas: sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "O9 sin red: la página, las fotos y las visitas siguen disponibles",
+   "ok": true,
+   "detail": "2 fotos, 2 visitas"
+  },
+  {
+   "step": "O10 ninguna petición fuera del propio origen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O10 ningún error de script en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

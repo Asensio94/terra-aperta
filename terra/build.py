@@ -68,6 +68,11 @@ def publish_places() -> None:
         logging.info("Places: %d pages", len(territory_web.write(DOCS)))
     except Exception:
         logging.exception("Places: not written")
+    from . import platform
+    try:
+        logging.info("Platform: %d files", len(platform.write(DOCS)))
+    except Exception:
+        logging.exception("Platform: not written")
 
 
 if __name__ == "__main__":

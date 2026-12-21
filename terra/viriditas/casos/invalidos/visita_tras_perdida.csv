@@ -1,0 +1,5 @@
+visita_id,serie_id,fecha,hora_local,zona_horaria,origen,minutos,visibilidad,estado,motivo_i,dano,rama_perdida,foto_general_id,foto_detalle_id,observador
+X1,F-PAS-M02,2027-03-29,10:30,Europe/Madrid,turno,8,buena,A,,ninguno,no,F017G,F017D,OBS-02
+X2,F-PAS-M02,2027-04-01,10:30,Europe/Madrid,turno,8,buena,B,,ninguno,no,F018G,F018D,OBS-02
+X3,F-PAS-M02,2027-04-05,10:30,Europe/Madrid,turno,8,buena,I,"rama rota, no reconocible",rotura,si,F019G,F019D,OBS-02
+X4,F-PAS-M02,2027-04-08,10:30,Europe/Madrid,turno,8,buena,C,,ninguno,no,F019G,F019D,OBS-02

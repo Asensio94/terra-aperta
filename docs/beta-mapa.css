@@ -1,0 +1,111 @@
+/* Terra Aperta · beta · the Explore map as the main thing on the page. Loaded after the page's own style.
+   Everything is scoped to .beta-mapa, a class beta-mapa.js puts on <main>: without the script nothing changes. */
+.beta-mapa{--bm-land:#fbfaf3;--bm-out:#eef0e6;--bm-river:#2c5d73;--bm-forest:#cfdcc4;--bm-line:#8a9c92}
+
+/* ---- top: territory and space */
+.beta-mapa .bm-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:14px 0 12px}
+.beta-mapa .bm-top .region-tabs{margin:0;gap:8px}
+.beta-mapa .bm-top .region-tabs.bm-off{visibility:hidden}
+.beta-mapa .bm-views{display:inline-flex;border:1px solid #9fb3a8;border-radius:999px;padding:3px;background:#fffefa;max-width:100%}
+.beta-mapa .bm-views a{font:600 14px/1 var(--sans);text-decoration:none;color:var(--ink);padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap}
+.beta-mapa .bm-views a[aria-current=page]{background:var(--ink);color:#fff}
+.beta-mapa .bm-views a:focus-visible,.beta-mapa .bm-chip:focus-visible,.beta-mapa .bm-x:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---- the map space: map wide, a narrow column beside it */
+.beta-mapa .agrid{grid-template-columns:minmax(0,1fr) 320px;gap:22px;margin:0 0 26px}
+.beta-mapa .agrid[hidden],.beta-mapa .bm-list[hidden]{display:none}
+.beta-mapa figure.map{padding:10px 10px 6px;border-color:var(--soft-rule)}
+.beta-mapa figure.map figcaption{padding:0 0 8px;gap:8px 12px}
+/* the territory's name is the pressed tab just above: kept for readers, not shown twice */
+.beta-mapa figure.map figcaption>b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.beta-mapa .bm-frames{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.beta-mapa .bm-chip{font:600 13px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid #9fb3a8;border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}
+.beta-mapa .bm-chip[aria-pressed=true]{background:var(--lat);border-color:var(--ink)}
+.beta-mapa .map-frame{background:var(--bm-out);border-radius:6px}
+.beta-mapa .map-frame .map-tools{position:absolute;right:8px;bottom:8px;margin:0;gap:6px;z-index:2}
+.beta-mapa .map-frame .map-tools .btn{background:#fffefa;min-height:44px;box-shadow:0 1px 3px rgba(22,61,52,.18)}
+.beta-mapa .map-frame .map-tools .btn[disabled]{opacity:.55}
+.beta-mapa svg.map-draw{cursor:grab}
+.beta-mapa svg.map-draw:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.beta-mapa .bm-attr{margin:6px 2px 2px;font-size:12.5px;line-height:1.35;color:#4b5f57}
+.beta-mapa .unmapped{margin:4px 2px 2px}
+.beta-mapa #map-keys{margin:8px 2px 0}
+
+/* ---- drawing: context under the places */
+.beta-mapa .bm-ctx path{vector-effect:non-scaling-stroke;fill:none;pointer-events:none}
+.beta-mapa .bm-ctx .bm-region{fill:var(--bm-land);stroke:#5d7268;stroke-width:1.2}
+.beta-mapa .bm-ctx .bm-dept{stroke:var(--bm-line);stroke-width:.9;stroke-dasharray:5 4}
+.beta-mapa .bm-ctx .bm-muni{stroke:var(--bm-line);stroke-width:.8;stroke-dasharray:2 3}
+.beta-mapa .bm-ctx .bm-forest{fill:var(--bm-forest);stroke:#7f9a78;stroke-width:.7}
+.beta-mapa .bm-ctx .bm-river{stroke:var(--bm-river);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.beta-mapa figure.map .labels{display:none}
+.beta-mapa figure.map path.t{fill:#cfdcc9;fill-opacity:.3;stroke:var(--ink);stroke-width:1.8}
+.beta-mapa figure.map path.w{fill:#cfdfe8;fill-opacity:.38;stroke:var(--bm-river);stroke-width:1.2;stroke-dasharray:6 3}
+.beta-mapa figure.map a:focus path,.beta-mapa figure.map a:hover path{stroke:var(--tile);stroke-width:2.6}
+.beta-mapa figure.map a.sel path{stroke:var(--accent);stroke-width:3.2;fill-opacity:.42;stroke-dasharray:none}
+.beta-mapa figure.map a{outline:none;cursor:pointer}
+.beta-mapa .map-over text{stroke:var(--bm-land);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.beta-mapa .map-over .bm-l{font-family:var(--sans);font-weight:600;fill:var(--ink)}
+.beta-mapa .map-over .bm-l-place{font-weight:700}
+.beta-mapa .map-over .bm-l-river{font-style:italic;font-weight:500;fill:var(--bm-river)}
+.beta-mapa .map-over .bm-l-forest{font-style:italic;font-weight:500;fill:#3f6238}
+.beta-mapa .map-over .bm-l-dept{font-weight:600;fill:#5b6d65;letter-spacing:.06em;text-transform:uppercase}
+.beta-mapa .map-over .bm-l-muni{font-weight:500;fill:#5b6d65}
+.beta-mapa .sw-context{background:var(--bm-land);border-color:var(--bm-line);border-style:dashed}
+
+/* ---- the column: card of the chosen place, then layers and date, folded */
+.beta-mapa aside.lat.layers{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.beta-mapa aside.lat.layers>h3,.beta-mapa aside.lat.layers>[data-selection]{display:none}
+.beta-mapa .bm-card{position:relative;background:#fffefa;border:1px solid var(--soft-rule);border-top:3px solid var(--accent);border-radius:4px;padding:14px 16px 12px;margin-bottom:6px}
+.beta-mapa .bm-card:not(.on){border-top-color:var(--soft-rule);background:transparent;border-style:dashed}
+.beta-mapa .bm-card .bm-hint{margin:0}
+.beta-mapa .bm-card .eyebrow{margin:0 34px 2px 0;color:var(--accent)}
+.beta-mapa .bm-card .bm-name{font:400 26px/1.1 var(--serif);margin:0 34px 8px 0;color:var(--ink)}
+.beta-mapa .bm-facts{font:15px/1.4 var(--sans);margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.beta-mapa .bm-facts dt{font-weight:600}.beta-mapa .bm-facts dd{margin:0}
+.beta-mapa .bm-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.beta-mapa .bm-acts .btn{min-height:44px}
+.beta-mapa .bm-x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:transparent;color:var(--ink);font:400 26px/1 var(--sans);cursor:pointer;border-radius:50%}
+.beta-mapa .bm-x:hover{background:var(--lat)}
+.beta-mapa details.fold{border-top:1px solid var(--soft-rule)}
+.beta-mapa details.fold>summary{min-height:48px}
+.beta-mapa .bm-sum{font-weight:400;margin-left:auto;padding-right:8px;color:#3d5a50}
+.beta-mapa .bm-time .timebar{margin:0 0 8px}
+.beta-mapa .bm-time fieldset{border:0;padding:0;margin:0}
+.beta-mapa .bm-time legend{position:absolute;left:-9999px}
+.beta-mapa ul.lay{margin:0 0 6px}
+.beta-mapa ul.lay li{margin-bottom:8px}
+
+/* ---- the other spaces */
+.beta-mapa .bm-list{margin:0 0 26px}
+.beta-mapa .bm-list #h-list{margin-top:6px}
+.beta-mapa #calendario,.beta-mapa #salidas{scroll-margin-top:12px}
+
+@media(max-width:1000px){
+  .beta-mapa .agrid{grid-template-columns:minmax(0,1fr) 264px;gap:16px}
+  .beta-mapa aside.lat.layers{padding:12px 14px}
+}
+@media(max-width:700px){
+  .beta-mapa .agrid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .beta-mapa .map-tools [data-zoom=reset]{display:none}
+}
+@media(max-width:560px){
+  .beta-mapa .bm-top{gap:8px;margin:10px 0}
+  .beta-mapa .bm-views{width:100%;justify-content:space-between}
+  .beta-mapa .bm-views a{padding:0 9px;font-size:13.5px;flex:1;justify-content:center}
+  .beta-mapa .bm-top .region-tabs.bm-off{display:none}
+  .beta-mapa figure.map{padding:8px 6px 4px;margin:0 -6px;border-radius:6px}
+  .beta-mapa #map-keys{display:none}
+  .beta-mapa aside.lat.layers{padding:12px 14px}
+  .beta-mapa .bm-card .bm-name{font-size:23px}
+}
+@media(max-width:360px){
+  .beta-mapa .bm-views a{padding:0 6px;font-size:12.5px}
+  .beta-mapa .bm-chip{padding:0 9px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:no-preference){.beta-mapa .bm-card{transition:border-color .15s}}
+
+/* touch: the «move the map» mode */
+.beta-mapa .bm-grab{font:600 13px/1 system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid #9fb3a8;border-radius:999px;background:#faf9f2;color:#16382e;cursor:pointer}
+.beta-mapa .bm-grab[aria-pressed=true]{background:#16382e;color:#faf9f2}
+.beta-mapa .bm-grab-say{margin:6px 0 0}

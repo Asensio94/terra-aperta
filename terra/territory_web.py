@@ -26,15 +26,21 @@ CUADERNO = "https://asensio94.github.io/cuaderno-campo/"
 
 ROUTES = {
     "es": {"home": "", "places": "lugares/", "place": "lugares/{id}/", "atlas": "atlas/", "here": "aqui/",
-           "archive": "ediciones/", "method": "metodo.html", "saved": "#guardados"},
+           "archive": "ediciones/", "method": "metodo.html", "saved": "#guardados",
+           "explore": "explorar/", "observe": "observar/", "participate": "participar/", "analysis": "analisis/",
+           "health": "estado-servicio/", "sources": "fuentes/"},
     "fr": {"home": "fr/", "places": "fr/lieux/", "place": "fr/lieux/{id}/", "atlas": "fr/atlas/", "here": "fr/ici/",
-           "archive": "ediciones/fr/", "method": "fr/methode.html", "saved": "fr/#guardados"},
+           "archive": "ediciones/fr/", "method": "fr/methode.html", "saved": "fr/#guardados",
+           "explore": "fr/explorer/", "observe": "fr/observer/", "participate": "fr/participer/", "analysis": "fr/analyse/",
+           "health": "fr/etat-du-service/", "sources": "fr/sources/"},
 }
 
 TX = {
     "es": {
-        "nav": ("Hoy", "Atlas", "Estoy aquí", "Cuaderno ↗"), "atlas_fr": "Atlas",
-        "nav_aria": "Navegación principal", "sub_aria": "Accesos secundarios",
+        "nav": ("Hoy", "Atlas", "Estoy aquí", "Cuaderno de Campo ↗"), "atlas_fr": "Atlas",
+        "dest": ("Hoy", "Explorar", "Observar", "Participar", "Mi mundo"),
+        "sub2": ("Directorio", "Fuentes", "Estado del servicio", "Análisis", "Atlas del Pas"),
+        "nav_aria": "Navegación principal", "sub_aria": "Accesos secundarios", "more": "Más",
         "mine": "Mis lugares", "sub": ("Ediciones", "Guardados", "Método"), "switch": "Français",
         "search": "Buscar un lugar", "search_ph": "Vejorís, Saint-Germain, Champigny…",
         "add": "Añadir lugar", "change": "Cambiar lugar",
@@ -74,6 +80,7 @@ TX = {
         "min_label": "Mínimo · {m}", "margin_label": "Margen del proyecto (−5 %) · {m}",
         "curve_alt": "Medias diarias en Carandía del {s} al {e}. La serie de 30 días da cada valor.",
         "series_src": "Serie: {a}. Revisión {c} del repositorio, huella SHA-256 {h}…",
+        "series_attr": {},
         "license": "Licencia de los datos derivados", "permalink": "Fichero en esa revisión",
         "no_series": "Serie diaria de Carandía (cantabrico-1216) no disponible en esta revisión.",
         "bars_cap": "Carandía · Caudal medio diario del {s} al {e}",
@@ -104,7 +111,7 @@ TX = {
                   "mod_high": "Moderadamente alto", "high": "Alto", "very_high": "Muy alto"},
         "fr_source": "Acuíferos de Francia ↗",
         "not_in_edition": "La edición vigente no incluye esta evidencia.",
-        "cuaderno": "Abrir el Cuaderno ↗", "field": "Una invitación a observar, no una tarea.",
+        "cuaderno": "Abrir el Cuaderno de Campo ↗", "field": "Una invitación a observar, no una tarea.",
         "atlas_lede": "Elige un río. La ficha dice qué se mide en él y qué no.",
         "atlas_map": "Cartografía pendiente: la red de cauces 1:25 000 de la Confederación Hidrográfica del Cantábrico "
                      "no se dibuja hasta verificar su procedencia, fecha y licencia. Mientras tanto, el selector es "
@@ -131,7 +138,9 @@ TX = {
     },
     "fr": {
         "nav": ("Aujourd’hui", "Atlas du Pas", "Je suis ici", "Carnet de terrain ↗"), "atlas_fr": "Atlas du Pas",
-        "nav_aria": "Navigation principale", "sub_aria": "Accès secondaires",
+        "dest": ("Aujourd’hui", "Explorer", "Observer", "Participer", "Mon monde"),
+        "sub2": ("Répertoire", "Sources", "État du service", "Analyse", "Atlas du Pas"),
+        "nav_aria": "Navigation principale", "sub_aria": "Accès secondaires", "more": "Plus",
         "mine": "Mes lieux", "sub": ("Éditions", "Favoris", "Méthode"), "switch": "Español",
         "search": "Rechercher un lieu", "search_ph": "Vejorís, Saint-Germain, Champigny…",
         "add": "Ajouter un lieu", "change": "Changer de lieu",
@@ -171,6 +180,9 @@ TX = {
         "min_label": "Minimum · {m}", "margin_label": "Marge du projet (−5 %) · {m}",
         "curve_alt": "Moyennes journalières à Carandía du {s} au {e}. La série sur 30 jours donne chaque valeur.",
         "series_src": "Série : {a}. Révision {c} du dépôt, empreinte SHA-256 {h}…",
+        "series_attr": {"Caudal Ecológico, a partir de los datos provisionales del SAIH de la Confederación Hidrográfica del Cantábrico":
+                        "Caudal Ecológico, à partir des données provisoires du SAIH (système automatique d’information "
+                        "hydrologique) de la Confédération hydrographique du Cantábrico"},
         "license": "Licence des données dérivées", "permalink": "Fichier à cette révision",
         "no_series": "Série journalière de Carandía (cantabrico-1216) indisponible dans cette révision.",
         "bars_cap": "Carandía · Débit moyen journalier du {s} au {e}",
@@ -279,21 +291,36 @@ def catalogue_json(lang: str) -> str:
 
 # --- page shell --------------------------------------------------------------------------------
 
-def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, foot: str = "") -> str:
-    """`page` and `other` are paths under docs/ of this page and of its other-language twin."""
+def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, foot: str = "",
+           scripts: tuple[str, ...] = (), styles: tuple[str, ...] = ()) -> str:
+    """`page` and `other` are paths under docs/ of this page and of its other-language twin; `scripts` are the
+    page's own modules, loaded after plataforma.js; `styles` are its own sheets, linked after the common one."""
     L = TX[lang]
     up = _up(page)
     o = "fr" if lang == "es" else "es"
     hoy, atlas, aqui, cuaderno = L["nav"]
     cur = lambda k: ' aria-current="page"' if here == k else ""
-    nav = (f'<a data-nav="hoy" href="{up}{path_of("places", lang)}"{cur("hoy")}>{hoy}</a>'
-           f'<a href="{up}{path_of("atlas", lang)}"{cur("atlas")}>{atlas}</a>'
-           f'<a href="{up}{path_of("here", lang)}"{cur("here")}>{aqui}</a>'
-           f'<a href="{CUADERNO}" target="_blank" rel="noopener noreferrer">{cuaderno}</a>')
+    d_hoy, d_exp, d_obs, d_par, d_mine = L["dest"]
+    nav = (f'<a data-nav="hoy" href="{up}{path_of("places", lang)}"{cur("hoy")}>{d_hoy}</a>'
+           f'<a href="{up}{path_of("explore", lang)}"{cur("explore")}>{d_exp}</a>'
+           f'<a href="{up}{path_of("observe", lang)}"{cur("observe")}>{d_obs}</a>'
+           f'<a href="{up}{path_of("participate", lang)}"{cur("participate")}>{d_par}</a>'
+           f'<a data-nav="mine" href="{up}{path_of("places", lang)}"{cur("places")}>{d_mine}</a>')
+    # lugares.js stays last of the common modules; a page's enhancement layer (beta-*.js) comes after every other.
+    late = "".join(f'<script defer src="{up}{x}"></script>\n' for x in scripts if x.startswith("beta-"))
+    extra = "".join(f'<script defer src="{up}{x}"></script>\n' for x in scripts if not x.startswith("beta-"))
+    sheets = "".join(f'<link rel="stylesheet" href="{up}{x}">\n' for x in styles)
     ed_l, saved_l, method_l = L["sub"]
+    dir_l, src_l, health_l, an_l, pas_l = L["sub2"]
     sub = (f'<a href="{up}{path_of("archive", lang)}">{ed_l}</a>'
-           f'<a href="{up}{path_of("saved", lang)}">{saved_l}</a>'
+           f'<a href="{up}{path_of("home", lang)}?general">{dir_l}</a>'
            f'<a href="{up}{path_of("method", lang)}">{method_l}</a>'
+           f'<a href="{up}{path_of("sources", lang)}"{cur("sources")}>{src_l}</a>'
+           f'<a href="{up}{path_of("health", lang)}"{cur("health")}>{health_l}</a>'
+           f'<a href="{up}{path_of("analysis", lang)}"{cur("analysis")}>{an_l}</a>'
+           f'<a href="{up}{path_of("atlas", lang)}"{cur("atlas")}>{pas_l}</a>'
+           f'<a href="{up}{path_of("here", lang)}"{cur("here")}>{aqui}</a>'
+           f'<a href="{CUADERNO}" target="_blank" rel="noopener noreferrer">{cuaderno}</a>'
            f'<a href="{up}{other}" hreflang="{o}" lang="{o}" data-switch>{L["switch"]}</a>')
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -310,18 +337,19 @@ def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, f
 <style>
 {CSS}
 </style>
-<script defer src="{up}app.js"></script>
+{sheets}<script defer src="{up}app.js"></script>
 {f'<script defer src="{up}aqui.js"></script>' if here == "here" else ""}
-<script defer src="{up}lugares.js"></script>
-</head>
+<script defer src="{up}plataforma.js"></script>
+{extra}<script defer src="{up}lugares.js"></script>
+{late}</head>
 <body class="terr" data-page="{here}">
 <div class="wrap">
 <header class="th">
 <a class="brand" href="{up}{path_of("home", lang)}?general"><b>Terra</b> <i>Aperta</i></a>
 <nav class="main" aria-label="{L["nav_aria"]}">{nav}</nav>
-<a class="mine" href="{up}{path_of("places", lang)}"{cur("places")}>{L["mine"]}</a>
+<button class="more" type="button" aria-expanded="false" aria-controls="subnav" data-more hidden>{L["more"]}</button>
 </header>
-<nav class="sub" aria-label="{L["sub_aria"]}">{sub}</nav>
+<nav class="sub" id="subnav" aria-label="{L["sub_aria"]}">{sub}</nav>
 <p id="offline" class="notice" role="status" data-offline="{L["offline"]}" data-error="{L["copy_error"]}"
    data-saved="{L["copy_saved"]}" hidden>{L["offline"]}</p>
 <p id="session" class="notice" role="status" hidden>{L["session"]}</p>
@@ -469,7 +497,8 @@ def _series_table(ser: dict, rec: dict, lang: str) -> str:
     src = ""
     if files:
         f = files[0]
-        src = (f'<p class="small">{escape(L["series_src"].format(a=ser["attribution"], c=f["commit"][:7], h=f["sha256"][:12]))} '
+        who = L["series_attr"].get(ser["attribution"], ser["attribution"])
+        src = (f'<p class="small">{escape(L["series_src"].format(a=who, c=f["commit"][:7], h=f["sha256"][:12]))} '
                f'<a href="{escape(f["url"])}">{L["permalink"]}</a> · <a href="{escape(ser["license"])}">{L["license"]}</a></p>')
     return (f'<details class="series"><summary>{L["series_link"]}</summary>'
             f'<table class="tab days"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>{src}</details>')
@@ -622,6 +651,42 @@ def _citation(place: Place, ed: dict | None, lang: str) -> str:
             f'<span class="small" data-copied role="status"></span></div>')
 
 
+def _since_values(place: Place, ed: dict | None) -> str:
+    """What «since your last visit» may compare: for each archived edition and revision («date/rN», as the page stores
+    the edition seen) and the current one,
+    the figures of this place's own evidence keys, with what makes two of them compatible (unit, base, threshold,
+    period). Read at generation time from docs/ediciones; the page compares on the device, also offline."""
+    def pick(e: dict) -> dict:
+        out = {}
+        for key in place.evidence:
+            r = evidence_for(e, key)
+            if not r:
+                continue
+            m, t = r.get("magnitude") or {}, r.get("time") or {}
+            last = m.get("last") or {}
+            out[key] = {"label": (r.get("label") or {}).get("name") or key, "state": r.get("state"), "value": m.get("value"), "of": m.get("of"), "unit": m.get("unit"),
+                        "period_start": t.get("period_start"), "period_end": t.get("period_end"), "month": t.get("month"),
+                        "provisional": bool((r.get("quality") or {}).get("provisional")),
+                        "last": {k: last.get(k) for k in ("date", "value", "unit", "minimum")} if last else None}
+        return out
+    eds: dict[str, dict] = {}
+    root = Path(__file__).resolve().parents[1] / "docs" / "ediciones"
+    try:
+        index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+        for date, info in sorted(index.get("editions", {}).items()):
+            for rev in sorted(r["revision"] for r in info.get("revisions", [])):
+                f = root / date / f"r{rev}" / "edicion.json"
+                if f.exists():
+                    eds[f"{date}/r{rev}"] = pick(json.loads(f.read_text(encoding="utf-8")))
+    except (OSError, ValueError, KeyError):
+        pass
+    if ed:
+        eds[f'{ed["date"]}/r{ed["revision"]}'] = pick(ed)
+    data = {"schema": "terra-aperta/desde-tu-visita/1", "place": place.id, "editions": eds}
+    return ('<script type="application/json" id="since-data">'
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
+
+
 def render_place(place: Place, ed: dict | None, lang: str) -> str:
     L = TX[lang]
     page = path_of("place", lang, place.id)
@@ -653,12 +718,31 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
                f'<button type="button" class="btn ghost" data-act="principal">{L["principal_btn"]}</button>'
                f'<button type="button" class="btn ghost" data-act="remove">{L["remove"]}</button>'
                f'<span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>')
-    body = f"""<main class="hoy" id="main" data-place="{place.id}">
-<div class="title">
-<div><p class="eyebrow">{escape(c1)} <span>/</span> {escape(c2)}</p><h1>{escape(place.name[lang])}</h1></div>
-{when}
+    from .platform.today import RULE, lead
+    from .platform import pages as _pp
+    ld = lead(place, ed, lang, Path(__file__).resolve().parents[1] / "docs", evidence_for, up)
+    W = {"es": ("Desde tu última visita", "Una pregunta para el camino", "Preparar una salida", "Evidencia · curva, tabla y cita",
+                "Biblioteca del paisaje", "Primera visita: sin comparativa inventada."),
+         "fr": ("Depuis ta dernière visite", "Une question pour le chemin", "Préparer une sortie", "Preuve · courbe, tableau et citation",
+                "Bibliothèque du paysage", "Première visite : aucune comparaison inventée.")}[lang]
+    body = f"""<main class="hoy atlas-hoy" id="main" data-place="{place.id}">
+<div class="agrid">
+<div class="lead">
+<p class="eyebrow">{escape(c1)} <span>/</span> {escape(c2)}</p>
+<h1 class="q">{escape(ld["question"])}</h1>
+<p class="lede">{escape(ld["lede"])}</p>
+{ld["svg"]}
+<p class="row"><a class="btn" href="{up}{path_of("explore", lang)}">{W[2]}</a><span class="small">{ld["source"]}</span></p>
 </div>
+<aside class="lat">
+<p class="eyebrow">{W[0]}</p><p data-since>{W[5]}</p>
+<h2>{W[1]}</h2><div data-question><p class="small">—</p></div>
+<p class="placename"><b>{escape(place.name[lang])}</b>{when}</p>
 {actions}
+</aside>
+</div>
+<details class="evidence" id="evidencia"><summary>{W[3]}</summary>
+<p class="small rule">{escape(RULE[lang])}</p>
 <div class="grid">
 <article class="card">{card}{link_row}</article>
 <aside class="side">
@@ -667,10 +751,13 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
 </aside>
 </div>
 {_around(place, ed, lang)}
+</details>
+<details class="evidence"><summary>{W[4]}</summary>{_pp.guide_html(place.id, lang, up)}</details>
 <section class="blocks">
 <div class="block"><p class="eyebrow">{L["outing"]}</p><h3>{L["since"]}</h3><p class="small">{L["field"]}</p>
 <p class="links"><a href="{CUADERNO}" target="_blank" rel="noopener noreferrer">{L["cuaderno"]}</a></p></div>
 </section>
+{_since_values(place, ed)}
 </main>"""
     return _shell(lang, page, other, "hoy", L["title_place"].format(p=place.name[lang]), body, _edition_foot(lang, up, ed))
 
@@ -775,7 +862,7 @@ def render_atlas(ed: dict | None, lang: str) -> str:
                       f'{L["explore"].format(p=escape(p.name[lang]))}</a></p></section>')
     body = f"""<main class="atlas" id="main">
 <div class="title">
-<div><p class="eyebrow">Cantabria <span>/</span> {L["atlas_pas"]}</p><h1>{L["follow"]}</h1></div>
+<div><p class="eyebrow">{"Cantabrie" if lang == "fr" else "Cantabria"} <span>/</span> {L["atlas_pas"]}</p><h1>{L["follow"]}</h1></div>
 <nav class="tabs" aria-label="{L["atlas_pas"]}" data-tabs>{"".join(tabs)}</nav>
 </div>
 <p class="lede">{L["atlas_lede"]}</p>

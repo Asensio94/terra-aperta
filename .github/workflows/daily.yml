@@ -33,6 +33,7 @@ jobs:
       - run: node tests/places_state.test.js
       - run: node tests/sw.test.js
       - run: node tests/app_notice.test.js
+      - run: node tests/servicio.test.js
 
       - name: Read the projects and write the page
         env:

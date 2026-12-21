@@ -3,9 +3,18 @@ const prefix = 'terra-aperta-shell-';
 const cacheName = prefix + '1';   // visited pages and fresh copies; kept on purpose: a new name would delete them
 const base = self.registration.scope;
 const files = ['index.html','fr/index.html','metodo.html','fr/methode.html','app.js',
-               'app.webmanifest','icon-192.png','icon-512.png','estado.json'];
+               'app.webmanifest','icon-192.png','icon-512.png','estado.json',
+               'plataforma.js','atlas.js','seguimiento.js','analisis.js','plataforma/catalogo.json','plataforma/contrato-sincronizacion.json','plataforma/servicio.json',
+               // What an outing needs with no network, before any of it was visited: the destinations and their layers.
+               'lugares.js','beta-mapa.js','beta-mapa.css','beta-observar.js','beta-observar.css','beta-geo/fuentes.json',
+               'lugares/index.html','explorar/index.html','observar/index.html',
+               'fr/lieux/index.html','fr/explorer/index.html','fr/observer/index.html'];
 // Pages by place: kept once visited, never fetched in advance (design/07-lugares.md: no bulk preload).
-const visited = /^(lugares\.js|aqui\.js|(fr\/)?(lugares|lieux|atlas|aqui|ici)\/([a-z0-9-]+\/)?(index\.html)?)$/;
+const visited = /^(lugares\.js|aqui\.js|plataforma\.js|atlas\.js|seguimiento\.js|analisis\.js|beta-(mapa|observar)\.(js|css)|plataforma\/[a-z-]+\.json|(fr\/)?(lugares|lieux|atlas|aqui|ici|explorar|explorer|observar|observer|participar|participer|analisis|analyse|estado-servicio|etat-du-service|fuentes|sources)\/([a-z0-9-]+\/)?(index\.html)?)$/;
+// Explicit downloads (Mi mundo): one cache per saved outing, written by the page, read here only when the network
+// fails. Never filled in advance, never deleted by an update; the person removes them.
+const downloads = 'terra-aperta-download-';
+const downloadable = /^(plataforma\/[a-z0-9-]+\.(json|pdf)|territorios\/[a-z0-9-]+\.dibujo\.json)$/;
 // Headers of the bytes as sent, which no longer describe a body read back and rebuilt: length, encoding,
 // validators and digests. Type, language and security policies stay.
 const stale = ['content-length','content-encoding','transfer-encoding','content-range','accept-ranges','etag',
@@ -17,7 +26,7 @@ const mime = response => (response.headers.get('content-type') || '').split(';')
 // active worker always serves its own app.js with its own pages, and an update that fails part-way leaves the
 // previous version's set whole. The name is a hash of this file and of every installed file, written by the
 // generator (terra/worker.py): a change to any of them is a new worker with a new set.
-const release = 'terra-aperta-release-3ae0f47aa309';
+const release = 'terra-aperta-release-adcfc26f0dad';
 const releases = 'terra-aperta-release-';
 const legacy = ['terra-aperta-install-1'];   // staging cache of an earlier version of this file
 
@@ -63,7 +72,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || !request.url.startsWith(base)) return;
   let path = new URL(request.url).pathname.slice(new URL(base).pathname.length);
   if (!path || path === 'fr/') path += 'index.html';
-  if (!files.includes(path) && !visited.test(path)) return;
+  if (!files.includes(path) && !visited.test(path) && !downloadable.test(path)) return;
   if (path.endsWith('/')) path += 'index.html';
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
@@ -72,7 +81,7 @@ self.addEventListener('fetch', event => {
       response = await fetch(request, {cache:'no-cache'});
     } catch {
       // No answer at all: no network, or the site unreachable.
-      return fromCopy(cache, path, 'offline', Response.error());
+      return fromCopy(cache, path, 'offline', (await fromDownload(path, 'offline')) || Response.error());
     }
     // A page must come as text/html: anything else (a 200 of another type, or none) never replaces the last
     // valid copy. Scripts, images and data are kept as they come.
@@ -82,7 +91,7 @@ self.addEventListener('fetch', event => {
       return response;
     }
     // An HTTP error (a 503 from Pages, say) does not reject fetch: the saved copy, said to be one.
-    return fromCopy(cache, path, 'error', response);
+    return fromCopy(cache, path, 'error', (await fromDownload(path, 'error')) || response);
   })());
 });
 
@@ -130,4 +139,14 @@ async function marked(saved, why) {
   const when = (saved.headers.get('x-terra-saved') || '').replace(/[^0-9TZ:.-]/g, '');
   const html = body.replace(/<html\b/i, `<html data-copy="${why}" data-copy-saved="${when}"`);
   return new Response(html, {status: 200, statusText: 'OK', headers});
+}
+
+// A file the person downloaded for a saved outing, when there is no other copy.
+async function fromDownload(path, why) {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(downloads)) continue;
+    const hit = await (await caches.open(name)).match(new URL(path, base).href);
+    if (hit) return isPage(path) ? (await marked(hit, why)) : hit;
+  }
+  return null;
 }

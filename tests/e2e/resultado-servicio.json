@@ -1,0 +1,122 @@
+{
+ "nota": "Compilación pública servida desde una copia temporal con servicio.json apuntando a una pila Supabase LOCAL. Teléfono emulado. No es el servicio gestionado.",
+ "ok": 23,
+ "fallos": 0,
+ "comprobaciones": [
+  {
+   "step": "compilación pública con servicio configurado: formulario de correo y contraseña, con el aviso de alta por invitación",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "el servicio que ve la página es el configurado y no hay laboratorio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "una dirección no invitada no entra (mensaje, sin sesión)",
+   "ok": true,
+   "detail": "Rechazado"
+  },
+  {
+   "step": "invitación: correo con enlace",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "el enlace aterriza en «Mi mundo» y pide una contraseña",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "la sesión del enlace no queda en la barra de direcciones ni en el historial visible",
+   "ok": true,
+   "detail": "/lugares/"
+  },
+  {
+   "step": "el formulario de contraseña queda a la vista y con el cursor dentro, sin tener que buscarlo",
+   "ok": true,
+   "detail": "{\"focus\":true,\"inView\":true}"
+  },
+  {
+   "step": "recargar antes de elegir contraseña: se sigue pidiendo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "contraseña corta: el formulario sigue pidiéndola",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "con contraseña válida queda la sesión abierta",
+   "ok": true,
+   "detail": "Contraseña guardada."
+  },
+  {
+   "step": "ningún tipo viene marcado: solo los cuatro del contrato",
+   "ok": true,
+   "detail": "[[\"effort\",false],[\"place_fav\",false],[\"plan\",false],[\"topic\",false]]"
+  },
+  {
+   "step": "«qué se enviará» muestra el favorito elegido, sin coordenadas ni notas",
+   "ok": true,
+   "detail": "Ver exactamente qué se enviaráResumen de esfuerzo, sin posiciónNada que enviar de este tipo.Lugares públicos favoritos[ { \"id\": \"place_fav\", \"places\": [ \"es-lue"
+  },
+  {
+   "step": "sincronización: el servicio confirma el favorito",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "en el navegador no hay ninguna clave privilegiada",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "sin red: aviso y la sesión sigue",
+   "ok": true,
+   "detail": "s libres, fotos, trayectos, posiciones, localizaciones de especies y originales del Cuaderno de Campo. Sincronizar Salir"
+  },
+  {
+   "step": "al volver la red se sincroniza sin volver a entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "segunda pestaña: misma sesión",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "cierre de sesión en una pestaña: la otra queda sin sesión",
+   "ok": true,
+   "detail": "sin recargar"
+  },
+  {
+   "step": "teléfono emulado: entra con correo y contraseña y recibe el favorito del escritorio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "teléfono emulado (390 px): el panel no desborda",
+   "ok": true,
+   "detail": "390/390"
+  },
+  {
+   "step": "el aviso de recuperación y el correo escrito sobreviven a un repintado del panel",
+   "ok": true,
+   "detail": "Si existe una cuenta con esa dirección, acaba de salir un mensaje con un enlace."
+  },
+  {
+   "step": "«he olvidado la contraseña»: aviso en la página y correo con enlace",
+   "ok": true,
+   "detail": "Si existe una cuenta con esa dirección, acaba de salir un mensaje con un enlace."
+  },
+  {
+   "step": "el enlace de recuperación pide contraseña nueva en «Mi mundo»",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

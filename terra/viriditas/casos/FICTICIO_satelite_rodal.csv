@@ -1,0 +1,4 @@
+rodal_id,region,franja,fecha_escena,nivel,fraccion_despejada,motivo_exclusion,indice,valor_mediana,mezcla_cubiertas
+R-PAS-1,PAS,baja,2027-04-03,L2A,0.20,nube,[fijar],,no
+R-PAS-1,PAS,baja,2027-04-13,L2A,0.95,,[fijar],0.50,no
+R-PAS-3,PAS,alta,2027-04-13,L2A,0.90,mezcla de prado,[fijar],,si

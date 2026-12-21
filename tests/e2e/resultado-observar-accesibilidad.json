@@ -1,0 +1,143 @@
+{
+ "when": "2026-12-21T10:41:38.133Z",
+ "method": "CDP Input.dispatchKeyEvent + Emulation (no screen reader / physical device)",
+ "ok": 27,
+ "total": 27,
+ "results": [
+  {
+   "step": "K1 teclado llega al formulario de nueva serie con foco visible",
+   "ok": true,
+   "detail": "INPUT · solid 3px rgb(172, 71, 35)"
+  },
+  {
+   "step": "K1 crear serie con Enter funciona y recupera foco visible (no cae a BODY)",
+   "ok": true,
+   "detail": "tras crear: INPUT "
+  },
+  {
+   "step": "K2 teclado en miniatura: accesible, activa comparación y recupera foco tras redibujar",
+   "ok": true,
+   "detail": "antes=solid 3px rgb(172, 71, 35) · después=BUTTON data-pick=f2ca1d7d279b24a29"
+  },
+  {
+   "step": "K2 teclado cambia modo a cortina con flecha y recupera foco en el radio",
+   "ok": true,
+   "detail": "tras cortina: INPUT radio · solid 3px rgb(172, 71, 35)"
+  },
+  {
+   "step": "K2 teclado cambia modo a transparencia con flecha y recupera foco en el radio",
+   "ok": true,
+   "detail": "blend=true · tras transparencia: INPUT radio"
+  },
+  {
+   "step": "K2 deslizador alcanzable por Tab y operable con flechas",
+   "ok": true,
+   "detail": "reached=true · 50 → 55 (55%)"
+  },
+  {
+   "step": "K2 botones de foto (hacer / elegir) alcanzables con Tab y foco visible",
+   "ok": true,
+   "detail": "shoot=true (solid 3px rgb(172, 71, 35)) · choose=true (solid 3px rgb(172, 71, 35))"
+  },
+  {
+   "step": "K3 pulsar borrar con Enter pide confirmación y mantiene foco en el botón de confirmación",
+   "ok": true,
+   "detail": "reached=true · tras pedir confirmación: BUTTON data-del-photo=f2ca1d7d279b24a29"
+  },
+  {
+   "step": "K3 cancelar borrado con Enter conserva la foto y recupera el foco (no cae a BODY)",
+   "ok": true,
+   "detail": "reached=true · tras cancelar: BUTTON data-del-photo=f2ca1d7d279b24a29"
+  },
+  {
+   "step": "K4 botón «Abrir una copia» alcanzable con Tab y foco visible",
+   "ok": true,
+   "detail": "reached=true · solid 3px rgb(172, 71, 35)"
+  },
+  {
+   "step": "K4 vista previa de restauración operable por teclado y cancelar recupera el foco",
+   "ok": true,
+   "detail": "tras cancelar copia: INPUT data-copy-open="
+  },
+  {
+   "step": "K4 avisos de error exponen role=\"alert\" y mensaje legible",
+   "ok": true,
+   "detail": "copy=alert · photo=alert"
+  },
+  {
+   "step": "K5 filtros de comparación de visitas operables con teclado y recuperan foco tras redibujar",
+   "ok": true,
+   "detail": "tras filtrar: SELECT data-cmp-place= · filas=1"
+  },
+  {
+   "step": "A1 es: todos los controles visibles tienen nombre accesible y gráficos con rol/alternativa",
+   "ok": true,
+   "detail": "sin nombre=0 () · stagesSvg=true · strip12=true"
+  },
+  {
+   "step": "A1 fr: todos los controles visibles tienen nombre accesible y gráficos con rol/alternativa",
+   "ok": true,
+   "detail": "sin nombre=0 () · stagesSvg=true · strip12=true"
+  },
+  {
+   "step": "L1 es 320 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "L1 es 390 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "L1 es 800 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "L1 es 1220 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "L1 fr 320 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "L1 fr 390 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "L1 fr 800 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "L1 fr 1220 px: sin desbordamiento, sin controles recortados ni tapados y alto >= 44 px",
+   "ok": true,
+   "detail": "over=0, clipped=0 (), covered=0 (), small=0 ()"
+  },
+  {
+   "step": "Z1 ampliación 200 % (610 px): sin desbordamiento horizontal",
+   "ok": true,
+   "detail": "sobra 0 px"
+  },
+  {
+   "step": "Z1 contraste WCAG AA en controles y textos de Observar (>= 4,5:1 normal, >= 3:1 grande)",
+   "ok": true,
+   "detail": "#h-fot:11.36 · #fotos .small:5.71 · #fotos .btn:not(.ghost):11.99 · #fotos .btn.ghost:11.36 · #fotos .eyebrow:5.41 · #comparar table.data th:5.71 · #comparar tr.chg td:last-child:5.06"
+  },
+  {
+   "step": "Z1 movimiento reducido (prefers-reduced-motion: reduce) respetado",
+   "ok": true,
+   "detail": "{\"matches\":true,\"scroll\":\"auto\",\"trans\":\"0s\",\"anim\":\"0s\"}"
+  },
+  {
+   "step": "Z2 cero peticiones fuera del origen y cero errores de script",
+   "ok": true,
+   "detail": "ext=0, err=0 "
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "fecha": "2026-12-21T10:43:35.051Z",
+ "telefono": "emulado (Edge, 390×844, agente Android, táctil)",
+ "perfiles": "dos perfiles de Edge aislados, servidor común 127.0.0.1:19842",
+ "resultados": [
+  {
+   "step": "H1 planificar: ruta sin trazado verificado descartada con motivo",
+   "ok": true,
+   "detail": "Del río al hayedo — trazado, acceso o revisión sin verificar"
+  },
+  {
+   "step": "H1 salida guardada con paradas, protocolo, fecha y versión",
+   "ok": true,
+   "detail": "{\"id\":\"p3142b6d6fb13\",\"stops\":[\"winter-water\",\"riparian-song\",\"beech-budburst\"]}"
+  },
+  {
+   "step": "H1 al entrar, lo creado sin cuenta sigue fuera de la cuenta y se ofrece moverlo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H1 traslado pedido: salida y nota pasan a la cuenta; el almacén anónimo queda vacío",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H1 vista previa con lo que nunca viaja",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H1 favoritos por identidad: la lista de la cuenta no está en la clave anónima",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H1 sincronizado con hora de confirmación",
+   "ok": true,
+   "detail": "registros=1, confirmado=2026-12-21T10:42:59Z"
+  },
+  {
+   "step": "H2 teléfono abre la misma salida desde Mi mundo",
+   "ok": true,
+   "detail": "p3142b6d6fb13"
+  },
+  {
+   "step": "H2 favoritos y temas llegan al teléfono",
+   "ok": true,
+   "detail": "{\"v\":1,\"places\":[\"es-pas\",\"es-luena\"],\"principal\":\"es-pas\"} · temas=riparian"
+  },
+  {
+   "step": "H2 almacenamiento distinto: la nota libre del escritorio no está en el teléfono",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H2 cuota de 1024 bytes: descarga rechazada y reserva para el Cuaderno",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H2 descarga explícita y vigencia visible",
+   "ok": true,
+   "detail": "Vigencia: catálogo 2026-12-20.1 · 2027-06-30 · Descargado en este dispositivo (21 dic 2026, 11:43, 12 archivos)"
+  },
+  {
+   "step": "H2 la descarga es propia del dispositivo (no está en el escritorio)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H3 sin servidor: Observar abre desde la copia del dispositivo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H3 visita cerrada sin cobertura: esfuerzo y paradas omitidas",
+   "ok": true,
+   "detail": "min=10"
+  },
+  {
+   "step": "H3 reinicio sin red: Mi mundo, visita cerrada y cola persistente",
+   "ok": true,
+   "detail": "cola=2; estado: servicio no disponible"
+  },
+  {
+   "step": "H4 respuesta perdida tras guardar: reintento sin duplicados (ids, revisiones y operaciones)",
+   "ok": true,
+   "detail": "cola=2; aplicadas +2, tras reintento +0; p3142b6d6fb13 rev 2, vp3142b6d6fb13 rev 1"
+  },
+  {
+   "step": "H5 escritorio recupera resumen, esfuerzo, pendientes y comparativa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H5 decidir aportar copia: botón visible, permiso aparte, no se aporta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H5 visita siguiente programada y sincronizada",
+   "ok": true,
+   "detail": "2027-04-17"
+  },
+  {
+   "step": "H5 segunda visita comparable: comparativa con la anterior",
+   "ok": true,
+   "detail": "Comparada con la visita anterior: Minutos 10 → 0"
+  },
+  {
+   "step": "H6 conflicto: se conservan ambas versiones y se pide resolver",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H6 resolución propagada al escritorio",
+   "ok": true,
+   "detail": "2027-04-25"
+  },
+  {
+   "step": "H7 borrado propagado sin resucitar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H8 caída del servicio: recorrido básico intacto y estado visible",
+   "ok": true,
+   "detail": "Cuenta de ensayo: ensayo-ana · Servicio no disponible: todo sigue en este dispositivo. · Última confirmación: 21 dic 2026, 11:43 · 1 en cola"
+  },
+  {
+   "step": "H8 al recuperar la conexión sincroniza sola",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H9 cerrar sesión: el modo anónimo no muestra nada de la cuenta",
+   "ok": true,
+   "detail": "visibles=0 (antes 3)"
+  },
+  {
+   "step": "H9 respuesta válida ya recibida, entregada tras cambiar de usuario: descartada",
+   "ok": true,
+   "detail": "recibida=true, llevaba el cambio=true, registros de bruno=0, sesión=ensayo-bruno"
+  },
+  {
+   "step": "H9 segundo usuario sin acceso a los datos de la primera",
+   "ok": true,
+   "detail": "visibles=0, servidor=0"
+  },
+  {
+   "step": "H9 al volver a la cuenta, su almacén vuelve entero y recibe entonces el cambio retenido",
+   "ok": true,
+   "detail": "visibles=4 (antes 3)"
+  },
+  {
+   "step": "H9 revocación comprobada en servidor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H10 exportación sin sesión: nada de la cuenta",
+   "ok": true,
+   "detail": "0 elementos"
+  },
+  {
+   "step": "H10 paquete sin notas, fotos ni posiciones",
+   "ok": true,
+   "detail": "9 elementos, sha256 99caa0667a08"
+  },
+  {
+   "step": "H10 almacén del cliente en IndexedDB",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H10 vista previa antes de fusionar",
+   "ok": true,
+   "detail": "Vista previa: +7, =0, conflictos 0, ✕ 1, rechazados 0 Fusionar Cancelar"
+  },
+  {
+   "step": "H10 fusión reversible: deshacer devuelve el estado anterior",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "H10 paquete importado sin servidor y alteración rechazada",
+   "ok": true,
+   "detail": "Paquete importado: +7, =0, conflictos 0, ✕ 1, rechazados 0 Deshacer la fusión"
+  },
+  {
+   "step": "H11 la compilación pública no pide la configuración del laboratorio",
+   "ok": true,
+   "detail": "ninguna petición"
+  },
+  {
+   "step": "H11 cero entregas a la pasarela de ciencia ciudadana",
+   "ok": true,
+   "detail": "entregas=0"
+  },
+  {
+   "step": "H11 compilación pública intacta",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "superadas": 40,
+ "total": 40
+}

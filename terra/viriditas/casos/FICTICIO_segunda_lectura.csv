@@ -1,0 +1,9 @@
+lectura_id,foto_id,visita_id,lector,ciega,estado_lectura,ronda
+L01,F001D,V001,OBS-02,si,A,2
+L02,F003D,V003,OBS-02,si,B,2
+L03,F005D,V005,OBS-02,si,D,2
+L04,F015D,V015,OBS-03,si,C,2
+L05,F033D,V033,OBS-01,si,A,2
+L06,F034D,V034,OBS-01,si,D,2
+L07,F035D,V035,OBS-01,si,C,2
+L08,F040D,V040,OBS-01,si,C,2

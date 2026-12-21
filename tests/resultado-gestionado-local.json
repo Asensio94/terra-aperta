@@ -1,0 +1,154 @@
+{
+ "motor": "supabase local (árbol gestionado de prepare.py)",
+ "nota": "Pila local con cuentas ficticias. No es el servicio gestionado.",
+ "arbol": "8 archivos",
+ "ok": 29,
+ "fallos": 0,
+ "comprobaciones": [
+  {
+   "comprobacion": "árbol: semilla de referencia sin campaña de laboratorio ni cuentas",
+   "ok": true,
+   "detalle": "68 filas"
+  },
+  {
+   "comprobacion": "árbol: ninguna clave ni contraseña escrita",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "árbol: registro libre cerrado y contraseña mínima de 12 en la configuración",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "base: cero campañas y el catálogo público de cinco lugares legible sin cuenta",
+   "ok": true,
+   "detalle": "campañas=0 lugares=5"
+  },
+  {
+   "comprobacion": "ni la clave del operador lee las tablas de la pasarela por REST (sin concesiones)",
+   "ok": true,
+   "detalle": "HTTP 403"
+  },
+  {
+   "comprobacion": "alta sin invitación: rechazada por el servicio",
+   "ok": true,
+   "detalle": "HTTP 422 signup_disabled"
+  },
+  {
+   "comprobacion": "invitación: el operador invita una dirección",
+   "ok": true,
+   "detalle": "HTTP 200"
+  },
+  {
+   "comprobacion": "invitación: llega un correo con enlace (capturado en la pila local)",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "invitación: el enlace vuelve a «Mi mundo» con la sesión en el fragmento, tipo «invite»",
+   "ok": true,
+   "detalle": "http://127.0.0.1:18842/lugares/ · tipo invite"
+  },
+  {
+   "comprobacion": "invitación: el cliente adopta la sesión del enlace",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "contraseña de 11 caracteres: rechazada por el servicio",
+   "ok": true,
+   "detalle": "HTTP 422"
+  },
+  {
+   "comprobacion": "invitación: el enlace sirve una sola vez",
+   "ok": true,
+   "detalle": "otp_expired"
+  },
+  {
+   "comprobacion": "la persona invitada entra después con su correo y su contraseña",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "contraseña equivocada: rechazada",
+   "ok": true,
+   "detalle": "HTTP 400"
+  },
+  {
+   "comprobacion": "sin permiso por tipo no se encola nada",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "con permiso: el plan llega al otro dispositivo de la misma cuenta",
+   "ok": true,
+   "detalle": "[\"plan-gestionado\"] rechazados {}"
+  },
+  {
+   "comprobacion": "aislamiento: la segunda cuenta no recibe ni lee las filas de la primera",
+   "ok": true,
+   "detalle": "visibles=0"
+  },
+  {
+   "comprobacion": "sin sesión: ni filas privadas ni sincronización",
+   "ok": true,
+   "detalle": "filas HTTP 401, RPC HTTP 401"
+  },
+  {
+   "comprobacion": "recuperación: correo con enlace que vuelve a «Mi mundo», tipo «recovery»",
+   "ok": true,
+   "detalle": "tipo recovery"
+  },
+  {
+   "comprobacion": "recuperación: la contraseña antigua deja de valer y la nueva entra",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "recuperación: los datos de la cuenta siguen ahí",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "comprobacion": "recuperación de una dirección que no existe: misma respuesta, sin decir si hay cuenta",
+   "ok": true,
+   "detalle": "HTTP 200"
+  },
+  {
+   "comprobacion": "dirección de retorno ajena: el enlace vuelve al sitio configurado, no a la pedida",
+   "ok": true,
+   "detalle": "http://127.0.0.1:18842/lugares/"
+  },
+  {
+   "comprobacion": "carga directa de un usuario con sesión: cerrada",
+   "ok": true,
+   "detalle": "HTTP 400"
+  },
+  {
+   "comprobacion": "cierre de sesión: la credencial de ese dispositivo deja de servir en el servicio y el cliente queda sin sesión",
+   "ok": true,
+   "detalle": "HTTP 401"
+  },
+  {
+   "comprobacion": "cuentas creadas en el ensayo: solo las dos invitadas",
+   "ok": true,
+   "detalle": "0 → 2"
+  },
+  {
+   "comprobacion": "borrado de la cuenta por el operador: sus filas privadas se van con ella",
+   "ok": true,
+   "detalle": "filas=0"
+  },
+  {
+   "comprobacion": "tras el borrado, la sesión que quedaba abierta deja de servir",
+   "ok": true,
+   "detalle": "HTTP 401"
+  },
+  {
+   "comprobacion": "diagnóstico público en línea: todo listo en la pila de ensayo",
+   "ok": true,
+   "detalle": "7 comprobaciones"
+  }
+ ]
+}

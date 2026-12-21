@@ -1,0 +1,1617 @@
+{
+ "schema": "terra-aperta/contrato-casos/1",
+ "about": "Casos comunes del contrato de sincronización. ok = el registro puede guardarse. Los tres validadores (Python, JavaScript, SQL) deben dar este resultado.",
+ "cases": [
+  {
+   "name": "plan válido",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": true
+  },
+  {
+   "name": "esfuerzo válido",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": true
+  },
+  {
+   "name": "fecha bisiesta real 2028-02-29",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2028-02-29",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": true
+  },
+  {
+   "name": "29 de febrero en año no bisiesto",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-02-29",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "2100 no es bisiesto",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2100-02-29",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "2000 sí fue bisiesto",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2000-02-29",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": true
+  },
+  {
+   "name": "año cero",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "0000-01-01",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "año con cero inicial (0999)",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "0999-12-31",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "mes 13",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-13-01",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "día 00",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-00",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "fecha con salto de línea final",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10\n",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "fecha con hora",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10T10:00",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "fecha con dígitos de otra escritura",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "٢٠٢٧-٠٤-١٠",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "fecha como número",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": 20270410,
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "fecha nula en campo obligatorio",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": null,
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "fecha ausente en campo obligatorio",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "referencia opcional nula",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": true
+  },
+  {
+   "name": "referencia opcional ausente",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned"
+   },
+   "ok": true
+  },
+  {
+   "name": "referencia opcional válida",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": "p-abc_123"
+   },
+   "ok": true
+  },
+  {
+   "name": "referencia con salto de línea final",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": "p1\n"
+   },
+   "ok": false
+  },
+  {
+   "name": "referencia con espacio",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": "p 1"
+   },
+   "ok": false
+  },
+  {
+   "name": "referencia con acento",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": "plán"
+   },
+   "ok": false
+  },
+  {
+   "name": "referencia vacía",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": ""
+   },
+   "ok": false
+  },
+  {
+   "name": "referencia de 64 caracteres",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "ok": true
+  },
+  {
+   "name": "referencia de 65 caracteres",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "ok": false
+  },
+  {
+   "name": "referencia como número",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": 7
+   },
+   "ok": false
+  },
+  {
+   "name": "versión de tres partes",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0.2",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": true
+  },
+  {
+   "name": "versión de una parte",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "versión de cuatro partes",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0.0.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "versión con salto de línea final",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0\n",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "versión con dígitos de otra escritura",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "١.٠",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "versión como número",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": 1.0,
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "catálogo con fecha imposible",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-13-45.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "catálogo con 30 de febrero",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-02-30.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "catálogo sin serie",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "catálogo con serie de cuatro cifras",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1000",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "catálogo con salto de línea final",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1\n",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "catálogo en año cero",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "0000-01-01.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "ruta de texto libre",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "texto libre",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "ruta con salto de línea final",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point\n",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "protocolo desconocido",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "inventado",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "estado fuera del enumerado",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "hecho",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "estado con mayúscula",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "Planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "lugar desconocido",
+   "kind": "plan",
+   "data": {
+    "place": "es-nowhere",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "lugar como lista",
+   "kind": "plan",
+   "data": {
+    "place": [
+     "es-pas"
+    ],
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "título de texto libre ya no admitido",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null,
+    "title": "Del río al hayedo"
+   },
+   "ok": false
+  },
+  {
+   "name": "campo extra con posición",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null,
+    "lat": 43.2
+   },
+   "ok": false
+  },
+  {
+   "name": "condiciones de texto libre",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "llovizna"
+   },
+   "ok": false
+  },
+  {
+   "name": "tema con emoji",
+   "kind": "topic",
+   "data": {
+    "topics": [
+     "forest🌲"
+    ]
+   },
+   "ok": false
+  },
+  {
+   "name": "tema con forma Unicode compuesta distinta",
+   "kind": "topic",
+   "data": {
+    "topics": [
+     "forêt"
+    ]
+   },
+   "ok": false
+  },
+  {
+   "name": "lista de paradas vacía",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": true
+  },
+  {
+   "name": "lista de temas vacía",
+   "kind": "topic",
+   "data": {
+    "topics": []
+   },
+   "ok": true
+  },
+  {
+   "name": "lista de favoritos vacía con principal nulo",
+   "kind": "place_fav",
+   "data": {
+    "places": [],
+    "principal": null
+   },
+   "ok": true
+  },
+  {
+   "name": "lista de favoritos vacía sin principal",
+   "kind": "place_fav",
+   "data": {
+    "places": []
+   },
+   "ok": true
+  },
+  {
+   "name": "lista de 50 paradas",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": true
+  },
+  {
+   "name": "lista de 51 paradas",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water",
+     "winter-water"
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "lista con elemento nulo",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": [
+     "winter-water",
+     null
+    ],
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "lista como cadena",
+   "kind": "plan",
+   "data": {
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "route": "pas-fixed-point",
+    "stops": "winter-water",
+    "protocol": "water-photo",
+    "protocol_version": "1.0",
+    "catalog_version": "2026-12-19.1",
+    "state": "planned",
+    "next_of": null
+   },
+   "ok": false
+  },
+  {
+   "name": "lista como objeto",
+   "kind": "topic",
+   "data": {
+    "topics": {
+     "0": "forest"
+    }
+   },
+   "ok": false
+  },
+  {
+   "name": "lista nula",
+   "kind": "topic",
+   "data": {
+    "topics": null
+   },
+   "ok": false
+  },
+  {
+   "name": "lista ausente",
+   "kind": "topic",
+   "data": {},
+   "ok": false
+  },
+  {
+   "name": "mapa de resultados vacío",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {},
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": true
+  },
+  {
+   "name": "mapa con clave fuera del vocabulario",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "visto": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "mapa con valor no entero",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "detected": 1.5
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "mapa con valor negativo",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "detected": -1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "mapa con valor cadena",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "detected": "1"
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "mapa con valor nulo",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "detected": null
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "mapa como lista",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": [],
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "mapa nulo",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": null,
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "entero cero",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 0,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": true
+  },
+  {
+   "name": "entero en el límite 100000",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 100000,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": true
+  },
+  {
+   "name": "entero sobre el límite",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 100001,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "entero negativo",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": -1,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "número no entero",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10.5,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "número de valor entero escrito 10.0",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10.0,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": true
+  },
+  {
+   "name": "entero como cadena",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": "10",
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "booleano donde va un entero",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": true,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "entero nulo",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": null,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "entero ausente",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "entero donde va un booleano",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": 1,
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "cadena donde va un booleano",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": "true",
+    "conditions": "good"
+   },
+   "ok": false
+  },
+  {
+   "name": "datos como lista",
+   "kind": "plan",
+   "data": [],
+   "ok": false
+  },
+  {
+   "name": "datos nulos",
+   "kind": "plan",
+   "data": null,
+   "ok": false
+  },
+  {
+   "name": "datos como cadena",
+   "kind": "plan",
+   "data": "plan",
+   "ok": false
+  },
+  {
+   "name": "clase desconocida",
+   "kind": "note",
+   "data": {
+    "text": "hola"
+   },
+   "ok": false
+  },
+  {
+   "name": "esfuerzo con condiciones sin dato (nunca presupuestas)",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": null
+   },
+   "ok": true
+  },
+  {
+   "name": "esfuerzo con origen por registros (panel y sugerencia)",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "partial",
+    "origins": {
+     "scheduled": 1,
+     "suggested": 2
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "esfuerzo con origen fuera del vocabulario",
+   "kind": "effort",
+   "data": {
+    "plan": null,
+    "place": "es-pas",
+    "date": "2027-04-10",
+    "protocol": "birds-timed",
+    "protocol_version": "1.0",
+    "minutes": 10,
+    "stops_done": 1,
+    "stops_omitted": 0,
+    "outcomes": {
+     "searched_not_detected": 1
+    },
+    "complete": true,
+    "conditions": "good",
+    "origins": {
+     "voluntario": 1
+    }
+   },
+   "ok": false
+  }
+ ]
+}
