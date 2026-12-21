@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "id": "37f539d1017d1d18",
- "built": "2026-12-21T22:49:11Z",
+ "id": "899fba8205f71abe",
+ "built": "2026-12-21T22:53:34Z",
  "data_date": "2026-12-21T22:46Z",
- "bytes": 5112502,
+ "bytes": 5112712,
  "files": [
   {
    "path": ".nojekyll",
@@ -193,7 +193,7 @@
   {
    "path": "estado-servicio/index.html",
    "bytes": 51889,
-   "sha256": "3fe47deef29c6fa2f7e6c2198ed2039e04708d75b944f0e3ee86481af89facbd"
+   "sha256": "998e430e23e88315bcdbc2c854346699935dc7884b29fe2a3f0f10a39c777184"
   },
   {
    "path": "estado.json",
@@ -202,8 +202,8 @@
   },
   {
    "path": "explorar/index.html",
-   "bytes": 445750,
-   "sha256": "a02587e7e1054e46df316978a6c466b4ba908ef894735af43478351f9f5bd519"
+   "bytes": 445855,
+   "sha256": "881614ecc433118580dcc2438a5f2f6ec80560cc797063a7fbc909a601ce2eb4"
   },
   {
    "path": "fr/analyse/index.html",
@@ -218,12 +218,12 @@
   {
    "path": "fr/etat-du-service/index.html",
    "bytes": 52102,
-   "sha256": "3d6ecda7ea9725d743564d378bfd6db21767c51411967221d9e8803f46f4de7a"
+   "sha256": "b351b655a5dc86f4f345487eff4bbee11dcf669d192efb795336fdbcfe586052"
   },
   {
    "path": "fr/explorer/index.html",
-   "bytes": 449192,
-   "sha256": "c7060b7b97e14a637a195343feb031951fa7062dbf32cb97fb7e42307447e261"
+   "bytes": 449297,
+   "sha256": "c660cfd7c9e2262b0bd892b4ea5766650f77377df7e3a04885d9adf1ad5b2d7a"
   },
   {
    "path": "fr/ici/index.html",

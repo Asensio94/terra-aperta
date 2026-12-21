@@ -260,7 +260,7 @@ def render_explore(lang: str, docs: Path, ed: dict | None) -> str:
     durations = {str(m): T["min"].format(n=m) for m in (10, 20, 45, 60, 120, 180, 240)}
     hab = {"any": T["any"], **{k: v[lang] for k, v in catalog.HABITATS.items()}}
     grp = {"any": T["any"], **{k: v[lang] for k, v in catalog.GROUPS.items()}}
-    places = {"principal": T["principal_opt"], **{p.id: p.name[lang] for p in PLACES if p.id in ("es-pas", "es-luena", "fr-saint-germain")}}
+    places = {"principal": T["principal_opt"], **{p.id: p.name[lang] for p in PLACES}}
     form = (f'<form class="filters-form" data-plan hidden>'
             f'<label class="fld"><span>{T["date"]}</span><input type="date" name="date"></label>'
             f'{_select("place", T["place"], places, lang)}{_select("minutes", T["duration"], durations, lang, "60")}'

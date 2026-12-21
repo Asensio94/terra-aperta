@@ -400,10 +400,13 @@ try {
     await plan('2027-04-10', 10); c = await card();
     check('D2.11 con diez minutos se propone un plan más corto, no ninguno', c && c.stops.length === 1 && effortOf(c.effort) <= 10 && c.optional.some(t => /no cabe en el tiempo/.test(t)), JSON.stringify(c));
     // every place offers something (D1)
-    for (const place of ['es-luena', 'es-pisuena', 'fr-hg103', 'fr-saint-germain']) {
+    for (const place of ['es-pas', 'es-luena', 'es-pisuena', 'fr-hg103', 'fr-saint-germain']) {
       await open(`explorar/?lugar=${place}#salidas`); await plan('2027-04-15');
       const n = await b.eval(`[...document.querySelectorAll('[data-route-ok]')].map(a => a.dataset.routeOk + ':' + a.querySelectorAll('[data-stop]').length)`);
-      check(`D1 ${place} ofrece al menos una salida con paradas en temporada un 15 de abril`, n.length >= 1 && n.every(x => +x.split(':')[1] >= 1), n.join(' '));
+      const selected = await b.eval("document.querySelector('form[data-plan]').place.value");
+      const local = new Set(CAT.routes.filter(r => r.place === place).map(r => r.id));
+      check(`D1 ${place} ofrece solo salidas de ese lugar con paradas en temporada un 15 de abril`,
+        selected === place && n.length >= 1 && n.every(x => local.has(x.split(':')[0]) && +x.split(':')[1] >= 1), n.join(' '));
     }
     await open('explorar/?lugar=fr-saint-germain#salidas'); await plan('2027-04-15');
     const walk = await b.eval(`(() => { const a = document.querySelector('[data-route-ok=sgl-beaumont-trail]'); if (!a) return null; const s = a.querySelector('[data-route-source]'); return {source: s && s.textContent.replace(/\\s+/g, ' ').trim(), href: s && s.querySelector('a').href, effort: a.querySelector('[data-plan-effort]').textContent}; })()`);
