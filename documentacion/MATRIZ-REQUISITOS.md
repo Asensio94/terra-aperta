@@ -215,3 +215,28 @@ Cada fila es un hallazgo del dictamen independiente (`revision-fable-5/DICTAMEN.
 | N5 cambio sin red marcado como enviado | `plataforma.js` (`SyncClient._push`: sin red no hay «quizá llegó») | `revision5.test.js` N5.1–N5.2 | **ejecutado** |
 | N6 daño «helada» y estadio «A» preseleccionados | `plataforma.js` (Viriditas, «Añadir visita»: opción vacía obligatoria) | `revision5.mjs` N6.1–N6.3 | **ejecutado** |
 | N7 cerrar y borrar una salida de un toque | `plataforma.js` (`confirmPlan`: dos toques, con alcance y «Cancelar»; sin tomas, «¿Cerrar sin registrar nada?») | `revision5.mjs` N7.1–N7.5; `campo.mjs` C8 | **ejecutado** |
+
+## Adenda 2026-12-21 (tarde) · revisión 5: diseño, usabilidad y menores
+
+Puntos 1–9 de «Diseño y usabilidad» y menores M-a…M-f del dictamen (`revision-fable-5/DICTAMEN.md`). Prueba única:
+`tests/e2e/usabilidad5.mjs`. Sobre el árbol fusionado antes de esta tanda (PR #12, `3fed466`) pasa 8 de 41, cada
+fallo por la causa del punto (`informe/usabilidad5-antes.txt`); en la candidata, 42 de 42 (U4.5 se añadió tras la revisión independiente del diff).
+
+| Punto | Dónde se corrige | Prueba | Estado |
+|---|---|---|---|
+| 1 «Preparar una salida» no prepara nada | `territory_web.py` (enlace `explorar/?lugar=…#salidas`); `plataforma.js` (`wireExplore` lee `?lugar`; lugar en el título de cada propuesta; protocolo por defecto el de la primera parada en temporada, nunca Viriditas en Saint-Germain); `pages.py` («Mi lugar principal» en vez de «—») | U1.1–U1.7 | **ejecutado** |
+| 2 jerga y preguntas gemelas en el formulario | `protocols.py` (ayuda por pregunta; «Observación» y «Lista de aves»); `plataforma.js` y `beta-observar.js` (la ayuda bajo la pregunta; origen y condiciones de la toma anterior de la misma salida, dicho) | U2.1–U2.5 | **ejecutado** |
+| 3 Hoy habla en clave | `plataforma.js` (sin línea de zonas en Hoy mientras no hay campaña; «Responder con: protocolo»); textos de primera visita | U3.1–U3.3; `hoy_viriditas.mjs` Q1 cambiada | **ejecutado** |
+| 4 Mi mundo no parece «mío» | `plataforma.js` (`[data-next-outings]` arriba; ficha en líneas: cuándo, dónde, protocolo; vigencia como fecha; «cuenta por invitación») | U4.1–U4.4; `prueba_h.mjs` H2 cambiada | **ejecutado** |
+| 5 Viriditas con dos caminos | `plataforma.js` (fuera de salida, la ficha del protocolo manda a la serie; cierre por rama perdida plegado) | U5.1–U5.2 | **ejecutado** |
+| 6 tareas ajenas a la salida activa | `beta-observar.js` (teselas atenuadas «No en esta salida»; aviso con salida dentro del panel); `pages.py` («Práctica (sin protocolo formal)») | U6.1–U6.2 | **ejecutado** |
+| 7 Hallazgo sin canal | `pages.py` (`data-custody-unverified`) y `beta-observar.js` (sin tesela mientras ningún canal esté verificado) | U7.1 | **ejecutado** |
+| 8 francés con tú y usted | tuteo en `territory_web.py`, `aqui.js`, `lugares.js`, `beta-mapa.js`, `plataforma.js`; `.tag:empty` oculto | U8.1–U8.2 | **ejecutado** |
+| 9 detalles | `territory_web.py` («Saltar al contenido»); `lugares.css` (casillas de 22 px, título de Explorar alineado en móvil); `monitoring.py` (recuentos sin plural forzado) | U9.1–U9.4 | **ejecutado** |
+| M-a parada sin «obligatorio» | `plataforma.js` (la parada cuenta con los demás campos al primer intento); `beta-observar.js` (marca) | M-a.1–M-a.2 | **ejecutado** |
+| M-b mensaje equívoco | `plataforma.js` (`protocol_mismatch`) | M-b.1 | **ejecutado** |
+| M-c tomas antiguas sin parada | `plataforma.js` (`effortOf`: en una salida, hechas + omitidas ≤ paradas del plan) | M-c.1 | **ejecutado** |
+| M-d `durably` frente a `applyPulled` | — | — | **no corregido** (ver `LIMITACIONES.md`) |
+| M-e sin política de contenido | `territory_web.py` (`_csp`: guiones solo del sitio, conexiones al sitio y al servicio configurado); sin `onsubmit` en línea (`app.js` lo sustituye); `lab/build.py`, `servicio.mjs` y `revision4_recuperacion.mjs` reescriben la política en su copia | M-e.1–M-e.2 | **ejecutado** |
+| M-f regresión con escritura abortada | además destapó un defecto: borrar una salida no era duradero (`plataforma.js`, `[data-del]` ahora con `durably`) | M-f.1–M-f.4 | **ejecutado** |
+| Portada (`/`) | sin cambio: decisión de Pablo en `correccion-inicio-terra-aperta.md` («Sin principal válido, mostrar la bienvenida») | `inicio.test.js` | **decidido** |

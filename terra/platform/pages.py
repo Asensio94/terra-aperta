@@ -36,7 +36,7 @@ L = {
         "documented_lede": "Terra Aperta no dibuja su trazado ni acredita su estado: consulta la fuente antes de salir.",
         "length": "Longitud según la fuente", "consulted": "Consultado el {d}",
         "filters": "Filtrar", "date": "Fecha de la salida", "duration": "Tiempo disponible", "mobility": "Movilidad",
-        "habitat": "Hábitat", "group": "Grupo", "any": "Cualquiera", "place": "Lugar",
+        "habitat": "Hábitat", "group": "Grupo", "any": "Cualquiera", "place": "Lugar", "principal_opt": "Mi lugar principal",
         "mob": {"any": "Cualquiera", "flat": "Sin desnivel conocido", "reduced": "Movilidad reducida"},
         "min": "{n} min", "other_week": "Explorar otra semana", "prev_week": "← Semana anterior", "next_week": "Semana siguiente →",
         "atlas": "Atlas", "layers": "Capas", "reset": "Reiniciar capas", "legend": "Leyenda", "list": "Lista equivalente",
@@ -63,7 +63,7 @@ L = {
         "cuaderno": "Abrir el Cuaderno de Campo ↗", "cuaderno_note": "Se abre su dirección fija, sin datos ni procedencia.",
         "ref_label": "Referencia para el Cuaderno:", "ref_copy": "Copiar referencia", "catalog_short": "catálogo",
         "sheet": "Ficha imprimible", "local": "Empezar un registro", "formal": "Protocolo formal",
-        "practice": "Práctica libre", "version": "Versión", "effort": "Esfuerzo", "outcomes": "Resultados posibles",
+        "practice": "Práctica (sin protocolo formal)", "version": "Versión", "effort": "Esfuerzo", "outcomes": "Resultados posibles",
         "exclusions": "Exclusiones", "review": "Revisión", "custody": "Hallazgo casual", "viriditas": "Viriditas",
         "viriditas_lede": "Seguimiento fotográfico de una rama de haya. Abre tu campaña o empieza una.",
         "viriditas_sheet": "Ficha de campo bilingüe (PDF)",
@@ -115,7 +115,7 @@ L = {
         "documented_lede": "Terra Aperta ne dessine pas leur tracé et n’atteste pas leur état : consulte la source avant de partir.",
         "length": "Longueur selon la source", "consulted": "Consulté le {d}",
         "filters": "Filtrer", "date": "Date de la sortie", "duration": "Temps disponible", "mobility": "Mobilité",
-        "habitat": "Habitat", "group": "Groupe", "any": "Indifférent", "place": "Lieu",
+        "habitat": "Habitat", "group": "Groupe", "any": "Indifférent", "place": "Lieu", "principal_opt": "Mon lieu principal",
         "mob": {"any": "Indifférent", "flat": "Sans dénivelé connu", "reduced": "Mobilité réduite"},
         "min": "{n} min", "other_week": "Explorer une autre semaine", "prev_week": "← Semaine précédente", "next_week": "Semaine suivante →",
         "atlas": "Atlas", "layers": "Couches", "reset": "Réinitialiser les couches", "legend": "Légende", "list": "Liste équivalente",
@@ -142,7 +142,7 @@ L = {
         "cuaderno": "Ouvrir le Carnet de terrain ↗", "cuaderno_note": "Son adresse fixe s’ouvre, sans données ni provenance.",
         "ref_label": "Référence pour le Carnet :", "ref_copy": "Copier la référence", "catalog_short": "catalogue",
         "sheet": "Fiche imprimable", "local": "Commencer un relevé", "formal": "Protocole formel",
-        "practice": "Pratique libre", "version": "Version", "effort": "Effort", "outcomes": "Résultats possibles",
+        "practice": "Pratique (sans protocole formel)", "version": "Version", "effort": "Effort", "outcomes": "Résultats possibles",
         "exclusions": "Exclusions", "review": "Révision", "custody": "Découverte fortuite", "viriditas": "Viriditas",
         "viriditas_lede": "Suivi photographique d’un rameau de hêtre. Ouvre ta campagne ou commence-la.",
         "viriditas_sheet": "Fiche de terrain bilingue (PDF)",
@@ -257,8 +257,8 @@ def render_explore(lang: str, docs: Path, ed: dict | None) -> str:
     durations = {str(m): T["min"].format(n=m) for m in (20, 45, 60, 120)}
     hab = {"any": T["any"], **{k: v[lang] for k, v in catalog.HABITATS.items()}}
     grp = {"any": T["any"], **{k: v[lang] for k, v in catalog.GROUPS.items()}}
-    places = {"principal": "—", **{p.id: p.name[lang] for p in PLACES if p.id in ("es-pas", "es-luena", "fr-saint-germain")}}
-    form = (f'<form class="filters-form" data-plan hidden onsubmit="return false">'
+    places = {"principal": T["principal_opt"], **{p.id: p.name[lang] for p in PLACES if p.id in ("es-pas", "es-luena", "fr-saint-germain")}}
+    form = (f'<form class="filters-form" data-plan hidden>'
             f'<label class="fld"><span>{T["date"]}</span><input type="date" name="date"></label>'
             f'{_select("place", T["place"], places, lang)}{_select("minutes", T["duration"], durations, lang)}'
             f'{_select("mobility", T["mobility"], T["mob"], lang)}{_select("habitat", T["habitat"], hab, lang)}'
@@ -325,6 +325,9 @@ def render_observe(lang: str, ed: dict | None) -> str:
     T = L[lang]
     page = path_of("observe", lang)
     up = tw._up(page)
+    # Until a territory's wildlife channel is verified the task is not offered as a tile (it would end in «to verify»);
+    # the section and its 112 stay reachable by its address.
+    custody_flag = ' data-custody-unverified' if all(v["status"] != "verified" for v in CUSTODY_CHANNELS.values()) else ""
     custody = "".join(f'<li><b>{tr(v["name"], lang)}</b>{" :" if lang == "fr" else ":"} {tr(v["note"], lang)}</li>' for v in CUSTODY_CHANNELS.values())
     protos = "".join(_protocol_card(p, lang, up) for p in PROTOCOLS)
     outcomes = ", ".join(tr(v, lang) for v in OUTCOMES.values())
@@ -348,7 +351,7 @@ def render_observe(lang: str, ed: dict | None) -> str:
 <section id="protocolos" aria-labelledby="h-pro"><h2 id="h-pro">{T["protocol"]}</h2><p class="small">{T["outcomes"]}{col(lang)} {outcomes}</p>
 <div class="cards">{protos}</div></section>
 {monitoring.compare_html(lang)}
-<section id="hallazgo" aria-labelledby="h-cus"><h2 id="h-cus">{T["custody"]}</h2><ul class="plain small">{custody}</ul></section>
+<section id="hallazgo" aria-labelledby="h-cus"{custody_flag}><h2 id="h-cus">{T["custody"]}</h2><ul class="plain small">{custody}</ul></section>
 {monitoring.data_html(lang)}
 </main>"""
     return tw._shell(lang, page, other("observe", lang), "observe", T["observe_t"], body, tw._edition_foot(lang, up, ed),
@@ -439,7 +442,7 @@ def render_analysis(lang: str, docs: Path, ed: dict | None) -> str:
     body = f"""<main class="platform analysis" id="main">
 <div class="title"><div><p class="eyebrow">{T["analysis_eyebrow"]} <span>/</span> {T["edition"]}</p><h1>{T["analysis_h"]}</h1></div></div>
 <p class="lede">{T["analysis_lede"]}</p>
-<form class="filters-form" data-analysis onsubmit="return false">
+<form class="filters-form" data-analysis>
 <label class="fld"><span>{T["knowledge"]}</span><select name="rev">{opts}</select></label>
 <label class="fld"><span>{T["mode"]}</span><select name="mode"><option value="published">{T["mode_pub"]}</option>
 <option value="observed">{T["mode_obs"]}</option></select></label></form>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../app.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <title>Participar · Terra Aperta</title>
@@ -322,7 +323,7 @@ ol.stops summary .small{white-space:nowrap}
  table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
  table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
  .explore h1{font-size:clamp(28px,8vw,40px)}
- .explore .title{gap:6px}
+ .explore .title{gap:6px;align-items:flex-start}
  .explore .title .lede{font-size:15px;line-height:1.35}
  .region-tabs{margin-bottom:6px}
  figure.map figcaption{padding-bottom:4px}
@@ -416,6 +417,18 @@ ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
 ul.places .reorder .btn[disabled]{opacity:.35}
 #mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 
+/* usability pass (review 5): help lines, next outings, outing cards in lines */
+.fld .fld-help{display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.next-outings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.next-outings h2{margin-top:0}
+.next-outings li{margin:6px 0}
+.plan-card .plan-what{margin:0 0 4px}
+.plan-card dl.plan-facts{margin:4px 0 6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);border-radius:6px}
+.skip:focus{left:8px}
+.tag:empty{display:none}
+ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;flex:none}
+
 </style>
 <script defer src="../app.js"></script>
 
@@ -423,6 +436,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <script defer src="../lugares.js"></script>
 </head>
 <body class="terr" data-page="participate">
+<a class="skip" href="#main">Saltar al contenido</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../?general"><b>Terra</b> <i>Aperta</i></a>

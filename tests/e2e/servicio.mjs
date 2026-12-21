@@ -31,6 +31,12 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'ta-servicio-'));
 const WEB = path.join(TMP, 'web');
 fs.cpSync(path.join(ROOT, 'docs'), WEB, {recursive: true});
 fs.writeFileSync(path.join(WEB, 'plataforma', 'servicio.json'), JSON.stringify({v: 1, engine: 'supabase', url: API, publishable_key: ANON, invite_only: true}));
+// The pages carry a content security policy whose connect-src names the service configured at build time (review 5,
+// M-e). This copy points at another service, so its policy names that one instead: the same rewrite a real build does.
+for (const f of fs.readdirSync(WEB, {recursive: true}).filter(x => String(x).endsWith('.html'))) {
+  const p = path.join(WEB, String(f)), o = new URL(API).origin;
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/connect-src [^;"]*;/, `connect-src 'self' ${o} ${o.replace(/^http/, 'ws')};`));
+}
 const server = spawn('python', ['-m', 'http.server', PORT, '--bind', '127.0.0.1', '--directory', WEB], {stdio: 'ignore'});
 await waitFor(async () => (await fetch(SITE)).ok, {what: 'site'});
 

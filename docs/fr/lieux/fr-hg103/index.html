@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../../../app.webmanifest">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Nappe du Champigny · Terra Aperta</title>
@@ -322,7 +323,7 @@ ol.stops summary .small{white-space:nowrap}
  table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
  table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
  .explore h1{font-size:clamp(28px,8vw,40px)}
- .explore .title{gap:6px}
+ .explore .title{gap:6px;align-items:flex-start}
  .explore .title .lede{font-size:15px;line-height:1.35}
  .region-tabs{margin-bottom:6px}
  figure.map figcaption{padding-bottom:4px}
@@ -416,6 +417,18 @@ ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
 ul.places .reorder .btn[disabled]{opacity:.35}
 #mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 
+/* usability pass (review 5): help lines, next outings, outing cards in lines */
+.fld .fld-help{display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.next-outings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.next-outings h2{margin-top:0}
+.next-outings li{margin:6px 0}
+.plan-card .plan-what{margin:0 0 4px}
+.plan-card dl.plan-facts{margin:4px 0 6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);border-radius:6px}
+.skip:focus{left:8px}
+.tag:empty{display:none}
+ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;flex:none}
+
 </style>
 <script defer src="../../../app.js"></script>
 
@@ -423,6 +436,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <script defer src="../../../lugares.js"></script>
 </head>
 <body class="terr" data-page="hoy">
+<a class="skip" href="#main">Aller au contenu</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../../fr/?general"><b>Terra</b> <i>Aperta</i></a>
@@ -440,10 +454,10 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <h1 class="q">Combien de piézomètres de Champigny étaient bas en novembre 2026 ?</h1>
 <p class="lede">22 points dans l’édition : 15 classés, 2 bas et 2 très bas. Cela décrit la masse d’eau entière, ni une habitation ni une rivière.</p>
 <svg class="illus" viewBox="0 0 600 205" role="img" aria-label="Combien de piézomètres de Champigny étaient bas en novembre 2026 ?"><circle cx="30" cy="50" r="16" fill="#a44021" stroke="#163d34" stroke-width="2"/><circle cx="80" cy="50" r="16" fill="#a44021" stroke="#163d34" stroke-width="2"/><circle cx="130" cy="50" r="16" fill="#e0a080" stroke="#163d34" stroke-width="2"/><circle cx="180" cy="50" r="16" fill="#e0a080" stroke="#163d34" stroke-width="2"/><circle cx="230" cy="50" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="280" cy="50" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="330" cy="50" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="380" cy="50" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="430" cy="50" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="480" cy="50" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="530" cy="50" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="30" cy="110" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="80" cy="110" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="130" cy="110" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="180" cy="110" r="16" fill="#76967f" stroke="#163d34" stroke-width="2"/><circle cx="230" cy="110" r="16" fill="#faf9f2" stroke="#163d34" stroke-width="2"/><circle cx="280" cy="110" r="16" fill="#faf9f2" stroke="#163d34" stroke-width="2"/><circle cx="330" cy="110" r="16" fill="#faf9f2" stroke="#163d34" stroke-width="2"/><circle cx="380" cy="110" r="16" fill="#faf9f2" stroke="#163d34" stroke-width="2"/><circle cx="430" cy="110" r="16" fill="#faf9f2" stroke="#163d34" stroke-width="2"/><circle cx="480" cy="110" r="16" fill="#faf9f2" stroke="#163d34" stroke-width="2"/><circle cx="530" cy="110" r="16" fill="#faf9f2" stroke="#163d34" stroke-width="2"/><circle cx="20" cy="190" r="7" fill="#a44021" stroke="#163d34"/><text x="32" y="196" font-size="15" font-family="system-ui">très bas</text><circle cx="170" cy="190" r="7" fill="#e0a080" stroke="#163d34"/><text x="182" y="196" font-size="15" font-family="system-ui">bas</text><circle cx="320" cy="190" r="7" fill="#76967f" stroke="#163d34"/><text x="332" y="196" font-size="15" font-family="system-ui">autre niveau</text><circle cx="470" cy="190" r="7" fill="#faf9f2" stroke="#163d34"/><text x="482" y="196" font-size="15" font-family="system-ui">sans classe</text></svg>
-<p class="row"><a class="btn" href="../../../fr/explorer/">Préparer une sortie</a><span class="small"><a href="#evidencia">Voir la preuve</a></span></p>
+<p class="row"><a class="btn" href="../../../fr/explorer/?lugar=fr-hg103#salidas" data-prepare>Préparer une sortie</a><span class="small"><a href="#evidencia">Voir la preuve</a></span></p>
 </div>
 <aside class="lat">
-<p class="eyebrow">Depuis ta dernière visite</p><p data-since>Première visite : aucune comparaison inventée.</p>
+<p class="eyebrow">Depuis ta dernière visite</p><p data-since>Première visite : rien à comparer pour l’instant.</p>
 <h2>Une question pour le chemin</h2><div data-question><p class="small">—</p></div>
 <p class="placename"><b>Nappe du Champigny</b><p class="when"><b>21 décembre 2026</b><span>Émise à 15:12 UTC · Révision 1</span></p></p>
 <div class="actions" data-actions="fr-hg103" hidden><button type="button" class="btn" data-act="save">Enregistrer ce lieu</button><button type="button" class="btn ghost" data-act="principal">Définir comme lieu principal</button><button type="button" class="btn ghost" data-act="remove">Retirer</button><span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>
@@ -462,13 +476,13 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 </details>
 <details class="evidence"><summary>Bibliothèque du paysage</summary><details class="guide" data-guide="hg103-relation"><summary>Relation spatiale <span class="tag st-verified">Source vérifiée</span></summary><p>HG103 (code européen FRHG103) s’appelle officiellement « Tertiaire - Champigny - en Brie et Soissonnais » et figure parmi les masses du bassin Seine-Normandie. Aucune source consultée ne la relie à Saint-Germain-en-Laye, et les emprises des deux géométries officielles ne se touchent pas : la masse commence à au moins 15 km environ à l’est de la commune (calcul maison). Elle ne décrit ni une habitation ni une rivière.</p><p class="small">Source : <a href="https://www.siges.fr/fr/mon-territoire/seine-normandie/fiches-meso" rel="noopener noreferrer">SIGES Seine-Normandie · Fiches des masses d’eau souterraine</a> <span class="small">(vérifiée)</span> · Portée : Masse HG103 · Auteur : Terra Aperta · Revu le 20 décembre 2026 · Droits : À vérifier</p></details></details>
 <section class="blocks">
-<div class="block"><p class="eyebrow">Sur le terrain</p><h3>Qu’est-ce qui a changé depuis votre dernière visite ?</h3><p class="small">Une invitation à observer, pas une consigne.</p>
+<div class="block"><p class="eyebrow">Sur le terrain</p><h3>Qu’est-ce qui a changé depuis ta dernière visite ?</h3><p class="small">Une invitation à observer, pas une consigne.</p>
 <p class="links"><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Ouvrir le Carnet de terrain ↗</a></p></div>
 </section>
 <script type="application/json" id="since-data">{"schema":"terra-aperta/desde-tu-visita/1","place":"fr-hg103","editions":{"2026-12-18/r1":{},"2026-12-19/r1":{},"2026-12-19/r2":{"acuiferos-francia/HG103":{"label":"Tertiaire - Champigny - en Brie et Soissonnais","state":"measured","value":4,"of":15,"unit":"piezómetros","period_start":"2026-11-01","period_end":"2026-11-30","month":"2026-11","provisional":false,"last":null}},"2026-12-20/r1":{"acuiferos-francia/HG103":{"label":"Tertiaire - Champigny - en Brie et Soissonnais","state":"measured","value":4,"of":15,"unit":"piezómetros","period_start":"2026-11-01","period_end":"2026-11-30","month":"2026-11","provisional":false,"last":null}},"2026-12-21/r1":{"acuiferos-francia/HG103":{"label":"Tertiaire - Champigny - en Brie et Soissonnais","state":"measured","value":4,"of":15,"unit":"piezómetros","period_start":"2026-11-01","period_end":"2026-11-30","month":"2026-11","provisional":false,"last":null}}}}</script>
 </main>
 </div>
-<footer class="tf"><div class="wrap"><p><a href="../../../ediciones/2026-12-21/r1/fr/">Édition du 21 décembre 2026 · Révision 1</a> · <a href="../../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer vos lieux, utilisez « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
+<footer class="tf"><div class="wrap"><p><a href="../../../ediciones/2026-12-21/r1/fr/">Édition du 21 décembre 2026 · Révision 1</a> · <a href="../../../fr/?general">Voir l’édition générale</a></p><p class="small">Pour revenir à l’édition générale sans effacer tes lieux, utilise « Voir l’édition générale » ou le logo : les lieux enregistrés sont conservés.</p><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></div></footer>
 <script type="application/json" id="catalogue">{"key":"terra-aperta.places.v1","lang":"fr","places":[{"id":"es-pas","name":"Vallée du Pas","kind":"Bassin versant","region":"Vejorís · Cantabrie","href":"fr/lieux/es-pas/","words":"valle del pas | vallee du pas | vejoris | santiurde de toranzo | pas pisuena | pas | cantabria | espana | espagne | vejoris · cantabria | vejoris · cantabrie | cuenca | bassin versant"},{"id":"es-luena","name":"Luena","kind":"Commune","region":"Cantabrie · 39039","href":"fr/lieux/es-luena/","words":"luena | luena | 39039 | cantabria | espana | espagne | cantabria · 39039 | cantabrie · 39039 | municipio | commune"},{"id":"es-pisuena","name":"Rivière Pisueña","kind":"Rivière","region":"Affluent du Pas · Cantabrie","href":"fr/lieux/es-pisuena/","words":"rio pisuena | riviere pisuena | pisuena | cantabria | espana | espagne | afluente del pas · cantabria | affluent du pas · cantabrie | rio | riviere"},{"id":"fr-saint-germain","name":"Saint-Germain-en-Laye","kind":"Commune","region":"Yvelines · France","href":"fr/lieux/fr-saint-germain/","words":"saint germain en laye | saint germain en laye | yvelines | ile de france | francia | france | yvelines · francia | yvelines · france | municipio | commune"},{"id":"fr-hg103","name":"Nappe du Champigny","kind":"Masse d’eau souterraine","region":"HG103 · France","href":"fr/lieux/fr-hg103/","words":"acuifero de champigny | nappe du champigny | champigny | nappe du champigny | hg103 | francia | france | hg103 · francia | hg103 · france | masa de agua subterranea | masse d eau souterraine"}],"routes":{"home":"fr/","places":"fr/lieux/","here":"fr/ici/"}}</script>
 </body>
 </html>

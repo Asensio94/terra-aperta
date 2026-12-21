@@ -248,3 +248,20 @@ no está disponible en el plan gratuito. Detalle en `ACTA-TERRA-APERTA-BETA.md`,
 - **El ciclo completo por rama desde Luena (I9)** ya tiene prueba de navegador con datos sintéticos
   (`tests/e2e/revision4.mjs`, I9.1 a I9.3): serie, visita, pérdida confirmada, sustituta y seguimiento en Hoy. No
   acredita trabajo de campo real en Luena.
+
+### Adenda 2026-12-21 (tarde) · revisión 5, diseño y menores: lo que sigue abierto
+
+- **M-d (`durably` frente a una sincronización entrante).** Si una escritura falla mientras llega una sincronización,
+  la restauración en memoria descarta lo recibido; lo recibido vuelve en la sincronización siguiente. No se ha
+  corregido: no hay un arreglo pequeño que no arriesgue mezclar en disco una escritura fallida con lo recibido. Raro
+  (dos sucesos en la misma fracción de segundo) y sin pérdida en el servidor.
+- **Política de contenido y cambio de servicio.** `connect-src` se fija al generar, desde `terra/platform/servicio.json`.
+  Cambiar el servicio exige regenerar las páginas; editar solo `docs/plataforma/servicio.json` deja la sincronización
+  bloqueada por el navegador. Las páginas de la edición general (`terra/web.py`) siguen sin política y con su guion en
+  línea y sus fuentes remotas (anterior a la beta).
+- **Protocolo por defecto de una salida.** Sale de la primera parada en temporada con protocolo de su mismo grupo; las
+  paradas de hábitat solo casan con la foto del agua en el tramo de agua (`winter-water`). Es una regla de interfaz,
+  no una decisión científica: la persona puede cambiarlo antes de guardar.
+- **Textos de los protocolos en el proyecto alojado.** `atlas.protocols` conserva las etiquetas anteriores
+  («Completitud», «Lista») y no tiene las ayudas. Ninguna función la usa; la web lee el catálogo estático. Mismos
+  identificadores, opciones y versión 1.0.

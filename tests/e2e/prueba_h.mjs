@@ -152,7 +152,7 @@ const visiblePlans = b => b.eval(`[...document.querySelectorAll('[data-plan-id]'
     await waitFor(() => phone.eval(`caches.has('terra-aperta-download-${plan.id}')`), {what: 'download cache'});
     await waitFor(() => phone.eval(`/Descargado en este dispositivo/.test(document.querySelector('[data-plan-id="${plan.id}"]').innerText)`));
     const validity = await phone.text(`[data-plan-id="${plan.id}"]`);
-    check('H2 descarga explícita y vigencia visible', /Vigencia: catálogo .* 2027-06-30/.test(validity), validity.split('\n').find(l => /Vigencia/.test(l)));
+    check('H2 descarga explícita y vigencia visible', /Recorrido válido hasta el 30 de junio de 2027/.test(validity), validity.split('\n').find(l => /válido hasta/.test(l)));   // review 5 (design 4): the date, without catalogue jargon
     check('H2 la descarga es propia del dispositivo (no está en el escritorio)', await desk.eval(`caches.has('terra-aperta-download-${plan.id}').then(x => !x)`));
 
     // 3 · Without coverage: the server is really down; the phone works from its download and closes the visit.
@@ -205,7 +205,7 @@ const visiblePlans = b => b.eval(`[...document.querySelectorAll('[data-plan-id]'
     await waitFor(() => desk.eval(`/hecha/.test(document.querySelector('[data-plan-id="${plan.id}"]')?.innerText || '')`), {what: 'desktop pulled'});
     const mundo = await desk.text('#mundo');
     check('H5 escritorio recupera resumen, esfuerzo, pendientes y comparativa', /Minutos: 10/.test(mundo) && /Paradas: 1 \(2 omitidas\)/.test(mundo)
-          && /Busqué y no detecté 1/.test(mundo) && !/searched_not_detected/.test(mundo) && /Pendientes:/.test(mundo) && /Primera visita: sin comparativa/.test(mundo));
+          && /Busqué y no detecté 1/.test(mundo) && !/searched_not_detected/.test(mundo) && /Pendientes:/.test(mundo) && /Primera visita: aún no hay con qué comparar/.test(mundo));
     check('H5 decidir aportar copia: botón visible, permiso aparte, no se aporta', await desk.eval(`!!document.querySelector('[data-contribute]')`)
           && (await admin('GET', '/__lab/counts')).gateway_submissions === 0);
     await desk.click(`[data-next="${plan.id}"]`);

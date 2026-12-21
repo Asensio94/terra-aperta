@@ -172,7 +172,13 @@ function effortOf(visit) {
   for (const s of visit.stops || []) if (s.record && s.record.origin) origins[s.record.origin] = (origins[s.record.origin] || 0) + 1;
   // A stop of an outing counts once however many records name it; a record of a free visit is its own stop.
   const done = (visit.stops || []).filter(s => !s.omitted);
-  const stopsDone = new Set(done.filter(s => s.card).map(s => s.card)).size + done.filter(s => !s.card).length;
+  let stopsDone = new Set(done.filter(s => s.card).map(s => s.card)).size + done.filter(s => !s.card).length;
+  // Review 5 (M-c): records saved before stops were named (before review 4) have no card. In an outing they never make
+  // done plus omitted exceed the stops of the plan.
+  const omittedN = (visit.stops || []).filter(s => s.omitted).length;
+  let plans = null; try { plans = field.plans; } catch {}      // the core also runs without the page's field (tests)
+  const planned = visit.plan && plans && plans[visit.plan] ? (plans[visit.plan].stops || []).length : null;
+  if (planned != null && done.some(s => !s.card)) stopsDone = Math.min(stopsDone, Math.max(0, planned - omittedN));
   return {plan: visit.plan || null, place: visit.place, date: visit.date, protocol: visit.protocol,
           protocol_version: visit.protocol_version, minutes: visit.minutes | 0,
           stops_done: stopsDone,
@@ -907,14 +913,14 @@ const W = lang === 'fr' ? {
   habitat: 'habitat choisi', group: 'groupe choisi', season: 'de saison', fits: 'tient dans le temps',
   save_plan: 'Enregistrer la sortie', saved_plan: 'Sortie enregistrée dans Mon monde.', protocol: 'Protocole',
   exported: 'Téléchargé. Somme du tableau :', own_none: 'Aucune visite close sur cet appareil.', own_visit: 'visite close', own_visits: 'visites closes', none: 'Aucune sortie possible avec ces critères.', seasonal_day: 'dans sa fenêtre ce jour-là', stop_season: 'arrêt de saison', stops_season: 'arrêts de saison',
-  out: 'hors fenêtre', cancel: 'Annuler', save: 'Enregistrer', saved: 'Enregistré sur cet appareil.', record_again: 'Noter un autre relevé', already_saved: 'C’est déjà enregistré. Pour un autre relevé, modifie une valeur ou appuie sur « Noter un autre relevé ».',
+  out: 'hors fenêtre', cancel: 'Annuler', save: 'Enregistrer', saved: 'Enregistré sur cet appareil.', record_again: 'Noter un autre relevé', protocol_mismatch: 'Non enregistré : cette visite est déjà ouverte avec un autre protocole ou une autre version. Rien n’a changé.', carried: 'Origine et conditions reprises du relevé précédent de cette sortie : change-les si besoin.', already_saved: 'C’est déjà enregistré. Pour un autre relevé, modifie une valeur ou appuie sur « Noter un autre relevé ».',
   invalid: 'À corriger', required: 'obligatoire', range: 'hors plage', option: 'option inconnue', pattern: 'format',
   plans: 'Mes sorties', visits: 'Visites closes', pending: 'En attente', no_plans: 'Aucune sortie enregistrée.',
   open: 'Ouvrir', close_visit: 'Clore la visite', download: 'Télécharger pour hors ligne', downloaded: 'Téléchargé sur cet appareil',
-  remove_download: 'Retirer le téléchargement', validity: 'Validité', next: 'Programmer la suivante', del: 'Supprimer',
-  minutes: 'Minutes', stops: 'Arrêts', omitted: 'omis', first: 'Première visite : pas de comparaison.',
-  compare: 'Comparé à la visite précédente', sync: 'Synchronisation privée (compte d’essai)', sync_off: 'Désactivée. Rien ne quitte cet appareil.',
-  sync_lab_only: 'Aucun service de synchronisation n’est configuré sur ce site. L’échange manuel de paquet fonctionne sans serveur.', sync_bad: 'La configuration du service est refusée (adresse ou clé non publique) : la synchronisation reste désactivée.', email: 'Adresse électronique', password: 'Mot de passe', forgot: 'Mot de passe oublié', invite_only: 'Les comptes se créent sur invitation ; il n’y a pas d’inscription libre.', recover_sent: 'Si un compte existe pour cette adresse, un message avec un lien vient de partir.', new_password: 'Nouveau mot de passe (12 caractères au moins)', set_password: 'Enregistrer le mot de passe', password_set: 'Mot de passe enregistré.', link_bad: 'Ce lien n’est plus valable. Demandez-en un nouveau.', will_send: 'Voir exactement ce qui partira', nothing_to_send: 'Rien à envoyer pour ce type.', refused: 'Refusé', obs_place: 'Lieu', obs_change: 'Changer', obs_none: 'Choisissez le lieu de cette observation', obs_pick: 'Lieu de cette observation', obs_unknown: 'Le lieu demandé n’est pas dans le catalogue : il est ignoré.', obs_clash: 'Cette sortie est prévue à {a}, mais vous venez de la carte avec {b}. Rien n’est enregistré avant votre choix.', obs_keep_plan: 'Continuer la sortie à {a}', obs_drop_plan: 'Observer à {b} sans la sortie', obs_need_place: 'Choisissez d’abord le lieu : aucun lieu n’est supposé.', back_map: 'Retour à la carte',
+  remove_download: 'Retirer le téléchargement', validity: 'Validité', valid_until: 'Parcours valable jusqu’au {d}', plan_when: 'Quand', plan_where: 'Où', plan_how: 'Protocole', next_h: 'Tes prochaines sorties', next_all: 'Toutes tes sorties', next: 'Programmer la suivante', del: 'Supprimer',
+  minutes: 'Minutes', stops: 'Arrêts', omitted: 'omis', first: 'Première visite : rien à comparer pour l’instant.',
+  compare: 'Comparé à la visite précédente', sync: 'Synchronisation privée (compte sur invitation)', sync_off: 'Désactivée. Rien ne quitte cet appareil.',
+  sync_lab_only: 'Aucun service de synchronisation n’est configuré sur ce site. L’échange manuel de paquet fonctionne sans serveur.', sync_bad: 'La configuration du service est refusée (adresse ou clé non publique) : la synchronisation reste désactivée.', email: 'Adresse électronique', password: 'Mot de passe', forgot: 'Mot de passe oublié', invite_only: 'Les comptes se créent sur invitation ; il n’y a pas d’inscription libre.', recover_sent: 'Si un compte existe pour cette adresse, un message avec un lien vient de partir.', new_password: 'Nouveau mot de passe (12 caractères au moins)', set_password: 'Enregistrer le mot de passe', password_set: 'Mot de passe enregistré.', link_bad: 'Ce lien n’est plus valable. Demandes-en un nouveau.', will_send: 'Voir exactement ce qui partira', nothing_to_send: 'Rien à envoyer pour ce type.', refused: 'Refusé', obs_place: 'Lieu', obs_change: 'Changer', obs_none: 'Choisis le lieu de cette observation', obs_pick: 'Lieu de cette observation', obs_unknown: 'Le lieu demandé n’est pas dans le catalogue : il est ignoré.', obs_clash: 'Cette sortie est prévue à {a}, mais tu viens de la carte avec {b}. Rien n’est enregistré avant ton choix.', obs_keep_plan: 'Continuer la sortie à {a}', obs_drop_plan: 'Observer à {b} sans la sortie', obs_need_place: 'Choisis d’abord le lieu : aucun lieu n’est supposé.', back_map: 'Retour à la carte',
   account: 'Compte d’essai', code: 'Code d’essai', login: 'Se connecter', logout: 'Se déconnecter', preview: 'Aperçu de ce qui sera synchronisé',
   never: 'Ne voyage jamais', sync_now: 'Synchroniser', last: 'Dernière confirmation', queued: 'en file', conflicts: 'Conflits',
   version_s: 'version', st_planned: 'prévue', st_done: 'faite',
@@ -925,7 +931,7 @@ const W = lang === 'fr' ? {
   contribute: 'Apporter une copie à une campagne', contribute_off: 'Aucune campagne ouverte : rien n’est envoyé.',
   consent: 'J’autorise l’envoi de cette copie à la campagne (autorisation distincte de la synchronisation)',
   sent: 'Copie remise. Reçu', seen: 'Je l’ai déjà regardé', seen_ok: 'Noté pour cette édition.',
-  changed_first: 'Première visite : pas de comparaison inventée.', changed_same: 'Même édition que lors de ta dernière visite.',
+  changed_first: 'Première visite : rien à comparer pour l’instant.', changed_same: 'Même édition que lors de ta dernière visite.',
   changed_new: 'Nouvelle édition depuis ta dernière visite', outing: 'Une sortie', question: 'Une question',
   quota: 'Espace insuffisant : une réserve est gardée pour le Cuaderno.', print: 'Fiche imprimable',
   free_ph: 'Ce que tu as vu (reste sur cet appareil)', note_saved: 'Note gardée sur cet appareil.',
@@ -946,7 +952,7 @@ const W = lang === 'fr' ? {
   cmp_antes: '{a} : la feuille s’est étalée plus tôt qu’en {b}.', cmp_despues: '{a} : la feuille s’est étalée plus tard qu’en {b}.',
   cmp_solapan: '{a} et {b} : les intervalles se chevauchent ; on ne peut pas dire laquelle fut la plus précoce.',
   cmp_no_comparable: '{a} et {b} : il manque un intervalle complet et non retenu ; pas de comparaison.', years_h: 'D’une année à l’autre',
-  closed: 'Série close le {d} : rameau perdu. Plus aucune visite.', lose: 'Rameau perdu : clore la série', lose_confirm: 'Confirmer la perte du rameau à cette date',
+  closed: 'Série close le {d} : rameau perdu. Plus aucune visite.', lose: 'Rameau perdu : clore la série', lose_fold: 'Le rameau a disparu ?', lose_date: 'Date de la perte', vir_path: 'Noter dans ta série (plus bas) →', lose_confirm: 'Confirmer la perte du rameau à cette date',
   substitute: 'Ouvrir un rameau de remplacement', sub_code: 'Code du remplaçant', previous: 'Remplaçant de {s} : analysé à part, il ne compte pas comme un nouvel arbre.',
   after_loss: 'Le rameau a été perdu le {d} : cette visite est postérieure et n’est pas enregistrée.', tree_taken: 'Cet arbre a déjà la série {s} : un seul rameau fixe par arbre.',
   code_taken: 'Ce code existe déjà.', shots: 'Photos', vir_saved: 'Visite du {d} enregistrée sur cet appareil.',
@@ -963,13 +969,13 @@ const W = lang === 'fr' ? {
   habitat: 'hábitat elegido', group: 'grupo elegido', season: 'de temporada', fits: 'cabe en el tiempo',
   save_plan: 'Guardar salida', saved_plan: 'Salida guardada en Mi mundo.', protocol: 'Protocolo',
   exported: 'Descargado. Suma de la tabla:', own_none: 'Ninguna visita cerrada en este dispositivo.', own_visit: 'visita cerrada', own_visits: 'visitas cerradas', none: 'Ninguna salida posible con estos criterios.', seasonal_day: 'en su ventana ese día', stop_season: 'parada de temporada', stops_season: 'paradas de temporada',
-  out: 'fuera de ventana', cancel: 'Cancelar', save: 'Guardar', saved: 'Guardado en este dispositivo.', record_again: 'Registrar otra toma', already_saved: 'Ya está guardado. Para otra toma, cambia algún valor o pulsa «Registrar otra toma».',
+  out: 'fuera de ventana', cancel: 'Cancelar', save: 'Guardar', saved: 'Guardado en este dispositivo.', record_again: 'Registrar otra toma', protocol_mismatch: 'No se ha guardado: esta visita ya está abierta con otro protocolo u otra versión. No ha cambiado nada.', carried: 'Origen y condiciones copiados de la toma anterior de esta salida: cámbialos si hace falta.', already_saved: 'Ya está guardado. Para otra toma, cambia algún valor o pulsa «Registrar otra toma».',
   invalid: 'Por corregir', required: 'obligatorio', range: 'fuera de rango', option: 'opción desconocida', pattern: 'formato',
   plans: 'Mis salidas', visits: 'Visitas cerradas', pending: 'Pendientes', no_plans: 'Aún no has guardado ninguna salida.',
   open: 'Abrir', close_visit: 'Cerrar la visita', download: 'Descargar para sin conexión', downloaded: 'Descargado en este dispositivo',
-  remove_download: 'Quitar descarga', validity: 'Vigencia', next: 'Programar la siguiente', del: 'Borrar',
-  minutes: 'Minutos', stops: 'Paradas', omitted: 'omitidas', first: 'Primera visita: sin comparativa.',
-  compare: 'Comparada con la visita anterior', sync: 'Sincronización privada (cuenta de ensayo)', sync_off: 'Desactivada. Nada sale de este dispositivo.',
+  remove_download: 'Quitar descarga', validity: 'Vigencia', valid_until: 'Recorrido válido hasta el {d}', plan_when: 'Cuándo', plan_where: 'Dónde', plan_how: 'Protocolo', next_h: 'Tus próximas salidas', next_all: 'Todas tus salidas', next: 'Programar la siguiente', del: 'Borrar',
+  minutes: 'Minutos', stops: 'Paradas', omitted: 'omitidas', first: 'Primera visita: aún no hay con qué comparar.',
+  compare: 'Comparada con la visita anterior', sync: 'Sincronización privada (cuenta por invitación)', sync_off: 'Desactivada. Nada sale de este dispositivo.',
   sync_lab_only: 'Este sitio no tiene configurado ningún servicio de sincronización. El intercambio manual de paquete funciona sin servidor.', sync_bad: 'La configuración del servicio se rechaza (dirección o clave no pública): la sincronización sigue desactivada.', email: 'Correo electrónico', password: 'Contraseña', forgot: 'He olvidado la contraseña', invite_only: 'Las cuentas se crean por invitación; no hay registro libre.', recover_sent: 'Si existe una cuenta con esa dirección, acaba de salir un mensaje con un enlace.', new_password: 'Contraseña nueva (12 caracteres como mínimo)', set_password: 'Guardar la contraseña', password_set: 'Contraseña guardada.', link_bad: 'Este enlace ya no vale. Pide uno nuevo.', will_send: 'Ver exactamente qué se enviará', nothing_to_send: 'Nada que enviar de este tipo.', refused: 'Rechazado', obs_place: 'Lugar', obs_change: 'Cambiar', obs_none: 'Elige el lugar de esta observación', obs_pick: 'Lugar de esta observación', obs_unknown: 'El lugar pedido no está en el catálogo: se ignora.', obs_clash: 'Esta salida está prevista en {a}, pero vienes del mapa con {b}. No se registra nada hasta que elijas.', obs_keep_plan: 'Seguir con la salida en {a}', obs_drop_plan: 'Observar en {b} sin la salida', obs_need_place: 'Elige antes el lugar: no se presupone ninguno.', back_map: 'Volver al mapa',
   account: 'Cuenta de ensayo', code: 'Código de ensayo', login: 'Entrar', logout: 'Salir', preview: 'Vista previa de lo que se sincroniza',
   never: 'Nunca viaja', sync_now: 'Sincronizar', last: 'Última confirmación', queued: 'en cola', conflicts: 'Conflictos',
@@ -981,7 +987,7 @@ const W = lang === 'fr' ? {
   contribute: 'Aportar una copia a una campaña', contribute_off: 'Sin campaña abierta: no se envía nada.',
   consent: 'Autorizo enviar esta copia a la campaña (permiso distinto de la sincronización)',
   sent: 'Copia entregada. Recibo', seen: 'Ya lo he mirado', seen_ok: 'Anotado para esta edición.',
-  changed_first: 'Primera visita: sin comparativa inventada.', changed_same: 'Misma edición que en tu última visita.',
+  changed_first: 'Primera visita: aún no hay con qué comparar.', changed_same: 'Misma edición que en tu última visita.',
   changed_new: 'Nueva edición desde tu última visita', outing: 'Una salida', question: 'Una pregunta',
   quota: 'Espacio insuficiente: se reserva espacio para el Cuaderno.', print: 'Ficha imprimible',
   free_ph: 'Lo que has visto (se queda en este dispositivo)', note_saved: 'Nota guardada en este dispositivo.',
@@ -1002,7 +1008,7 @@ const W = lang === 'fr' ? {
   cmp_antes: '{a}: la hoja se abrió antes que en {b}.', cmp_despues: '{a}: la hoja se abrió después que en {b}.',
   cmp_solapan: '{a} y {b}: los intervalos se solapan; no se puede decir cuál fue antes.',
   cmp_no_comparable: '{a} y {b}: falta un intervalo completo y no retenido; no se comparan.', years_h: 'De un año a otro',
-  closed: 'Serie cerrada el {d}: rama perdida. No admite más visitas.', lose: 'Rama perdida: cerrar la serie', lose_confirm: 'Confirmar la pérdida de la rama en esa fecha',
+  closed: 'Serie cerrada el {d}: rama perdida. No admite más visitas.', lose: 'Rama perdida: cerrar la serie', lose_fold: '¿Se ha perdido la rama?', lose_date: 'Fecha de la pérdida', vir_path: 'Anotar en tu serie (más abajo) →', lose_confirm: 'Confirmar la pérdida de la rama en esa fecha',
   substitute: 'Abrir una rama sustituta', sub_code: 'Código de la sustituta', previous: 'Sustituta de {s}: se analiza aparte y no cuenta como árbol nuevo.',
   after_loss: 'La rama se perdió el {d}: esa visita es posterior y no se guarda.', tree_taken: 'Ese árbol ya tiene la serie {s}: una sola rama fija por árbol.',
   code_taken: 'Ese código ya existe.', shots: 'Fotos', vir_saved: 'Visita del {d} guardada en este dispositivo.',
@@ -1218,6 +1224,24 @@ function editionLabel(s) {
   return m ? `${esc(fmtDate(m[1], lang))} (${W.revision} ${m[2]})` : esc(s || '—');
 }
 function planTitle(p) { const r = CAT && CAT.routes.find(x => x.id === p.route); return r ? tr(r.name) : esc(p.route || p.id); }
+// The protocol a stop is observed with, when there is one: same group, can be sent. Habitat stops are not interchangeable
+// (a forest floor is not a water reach), so only the water reach takes the water photo. Saint-Germain stays out of real
+// Viriditas work (terra/viriditas/schema.py, DISABLED_FOR_REAL_WORK): never offered there by default.
+function stopProtocol(card, place) {
+  if (!card) return null;
+  if (card.group === 'habitat' && card.id !== 'winter-water') return null;
+  const p = CAT.protocols.find(x => x.submit !== false && x.group === card.group);
+  return p && !(p.id === 'viriditas' && place === 'fr-saint-germain') ? p.id : null;
+}
+// Default protocol of a proposal: the first stop in season that has one; else the first stop that has one; else none.
+function defaultProtocol(route, date) {
+  const cards = route.stops.map(s => CAT.cards.find(k => k.id === s)).filter(Boolean);
+  const pick = list => { for (const k of list) { const p = stopProtocol(k, route.place); if (p) return p; } return null; };
+  // No stop with a protocol: the first one that can be sent, never Viriditas in Saint-Germain (the browser would
+  // otherwise preselect whatever comes first in the list).
+  const safe = CAT.protocols.find(x => x.submit !== false && !(x.id === 'viriditas' && route.place === 'fr-saint-germain'));
+  return pick(cards.filter(k => inWindow(k.window, date))) || pick(cards) || (safe ? safe.id : null);
+}
 function stopHTML(card, date) {
   if (!card) return '';
   const G = CAT.stop_guide, season = inWindow(card.window, date);
@@ -1232,14 +1256,14 @@ function renderPlan(form, out) {
              habitat: f.get('habitat'), group: f.get('group')};
   const res = planRoutes(CAT, c);
   const protos = CAT.protocols.filter(p => p.submit !== false);
-  const opts = protos.map(p => `<option value="${p.id}">${tr(p.name)} · v${esc(p.version)}</option>`).join('');
+  const opts = dflt => protos.map(p => `<option value="${p.id}"${p.id === dflt ? ' selected' : ''}>${tr(p.name)} · v${esc(p.version)}</option>`).join('');
   const why = w => w.map(([k, v]) => k === 'season' ? `${plural(v.length, W.stop_season, W.stops_season, lang)}` : k === 'fits' ? `${W.fits} (${fmtMinutes(v)})` : W[k]).join(' · ');
-  const ok = res.ok.map(({route, why: w}) => `<article class="card" data-route-ok="${route.id}"><h3>${routeName(route)}</h3>
+  const ok = res.ok.map(({route, why: w}) => `<article class="card" data-route-ok="${route.id}"><h3>${routeName(route)} <span class="small" data-route-place>· ${placeName(route.place)}</span></h3>
     <p class="small">${fmtMinutes(route.minutes)} · <b>${lang === 'fr' ? 'Motif' : 'Motivo'}:</b> ${why(w) || '—'}</p>
     <p class="small">${tr(route.note)}</p>
     <ol class="stops">${route.stops.map(s => stopHTML(CAT.cards.find(k => k.id === s), c.date)).join('')}</ol>
     <p class="small"><b>${tr(CAT.stop_guide.avoid)}:</b> ${tr(CAT.stop_guide.avoid_text)}<br><b>${tr(CAT.stop_guide.quit)}:</b> ${tr(CAT.stop_guide.quit_text)}</p>
-    <label class="fld"><span>${W.protocol}</span><select data-proto>${opts}</select></label>
+    <label class="fld"><span>${W.protocol}</span><select data-proto>${opts(defaultProtocol(route, c.date))}</select></label>
     <p class="row"><button type="button" class="btn" data-save-plan="${route.id}">${W.save_plan}</button>
     <span class="small" role="status" data-plan-state></span></p></article>`).join('');
   const no = res.discarded.map(({route, reasons}) => `<li data-route-no="${route.id}">${routeName(route)} — ${reasons.map(r => W[r]).join(', ')}</li>`).join('');
@@ -1265,6 +1289,9 @@ function wireExplore() {
   form.hidden = false; const nojs = $('[data-plan-nojs]'); if (nojs) nojs.hidden = true;
   form.date.value = today();
   const ps = placesState(); if (ps.principal && [...form.place.options].some(o => o.value === ps.principal)) form.place.value = ps.principal;
+  // «Preparar una salida» from a place's Hoy brings that place: proposals there only.
+  const asked = new URLSearchParams(location.search).get('lugar');
+  if (asked && [...form.place.options].some(o => o.value === asked)) form.place.value = asked;
   const out = $('[data-plan-out]');
   form.addEventListener('submit', e => { e.preventDefault(); renderPlan(form, out); });
   for (const b of $$('[data-week]', form)) b.onclick = () => { form.date.value = addDays(form.date.value || today(), +b.dataset.week); renderPlan(form, out); };
@@ -1274,13 +1301,15 @@ function wireExplore() {
 // ---------------------------------------------------------------- Observar: free note, protocols, Viriditas
 function fieldHTML(f, value = '') {
   const lab = tr(f.label) + (f.unit ? ` (${esc(f.unit)})` : '');
+  // One line of help where a question is easy to confuse (origin, conditions, the two «complete»): the protocol says it.
+  const help = f.help ? `<span class="small fld-help" data-help>${tr(f.help)}</span>` : '';
   if (f.type === 'choice' || f.type === 'outcome') {
     const opts = f.type === 'outcome' ? CAT.outcomes : f.options;
     return `<label class="fld"><span>${lab}</span><select name="${f.id}"><option value=""></option>${Object.entries(opts)
-      .map(([k, v]) => `<option value="${k}"${k === value ? ' selected' : ''}>${tr(v)}</option>`).join('')}</select></label>`;
+      .map(([k, v]) => `<option value="${k}"${k === value ? ' selected' : ''}>${tr(v)}</option>`).join('')}</select>${help}</label>`;
   }
   const type = f.type === 'number' ? 'number' : 'text';
-  return `<label class="fld"><span>${lab}</span><input name="${f.id}" type="${type}" value="${esc(value)}"${f.min !== undefined ? ` min="${f.min}"` : ''}${f.max !== undefined ? ` max="${f.max}"` : ''}></label>`;
+  return `<label class="fld"><span>${lab}</span><input name="${f.id}" type="${type}" value="${esc(value)}"${f.min !== undefined ? ` min="${f.min}"` : ''}${f.max !== undefined ? ` max="${f.max}"` : ''}>${help}</label>`;
 }
 const fieldLabel = (d, fallback) => (d ? (d[lang] ?? d.es) : '') || fallback;   // plain text: say() writes textContent
 let observePlace = {id: null, names: {}, fixed: false, set: () => false};
@@ -1290,7 +1319,15 @@ function protocolForm(p, box, plan, onDone) {
   const cardName = s => { const c = (CAT.cards || []).find(k => k.id === s); return c ? tr(c.name) : esc(s); };
   // In an outing every record belongs to one of its stops, chosen here; repeating a stop never adds a stop.
   const stopPick = plan ? `<label class="fld" data-stop-field><span>${W.stop_of_plan}</span><select name="_stop" required><option value="">—</option>${(plan.stops || []).map(s => `<option value="${esc(s)}">${cardName(s)}</option>`).join('')}</select></label>` : '';
-  box.innerHTML = `<form class="filters-form" data-record="${p.id}">${stopPick}${all.map(f => fieldHTML(f)).join('')}
+  // Within one outing, origin and conditions rarely change between stops: the previous record's are offered again
+  // (said under the form, and changeable). Nothing else is carried over, and nothing outside an outing.
+  const prevVisit = plan ? field.visits['v' + plan.id] : null;
+  const prev = prevVisit && !prevVisit.deleted && mineFor(prevVisit, identity) && (prevVisit.stops || []).length
+    ? prevVisit.stops[prevVisit.stops.length - 1].record || {} : {};
+  const carried = (p.effort || []).filter(f => (f.id === 'origin' || f.id === 'conditions') && f.options && prev[f.id] in f.options);
+  const initial = f => carried.includes(f) ? prev[f.id] : '';
+  box.innerHTML = `<form class="filters-form" data-record="${p.id}">${stopPick}${all.map(f => fieldHTML(f, initial(f))).join('')}
+    ${carried.length ? `<p class="small" data-carried>${W.carried}</p>` : ''}
     <p class="row"><button class="btn" type="submit">${W.save}</button><button class="btn ghost" type="button" data-cancel>${W.cancel}</button></p>
     <p class="small" role="status" data-record-state tabindex="-1"></p>
     <p class="row" data-record-again-row hidden><button class="btn ghost" type="button" data-record-again>${W.record_again}</button></p></form>`;
@@ -1312,7 +1349,14 @@ function protocolForm(p, box, plan, onDone) {
     if (form.dataset.savedSig && form.dataset.savedSig === sigNow()) { say($('[data-record-state]', form), W.already_saved); return; }
     const v = read();
     const errs = validateRecord(p, v);
-    if (errs.length) { say($('[data-record-state]', form), `${W.invalid}${COLON} ${errs.map(([k, why]) => `${fieldLabel((all.find(f => f.id === k) || {}).label, k)} (${W[why]})`).join(', ')}`); return; }
+    // Review 5 (M-a): the stop of the outing is one more required field, counted with the others on the first attempt.
+    const stopBad = !!plan && !(plan.stops || []).includes(form.elements._stop.value);
+    if (errs.length || stopBad) {
+      const list = [...(stopBad ? [`${W.stop_of_plan} (${W.required})`] : []), ...errs.map(([k, why]) => `${fieldLabel((all.find(f => f.id === k) || {}).label, k)} (${W[why]})`)];
+      say($('[data-record-state]', form), `${W.invalid}${COLON} ${list.join(', ')}`);
+      if (stopBad && !errs.length) form.elements._stop.focus();
+      return;
+    }
     if (p.submit === false) { box.innerHTML = `<p class="state">${tr(p.exclusions)}</p>`; return; }
     if (!observePlace.id) {                                  // no place is ever supposed: the person names it first
       say($('[data-record-state]', form), W.obs_need_place);
@@ -1325,11 +1369,13 @@ function protocolForm(p, box, plan, onDone) {
     if (identity !== openedAs) { say($('[data-record-state]', form), W.identity_changed); return; }
     const btn = $('button[type="submit"]', form);
     form.dataset.saving = '1'; if (btn) btn.disabled = true;
-    let ok = false;
-    try { ok = await onDone(canonicalRecord(v), stop); } catch { ok = false; }
+    let ok = false, why = null;
+    try { ok = await onDone(canonicalRecord(v), stop); } catch (e) { ok = false; why = e && e.message; }
     delete form.dataset.saving; if (btn) btn.disabled = false;
     // «Saved» only once the device holds it; otherwise the values stay in the form (and its draft) for a retry.
-    say($('[data-record-state]', form), ok ? W.saved : W.save_failed);
+    // Review 5 (M-b): a record whose protocol differs from the one already open for this visit is refused for that
+    // reason, not reported as a write the device did not confirm.
+    say($('[data-record-state]', form), ok ? W.saved : why === 'protocol mismatch' ? W.protocol_mismatch : W.save_failed);
     if (ok) { form.dataset.savedSig = sigNow(); if (btn) btn.disabled = true; again.hidden = false; $('[data-record-state]', form).focus(); }
   };
 }
@@ -1404,6 +1450,16 @@ function wireObserve() {
     // An outing is recorded with the protocol and version it was planned with: another form is not offered.
     const p = CAT.protocols.find(x => x.id === b.dataset.start);
     if (visitPlan && (p.id !== visitPlan.protocol || p.version !== visitPlan.protocol_version)) { b.hidden = true; continue; }
+    // Outside an outing a Viriditas visit has one place to be recorded: its series («Añadir visita»). The protocol card
+    // points there instead of opening a second form that counts the same thing differently.
+    if (p.id === 'viriditas' && !visitPlan && $('[data-viriditas]')) {
+      b.hidden = true;
+      if (!$('[data-vir-path]', b.parentNode)) {
+        const a = document.createElement('a'); a.className = 'btn'; a.href = '#viriditas'; a.dataset.virPath = '';
+        a.textContent = W.vir_path; b.after(a);
+      }
+      continue;
+    }
     b.hidden = false;
     b.onclick = () => protocolForm(p, $(`[data-form="${p.id}"]`), visitPlan, async (v, stop) => {
       // A protocol record is a one-stop visit of its own, or a record of one stop of the open outing.
@@ -1490,8 +1546,9 @@ function wireViriditas() {
           <label class="fld"><span>${W.state_h}</span><select name="state" required><option value="">—</option>${Object.keys(STATES).map(x => `<option value="${x}">${name(STATES, x)}</option>`).join('')}</select></label>
           <label class="fld"><span>${W.damage_h}</span><select name="damage" required><option value="">—</option>${Object.keys(DAMAGE).map(x => `<option value="${x}">${name(DAMAGE, x)}</option>`).join('')}</select></label>
           <button class="btn ghost">${W.add_visit}</button></form>
-          <form class="row" data-lose><label class="fld"><span>${W.date_h}</span><input type="date" name="date" required value="${confirmLose.id === s.id ? esc(confirmLose.date) : today()}" max="${today()}"></label>
-            <button class="btn ghost">${confirmLose.id === s.id ? esc(W.lose_confirm_d.replace('{d}', fmtDate(confirmLose.date, lang))) : W.lose}</button></form>`}
+          <details data-lose-fold${confirmLose.id === s.id ? ' open' : ''}><summary>${W.lose_fold}</summary>
+          <form class="row" data-lose><label class="fld"><span>${W.lose_date}</span><input type="date" name="date" required value="${confirmLose.id === s.id ? esc(confirmLose.date) : today()}" max="${today()}"></label>
+            <button class="btn ghost">${confirmLose.id === s.id ? esc(W.lose_confirm_d.replace('{d}', fmtDate(confirmLose.date, lang))) : W.lose}</button></form></details>`}
           <p><a class="btn ghost" href="#fotos" data-photos-of="${esc(s.id)}">${W.photos_of}</a></p></article>`;
       }).join('') + `</div>` : '');
     const tell = t => { notice = t; const el = $('[data-vir-say]', box); if (el) say(el, t); };
@@ -1562,8 +1619,7 @@ function wireToday() {
     if (!qBox) return;
     qBox.innerHTML = q ? `<p>${tr(q.text)}</p><p class="small">${tr(q.why)}</p>
       ${q.local ? `<p class="small" data-q-local>${W.q_local}</p>` : ''}
-      <p class="small" data-q-zone>${esc(zoneLine(q, date))}</p>
-      <p class="row"><a href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?lugar=' + encodeURIComponent(id) + '#p-' + q.protocol)}">${lang === 'fr' ? 'Voir quoi photographier →' : 'Ver qué fotografiar →'}</a>
+      <p class="row"><a data-q-go href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?lugar=' + encodeURIComponent(id) + '#p-' + q.protocol)}">${(lang === 'fr' ? 'Répondre avec : ' : 'Responder con: ') + protoName(q.protocol)} →</a>
         <button class="btn ghost" type="button" data-q-skip="${esc(q.id)}">${W.q_skip}</button></p>`
       : `<p class="small">${dis.length ? W.q_skipped_all : (lang === 'fr' ? 'Aucune question ouverte cette semaine.' : 'Ninguna pregunta abierta esta semana.')}</p>`;
     const sk = $('[data-q-skip]', qBox);
@@ -1710,9 +1766,12 @@ function renderMine() {
   const pending = plans.filter(p => p.state === 'planned');
   const planRow = p => {
     const r = routeOf(p); const d = dl[p.id];
-    return `<li class="card" data-plan-id="${esc(p.id)}">${itemState(p.id, p)} <b>${planTitle(p)}</b> · <time datetime="${esc(p.date)}">${esc(fmtDate(p.date, lang))}</time> · ${esc(placeName(p.place))} · ${esc(protoName(p.protocol))} · <span class="small">${W.version_s} ${esc(p.protocol_version)}</span> · <i>${esc(W['st_' + p.state] || p.state)}</i>
+    return `<li class="card plan-card" data-plan-id="${esc(p.id)}"><p class="plan-what">${itemState(p.id, p)} <b>${planTitle(p)}</b> · <i>${esc(W['st_' + p.state] || p.state)}</i></p>
+      <dl class="facts plan-facts"><dt>${W.plan_when}</dt><dd><time datetime="${esc(p.date)}">${esc(fmtDate(p.date, lang))}</time></dd>
+      <dt>${W.plan_where}</dt><dd>${esc(placeName(p.place))}</dd>
+      <dt>${W.plan_how}</dt><dd>${esc(protoName(p.protocol))} <span class="small">· ${W.version_s} ${esc(p.protocol_version)}</span></dd></dl>
       ${p.conflict ? `<p class="state">${W.conflicts}${COLON} ${versionsHTML(planData(p), p.conflict)}</p>` : ''}
-      <p class="small">${W.validity}${COLON} ${lang === 'fr' ? 'catalogue' : 'catálogo'} ${esc(p.catalog_version)} · ${r && r.expires ? esc(r.expires) : '—'}
+      <p class="small" data-validity data-catalog="${esc(p.catalog_version)}">${r && r.expires ? esc(W.valid_until.replace('{d}', fmtDate(r.expires, lang))) : `${W.validity}${COLON} —`}
       ${d ? ` · ${W.downloaded} (${fmtStamp(d.at)}, ${plural(d.files, W.file_one, W.file_many, lang)})` : ''}${p.catalog_version !== CAT.version ? ` · ${lang === 'fr' ? 'catalogue changé' : 'catálogo cambiado'}: ${esc(CAT.version)}` : ''}</p>
       ${p.state === 'planned' ? `<form class="row" data-move="${esc(p.id)}"><label class="fld"><span>${lang === 'fr' ? 'Date' : 'Fecha'}</span><input type="date" name="date" value="${esc(p.date)}"></label>
         <button class="btn ghost">${lang === 'fr' ? 'Reprogrammer' : 'Reprogramar'}</button></form>` : ''}
@@ -1736,6 +1795,16 @@ function renderMine() {
 </li>`;
   };
   const dls = Object.keys(dl).length;
+  let next = $('[data-next-outings]');
+  if (pending.length) {
+    if (!next) { next = document.createElement('section'); next.dataset.nextOutings = ''; next.className = 'next-outings'; host.prepend(next); }
+    const go = p => href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?plan=' + encodeURIComponent(p.id));
+    // Coming outings first; overdue ones (still open) after them, latest first, so old ones never hide the next one.
+    const t0 = today(), soon = [...pending.filter(p => p.date >= t0), ...pending.filter(p => p.date < t0).reverse()];
+    next.innerHTML = `<h2>${W.next_h}</h2><ul class="plain">${soon.slice(0, 3).map(p => `<li><a class="btn" href="${go(p)}">${planTitle(p)}</a>
+      <span class="small"> <time datetime="${esc(p.date)}">${esc(fmtDate(p.date, lang))}</time> · ${esc(placeName(p.place))}</span></li>`).join('')}</ul>
+      <p class="small"><a href="#mundo">${W.next_all}</a></p>`;
+  } else if (next) next.remove();
   box.innerHTML = `<p class="small" data-device>${W['store_' + backend] || W.store_memory} · ${plural(dls, W.dl_one, W.dl_many, lang)}</p>
     <h2>${W.plans}</h2>${plans.length ? `<ul class="plain">${plans.map(planRow).join('')}</ul>` : `<p class="small">${W.no_plans}</p>`}
     <p class="small"><b>${W.pending}${COLON}</b> ${pending.length}</p>
@@ -1813,8 +1882,12 @@ function renderMine() {
   if (dvc) dvc.onclick = () => { const id = confirmVisit && confirmVisit.id; confirmVisit = null; renderMine(); const b2 = id && $(`[data-del-visit="${CSS.escape(id)}"]`); if (b2) b2.focus(); };
   for (const b of $$('[data-del]', box)) b.onclick = async () => {
     if (!secondPress(b.dataset.del, 'del', 'data-del')) return;
-    const p = field.plans[b.dataset.del]; p.deleted = true;           // a tombstone, so it never comes back
-    await caches.delete(DOWNLOAD_PREFIX + p.id); commit(); queueAll(); renderMine();
+    // A tombstone, so it never comes back. Review 5 (M-f): written durably like closing; if the device does not confirm
+    // the write the outing stays as it was (on screen and on disk) and that is said.
+    const pid = b.dataset.del, st = $('[data-row-state]', b.closest('li'));
+    try { await durably(() => { field.plans[pid].deleted = true; }); }
+    catch { renderMine(); say($('[data-row-state]', $(`[data-plan-id="${CSS.escape(pid)}"]`)) || st, W.save_failed); return; }
+    await caches.delete(DOWNLOAD_PREFIX + pid); queueAll(); renderMine();
   };
   $('[data-export-pkg]', box).onclick = async () => {
     const items = syncCandidates(CONTRACT, field, placesState(), identity).filter(i => i.check.ok || i.deleted);

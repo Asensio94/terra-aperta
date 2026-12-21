@@ -140,7 +140,7 @@ function draw() {
   const cov = coverage(sel.rows, state.place ? [state.place] : places, state.year), gp = gaps(cov, state.year, today());
   const total = sel.rows.reduce((n, r) => n + r.minutes, 0);
   const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
-  host.innerHTML = `<form class="filters-form" data-own-filters onsubmit="return false">
+  host.innerHTML = `<form class="filters-form" data-own-filters>
       <label class="fld"><span>${S.year}</span><select name="year">${years.map(y => opt(y, y, state.year)).join('')}</select></label>
       <label class="fld"><span>${S.place}</span><select name="place">${opt('', S.all, state.place)}${places.map(p => opt(p, name(p), state.place)).join('')}</select></label>
       <label class="fld"><span>${S.protocol}</span><select name="protocol">${opt('', S.all, state.protocol)}${protos.map(k => opt(k, pname(k), state.protocol)).join('')}${versions.map(k => opt(k, pname(k), state.protocol)).join('')}</select></label></form>

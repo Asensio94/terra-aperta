@@ -68,6 +68,9 @@ const T = lang === 'fr' ? {
   homeH1: 'Qu’observes-tu ?',
   homeLede: 'Choisis une tâche ou garde une note rapide. Tout reste sur cet appareil.',
   hubTitle: 'Choisir une tâche',
+  notInOuting: 'Pas dans cette sortie',
+  notInOutingSay: 'Cette sortie s’enregistre avec un autre protocole. Pour cette tâche, observe sans la sortie.',
+  withoutOuting: 'Observer sans la sortie',
   back: 'Retour',
   placeLabel: 'Lieu',
   planLabel: 'Sortie active',
@@ -128,6 +131,9 @@ const T = lang === 'fr' ? {
   homeH1: '¿Qué estás observando?',
   homeLede: 'Elige una tarea o guarda una nota rápida. Todo se queda en este dispositivo.',
   hubTitle: 'Elige una tarea',
+  notInOuting: 'No en esta salida',
+  notInOutingSay: 'Esta salida se registra con otro protocolo. Para esta tarea, observa sin la salida.',
+  withoutOuting: 'Observar sin la salida',
   back: 'Volver',
   placeLabel: 'Lugar',
   planLabel: 'Salida activa',
@@ -363,7 +369,8 @@ function enhanceForm(form) {
   }
   const actionsRow = form.querySelector('p.row');
   const stateEl = form.querySelector('[data-record-state]');
-  const reqSet = REQUIRED_FIELDS[protoId] || new Set();
+  // In an outing the stop is required too (review 5, M-a): marked like the other required questions.
+  const reqSet = new Set([...(REQUIRED_FIELDS[protoId] || []), ...(form.elements._stop ? ['_stop'] : [])]);
   const own = drafts()[draftId(form)];
   const draft = own && draftFits(own, draftCtx(form)).place ? own : null;
   const held = draft ? null : heldDraft(form), fits = draftFits(held, draftCtx(form));
@@ -395,6 +402,14 @@ function enhanceForm(form) {
     head.id = labId;
     head.innerHTML = `<span>${esc(labelText)}</span>${isReq ? `<span class="bo-req">${T.req}</span>` : ''}`;
     wrap.append(head);
+    // The protocol's own line of help (plataforma.js puts it in the label), kept under the question.
+    const helpSrc = lab.querySelector('[data-help]');
+    if (helpSrc) {
+      const hp = document.createElement('p');
+      hp.className = 'bo-field-hint'; hp.dataset.boHelp = name; hp.id = `bo-help-${protoId}-${name}`;
+      hp.textContent = helpSrc.textContent;
+      wrap.append(hp);
+    }
 
     // Opciones humanas (select -> botones táctiles sin preselección)
     if (ctrl.tagName === 'SELECT') {
@@ -1000,7 +1015,10 @@ function buildShell() {
   hubEl.className = 'bo-hub';
   hubEl.dataset.boHub = '';
   hubEl.setAttribute('aria-label', T.hubTitle);
-  const tiles = Object.entries(T.tasks).map(([key, info]) => {
+  // Hallazgo is not offered while no wildlife channel is verified (pages.py marks the section): a tile that ends in
+  // «to verify» leaves whoever finds an injured animal with nobody to call.
+  const custodyOff = !!$('#hallazgo[data-custody-unverified]', main);
+  const tiles = Object.entries(T.tasks).filter(([key]) => !(key === 'hallazgo' && custodyOff)).map(([key, info]) => {
     const cls = info.featured ? 'bo-tile bo-tile--featured' : 'bo-tile';
     return `<a href="${info.hash}" class="${cls}" data-bo-open="${key}">
       ${ART[key]}
@@ -1094,6 +1112,21 @@ function requestSwitchTask(nextTask, nextHash) {
   switchTask(nextTask, nextHash);
 }
 
+// The protocol of the open outing (plataforma.js says it in [data-plan-protocol]), or null outside an outing.
+function outingProtocol() { const n = document.querySelector('[data-plan-protocol]'); return n ? n.dataset.planProtocol : null; }
+// With an outing open, the tiles of the other protocols are dimmed and say so; they still open, to explain why.
+function markOutingTiles() {
+  if (!hubEl) return;
+  const op = outingProtocol();
+  for (const a of $$('[data-bo-open]', hubEl)) {
+    const info = T.tasks[a.dataset.boOpen];
+    const off = !!(op && info && info.proto && info.proto !== op);
+    a.classList.toggle('bo-tile--off', off);
+    const sub = a.querySelector('.bo-tile-sub');
+    if (sub) sub.textContent = off ? T.notInOuting : info.sub;
+  }
+}
+
 function switchTask(task, hash = null, {focusBack = false, fromHash = false} = {}) {
   const prevTask = currentTask;
   currentTask = task;
@@ -1102,6 +1135,7 @@ function switchTask(task, hash = null, {focusBack = false, fromHash = false} = {
   const isHome = task === 'home';
   const info = T.tasks[task] || null;
   const isSingleProto = !!(info && info.proto);
+  markOutingTiles();
 
   // Clases de estado en <main>
   main.classList.toggle('bo-view-home', isHome);
@@ -1148,6 +1182,14 @@ function switchTask(task, hash = null, {focusBack = false, fromHash = false} = {
       }
       // Ocultar el botón "Empezar un registro" mientras el formulario ya está abierto
       if (startBtn) startBtn.closest('p.row').dataset.boHidden = String(!!card.querySelector(`[data-form="${info.proto}"] form[data-record]`));
+      // In an outing of another protocol this task has no form here: said inside the panel, with the way out.
+      let off = card.querySelector('[data-bo-not-in-outing]');
+      const blocked = outingProtocol() && outingProtocol() !== info.proto;
+      if (blocked && !off) {
+        off = document.createElement('div'); off.className = 'state'; off.dataset.boNotInOuting = ''; off.setAttribute('role', 'status');
+        off.innerHTML = `<p>${esc(T.notInOutingSay)}</p><p><a class="btn ghost" href="${esc(location.pathname)}${info.hash}">${esc(T.withoutOuting)}</a></p>`;
+        card.prepend(off);
+      } else if (!blocked && off) off.remove();
     }
   } else if (task === 'viriditas') {
     if (sections.viriditas) sections.viriditas.dataset.boHidden = 'false';

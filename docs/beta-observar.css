@@ -708,3 +708,6 @@ main.observe.beta-obs .bo-context--missing{background:#f3e1cc;padding:8px 10px;b
  main.observe.beta-obs .bo-context{gap:6px 8px;padding:6px 0}
  main.observe.beta-obs .bo-taskbar{margin-top:0}
 }
+/* usability pass (review 5): tasks that are not part of the open outing */
+.bo-tile--off{opacity:.55}
+.bo-tile--off .bo-tile-sub{font-style:italic}

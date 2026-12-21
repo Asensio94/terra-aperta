@@ -19,14 +19,22 @@ OUTCOMES = {
 
 COMMON_EFFORT = [
     {"id": "origin", "type": "choice", "required": True, "label": T("Origen de la visita", "Origine de la visite"),
+     "help": T("Turno fijo: la visita que te toca en el calendario de la campaña. Sugerencia: te la propuso Terra Aperta. "
+               "Iniciativa propia: viniste por tu cuenta.",
+               "Créneau fixe : la visite prévue au calendrier de la campagne. Suggestion : Terra Aperta te l’a proposée. "
+               "Initiative personnelle : tu es venu de toi-même."),
      "options": {"scheduled": T("Turno fijo", "Créneau fixe"), "suggested": T("Sugerencia", "Suggestion"),
                  "spontaneous": T("Iniciativa propia", "Initiative personnelle")}},
     {"id": "minutes", "type": "number", "unit": "min", "min": 1, "max": 600, "required": True,
      "label": T("Minutos de observación", "Minutes d’observation")},
     {"id": "conditions", "type": "choice", "required": True, "label": T("Condiciones", "Conditions"),
+     "help": T("Lo bien que se podía observar: luz, lluvia, viento o niebla.",
+               "À quel point on pouvait observer : lumière, pluie, vent ou brouillard."),
      "options": {"good": T("Buenas", "Bonnes"), "partial": T("Visibilidad parcial", "Visibilité partielle"),
                  "poor": T("Malas", "Mauvaises")}},
-    {"id": "complete", "type": "choice", "required": True, "label": T("Completitud", "Complétude"),
+    {"id": "complete", "type": "choice", "required": True, "label": T("Observación", "Observation"),
+     "help": T("Completa: la hiciste entera, sin cortarla. Parcial: la cortaste antes de tiempo o te saltaste algo.",
+               "Complète : faite en entier, sans l’interrompre. Partielle : interrompue avant la fin ou avec un oubli."),
      "options": {"complete": T("Completa", "Complète"), "partial": T("Parcial", "Partielle")}},
 ]
 
@@ -59,7 +67,11 @@ PROTOCOLS = [
      "instructions": T("Elige un punto en un camino, escucha el tiempo indicado y anota si la lista es completa. No uses reclamos.",
                        "Choisis un point sur un chemin, écoute la durée indiquée et note si la liste est complète. Pas d’appels."),
      "fields": [
-         {"id": "list_type", "type": "choice", "required": True, "label": T("Lista", "Liste"),
+         {"id": "list_type", "type": "choice", "required": True, "label": T("Lista de aves", "Liste d’oiseaux"),
+          "help": T("Completa: anotaste todas las aves que detectaste, no solo las que te llamaron la atención. "
+                    "Parcial: solo algunas.",
+                    "Complète : tu as noté tous les oiseaux détectés, pas seulement ceux qui t’ont frappé. "
+                    "Partielle : seulement certains."),
           "options": {"complete": T("Completa (todo lo detectado)", "Complète (tout ce qui est détecté)"),
                       "partial": T("Parcial", "Partielle")}},
          {"id": "outcome", "type": "outcome", "required": True, "label": T("Resultado", "Résultat")},

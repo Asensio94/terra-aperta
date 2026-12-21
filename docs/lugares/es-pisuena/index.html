@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../../app.webmanifest">
 <link rel="apple-touch-icon" href="../../icon-192.png">
 <title>Río Pisueña · Terra Aperta</title>
@@ -322,7 +323,7 @@ ol.stops summary .small{white-space:nowrap}
  table.atlas-list td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
  table.cal-year th[scope=row],table.cal-year thead th:first-child{width:46%}
  .explore h1{font-size:clamp(28px,8vw,40px)}
- .explore .title{gap:6px}
+ .explore .title{gap:6px;align-items:flex-start}
  .explore .title .lede{font-size:15px;line-height:1.35}
  .region-tabs{margin-bottom:6px}
  figure.map figcaption{padding-bottom:4px}
@@ -416,6 +417,18 @@ ul.places .reorder .btn{min-width:44px;min-height:44px;padding:0 10px}
 ul.places .reorder .btn[disabled]{opacity:.35}
 #mundo .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 
+/* usability pass (review 5): help lines, next outings, outing cards in lines */
+.fld .fld-help{display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.next-outings{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.next-outings h2{margin-top:0}
+.next-outings li{margin:6px 0}
+.plan-card .plan-what{margin:0 0 4px}
+.plan-card dl.plan-facts{margin:4px 0 6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);border-radius:6px}
+.skip:focus{left:8px}
+.tag:empty{display:none}
+ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;flex:none}
+
 </style>
 <script defer src="../../app.js"></script>
 
@@ -423,6 +436,7 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <script defer src="../../lugares.js"></script>
 </head>
 <body class="terr" data-page="hoy">
+<a class="skip" href="#main">Saltar al contenido</a>
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../?general"><b>Terra</b> <i>Aperta</i></a>
@@ -440,10 +454,10 @@ ul.places .reorder .btn[disabled]{opacity:.35}
 <h1 class="q">¿Cómo se lee el valle del Pisueña desde un camino?</h1>
 <p class="lede">Sin evidencia propia en esta edición. Mira la vertiente, el fondo de valle y los setos; el modelo del terreno del IGN permite contrastarlo.</p>
 <svg class="illus" viewBox="0 0 600 205" role="img" aria-label="¿Cómo se lee el valle del Pisueña desde un camino?"><path fill="#dbe4d1" d="M0 126Q99 70 180 106T351 63L520 9L600 22V205H0Z"/><path fill="#76967f" d="M0 170Q149 154 253 120T441 87L600 25V205H0Z"/><path fill="#163d34" d="M0 199Q116 154 197 172T392 135L600 62V205H0Z"/><path fill="none" stroke="#7fb3c8" stroke-width="5" d="M0 196Q60 190 120 194"/><g font-family="Georgia" font-size="19" fill="#163d34"><text x="130" y="186" fill="#faf9f2">Ribera</text><text x="250" y="108">Prado</text><text x="440" y="60">Ladera</text></g><text x="14" y="24" class="note">Esquema, sin datos</text></svg>
-<p class="row"><a class="btn" href="../../explorar/">Preparar una salida</a><span class="small"><a href="https://centrodedescargas.cnig.es/CentroDescargas/home" rel="noopener noreferrer">Instituto Geográfico Nacional (IGN) · Centro de Descargas del Centro Nacional de Información Geográfica (CNIG)</a> <span class="small">(verificada)</span></span></p>
+<p class="row"><a class="btn" href="../../explorar/?lugar=es-pisuena#salidas" data-prepare>Preparar una salida</a><span class="small"><a href="https://centrodedescargas.cnig.es/CentroDescargas/home" rel="noopener noreferrer">Instituto Geográfico Nacional (IGN) · Centro de Descargas del Centro Nacional de Información Geográfica (CNIG)</a> <span class="small">(verificada)</span></span></p>
 </div>
 <aside class="lat">
-<p class="eyebrow">Desde tu última visita</p><p data-since>Primera visita: sin comparativa inventada.</p>
+<p class="eyebrow">Desde tu última visita</p><p data-since>Primera visita: aún no hay con qué comparar.</p>
 <h2>Una pregunta para el camino</h2><div data-question><p class="small">—</p></div>
 <p class="placename"><b>Río Pisueña</b><p class="when"><b>21 de diciembre de 2026</b><span>Emitida a las 15:12 UTC · Revisión 1</span></p></p>
 <div class="actions" data-actions="es-pisuena" hidden><button type="button" class="btn" data-act="save">Guardar lugar</button><button type="button" class="btn ghost" data-act="principal">Hacer principal</button><button type="button" class="btn ghost" data-act="remove">Quitar</button><span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>
