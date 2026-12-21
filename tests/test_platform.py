@@ -183,7 +183,7 @@ class TodayLead(unittest.TestCase):
         r.pop("series", None)
         for lang in ("es", "fr"):
             html = tw.render_place(self.places["es-pas"], z, lang)
-            q = re.search(r'<h1 class="q">([^<]*)', html).group(1)
+            q = re.search(r'<h2 class="q">([^<]*)', html).group(1)
             self.assertIn("2026", q, q)
         self.assertIn("0 de 30", tw.render_place(self.places["es-pas"], z, "es"))
 

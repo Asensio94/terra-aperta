@@ -480,3 +480,20 @@ espera al redibujado; la aserción no cambia.
 **Servicio local (127.0.0.1:55330–55334, datos sintéticos), con la política de contenido activa:**
 `gestionado_local.mjs` 29 ok y `e2e/servicio.mjs` 23 ok; pila parada sin copia al terminar. pgTAP no se repitió: esta
 tanda no toca migraciones ni funciones. Nada de esto acredita el proyecto alojado.
+
+## 19. Adenda: rediseño por recorrido, primer paso (2026-12-21, tarde)
+
+Encargo de Pablo: rehacer la app en torno a su objetivo y entregar portal web y app Android. Criterio escrito en
+`documentacion/DISENO-RECORRIDO.md`. En este paso:
+
+- **«Hoy» de cada lugar** (`terra/territory_web.py`, `terra/platform/minimap.py`, `terra/lugares.css`): el lugar es el
+  título; mapa generado al compilar con el fondo oficial de Explorar (sin guion ni petición); «Observar aquí» y
+  «Preparar una salida» a la vista; la próxima salida planeada en ese lugar; la pregunta editorial baja a «Lo que se
+  sabe hoy». Pas y Pisueña, sin contorno acreditado, no se dibujan y se dice.
+- **Pruebas:** `tests/test_hoy_recorrido.py` (5, nuevas). Cambio declarado en `tests/test_platform.py`: el titular
+  editorial se busca ahora en `<h2 class="q">`. Batería completa sobre el árbol rediseñado en verde
+  (`informe/bateria-usabilidad5-2026-12-21.txt`): pytest 419 antes de las cinco nuevas, 15 pruebas de navegador,
+  4 recorridos.
+- **App Android** (`android/`, `.github/workflows/android.yml`): actividad única con el visor web del sistema que
+  sirve `docs/` desde los archivos de la app. Compilada en GitHub Actions y firmada con clave estable (huella SHA-256
+  del certificado `80f6d5…cfb87`, igual a la de la clave generada). **No probada en un teléfono.**
