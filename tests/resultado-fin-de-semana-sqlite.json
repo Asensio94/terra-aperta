@@ -1,6 +1,6 @@
 {
  "motor": "sqlite",
- "fecha": "2026-12-21T13:00:20.074Z",
+ "fecha": "2026-12-21T17:57:46.254Z",
  "estado": "ejecutada",
  "nota": "SQLite no acredita PostGIS, permisos de Postgres ni Storage.",
  "superadas": 49,
@@ -239,7 +239,7 @@
    "prueba": "Operación",
    "comprobacion": "restauración · generación nueva de la base de datos",
    "ok": true,
-   "detalle": "be169ba6bc195f26 → 7db9e9b58d2eae60"
+   "detalle": "4e6659469ecdaae9 → e8502b167cf8ef5d"
   },
   {
    "prueba": "Operación",
@@ -275,7 +275,7 @@
    "prueba": "Operación",
    "comprobacion": "restauración · recuperación automática: el plan posterior a la copia vuelve solo, sin edición manual",
    "ok": true,
-   "detalle": "fecha=2027-05-01, rev=1, recuperados=1, generación del cliente=7db9e9b58d2eae60"
+   "detalle": "fecha=2027-05-01, rev=1, recuperados=1, generación del cliente=e8502b167cf8ef5d"
   },
   {
    "prueba": "Operación",

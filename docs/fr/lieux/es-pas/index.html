@@ -475,6 +475,74 @@ ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;
 .hoy2 .actions .btn{background:transparent;color:var(--ink);border-color:var(--soft-rule);min-height:44px;font-size:14px}
 .hoy-map .mm-l-dept{letter-spacing:.06em;text-transform:uppercase;font-weight:600}
 
+/* --- Hoy after Atlas.html, recovered (21-dic-2026): the question is the headline, the place and its real date sit
+   above it, the figure answers the question, and an outing under way is one tap away, before everything else. --- */
+.atlas-hoy .placeline{margin:2px 0 0;font:15px/1.4 var(--sans);display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.atlas-hoy .placename{font:600 18px/1.3 var(--sans);color:var(--ink)}
+.atlas-hoy .when{color:#4b5f57}
+.atlas-hoy h1.q.long{font-size:clamp(30px,4.3vw,50px);letter-spacing:-.03em;line-height:1.08}
+.hoy-fig{margin:10px 0 4px}
+.hoy-fig svg.illus{margin:0}
+.hoy-fig .hoy-map{padding:6px}
+svg.illus .note{font:700 22px var(--sans);fill:#163d34;paint-order:stroke;stroke:#faf9f2;stroke-width:4px}
+svg.illus .cap{font:600 19px var(--sans);fill:#a44021}
+svg.illus .ax{font:18px var(--sans);fill:#4b5f57}
+svg.illus text.ax[fill]{fill:#a44021}
+.hoy-src{margin:4px 0 14px;color:#4b5f57}
+.atlas-hoy .hoy-cta{margin:0 0 6px}
+.hoy-resume{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;background:var(--ink);color:#faf9f2;
+  padding:12px 18px;border-radius:4px;margin:18px 0 0}
+.hoy-resume[hidden]{display:none}
+.hoy-resume p{margin:0;font:15px/1.4 var(--sans)}
+.hoy-resume .eyebrow{color:#ffd18d;margin:0 0 2px}
+/* the base .btn sets its white text with !important: a light button on the dark band needs the same weight */
+.atlas-hoy .hoy-resume .btn{background:#faf9f2;border-color:#faf9f2;color:var(--ink)!important;min-height:48px;display:inline-flex;align-items:center;padding:0 20px}
+.hoy-week{border-top:1px solid var(--soft-rule);margin-top:14px;padding-top:4px}
+.hoy-week h3{font:400 21px/1.15 var(--serif);margin:12px 0 6px}
+.hoy-week ul{margin:0;padding:0;list-style:none}
+.hoy-week li{padding:8px 0;border-top:1px solid var(--soft-rule)}
+.hoy-week li:first-child{border-top:0}
+.hoy-week li>b{display:block;font:600 15px var(--sans)}
+.hoy-week li>span{display:block}
+.atlas-hoy .lat .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.atlas-hoy .lat .actions .btn{background:transparent;color:var(--ink);border-color:var(--soft-rule);min-height:44px;font-size:14px}
+.welcome h2.wq{font:400 28px/1.1 var(--serif);margin:26px 0 6px}
+.welcome h2.wq em{color:var(--accent)}
+.welcome svg.illus{max-height:170px;margin:4px 0 0}
+.w-three{margin:0 0 14px}
+.w-three dt{font:600 15px var(--sans);margin-top:12px}
+.w-three dd{margin:2px 0 0}
+@media(max-width:720px){
+ .atlas-hoy h1.q{font-size:clamp(30px,9vw,38px);margin:6px 0 8px}
+ .atlas-hoy h1.q.long{font-size:clamp(24px,7vw,28px);line-height:1.12}
+ .atlas-hoy .lede{font-size:17px;margin:0 0 6px}
+ .atlas-hoy .when-ed{display:none}
+ .atlas-hoy .hoy-cta .btn{flex:1 1 auto;justify-content:center;min-height:48px}
+ .hoy-resume{margin-top:10px}
+ .hoy-resume .btn{flex:1 1 100%;justify-content:center}
+ .agrid{margin:12px 0 24px}
+ .welcome svg.illus{max-height:120px}
+}
+main.is-welcome>#mundo,main.is-welcome>[data-next-outings],main.is-welcome>[data-return]{display:none}
+@media(min-width:721px){.hoy-fig svg.illus{max-height:clamp(180px,calc(100vh - 590px),300px)}.hoy-fig .hoy-map svg{max-height:clamp(200px,calc(100vh - 560px),320px)}
+ .atlas-hoy h1.q.long{font-size:clamp(30px,3.5vw,42px)}}
+
+/* Explorar: the selection every view shares, said once above them (atlas.js). */
+.explore-state{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:8px 12px;
+ background:#e8ede2;border-radius:10px;font:400 15px/1.4 var(--sans)}
+.explore-state .eyebrow{margin-right:6px}
+.explore-state .btn{min-height:44px}
+[data-cal-row].off,[data-card].off{opacity:.38}
+
+/* Mi mundo: which copy this is and how it is updated (plataforma.js, renderCopy). */
+.app-copy{margin:28px 0 0;padding:14px 16px;border:1px solid var(--rule,#cfd8cc);border-radius:10px;max-width:70ch}
+.app-copy h3{margin:0 0 6px;font:400 22px/1.15 var(--serif)}
+.app-copy p{margin:6px 0}
+/* label over value: a two-column list pushed the page sideways on a phone (hoy_viriditas M5, 21-dic) */
+.app-copy dl.facts{display:block;margin:8px 0}
+.app-copy dl.facts dt{margin-top:6px;font-weight:700}
+.app-copy dl.facts dd{margin:0;overflow-wrap:anywhere}
+
 </style>
 <script defer src="../../../app.js"></script>
 
@@ -486,39 +554,33 @@ ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../../fr/?general"><b>Terra</b> <i>Aperta</i></a>
-<nav class="main" aria-label="Navigation principale"><a data-nav="hoy" href="../../../fr/lieux/" aria-current="page">Aujourd’hui</a><a href="../../../fr/explorer/">Explorer</a><a href="../../../fr/observer/">Observer</a><a href="../../../fr/participer/">Participer</a><a data-nav="mine" href="../../../fr/lieux/">Mon monde</a></nav>
+<nav class="main" aria-label="Navigation principale"><a data-nav="hoy" href="../../../fr/lieux/" aria-current="page">Aujourd’hui</a><a data-nav="explore" href="../../../fr/explorer/">Explorer</a><a data-nav="observe" href="../../../fr/observer/">Observer</a><a data-nav="participate" href="../../../fr/participer/">Participer</a><a data-nav="mine" href="../../../fr/lieux/#mundo">Mon monde</a></nav>
 <button class="more" type="button" aria-expanded="false" aria-controls="subnav" data-more hidden>Plus</button>
 </header>
 <nav class="sub" id="subnav" aria-label="Accès secondaires"><a href="../../../ediciones/fr/">Éditions</a><a href="../../../fr/?general">Répertoire</a><a href="../../../fr/methode.html">Méthode</a><a href="../../../fr/sources/">Sources</a><a href="../../../fr/etat-du-service/">État du service</a><a href="../../../fr/analyse/">Analyse</a><a href="../../../fr/atlas/">Atlas du Pas</a><a href="../../../fr/ici/">Je suis ici</a><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Carnet de terrain ↗</a><a href="../../../lugares/es-pas/" hreflang="es" lang="es" data-switch>Español</a></nav>
 <p id="offline" class="notice" role="status" data-offline="Hors ligne · Copie enregistrée de cette page." data-error="Copie enregistrée · Impossible de mettre à jour cette fiche"
    data-saved="enregistrée le {d}" hidden>Hors ligne · Copie enregistrée de cette page.</p>
 <p id="session" class="notice" role="status" hidden>Pour cette visite uniquement</p>
-<main class="hoy hoy2" id="main" data-place="es-pas">
-<header class="hoy-head">
+<main class="hoy atlas-hoy" id="main" data-place="es-pas">
+<section class="hoy-resume" data-hoy-next data-title="Ta sortie ici" hidden></section>
+<div class="agrid">
+<div class="lead">
 <p class="eyebrow">Cantabrie <span>/</span> Bassin du Pas-Pisueña</p>
-<h1>Vallée du Pas</h1>
-<p class="when"><b>21 décembre 2026</b><span>Émise à 17:11 UTC · Révision 2</span></p>
-</header>
-<div class="hoy-grid">
-<div class="hoy-where"><p class="hoy-nomap small">Sans contour accrédité : ce lieu n’est pas encore dessiné sur la carte.</p></div>
-<div class="hoy-do">
-<p class="hoy-cta"><a class="btn" href="../../../fr/observer/?lugar=es-pas" data-observe-here>Observer ici</a>
-<a class="btn ghost" href="../../../fr/explorer/?lugar=es-pas#salidas" data-prepare>Préparer une sortie</a></p>
-<section class="hoy-next" data-hoy-next data-title="Ta prochaine sortie ici" hidden></section>
-<section class="hoy-q"><h2>Une question pour le chemin</h2><div data-question><p class="small">—</p></div></section>
-<section class="hoy-since"><p class="eyebrow">Depuis ta dernière visite</p><p data-since>Première visite : rien à comparer pour l’instant.</p></section>
-<div class="actions" data-actions="es-pas" hidden><button type="button" class="btn" data-act="save">Enregistrer ce lieu</button><button type="button" class="btn ghost" data-act="principal">Définir comme lieu principal</button><button type="button" class="btn ghost" data-act="remove">Retirer</button><span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>
-</div>
-</div>
-<section class="hoy-known">
-<p class="eyebrow">Ce que l’on sait aujourd’hui</p>
-<div class="hoy-known-grid">
-<div><h2 class="q">Combien d’eau a descendu le Pas à Carandía le 20 décembre 2026 ?</h2>
+<p class="placeline"><b class="placename" data-place-name>Vallée du Pas</b><span class="when"><time datetime="2026-12-21">21 décembre 2026</time><span class="when-ed"> · Émise à 17:11 UTC · Révision 2</span></span></p>
+<h1 class="q long">Combien d’eau a descendu le Pas à Carandía le 20 décembre 2026 ?</h1>
 <p class="lede">Moyenne journalière : 103,39 m³/s, pour un minimum de référence de 2,65. C’est la station, pas chaque ruisseau de la vallée.</p>
-<p class="small"><a href="#evidencia">Voir la preuve</a></p></div>
-<svg class="illus" viewBox="0 0 600 205" role="img" aria-label="Combien d’eau a descendu le Pas à Carandía le 20 décembre 2026 ?"><path fill="#dbe4d1" d="M0 126Q99 70 180 106T351 63L520 9L600 22V205H0Z"/><path fill="#76967f" d="M0 170Q149 154 253 120T441 87L600 25V205H0Z"/><path fill="#163d34" d="M0 199Q116 154 197 172T392 135L600 62V205H0Z"/><path fill="none" stroke="#7fb3c8" stroke-width="5" d="M0 196Q60 190 120 194"/><g font-family="Georgia" font-size="19" fill="#163d34"><text x="130" y="186" fill="#faf9f2">Rive</text><text x="250" y="108">Prairie</text><text x="440" y="60">Versant</text></g><text x="14" y="24" class="note">Carandía · 103,39 m³/s</text></svg>
+<div class="hoy-fig" data-hoy-figure><svg class="illus illus-answer" viewBox="0 0 600 280" role="img" aria-label="Combien d’eau a descendu le Pas à Carandía le 20 décembre 2026 ? Carandía · 103,39 m³/s; minimum du plan 2,65 m³/s."><g transform="translate(0 75)"><path fill="#dbe4d1" d="M0 126Q99 70 180 106T351 63L520 9L600 22V205H0Z"/><path fill="#76967f" d="M0 170Q149 154 253 120T441 87L600 25V205H0Z"/><path fill="#163d34" d="M0 199Q116 154 197 172T392 135L600 62V205H0Z"/><path fill="none" stroke="#7fb3c8" stroke-width="5" d="M0 196Q60 190 120 194"/><g font-family="Georgia" font-size="19" fill="#163d34"><text x="130" y="186" fill="#faf9f2">Rive</text><text x="250" y="108">Prairie</text><text x="440" y="60">Versant</text></g></g><text x="14" y="22" class="cap">Carandía · moyenne journalière des derniers jours</text><line x1="14" x2="308" y1="110.5" y2="110.5" stroke="#a44021" stroke-width="1.5" stroke-dasharray="5 4"/><text x="314" y="116.5" class="ax" fill="#a44021">minimum du plan 2,65</text><polyline fill="none" stroke="#163d34" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="14.0,110.6 45.8,103.4 77.6,105.4 109.3,107.9 141.1,108.8 172.9,109.5 204.7,108.2 236.4,106.5 268.2,107.7 300.0,53.1"/><circle cx="300.0" cy="53.1" r="7.5" fill="#ffd18d" stroke="#163d34" stroke-width="2"/><text x="314.0" y="60.1" class="note">Carandía · 103,39 m³/s</text><text x="14" y="134" class="ax">11 déc.</text><text x="300" y="134" class="ax" text-anchor="middle">20 déc.</text></svg></div>
+<p class="small hoy-src"><a href="#evidencia">Voir la preuve</a> · <span data-hoy-limit>Ce lieu n’a pas de contour accrédité et sa limite n’est pas dessinée. La preuve est à l’échelle nommée, pas celle d’un polygone.</span></p>
+<p class="hoy-cta"><a class="btn" href="../../../fr/explorer/?lugar=es-pas#salidas" data-prepare>Préparer une sortie</a>
+<a class="btn ghost" href="../../../fr/observer/?lugar=es-pas" data-observe-here>Observer ici</a></p>
 </div>
-</section>
+<aside class="lat">
+<p class="eyebrow">Depuis ta dernière visite</p><p data-since>Première visite : rien à comparer pour l’instant.</p>
+<h2>Une question pour le chemin</h2><div data-question><p class="small">—</p></div>
+<div class="hoy-week" data-hoy-week data-title="Cette semaine, on peut chercher" hidden></div>
+<div class="actions" data-actions="es-pas" hidden><button type="button" class="btn" data-act="save">Enregistrer ce lieu</button><button type="button" class="btn ghost" data-act="principal">Définir comme lieu principal</button><button type="button" class="btn ghost" data-act="remove">Retirer</button><span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>
+</aside>
+</div>
 <details class="evidence" id="evidencia"><summary>Preuve · courbe, tableau et citation</summary>
 <p class="small rule">Question choisie par règle : preuve propre mesurée dans l’édition en vigueur ; sinon, question de paysage avec source.</p>
 <div class="grid">
@@ -530,6 +592,7 @@ ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;
 </div>
 
 </details>
+
 <details class="evidence"><summary>Bibliothèque du paysage</summary><details class="guide" data-guide="pas-water"><summary>Eau <span class="tag st-verified">Source vérifiée</span></summary><p>La station de Carandía reçoit l’eau de 562 des 619 km² du bassin jusqu’à Pas IV. Son chiffre décrit la station, pas chaque ruisseau : ce n’est pas le débit à Vejorís. Deux délimitations coexistent : celle de la Confédération (masse d’eau du plan 2022–2027) et la couche de cours d’eau utilisée par Flumina ; elles ne se mélangent pas.</p><p class="small">Source : <a href="../../../ediciones/">Édition citable de Terra Aperta</a> <span class="small">(vérifiée)</span> · Portée : Station cantabrico-1216 et sa masse d’eau · Auteur : Terra Aperta · Revu le 19 décembre 2026 · Droits : CC BY 4.0</p></details><details class="guide" data-guide="pas-relief"><summary>Relief <span class="tag st-to_verify">À vérifier</span></summary><p>Lecture proposée, sans affirmation vérifiée : depuis un chemin, repère le versant, le fond de vallée et les têtes de bassin. Le modèle numérique de terrain de l’Institut géographique national espagnol (IGN) permet de le vérifier chez soi.</p><p class="small">Source : <a href="https://centrodedescargas.cnig.es/CentroDescargas/home" rel="noopener noreferrer">Institut géographique national espagnol (IGN) · Centre de téléchargement du Centre national d’information géographique (CNIG)</a> <span class="small">(vérifiée)</span> · Portée : Vallée du Pas, à l’échelle d’une promenade · Auteur : Terra Aperta · Revu le 19 décembre 2026 · Droits : CC BY 4.0</p></details><details class="guide" data-guide="pas-habitats"><summary>Habitats <span class="tag st-verified">Source vérifiée</span></summary><p>Le Pas est le site Natura 2000 ES1300010 : une bande de 25 m de chaque côté du lit, 957 ha selon son formulaire officiel de 2012. Ce formulaire cite six habitats d’intérêt européen, dont la forêt riveraine d’aulnes et de frênes (91E0). La liste décrit le site entier : elle ne dit pas ce qu’il y a sur chaque rive.</p><p class="small">Source : <a href="https://rednatura2000cantabria.ihcantabria.com/ESPACIOS/9_FLUVIALES/FORMULARIOS%20OFICIALES%20FLUVIALES/ES1300010_PAs.pdf" rel="noopener noreferrer">Natura 2000 · ES1300010 Río Pas · formulaire standard (09-2012, copie du Gouvernement de Cantabrie)</a> <span class="small">(vérifiée)</span> · Portée : Site ES1300010 entier, données de 2012 · Auteur : Terra Aperta · Revu le 20 décembre 2026 · Droits : Aucune licence déclarée ; citer le Gouvernement de Cantabrie</p></details><details class="guide" data-guide="pas-history"><summary>Histoire du paysage <span class="tag st-to_verify">À vérifier</span></summary><p>Les vols photogrammétriques historiques et l’orthophoto actuelle du Centre national d’information géographique espagnol (CNIG) permettent de comparer haies et prés. La comparaison exige d’abord de mesurer l’erreur de calage (piste Palimpsesto, en portefeuille).</p><p class="small">Source : <a href="https://centrodedescargas.cnig.es/CentroDescargas/home" rel="noopener noreferrer">Institut géographique national espagnol (IGN) · Centre de téléchargement du Centre national d’information géographique (CNIG)</a> <span class="small">(vérifiée)</span> · Portée : Photo-interprétation, pas une mesure · Auteur : Terra Aperta · Revu le 19 décembre 2026 · Droits : CC BY 4.0</p></details><details class="guide" data-guide="pas-season"><summary>Changement saisonnier <span class="tag st-verified">Source vérifiée</span></summary><p>Au printemps, le reverdissement monte le long du versant. Viriditas propose de suivre un rameau fixe de hêtre depuis un chemin autorisé. Un guide général ne date pas le débourrement local.</p><p class="small">Source : <a href="https://spot.creamontblanc.org/fiches-especes/hetre-fagus-sylvatica" rel="noopener noreferrer">Centre de recherches sur les écosystèmes d’altitude (CREA) Mont-Blanc · Fiche hêtre (Phénoclim)</a> <span class="small">(vérifiée)</span> · Portée : Rameau de référence, ni houppier ni peuplement · Auteur : Terra Aperta · Revu le 19 décembre 2026 · Droits : Consultation ; pas de réutilisation des images</p></details><details class="guide" data-guide="pas-questions"><summary>Questions de terrain <span class="tag st-verified">Source vérifiée</span></summary><p>La première feuille du rameau observé s’est-elle ouverte ? L’eau paraît-elle continue sur le tronçon habituel ? Note aussi « j’ai cherché sans voir » et le temps passé.</p><p class="small">Source : <a href="../../../ediciones/">Édition citable de Terra Aperta</a> <span class="small">(vérifiée)</span> · Portée : Questions ouvertes du pilote · Auteur : Terra Aperta · Revu le 19 décembre 2026 · Droits : CC BY 4.0</p></details><details class="guide" data-guide="pas-habitats-map"><summary>Habitats <span class="tag st-verified">Source vérifiée</span></summary><p>La cartographie du plan de gestion identifie 18 habitats d’intérêt européen dans le site du Pas ; le plus étendu est l’aulnaie-frênaie riveraine, avec environ 178 ha. Le reste est surtout fait de prés de fauche, de lit et de chênaies hors directive. Ce document donne 978 ha et le formulaire, 957.</p><p class="small">Source : <a href="https://rednatura2000cantabria.ihcantabria.com/ESPACIOS/9_FLUVIALES/PLANES%20DE%20CADA%20LIC/Anejo%20VII_PAS.pdf" rel="noopener noreferrer">Gouvernement de Cantabrie · Annexe VII-D, Site d’importance communautaire (SIC) Río Pas</a> <span class="small">(vérifiée)</span> · Portée : Site ES1300010 entier ; document non daté · Auteur : Terra Aperta · Revu le 20 décembre 2026 · Droits : Aucune licence déclarée ; citer le Gouvernement de Cantabrie</p></details><details class="guide" data-guide="pas-relief-glacial"><summary>Relief <span class="tag st-verified">Source vérifiée</span></summary><p>La notice de la feuille géologique 84 (Espinosa de los Monteros, 1978) décrit des moraines glaciaires entre 1 000 et 1 300 m et en cite de plus anciennes vers 550–600 m sur la feuille voisine de Villacarriedo. Ce sont des âges et des interprétations de 1978, valables pour la feuille, pas pour un versant précis de la vallée.</p><p class="small">Source : <a href="https://info.igme.es/cartografiadigital/datos/magna50/memorias/MMagna0084.pdf" rel="noopener noreferrer">Institut géologique et minier d’Espagne (IGME) · Carte géologique 1:50 000, feuille 84 Espinosa de los Monteros, notice (1978)</a> <span class="small">(vérifiée)</span> · Portée : Feuilles 84 et 59 de la carte géologique, pas toute la vallée · Auteur : Terra Aperta · Revu le 20 décembre 2026 · Droits : Conditions d’utilisation de l’Institut géologique et minier d’Espagne (IGME) à vérifier</p></details><details class="guide" data-guide="pas-water-flows"><summary>Eau <span class="tag st-to_verify">À vérifier</span></summary><p>Le plan hydrologique 2022-2027 divise le Pas en quatre masses d’eau (Pas I à Pas IV) et fixe pour chacune un débit écologique minimal. Pour Pas IV, avec 619 km² de bassin, il est de 3,77 m³/s de janvier à avril et de 1,78 m³/s de juillet à octobre. C’est un minimum légal à l’extrémité de la masse, pas une mesure du jour.</p><p class="small">Source : <a href="https://www.chcantabrico.es/documents/d/guest/normativa-1-" rel="noopener noreferrer">Confédération hydrographique du Cantábrico · Dispositions du plan hydrologique 2022-2027 (décret royal 35/2023)</a> <span class="small">(vérifiée)</span> · Portée : Masse d’eau Río Pas IV ; chiffres reconstruits du PDF, à recouper avec le Journal officiel espagnol (BOE) · Auteur : Terra Aperta · Revu le 20 décembre 2026 · Droits : Réutilisation avec mention de la source (mentions légales de la Confédération hydrographique du Cantábrico, CHC)</p></details><details class="guide" data-guide="pas-season-scope"><summary>Changement saisonnier <span class="tag st-verified">Source vérifiée</span></summary><p>L’agence météorologique espagnole (AEMET) code les stades des plantes avec l’échelle phénologique standard (code BBCH) et ceux des oiseaux comme arrivée et départ. Aucune de ses six stations phénologiques sélectionnées n’est en Cantabrie, et le calendrier Aves y Clima de la Société espagnole d’ornithologie (SEO/BirdLife) est un agrégat national. Ils apprennent quoi regarder, pas à dater la vallée.</p><p class="small">Source : <a href="https://www.aemet.es/documentos/es/datos_abiertos/Estadisticas/Estadisticas_meteorofenologicas/evmf_generalidades.pdf" rel="noopener noreferrer">Agence météorologique espagnole (AEMET) · Données phénologiques ouvertes (généralités, 07-03-2024)</a> <span class="small">(vérifiée)</span> · Portée : Espagne ; sans données locales · Auteur : Terra Aperta · Revu le 20 décembre 2026 · Droits : Usage autorisé avec mention de l’Agence météorologique espagnole (AEMET)</p></details></details>
 <script type="application/json" id="since-data">{"schema":"terra-aperta/desde-tu-visita/1","place":"es-pas","editions":{"2026-12-18/r1":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":7,"of":30,"unit":"días","period_start":"2026-11-18","period_end":"2026-12-17","month":null,"provisional":true,"last":{"date":"2026-12-17","value":6.6462,"unit":"m³/s","minimum":2.65}}},"2026-12-19/r1":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":6,"of":30,"unit":"días","period_start":"2026-11-19","period_end":"2026-12-18","month":null,"provisional":true,"last":{"date":"2026-12-18","value":9.5966,"unit":"m³/s","minimum":2.65}}},"2026-12-19/r2":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":6,"of":30,"unit":"días","period_start":"2026-11-19","period_end":"2026-12-18","month":null,"provisional":true,"last":{"date":"2026-12-18","value":9.5966,"unit":"m³/s","minimum":2.65}}},"2026-12-20/r1":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":5,"of":30,"unit":"días","period_start":"2026-11-20","period_end":"2026-12-19","month":null,"provisional":true,"last":{"date":"2026-12-19","value":7.5373,"unit":"m³/s","minimum":2.65}}},"2026-12-21/r1":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":5,"of":30,"unit":"días","period_start":"2026-11-20","period_end":"2026-12-19","month":null,"provisional":true,"last":{"date":"2026-12-19","value":7.5373,"unit":"m³/s","minimum":2.65}}},"2026-12-21/r2":{"caudal-ecologico/cantabrico-1216":{"label":"Carandía","state":"measured","value":4,"of":30,"unit":"días","period_start":"2026-11-21","period_end":"2026-12-20","month":null,"provisional":true,"last":{"date":"2026-12-20","value":103.3935,"unit":"m³/s","minimum":2.65}}}}}</script>
 </main>

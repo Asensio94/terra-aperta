@@ -1,0 +1,216 @@
+{
+ "total": 42,
+ "passed": 42,
+ "results": [
+  {
+   "step": "U1.1 «Preparar una salida» lleva a Salidas con el lugar de Hoy",
+   "ok": true,
+   "detail": "../../explorar/?lugar=es-pas#salidas"
+  },
+  {
+   "step": "U1.2 se abre en Salidas con ese lugar elegido, no el principal",
+   "ok": true,
+   "detail": "{\"view\":\"salidas\",\"place\":\"es-luena\"}"
+  },
+  {
+   "step": "U1.3 la opción del lugar principal se llama así, no «—»",
+   "ok": true,
+   "detail": "Mi lugar principal"
+  },
+  {
+   "step": "U1.4 cada propuesta dice en su título de qué lugar es",
+   "ok": true,
+   "detail": "Observación fija junto a un camino público · Valle del Pas"
+  },
+  {
+   "step": "U1.5 en diciembre, el punto fijo del Pas propone por defecto la foto del agua (la parada en temporada)",
+   "ok": true,
+   "detail": "[{\"route\":\"pas-fixed-point\",\"title\":\"Observación fija junto a un camino público · Valle del Pas\",\"proto\":\"water-photo\"}]"
+  },
+  {
+   "step": "U1.6 en abril, la misma ruta propone la escucha de aves (la parada en temporada)",
+   "ok": true,
+   "detail": "[{\"route\":\"pas-fixed-point\",\"title\":\"Observación fija junto a un camino público · Valle del Pas\",\"proto\":\"birds-timed\"}]"
+  },
+  {
+   "step": "U1.7 en Saint-Germain nunca se propone Viriditas por defecto (desactivado para trabajo real)",
+   "ok": true,
+   "detail": "[{\"route\":\"sgl-fixed-point\",\"title\":\"Observación fija en un camino abierto · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"},{\"route\":\"sgl-fixed-point\",\"title\":\"Observación fija en un camino abierto · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"}]"
+  },
+  {
+   "step": "U2.1 origen, condiciones y las dos «completa» llevan una línea de ayuda",
+   "ok": true,
+   "detail": "{\"origin\":\"Turno fijo: la visita que te toca en el calendario de la campaña. Sugerencia: te la propuso Terra Aperta. Iniciativa propia: viniste por tu cuenta.\",\"conditions\":\"Lo bien que se podía observar: luz, lluvia, viento o niebla.\",\"complete\":\"Completa: la hiciste entera, sin cortarla. Parcial: la cortaste antes de tiempo o te saltaste algo.\",\"list\":\"Completa: anotaste todas las aves que detectaste, no solo las que te llamaron la atención. Parcial: solo algunas.\",\"lComplete\":\"Observación\",\"lList\":\"Lista de aves\"}"
+  },
+  {
+   "step": "U2.2 las dos preguntas ya no se llaman casi igual",
+   "ok": true,
+   "detail": "Observación / Lista de aves"
+  },
+  {
+   "step": "U2.3 la toma siguiente de la misma salida trae origen y condiciones de la anterior, y lo dice",
+   "ok": true,
+   "detail": "{\"origin\":\"scheduled\",\"conditions\":\"partial\",\"pressed\":[\"scheduled\",\"partial\"],\"said\":true,\"outcome\":\"\",\"stop\":\"\"}"
+  },
+  {
+   "step": "U2.4 nada más se arrastra: ni parada ni resultado",
+   "ok": true,
+   "detail": "{\"origin\":\"scheduled\",\"conditions\":\"partial\",\"pressed\":[\"scheduled\",\"partial\"],\"said\":true,\"outcome\":\"\",\"stop\":\"\"}"
+  },
+  {
+   "step": "U2.5 fuera de una salida no se arrastra nada",
+   "ok": true,
+   "detail": "{\"origin\":\"\",\"said\":false}"
+  },
+  {
+   "step": "U3.1 Hoy no habla de paneles y zonas mientras no hay campaña",
+   "ok": true,
+   "detail": "false"
+  },
+  {
+   "step": "U3.2 el enlace de la pregunta dice con qué se responde",
+   "ok": true,
+   "detail": "Responder con: Aves · escucha de duración conocida →"
+  },
+  {
+   "step": "U3.3 primera visita sin tono de reproche",
+   "ok": true,
+   "detail": "Primera visita: aún no hay con qué comparar. Ya lo he mirado"
+  },
+  {
+   "step": "U4.1 con una salida pendiente, la página empieza por «Tus próximas salidas», con su botón para abrirla",
+   "ok": true,
+   "detail": "{\"next\":true,\"first\":true,\"link\":\"http://127.0.0.1:18765/observar/?plan=pu4\"}"
+  },
+  {
+   "step": "U4.2 la ficha de la salida va en líneas: cuándo, dónde, protocolo",
+   "ok": true,
+   "detail": "Cuándo|Dónde|Protocolo"
+  },
+  {
+   "step": "U4.3 la vigencia se lee como una fecha, sin jerga de catálogo",
+   "ok": true,
+   "detail": "Recorrido válido hasta el 30 de junio de 2027"
+  },
+  {
+   "step": "U4.4 el título de la sincronización no dice «cuenta de ensayo»",
+   "ok": true,
+   "detail": "Sincronización privada (cuenta por invitación)"
+  },
+  {
+   "step": "U4.5 con tres salidas vencidas, la primera de «Tus próximas salidas» sigue siendo la que viene; las vencidas, de la más reciente a la más antigua",
+   "ok": true,
+   "detail": "pu4,old3,old2"
+  },
+  {
+   "step": "U5.1 fuera de una salida, la ficha del protocolo manda a la serie en vez de abrir otro formulario",
+   "ok": true,
+   "detail": "{\"start\":false,\"path\":\"#viriditas\",\"fold\":true,\"open\":false,\"dates\":1}"
+  },
+  {
+   "step": "U5.2 un solo campo «Fecha» a la vista: el cierre por rama perdida va plegado",
+   "ok": true,
+   "detail": "{\"start\":false,\"path\":\"#viriditas\",\"fold\":true,\"open\":false,\"dates\":1}"
+  },
+  {
+   "step": "U6.1 las teselas de otros protocolos aparecen atenuadas y dicen «No en esta salida»; la de aves no",
+   "ok": true,
+   "detail": "{\"aves\":{\"off\":false,\"sub\":\"Escucha y conteo\"},\"plantas\":{\"off\":true,\"sub\":\"No en esta salida\"},\"agua\":{\"off\":true,\"sub\":\"No en esta salida\"},\"viriditas\":{\"off\":false,\"sub\":\"Rama de haya\"},\"fotos\":{\"off\":false,\"sub\":\"Series y copias\"},\"comparar\":{\"off\":false,\"sub\":\"Visitas y años\"}}"
+  },
+  {
+   "step": "U6.2 al abrir una de ellas, el panel explica por qué no hay formulario y ofrece salir de la salida",
+   "ok": true,
+   "detail": "{\"say\":\"Esta salida se registra con otro protocolo. Para esta tarea, observa sin la salida.\\n\\nObservar sin la salida\",\"way\":\"Observar sin la salida\"}"
+  },
+  {
+   "step": "U7.1 sin canal de fauna verificado no se ofrece la tarea Hallazgo (la sección y el 112 siguen en su dirección)",
+   "ok": true,
+   "detail": "{\"tile\":false,\"section\":true}"
+  },
+  {
+   "step": "U8.1 las páginas en francés de la beta tutean siempre (ni «vous» ni «votre»)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "U8.2 sin pastilla vacía junto a «Définir comme lieu principal»",
+   "ok": true,
+   "detail": "{\"text\":\"\",\"shown\":false}"
+  },
+  {
+   "step": "U9.1 el primer enlace de la página es «Saltar al contenido» y lleva a #main",
+   "ok": true,
+   "detail": "{\"href\":\"#main\",\"text\":\"Saltar al contenido\",\"cls\":\"skip\"}"
+  },
+  {
+   "step": "U9.2 las casillas de las capas miden al menos 22 px",
+   "ok": true,
+   "detail": "22"
+  },
+  {
+   "step": "U9.3 en móvil, el título de Explorar está alineado con su entradilla",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "step": "U9.4 los recuentos de la copia no fuerzan el plural («1 series», «1 textos»)",
+   "ok": true,
+   "detail": "conf_photos\": \"Fotos y sus series (fotos: {n}; series: {s})\""
+  },
+  {
+   "step": "M-a.1 «Parada de la salida» lleva la marca «obligatorio»",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "M-a.2 al primer intento sin parada se señala la parada (y no se guarda nada)",
+   "ok": true,
+   "detail": "{\"state\":\"Falta 1 campo por completar. El primero está enfocado.\",\"invalid\":true,\"visits\":0}"
+  },
+  {
+   "step": "M-b.1 una visita abierta con otro protocolo se dice así, no como «el dispositivo no confirmó la escritura»",
+   "ok": true,
+   "detail": "No se ha guardado: esta visita ya está abierta con otro protocolo u otra versión. No ha cambiado nada."
+  },
+  {
+   "step": "M-c.1 tres tomas antiguas sin parada y una omitida no suman más paradas que las tres del plan",
+   "ok": true,
+   "detail": "{\"done\":2,\"omitted\":1}"
+  },
+  {
+   "step": "M-f.1 cerrar con la escritura abortada: la salida sigue abierta y se dice que no se guardó",
+   "ok": true,
+   "detail": "{\"state\":\"planned\",\"say\":\"Sin conexión · Se muestra la copia guardada de esta página. | Solo durante esta visita | El último cambio no se ha podido guardar en este dispositivo. Exporta un paquete desde Mi mundo antes de cerrar esta página. | No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar.\"}"
+  },
+  {
+   "step": "M-f.2 al recargar, la salida sigue abierta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "M-f.3 borrar con la escritura abortada: la salida sigue ahí, también al recargar",
+   "ok": true,
+   "detail": "{\"deleted\":false,\"row\":true,\"afterReload\":true}"
+  },
+  {
+   "step": "M-f.4 Viriditas con la escritura abortada: la visita no se suma, se dice, y al recargar sigue igual",
+   "ok": true,
+   "detail": "{\"n\":1,\"say\":\"No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar.\",\"afterReload\":1}"
+  },
+  {
+   "step": "M-e.1 las páginas de la plataforma llevan una política de contenido: guiones solo del sitio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "M-e.2 ninguna página del recorrido infringe la política (ni guiones ni manejadores en línea)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "sin errores de script en todo el recorrido",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

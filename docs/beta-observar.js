@@ -68,6 +68,10 @@ const T = lang === 'fr' ? {
   homeH1: 'Qu’observes-tu ?',
   homeLede: 'Choisis une tâche ou garde une note rapide. Tout reste sur cet appareil.',
   hubTitle: 'Choisir une tâche',
+  sugEy: 'Ici, cette semaine', sugLook: 'À regarder', sugPhoto: 'Photo', sugGo: 'Commencer : {p}',
+  sugNote: 'Aucun protocole ne répond à cela ici : garde-le en note, ci-dessous.',
+  sugLast: 'Ta dernière visite ici : {d}', sugNever: 'Pas encore de visite à toi ici : celle-ci sera la première.',
+  sugOther: 'ou choisis une autre tâche',
   notInOuting: 'Pas dans cette sortie',
   notInOutingSay: 'Cette sortie s’enregistre avec un autre protocole. Pour cette tâche, observe sans la sortie.',
   withoutOuting: 'Observer sans la sortie',
@@ -131,6 +135,10 @@ const T = lang === 'fr' ? {
   homeH1: '¿Qué estás observando?',
   homeLede: 'Elige una tarea o guarda una nota rápida. Todo se queda en este dispositivo.',
   hubTitle: 'Elige una tarea',
+  sugEy: 'Aquí, esta semana', sugLook: 'Fíjate en', sugPhoto: 'Foto', sugGo: 'Empezar: {p}',
+  sugNote: 'Ningún protocolo responde a esto aquí: guárdalo como nota, más abajo.',
+  sugLast: 'Tu última visita aquí: {d}', sugNever: 'Aún no hay visitas tuyas aquí: esta será la primera.',
+  sugOther: 'o elige otra tarea',
   notInOuting: 'No en esta salida',
   notInOutingSay: 'Esta salida se registra con otro protocolo. Para esta tarea, observa sin la salida.',
   withoutOuting: 'Observar sin la salida',
@@ -299,6 +307,38 @@ function renderContext(el) {
   if (ch) ch.onclick = () => { pick.hidden = !pick.hidden; ch.setAttribute('aria-expanded', String(!pick.hidden)); if (!pick.hidden) sel.focus(); };
   if (sel) sel.onchange = () => { if (sel.value) OP.set(sel.value); };
 }
+// The first decision is made for the hand that holds the phone: what this place asks for this week (a card of the
+// catalogue inside its window, never a promise of a sighting), with its trait, its photo and ONE button that opens the
+// protocol that answers it. Same rule as the planner (TerraAperta.stopProtocol): no Viriditas in Saint-Germain, and a
+// habitat stop without a protocol of its own is offered as a note, not forced into another form.
+let suggestEl = null;
+function renderSuggest() {
+  if (!suggestEl) return;
+  const TA = window.TerraAperta, Core = globalThis.TerraApertaCore, OP = TA && TA.observePlace, C = TA && TA.catalog;
+  const id = OP ? OP.id : null;
+  const off = () => { suggestEl.hidden = true; suggestEl.textContent = ''; };
+  if (!TA || !Core || !C || !TA.field || !id || OP.plan) return off();      // inside an outing the outing leads
+  const day = typeof TA.today === 'function' ? TA.today() : TA.today;
+  const tr = x => (x && (x[lang] || x.es)) || '';
+  const here = C.cards.filter(k => (k.places || []).includes(id) && Core.inWindow(k.window, day));
+  const protoOf = k => { const pid = TA.stopProtocol ? TA.stopProtocol(k, id) : null; return pid ? C.protocols.find(x => x.id === pid) : null; };
+  const card = here.find(protoOf) || here[0];
+  if (!card) return off();
+  const proto = protoOf(card);
+  const task = proto ? Object.entries(T.tasks).find(([k, i]) => i.proto === proto.id || (proto.id === 'viriditas' && k === 'viriditas')) : null;
+  const last = Object.values(TA.field.visits || {}).filter(v => v && !v.deleted && v.place === id && v.date && Core.mineFor(v, TA.identity))
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  suggestEl.innerHTML = `<p class="eyebrow">${esc(T.sugEy)}</p>
+    <h2 class="bo-suggest-q">${esc(tr(card.name))}</h2>
+    <dl class="bo-suggest-facts"><dt>${esc(T.sugLook)}</dt><dd>${esc(tr(card.traits))}</dd><dt>${esc(T.sugPhoto)}</dt><dd>${esc(tr(card.photo))}</dd></dl>
+    ${task ? `<a class="btn bo-suggest-go" data-bo-suggest-go="${esc(task[0])}" href="${esc(task[1].hash)}">${esc(T.sugGo.replace('{p}', tr(proto.name)))}</a>`
+           : `<p class="small" data-bo-suggest-note>${esc(T.sugNote)}</p>`}
+    <p class="small" data-bo-last>${last ? esc(T.sugLast.replace('{d}', Core.fmtDate(last.date, lang))) : esc(T.sugNever)}</p>`;
+  suggestEl.hidden = false;
+  const go = $('[data-bo-suggest-go]', suggestEl);
+  if (go) go.onclick = e => { e.preventDefault(); requestSwitchTask(go.dataset.boSuggestGo, T.tasks[go.dataset.boSuggestGo].hash); };
+}
+
 function needPlace() {
   renderContext(contextEl);
   const pick = $('[data-bo-place-pick]', contextEl), sel = $('[data-bo-place]', contextEl);
@@ -327,8 +367,11 @@ function putDrafts(d) { try { if (Object.keys(d).length) localStorage.setItem(dr
 // is filled in automatically only where all of them are the same; anywhere else the person decides (C2).
 function draftCtx(form) {
   const TA = window.TerraAperta || {}, P = ((TA.catalog || {}).protocols || []).find(x => x.id === form.dataset.record);
-  return {place: (TA.observePlace && TA.observePlace.id) || null, version: P ? P.version : null,
-          date: TA.today ? TA.today() : null, plan: new URLSearchParams(location.search).get('plan') || null};
+  // Place and day are those of the record's capture context (plataforma.js sets data-ctx-* when the form is opened and
+  // when the person moves the record on purpose), not whatever the page shows now: a draft follows its record.
+  const d = form.dataset;
+  return {place: 'ctxPlace' in d ? d.ctxPlace || null : (TA.observePlace && TA.observePlace.id) || null, version: P ? P.version : null,
+          date: d.ctxDate || (TA.today ? TA.today() : null), plan: new URLSearchParams(location.search).get('plan') || null};
 }
 function draftFits(draft, now) {
   const c = draft && draft.ctx;
@@ -378,6 +421,9 @@ function enhanceForm(form) {
   if (draft) for (const [k, v] of Object.entries(draft.values || {})) { const e = originalLabels[k]; if (e) e.ctrl.value = v; }
   form.addEventListener('input', () => saveDraft(form));
   form.addEventListener('change', () => saveDraft(form));
+  // The record is moved to another place or day on purpose: its draft goes with it (never one left behind).
+  form.addEventListener('terra:ctx-leaving', () => clearDraft(form));
+  form.addEventListener('terra:ctx-changed', () => saveDraft(form));
 
   // Marcar dirty en cualquier cambio del usuario
   const markDirty = fieldName => {
@@ -988,6 +1034,10 @@ function buildShell() {
   if (titleBox) titleBox.after(contextEl);
   else main.prepend(contextEl);
 
+  suggestEl = document.createElement('section');
+  suggestEl.className = 'bo-suggest'; suggestEl.dataset.boSuggest = ''; suggestEl.hidden = true;
+  contextEl.after(suggestEl);
+
   // Barra superior de tarea (visible solo cuando currentTask !== 'home')
   taskbarEl = document.createElement('div');
   taskbarEl.className = 'bo-taskbar';
@@ -1146,6 +1196,7 @@ function switchTask(task, hash = null, {focusBack = false, fromHash = false} = {
   const titleBox = $('.title', main);
   if (titleBox) titleBox.dataset.boHidden = String(!isHome);
   hubEl.dataset.boHidden = String(!isHome);
+  if (suggestEl) suggestEl.dataset.boHidden = String(!isHome);
   if (extrasEl) extrasEl.dataset.boHidden = String(!isHome);
   taskbarEl.hidden = isHome;
 
@@ -1279,6 +1330,7 @@ function wireObservers() {
     for (const t of activeTimers) if (t.running) { e.preventDefault(); e.returnValue = ''; return; }
   });
   document.addEventListener('terra:observe-place', () => renderContext(contextEl));
+  for (const ev of ['terra:observe-place', 'terra:identity', 'terra:field', 'terra:ready']) document.addEventListener(ev, renderSuggest);
   document.addEventListener('terra:observe-need-place', needPlace);
 
   document.addEventListener('terra:identity', () => renderContext(contextEl));
@@ -1309,6 +1361,7 @@ function init() {
   buildShell();
   wireRefs();
   renderContext(contextEl);
+  renderSuggest();
   wireObservers();
   applyHash();
 }

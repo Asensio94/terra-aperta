@@ -38,7 +38,7 @@ ROUTES = {
 TX = {
     "es": {
         "nav": ("Hoy", "Atlas", "Estoy aquí", "Cuaderno de Campo ↗"), "atlas_fr": "Atlas",
-        "dest": ("Hoy", "Explorar", "Observar", "Participar", "Mi mundo"),
+        "dest": ("Hoy", "Explorar", "Observar", "Participar", "Mi mundo"), "participate": "Participar",
         "sub2": ("Directorio", "Fuentes", "Estado del servicio", "Análisis", "Atlas del Pas"),
         "nav_aria": "Navegación principal", "skip": "Saltar al contenido", "sub_aria": "Accesos secundarios", "more": "Más",
         "mine": "Mis lugares", "sub": ("Ediciones", "Guardados", "Método"), "switch": "Français",
@@ -138,7 +138,7 @@ TX = {
     },
     "fr": {
         "nav": ("Aujourd’hui", "Atlas du Pas", "Je suis ici", "Carnet de terrain ↗"), "atlas_fr": "Atlas du Pas",
-        "dest": ("Aujourd’hui", "Explorer", "Observer", "Participer", "Mon monde"),
+        "dest": ("Aujourd’hui", "Explorer", "Observer", "Participer", "Mon monde"), "participate": "Participer",
         "sub2": ("Répertoire", "Sources", "État du service", "Analyse", "Atlas du Pas"),
         "nav_aria": "Navigation principale", "skip": "Aller au contenu", "sub_aria": "Accès secondaires", "more": "Plus",
         "mine": "Mes lieux", "sub": ("Éditions", "Favoris", "Méthode"), "switch": "Español",
@@ -319,12 +319,15 @@ def _shell(lang: str, page: str, other: str, here: str, title: str, body: str, f
     o = "fr" if lang == "es" else "es"
     hoy, atlas, aqui, cuaderno = L["nav"]
     cur = lambda k: ' aria-current="page"' if here == k else ""
-    d_hoy, d_exp, d_obs, d_par, d_mine = L["dest"]
+    # The five destinations of the Atlas (Atlas.html, ENCARGO-TERRA-APERTA §1), with the same words on the phone and
+    # on the desktop: Hoy, Explorar, Observar, Participar, Mi mundo. Map, list, calendar and outings are views of ONE
+    # Explorar, not destinations of their own. Everything else (directory, method, sources, service) is secondary.
+    d_hoy, d_exp, d_obs, d_part, d_mine = L["dest"]
     nav = (f'<a data-nav="hoy" href="{up}{path_of("places", lang)}"{cur("hoy")}>{d_hoy}</a>'
-           f'<a href="{up}{path_of("explore", lang)}"{cur("explore")}>{d_exp}</a>'
-           f'<a href="{up}{path_of("observe", lang)}"{cur("observe")}>{d_obs}</a>'
-           f'<a href="{up}{path_of("participate", lang)}"{cur("participate")}>{d_par}</a>'
-           f'<a data-nav="mine" href="{up}{path_of("places", lang)}"{cur("places")}>{d_mine}</a>')
+           f'<a data-nav="explore" href="{up}{path_of("explore", lang)}"{cur("explore")}>{d_exp}</a>'
+           f'<a data-nav="observe" href="{up}{path_of("observe", lang)}"{cur("observe")}>{d_obs}</a>'
+           f'<a data-nav="participate" href="{up}{path_of("participate", lang)}"{cur("participate")}>{d_part}</a>'
+           f'<a data-nav="mine" href="{up}{path_of("places", lang)}#mundo"{cur("places")}>{d_mine}</a>')
     # lugares.js stays last of the common modules; a page's enhancement layer (beta-*.js) comes after every other.
     late = "".join(f'<script defer src="{up}{x}"></script>\n' for x in scripts if x.startswith("beta-"))
     extra = "".join(f'<script defer src="{up}{x}"></script>\n' for x in scripts if not x.startswith("beta-"))
@@ -717,8 +720,8 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
     when = ""
     if ed:
         t = datetime.strptime(ed["emitted"], "%Y-%m-%dT%H:%MZ")
-        when = (f'<p class="when"><b>{day(ed["date"], lang)}</b>'
-                f'<span>{L["emitted"].format(t=t.strftime("%H:%M"))} · {L["rev"].format(r=ed["revision"])}</span></p>')
+        when = (f'<span class="when"><time datetime="{ed["date"]}">{day(ed["date"], lang)}</time>'
+                f'<span class="when-ed"> · {L["emitted"].format(t=t.strftime("%H:%M"))} · {L["rev"].format(r=ed["revision"])}</span></span>')
     if place.id == "es-pas":
         card = _gauge_card(evidence_for(ed, "caudal-ecologico/cantabrico-1216"), lang, place)
         rec_src = evidence_for(ed, "caudal-ecologico/cantabrico-1216")
@@ -741,46 +744,53 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
                f'<span class="tag" data-tag></span><span class="small" data-result role="status"></span></div>')
     from .platform.today import RULE, lead
     from .platform import pages as _pp
-    ld = lead(place, ed, lang, Path(__file__).resolve().parents[1] / "docs", evidence_for, up)
     from .platform.minimap import place_map
     docs_dir = Path(__file__).resolve().parents[1] / "docs"
+    ld = lead(place, ed, lang, docs_dir, evidence_for, up)
     W = {"es": ("Desde tu última visita", "Una pregunta para el camino", "Preparar una salida", "Evidencia · curva, tabla y cita",
-                "Biblioteca del paisaje", "Primera visita: aún no hay con qué comparar.", "Observar aquí", "Lo que se sabe hoy",
-                "Sin contorno acreditado: este lugar todavía no se dibuja en el mapa.", "Tu próxima salida aquí", "Hoy en"),
+                "Biblioteca del paisaje", "Primera visita: aún no hay con qué comparar.", "Observar aquí", "Dónde está · mapa",
+                "Este lugar no tiene contorno acreditado y su límite no se dibuja. La evidencia es de la escala que se nombra, no de un polígono.",
+                "Tu salida aquí", "Esta semana cabe buscar", "Esquema del paisaje, sin datos."),
          "fr": ("Depuis ta dernière visite", "Une question pour le chemin", "Préparer une sortie", "Preuve · courbe, tableau et citation",
-                "Bibliothèque du paysage", "Première visite : rien à comparer pour l’instant.", "Observer ici", "Ce que l’on sait aujourd’hui",
-                "Sans contour accrédité : ce lieu n’est pas encore dessiné sur la carte.", "Ta prochaine sortie ici", "Aujourd’hui à")}[lang]
+                "Bibliothèque du paysage", "Première visite : rien à comparer pour l’instant.", "Observer ici", "Où c’est · carte",
+                "Ce lieu n’a pas de contour accrédité et sa limite n’est pas dessinée. La preuve est à l’échelle nommée, pas celle d’un polygone.",
+                "Ta sortie ici", "Cette semaine, on peut chercher", "Schéma du paysage, sans données.")}[lang]
     observe = f'{up}{path_of("observe", lang)}?lugar={place.id}'
     plan = f'{up}{path_of("explore", lang)}?lugar={place.id}#salidas'
-    figure = place_map(place, lang, docs_dir, up) or f'<p class="hoy-nomap small">{W[8]}</p>'
-    # Review 6 (redesign): the page of a place is where an outing starts. The place is the title, its map says where it
-    # is, and the two things one comes here to do are in sight; what is known (question, evidence) comes after.
-    body = f"""<main class="hoy hoy2" id="main" data-place="{place.id}">
-<header class="hoy-head">
+    # Atlas.html (ATLAS-ARQUITECTURA §1): the territorial question and its illustration lead, 1.6 to 1 beside «since your
+    # last visit». The figure answers the question when the place has evidence of its own; otherwise it is the place's
+    # map, drawn from its accredited outline, or the landscape schematic. A place without an accredited outline keeps
+    # its landscape and its evidence, at the scale named, and says the limit: no boundary is invented.
+    pmap = place_map(place, lang, docs_dir, up)
+    if ld["kind"] == "evidence":
+        figure, where = ld["svg"], pmap
+    elif pmap:
+        figure, where = pmap, ""
+    else:
+        figure, where = ld["svg"], ""
+    limit = "" if pmap else f'<span data-hoy-limit>{W[8]}</span>'
+    schematic = f'{W[11]} ' if ld["kind"] != "evidence" and not pmap else ""
+    qcls = "q long" if len(ld["question"]) > 58 else "q"
+    body = f"""<main class="hoy atlas-hoy" id="main" data-place="{place.id}">
+<section class="hoy-resume" data-hoy-next data-title="{W[9]}" hidden></section>
+<div class="agrid">
+<div class="lead">
 <p class="eyebrow">{escape(c1)} <span>/</span> {escape(c2)}</p>
-<h1>{escape(place.name[lang])}</h1>
-{when}
-</header>
-<div class="hoy-grid">
-<div class="hoy-where">{figure}</div>
-<div class="hoy-do">
-<p class="hoy-cta"><a class="btn" href="{observe}" data-observe-here>{W[6]}</a>
-<a class="btn ghost" href="{plan}" data-prepare>{W[2]}</a></p>
-<section class="hoy-next" data-hoy-next data-title="{W[9]}" hidden></section>
-<section class="hoy-q"><h2>{W[1]}</h2><div data-question><p class="small">—</p></div></section>
-<section class="hoy-since"><p class="eyebrow">{W[0]}</p><p data-since>{W[5]}</p></section>
-{actions}
-</div>
-</div>
-<section class="hoy-known">
-<p class="eyebrow">{W[7]}</p>
-<div class="hoy-known-grid">
-<div><h2 class="q">{escape(ld["question"])}</h2>
+<p class="placeline"><b class="placename" data-place-name>{escape(place.name[lang])}</b>{when}</p>
+<h1 class="{qcls}">{escape(ld["question"])}</h1>
 <p class="lede">{escape(ld["lede"])}</p>
-<p class="small">{ld["source"]}</p></div>
-{ld["svg"] if ld["kind"] == "evidence" else ""}
+<div class="hoy-fig" data-hoy-figure>{figure}</div>
+<p class="small hoy-src">{schematic}{ld["source"]}{" · " if limit else ""}{limit}</p>
+<p class="hoy-cta"><a class="btn" href="{plan}" data-prepare>{W[2]}</a>
+<a class="btn ghost" href="{observe}" data-observe-here>{W[6]}</a></p>
 </div>
-</section>
+<aside class="lat">
+<p class="eyebrow">{W[0]}</p><p data-since>{W[5]}</p>
+<h2>{W[1]}</h2><div data-question><p class="small">—</p></div>
+<div class="hoy-week" data-hoy-week data-title="{W[10]}" hidden></div>
+{actions}
+</aside>
+</div>
 <details class="evidence" id="evidencia"><summary>{W[3]}</summary>
 <p class="small rule">{escape(RULE[lang])}</p>
 <div class="grid">
@@ -792,6 +802,7 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
 </div>
 {_around(place, ed, lang)}
 </details>
+{f'<details class="evidence" id="donde"><summary>{W[7]}</summary>{where}</details>' if where else ""}
 <details class="evidence"><summary>{W[4]}</summary>{_pp.guide_html(place.id, lang, up)}</details>
 {_since_values(place, ed)}
 </main>"""
@@ -799,6 +810,35 @@ def render_place(place: Place, ed: dict | None, lang: str) -> str:
 
 
 # --- Mis lugares and the welcome ---------------------------------------------------------------
+
+TX["es"].update({
+    "w_eyebrow": "Terra Aperta · atlas de historia natural", "w_title": "Un atlas que aprende de las salidas al campo",
+    "w_lede": "Elige un lugar y verás qué ha cambiado, qué merece la pena observar esta semana y cómo anotarlo para poder repetirlo.",
+    "w_noloc": "Sin cuenta y sin dar tu ubicación.", "w_explore": "Explorar el mapa sin elegir", "w_here": "Estoy aquí (opcional)",
+    "w_three": "Tres maneras de usarlo",
+    "w_people": (("Por curiosidad", "Qué merece la pena observar, dónde y por qué ahora."),
+                 ("Como naturalista", "Repetir la misma visita, con su esfuerzo anotado, otra semana u otro año."),
+                 ("Como profesional", "Saber dónde faltan datos y cuánto valen los que hay.")),
+    "w_private": "Lo que anotes se queda en este dispositivo. Nada se envía si no lo decides tú.",
+    "w_directory": "Directorio de proyectos", "w_art": "Esquema de un valle: ribera, prado y ladera. Sin datos.",
+})
+TX["fr"].update({
+    "w_eyebrow": "Terra Aperta · atlas d’histoire naturelle", "w_title": "Un atlas qui apprend des sorties sur le terrain",
+    "w_lede": "Choisis un lieu : tu verras ce qui a changé, ce qui vaut d’être observé cette semaine et comment le noter pour pouvoir le refaire.",
+    "w_noloc": "Sans compte et sans donner ta position.", "w_explore": "Explorer la carte sans choisir", "w_here": "Je suis ici (facultatif)",
+    "w_three": "Trois façons de s’en servir",
+    "w_people": (("Par curiosité", "Ce qui vaut d’être observé, où, et pourquoi maintenant."),
+                 ("En naturaliste", "Refaire la même visite, avec son effort noté, une autre semaine ou une autre année."),
+                 ("En professionnel", "Savoir où les données manquent et ce que valent celles qui existent.")),
+    "w_private": "Ce que tu notes reste sur cet appareil. Rien n’est envoyé sans ta décision.",
+    "w_directory": "Répertoire des projets", "w_art": "Schéma d’une vallée : rive, prairie et versant. Sans données.",
+})
+
+
+def _welcome_art(lang: str) -> str:
+    from .platform.today import _valley
+    return _valley(TX[lang]["w_art"], [], lang)
+
 
 def summary(place: Place, ed: dict | None, lang: str) -> str:
     """One line for Mis lugares, from the edition alone."""
@@ -831,17 +871,26 @@ def render_places(ed: dict | None, lang: str) -> str:
     ser = (pas or {}).get("series") if (pas or {}).get("state") == "measured" else None
     charts = f'<div data-chart="es-pas" hidden>{_bars(ser, lang)}</div>' if ser else ""
     body = f"""<main class="lugares" id="main">
-<section class="welcome" data-welcome hidden>
-<div class="two">
-<div>
-<p class="eyebrow">{L["first_steps"]}</p>
-<h1>{L["welcome_q"]} <em>{L["welcome_q2"]}</em></h1>
-<p class="lede">{L["welcome_lede"]}</p>
+<section class="welcome atlas-hoy" data-welcome hidden>
+<div class="agrid">
+<div class="lead">
+<p class="eyebrow">{L["w_eyebrow"]}</p>
+<h1 class="q">{L["w_title"]}</h1>
+<p class="lede">{L["w_lede"]}</p>
+{_welcome_art(lang)}
+<h2 class="wq" id="elige">{L["welcome_q"]} <em>{L["welcome_q2"]}</em></h2>
+<p class="small">{L["welcome_lede"]} {L["w_noloc"]}</p>
 {_search(lang, 1)}
 {_place_list(lang, up, True, L["catalog"])}
-<p class="row"><a class="btn" href="{up}{path_of("here", lang)}">{L["nav"][2]}</a>
-<a class="btn ghost" href="{up}{path_of("home", lang)}?general">{L["general"]}</a></p>
+<p class="row"><a class="btn ghost" href="{up}{path_of("explore", lang)}">{L["w_explore"]}</a>
+<a class="btn ghost" href="{up}{path_of("here", lang)}">{L["w_here"]}</a></p>
 </div>
+<aside class="lat">
+<p class="eyebrow">{L["w_three"]}</p>
+<dl class="w-three">{"".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in L["w_people"])}</dl>
+<p class="small">{L["w_private"]}</p>
+<p class="small"><a href="{up}{path_of("home", lang)}?general">{L["w_directory"]}</a> · <a href="{up}{path_of("method", lang)}">{L["sub"][2]}</a></p>
+</aside>
 </div>
 </section>
 <section class="mine-view" data-mine>

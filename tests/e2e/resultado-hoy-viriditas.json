@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T13:06:49.939Z",
+ "when": "2026-12-21T18:11:17.100Z",
  "phone": "emulated (Edge device metrics, 390 px)",
  "ok": 25,
  "total": 25,
@@ -17,7 +17,7 @@
   {
    "step": "H2 la rama de Viriditas del lugar aparece en Hoy con su última visita y el intervalo de su año",
    "ok": true,
-   "detail": "{\"text\":\"PAS-T1 · última visita 28 de abril de 2025 (D · primera lámina abierta) · Primera hoja abierta (estado D): después del 14 de abril de 2025 y no más tarde del 28 de abril de 2025.\",\"href\":\"http://127.0.0.1:18842/observar/#viriditas\"}"
+   "detail": "{\"text\":\"PAS-T1 · última visita 28 de abril de 2025 (D · primera lámina abierta) · Primera hoja abierta (estado D): después del 14 de abril de 2025 y no más tarde del 28 de abril de 2025.\",\"href\":\"http://127.0.0.1:18765/observar/#viriditas\"}"
   },
   {
    "step": "H3 Hoy a 390 px sin desbordamiento",
@@ -27,12 +27,12 @@
   {
    "step": "Q1 la pregunta del día se puede dejar para otro día y aparece la siguiente compatible, con el foco en su botón",
    "ok": true,
-   "detail": "[{\"q\":\"¿Qué oyes en diez minutos de escucha?\",\"zone\":\"Panel fijo esta semana: Z-D. Sugerida: Z-D. (sin resultados colectivos: la misma zona que el panel)\",\"skip\":\"q-birds-timed\"},{\"q\":\"¿Cómo se ve hoy el tramo de siempre?\",\"zone\":\"Panel fijo esta semana: Z-B. Sugerida: Z-B. (sin resultados colectivos: la misma zona que el panel)\",\"skip\":\"q-water-photo\"}]"
+   "detail": "[{\"q\":\"¿Qué oyes en diez minutos de escucha?\",\"zone\":\"\",\"skip\":\"q-birds-timed\"},{\"q\":\"¿Cómo se ve hoy el tramo de siempre?\",\"zone\":\"\",\"skip\":\"q-water-photo\"}]"
   },
   {
    "step": "Q2 lo apartado hoy sigue apartado al recargar",
    "ok": true,
-   "detail": "{\"q\":\"¿Cómo se ve hoy el tramo de siempre?\",\"zone\":\"Panel fijo esta semana: Z-B. Sugerida: Z-B. (sin resultados colectivos: la misma zona que el panel)\",\"skip\":\"q-water-photo\"}"
+   "detail": "{\"q\":\"¿Cómo se ve hoy el tramo de siempre?\",\"zone\":\"\",\"skip\":\"q-water-photo\"}"
   },
   {
    "step": "Q3 Participar dice el panel fijo de la semana y la zona sugerida, y que sin resultados colectivos es la misma",

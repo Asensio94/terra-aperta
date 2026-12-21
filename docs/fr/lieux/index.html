@@ -475,6 +475,74 @@ ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;
 .hoy2 .actions .btn{background:transparent;color:var(--ink);border-color:var(--soft-rule);min-height:44px;font-size:14px}
 .hoy-map .mm-l-dept{letter-spacing:.06em;text-transform:uppercase;font-weight:600}
 
+/* --- Hoy after Atlas.html, recovered (21-dic-2026): the question is the headline, the place and its real date sit
+   above it, the figure answers the question, and an outing under way is one tap away, before everything else. --- */
+.atlas-hoy .placeline{margin:2px 0 0;font:15px/1.4 var(--sans);display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.atlas-hoy .placename{font:600 18px/1.3 var(--sans);color:var(--ink)}
+.atlas-hoy .when{color:#4b5f57}
+.atlas-hoy h1.q.long{font-size:clamp(30px,4.3vw,50px);letter-spacing:-.03em;line-height:1.08}
+.hoy-fig{margin:10px 0 4px}
+.hoy-fig svg.illus{margin:0}
+.hoy-fig .hoy-map{padding:6px}
+svg.illus .note{font:700 22px var(--sans);fill:#163d34;paint-order:stroke;stroke:#faf9f2;stroke-width:4px}
+svg.illus .cap{font:600 19px var(--sans);fill:#a44021}
+svg.illus .ax{font:18px var(--sans);fill:#4b5f57}
+svg.illus text.ax[fill]{fill:#a44021}
+.hoy-src{margin:4px 0 14px;color:#4b5f57}
+.atlas-hoy .hoy-cta{margin:0 0 6px}
+.hoy-resume{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;background:var(--ink);color:#faf9f2;
+  padding:12px 18px;border-radius:4px;margin:18px 0 0}
+.hoy-resume[hidden]{display:none}
+.hoy-resume p{margin:0;font:15px/1.4 var(--sans)}
+.hoy-resume .eyebrow{color:#ffd18d;margin:0 0 2px}
+/* the base .btn sets its white text with !important: a light button on the dark band needs the same weight */
+.atlas-hoy .hoy-resume .btn{background:#faf9f2;border-color:#faf9f2;color:var(--ink)!important;min-height:48px;display:inline-flex;align-items:center;padding:0 20px}
+.hoy-week{border-top:1px solid var(--soft-rule);margin-top:14px;padding-top:4px}
+.hoy-week h3{font:400 21px/1.15 var(--serif);margin:12px 0 6px}
+.hoy-week ul{margin:0;padding:0;list-style:none}
+.hoy-week li{padding:8px 0;border-top:1px solid var(--soft-rule)}
+.hoy-week li:first-child{border-top:0}
+.hoy-week li>b{display:block;font:600 15px var(--sans)}
+.hoy-week li>span{display:block}
+.atlas-hoy .lat .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.atlas-hoy .lat .actions .btn{background:transparent;color:var(--ink);border-color:var(--soft-rule);min-height:44px;font-size:14px}
+.welcome h2.wq{font:400 28px/1.1 var(--serif);margin:26px 0 6px}
+.welcome h2.wq em{color:var(--accent)}
+.welcome svg.illus{max-height:170px;margin:4px 0 0}
+.w-three{margin:0 0 14px}
+.w-three dt{font:600 15px var(--sans);margin-top:12px}
+.w-three dd{margin:2px 0 0}
+@media(max-width:720px){
+ .atlas-hoy h1.q{font-size:clamp(30px,9vw,38px);margin:6px 0 8px}
+ .atlas-hoy h1.q.long{font-size:clamp(24px,7vw,28px);line-height:1.12}
+ .atlas-hoy .lede{font-size:17px;margin:0 0 6px}
+ .atlas-hoy .when-ed{display:none}
+ .atlas-hoy .hoy-cta .btn{flex:1 1 auto;justify-content:center;min-height:48px}
+ .hoy-resume{margin-top:10px}
+ .hoy-resume .btn{flex:1 1 100%;justify-content:center}
+ .agrid{margin:12px 0 24px}
+ .welcome svg.illus{max-height:120px}
+}
+main.is-welcome>#mundo,main.is-welcome>[data-next-outings],main.is-welcome>[data-return]{display:none}
+@media(min-width:721px){.hoy-fig svg.illus{max-height:clamp(180px,calc(100vh - 590px),300px)}.hoy-fig .hoy-map svg{max-height:clamp(200px,calc(100vh - 560px),320px)}
+ .atlas-hoy h1.q.long{font-size:clamp(30px,3.5vw,42px)}}
+
+/* Explorar: the selection every view shares, said once above them (atlas.js). */
+.explore-state{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:8px 12px;
+ background:#e8ede2;border-radius:10px;font:400 15px/1.4 var(--sans)}
+.explore-state .eyebrow{margin-right:6px}
+.explore-state .btn{min-height:44px}
+[data-cal-row].off,[data-card].off{opacity:.38}
+
+/* Mi mundo: which copy this is and how it is updated (plataforma.js, renderCopy). */
+.app-copy{margin:28px 0 0;padding:14px 16px;border:1px solid var(--rule,#cfd8cc);border-radius:10px;max-width:70ch}
+.app-copy h3{margin:0 0 6px;font:400 22px/1.15 var(--serif)}
+.app-copy p{margin:6px 0}
+/* label over value: a two-column list pushed the page sideways on a phone (hoy_viriditas M5, 21-dic) */
+.app-copy dl.facts{display:block;margin:8px 0}
+.app-copy dl.facts dt{margin-top:6px;font-weight:700}
+.app-copy dl.facts dd{margin:0;overflow-wrap:anywhere}
+
 </style>
 <script defer src="../../app.js"></script>
 
@@ -486,7 +554,7 @@ ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;
 <div class="wrap">
 <header class="th">
 <a class="brand" href="../../fr/?general"><b>Terra</b> <i>Aperta</i></a>
-<nav class="main" aria-label="Navigation principale"><a data-nav="hoy" href="../../fr/lieux/">Aujourd’hui</a><a href="../../fr/explorer/">Explorer</a><a href="../../fr/observer/">Observer</a><a href="../../fr/participer/">Participer</a><a data-nav="mine" href="../../fr/lieux/" aria-current="page">Mon monde</a></nav>
+<nav class="main" aria-label="Navigation principale"><a data-nav="hoy" href="../../fr/lieux/">Aujourd’hui</a><a data-nav="explore" href="../../fr/explorer/">Explorer</a><a data-nav="observe" href="../../fr/observer/">Observer</a><a data-nav="participate" href="../../fr/participer/">Participer</a><a data-nav="mine" href="../../fr/lieux/#mundo" aria-current="page">Mon monde</a></nav>
 <button class="more" type="button" aria-expanded="false" aria-controls="subnav" data-more hidden>Plus</button>
 </header>
 <nav class="sub" id="subnav" aria-label="Accès secondaires"><a href="../../ediciones/fr/">Éditions</a><a href="../../fr/?general">Répertoire</a><a href="../../fr/methode.html">Méthode</a><a href="../../fr/sources/">Sources</a><a href="../../fr/etat-du-service/">État du service</a><a href="../../fr/analyse/">Analyse</a><a href="../../fr/atlas/">Atlas du Pas</a><a href="../../fr/ici/">Je suis ici</a><a href="https://asensio94.github.io/cuaderno-campo/" target="_blank" rel="noopener noreferrer">Carnet de terrain ↗</a><a href="../../lugares/" hreflang="es" lang="es" data-switch>Español</a></nav>
@@ -494,17 +562,26 @@ ul.lay input[type=checkbox],.topics input[type=checkbox]{width:22px;height:22px;
    data-saved="enregistrée le {d}" hidden>Hors ligne · Copie enregistrée de cette page.</p>
 <p id="session" class="notice" role="status" hidden>Pour cette visite uniquement</p>
 <main class="lugares" id="main">
-<section class="welcome" data-welcome hidden>
-<div class="two">
-<div>
-<p class="eyebrow">Premiers pas</p>
-<h1>Quel lieu veux-tu <em>mieux connaître ?</em></h1>
-<p class="lede">Ton premier choix sera ton lieu principal. Tu pourras le modifier à tout moment.</p>
+<section class="welcome atlas-hoy" data-welcome hidden>
+<div class="agrid">
+<div class="lead">
+<p class="eyebrow">Terra Aperta · atlas d’histoire naturelle</p>
+<h1 class="q">Un atlas qui apprend des sorties sur le terrain</h1>
+<p class="lede">Choisis un lieu : tu verras ce qui a changé, ce qui vaut d’être observé cette semaine et comment le noter pour pouvoir le refaire.</p>
+<svg class="illus" viewBox="0 0 600 205" role="img" aria-label="Schéma d’une vallée : rive, prairie et versant. Sans données."><path fill="#dbe4d1" d="M0 126Q99 70 180 106T351 63L520 9L600 22V205H0Z"/><path fill="#76967f" d="M0 170Q149 154 253 120T441 87L600 25V205H0Z"/><path fill="#163d34" d="M0 199Q116 154 197 172T392 135L600 62V205H0Z"/><path fill="none" stroke="#7fb3c8" stroke-width="5" d="M0 196Q60 190 120 194"/><g font-family="Georgia" font-size="19" fill="#163d34"><text x="130" y="186" fill="#faf9f2">Rive</text><text x="250" y="108">Prairie</text><text x="440" y="60">Versant</text></g></svg>
+<h2 class="wq" id="elige">Quel lieu veux-tu <em>mieux connaître ?</em></h2>
+<p class="small">Ton premier choix sera ton lieu principal. Tu pourras le modifier à tout moment. Sans compte et sans donner ta position.</p>
 <form class="search" role="search" data-search hidden><label for="q1" class="vh">Rechercher un lieu</label><input id="q1" type="search" autocomplete="off" spellcheck="false" placeholder="Vejorís, Saint-Germain, Champigny…"><p class="vh" aria-live="polite" data-count></p></form>
 <p class="lbl" id="cat-1">Lieux de la zone pilote</p><ul class="places" data-catalogue aria-labelledby="cat-1"><li data-id="es-pas"><a href="../../fr/lieux/es-pas/" data-first><span class="pn">Vallée du Pas</span><span class="pk">Bassin versant · Vejorís · Cantabrie</span></a></li><li data-id="es-luena"><a href="../../fr/lieux/es-luena/" data-first><span class="pn">Luena</span><span class="pk">Commune · Cantabrie · 39039</span></a></li><li data-id="es-pisuena"><a href="../../fr/lieux/es-pisuena/" data-first><span class="pn">Rivière Pisueña</span><span class="pk">Rivière · Affluent du Pas · Cantabrie</span></a></li><li data-id="fr-saint-germain"><a href="../../fr/lieux/fr-saint-germain/" data-first><span class="pn">Saint-Germain-en-Laye</span><span class="pk">Commune · Yvelines · France</span></a></li><li data-id="fr-hg103"><a href="../../fr/lieux/fr-hg103/" data-first><span class="pn">Nappe du Champigny</span><span class="pk">Masse d’eau souterraine · HG103 · France</span></a></li></ul><p class="outside" data-outside hidden>Lieu hors de la zone pilote · <a href="../../fr/?general">Voir l’édition générale</a></p>
-<p class="row"><a class="btn" href="../../fr/ici/">Je suis ici</a>
-<a class="btn ghost" href="../../fr/?general">Voir l’édition générale</a></p>
+<p class="row"><a class="btn ghost" href="../../fr/explorer/">Explorer la carte sans choisir</a>
+<a class="btn ghost" href="../../fr/ici/">Je suis ici (facultatif)</a></p>
 </div>
+<aside class="lat">
+<p class="eyebrow">Trois façons de s’en servir</p>
+<dl class="w-three"><dt>Par curiosité</dt><dd>Ce qui vaut d’être observé, où, et pourquoi maintenant.</dd><dt>En naturaliste</dt><dd>Refaire la même visite, avec son effort noté, une autre semaine ou une autre année.</dd><dt>En professionnel</dt><dd>Savoir où les données manquent et ce que valent celles qui existent.</dd></dl>
+<p class="small">Ce que tu notes reste sur cet appareil. Rien n’est envoyé sans ta décision.</p>
+<p class="small"><a href="../../fr/?general">Répertoire des projets</a> · <a href="../../fr/methode.html">Méthode</a></p>
+</aside>
 </div>
 </section>
 <section class="mine-view" data-mine>

@@ -17,12 +17,12 @@ const PUBP = process.env.PUBLIC_PORT || '8765', LABP = process.env.LAB_PORT || '
 const PUB = `http://127.0.0.1:${PUBP}/`, LAB = `http://127.0.0.1:${LABP}/`;
 const STATES = [
   ['hoy', PUB + 'lugares/es-pas/', 'Hoy del Valle del Pas: pregunta e ilustración desde la evidencia vigente (Carandía).'],
-  ['ruta', PUB + 'explorar/', 'Explorar: plan, rutas ofrecidas y descartadas con motivo, mapa y calendario.'],
-  ['campo', PUB + 'observar/', 'Observar: nota libre, protocolos, ficha de Viriditas imprimible.'],
+  ['ruta', PUB + 'explorar/?lugar=es-pas#salidas', 'Explorar con el Pas elegido: una sola selección para mapa, lista, calendario y salidas; rutas ofrecidas y descartadas con motivo.'],
+  ['campo', PUB + 'observar/?lugar=es-pas', 'Observar en el Pas: lo que cabe buscar esta semana y un botón; después la nota libre y las tareas.'],
   ['resultado', LAB + 'muestra/#resultado', 'Muestra de laboratorio: visitas ficticias e intervalo calculado por el motor.'],
   ['campana', PUB + 'participar/', 'Participar: preguntas abiertas; la pasarela solo existe en el laboratorio.'],
   ['analisis', LAB + 'muestra/#analisis', '«¿Dónde faltan visitas?» calculado con las series ficticias compartidas.'],
-  ['mundo', PUB + 'lugares/', 'Mi mundo: salidas guardadas, estados, descargas por dispositivo, sincronización.'],
+  ['mundo', PUB + 'lugares/#mundo', 'Mi mundo: salidas guardadas, estados, descargas por dispositivo, sincronización y qué copia se está abriendo.'],
   ['francia', PUB + 'fr/lieux/fr-saint-germain/', 'Saint-Germain en francés: pregunta propia, sin Champigny ni manantial ficticio.'],
 ];
 const SIZES = [['390', 390, 844, true], ['1220', 1220, 900, false]];
@@ -33,7 +33,7 @@ await waitFor(async () => (await fetch(LAB + 'lab-config.json')).ok && (await fe
 const measures = [];
 try {
   for (const [tag, w, h, mobile] of SIZES) {
-    const b = await new Browser({name: tag, profile: fs.mkdtempSync(path.join(os.tmpdir(), 'ta-cap-')), port: 9310 + w % 7, mobile}).launch();
+    const b = await new Browser({name: tag, profile: fs.mkdtempSync(path.join(os.tmpdir(), 'ta-cap-')), port: +(process.env.EDGE_PORT || 9310) + w % 7, mobile}).launch();
     if (!mobile) await b.page.send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: false});
     // A saved outing so Mi mundo and «Reanudar» show something real (made through the page's own store).
     await b.go(PUB + 'explorar/'); await b.ready();
@@ -57,6 +57,18 @@ try {
         })()`);
         measures.push({state, size: tag, who, file, url: who === 'maqueta' ? 'Atlas.html#' + state : u, ...m});
       }
+    }
+    if (mobile) {                                          // control at 320 px: the candidate only, picture and overflow
+      await b.page.send('Emulation.setDeviceMetricsOverride', {width: 320, height: 700, deviceScaleFactor: 2, mobile: true});
+      for (const [state, url] of STATES) {
+        await b.go(url); await sleep(900);
+        if (url.includes('#')) await b.eval(`(document.getElementById(location.hash.slice(1)) || document.body).scrollIntoView(); true`);
+        const shot = await b.page.send('Page.captureScreenshot', {format: 'png'});
+        fs.writeFileSync(path.join(OUT, `${state}-320-candidata.png`), Buffer.from(shot.data, 'base64'));
+        const over = await b.eval(`document.documentElement.scrollWidth - document.documentElement.clientWidth`);
+        measures.push({state, size: '320', who: 'candidata', file: `${state}-320-candidata.png`, url, overflow: over > 1, px: over});
+      }
+      await b.page.send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 3, mobile: true});
     }
     if (!mobile) {                                         // 200 % zoom ≈ half the CSS width; and keyboard focus
       await b.page.send('Emulation.setDeviceMetricsOverride', {width: 610, height: 900, deviceScaleFactor: 2, mobile: false});
@@ -87,13 +99,16 @@ fs.writeFileSync(path.join(OUT, 'medidas.json'), JSON.stringify({fecha: new Date
 const cell = f => `<figure><img src="capturas/${f}" alt="${f}" loading="lazy"><figcaption>${f}</figcaption></figure>`;
 const rows = STATES.map(([s, , note]) => `<section><h2>${s}</h2><p>${note}</p>${SIZES.map(([t]) =>
   `<div class="pair">${cell(`${s}-${t}-maqueta.png`)}${cell(`${s}-${t}-candidata.png`)}</div>`).join('')}</section>`).join('\n');
+const control = `<section><h2>Control a 320 px (solo la candidata)</h2><p>Las ocho pantallas en el ancho más estrecho admitido; el desbordamiento horizontal medido está en capturas/medidas.json.</p>
+<div class="strip">${STATES.map(([s]) => cell(`${s}-320-candidata.png`)).join('')}</div></section>`;
 fs.writeFileSync(path.join(ROOT, 'informe', 'comparativa.html'), `<!doctype html><html lang="es"><meta charset="utf-8">
 <title>Comparativa · Atlas.html frente a la candidata</title>
 <style>body{font:15px/1.5 system-ui;background:#faf9f2;color:#163d34;margin:24px}h1,h2{font-family:Georgia;font-weight:400}.pair{display:flex;gap:16px;align-items:flex-start;margin:10px 0 24px}
-figure{margin:0;flex:1;min-width:0}img{width:100%;border:1px solid #afc0b5}figcaption{font-size:12px}</style>
+figure{margin:0;flex:1;min-width:0}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}img{width:100%;border:1px solid #afc0b5}figcaption{font-size:12px}</style>
 <h1>Ocho estados de Atlas.html (izquierda) y su equivalente en la candidata (derecha), a 390 y 1220 px</h1>
-<p>Generado por tests/e2e/capturas.mjs. Las diferencias están justificadas en INFORME-TERRA-APERTA.md §Comparativa.</p>
-${rows}</html>`);
+<p>Generado por tests/e2e/capturas.mjs. Teléfono EMULADO (Edge, métricas de dispositivo): ninguna captura es de un dispositivo físico. Las diferencias con la maqueta están en REGISTRO-BUCLE-ATLAS.md.</p>
+${rows}
+${control}</html>`);
 console.log(`${measures.length} medidas; contraste ${JSON.stringify(contrast)}`);
 const bad = measures.filter(m => m.who === 'candidata' && m.overflow);
 console.log(bad.length ? 'desbordamiento: ' + bad.map(m => `${m.state}@${m.size}`).join(', ') : 'sin desbordamiento horizontal');

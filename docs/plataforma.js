@@ -943,6 +943,10 @@ const W = lang === 'fr' ? {
   held_incoherencia_post_d: 'Série retenue : un stade antérieur apparaît après la feuille étalée.', held_retroceso: 'Série retenue : les stades reculent.',
   held_orden_indeterminado: 'Série retenue : deux visites le même jour sans heure qui les ordonne. Ajoute l’heure pour la débloquer.',
   why: 'Pourquoi un intervalle', why_text: 'On ne connaît que la dernière visite sans D et la première avec D : la date réelle est entre les deux. Une visite I n’apporte pas d’information.',
+ hoy_under: 'Sortie en cours', hoy_resume: 'Reprendre la sortie', hoy_open: 'Ouvrir la sortie', hoy_progress: '{a} arrêt(s) sur {b}', hoy_photo: 'Photo',
+ hoy_week_none: 'Aucune fiche de saison n’est dans sa fenêtre cette semaine.', hoy_week_next: 'La prochaine : {n}, à partir du {d}.', hoy_calendar: 'Voir quoi photographier',
+ ctx_line: 'Relevé à', ctx_ask: 'Ce relevé a commencé à {a}. La page est maintenant sur {b}.', ctx_move: 'Le passer à {b}', ctx_stay: 'Continuer à {a}',
+ ctx_moved: 'Relevé passé de {a} à {b}.', ctx_back: 'Le rendre à {a}', ctx_ask_day: 'Ce relevé a commencé le {a}. Nous sommes le {b}.', ctx_keep_day: 'Garder le {a}', ctx_move_day: 'Dater du {b}',
  previous_missing: 'La série précédente ({s}) n’est pas sur cet appareil : cette généalogie est incomplète.', save_failed: 'Non enregistré : cet appareil n’a pas confirmé l’écriture. Ce que tu as saisi reste dans le formulaire ; appuie de nouveau sur Enregistrer.', identity_changed: 'L’identité a changé depuis l’ouverture du formulaire : rien n’est enregistré. Rouvre le formulaire.', stop_of_plan: 'Arrêt de la sortie', plan_protocol_only: 'Cette sortie s’enregistre avec le protocole prévu : {p} · v{v}. Les autres formulaires ne sont pas proposés ici.', closed_no_records: 'Sortie close sans aucun relevé : tous ses arrêts figurent comme non cherchés.', visit_closed: 'Sortie close : un arrêt compte une fois, avec ou sans relevés répétés.', del_visit_scope: 'Seul le résumé de cette visite est supprimé ; les photos et les séries Viriditas sont conservées à part.', lose_confirm_d: 'Confirmer la perte du rameau le {d}', q_local: 'Pas de capacité de relecture ouverte pour cette question : ce que tu notes reste sur ton appareil, comme pratique personnelle.', q_unknown_zones: 'Sans donnée de la campagne : {z}.', q_cells_error: 'Les résultats collectifs n’ont pas pu être lus : ce n’est pas une absence de résultats.', q_cells_ambiguous: 'Plusieurs campagnes correspondent à cette question ({c}) : aucune suggestion par couverture.', del_visit: 'Supprimer la visite', del_visit_confirm: 'Confirmer la suppression', close_confirm: 'Confirmer la clôture', close_none_confirm: 'Clore sans aucun relevé ?',
   close_scope: 'Les arrêts sans relevé seront notés comme non cherchés. Une sortie close ne se rouvre pas.',
   close_none_scope: 'Aucun relevé n’a été noté : tous les arrêts seront notés comme non cherchés. Une sortie close ne se rouvre pas.',
@@ -999,6 +1003,10 @@ const W = lang === 'fr' ? {
   held_incoherencia_post_d: 'Serie retenida: un estado anterior aparece después de la hoja abierta.', held_retroceso: 'Serie retenida: los estados retroceden.',
   held_orden_indeterminado: 'Serie retenida: dos visitas el mismo día sin hora que las ordene. Añade la hora para liberarla.',
   why: 'Por qué un intervalo', why_text: 'Solo se conoce la última visita sin D y la primera con D: la fecha real está entre ambas. Una visita I no aporta información.',
+ hoy_under: 'Salida en curso', hoy_resume: 'Reanudar la salida', hoy_open: 'Abrir la salida', hoy_progress: '{a} de {b} paradas', hoy_photo: 'Foto',
+ hoy_week_none: 'Ninguna ficha de temporada está en su ventana esta semana.', hoy_week_next: 'La próxima: {n}, desde el {d}.', hoy_calendar: 'Ver qué fotografiar',
+ ctx_line: 'Registro en', ctx_ask: 'Este registro empezó en {a}. La página está ahora en {b}.', ctx_move: 'Pasarlo a {b}', ctx_stay: 'Seguir en {a}',
+ ctx_moved: 'Registro pasado de {a} a {b}.', ctx_back: 'Devolverlo a {a}', ctx_ask_day: 'Este registro empezó el {a}. Hoy es {b}.', ctx_keep_day: 'Mantener el {a}', ctx_move_day: 'Fechar el {b}',
  previous_missing: 'La serie previa ({s}) no está en este dispositivo: esta genealogía está incompleta.', save_failed: 'No se ha guardado: este dispositivo no confirmó la escritura. Lo escrito sigue en el formulario; vuelve a pulsar Guardar.', identity_changed: 'La identidad cambió desde que abriste el formulario: no se guarda nada. Vuelve a abrirlo.', stop_of_plan: 'Parada de la salida', plan_protocol_only: 'Esta salida se registra con el protocolo previsto: {p} · v{v}. Aquí no se ofrecen otros formularios.', closed_no_records: 'Salida cerrada sin ninguna toma: todas sus paradas constan como no buscadas.', visit_closed: 'Salida cerrada: cada parada cuenta una vez, aunque tenga varias tomas.', del_visit_scope: 'Solo se borra el resumen de esta visita; las fotos y las series Viriditas se conservan aparte.', lose_confirm_d: 'Confirmar la pérdida de la rama el {d}', q_local: 'Esta pregunta no tiene capacidad de revisión abierta: lo que anotes se queda en tu dispositivo, como práctica personal.', q_unknown_zones: 'Sin dato de la campaña: {z}.', q_cells_error: 'No se han podido leer los resultados colectivos: no es que no haya resultados.', q_cells_ambiguous: 'Varias campañas corresponden a esta pregunta ({c}): sin sugerencia por cobertura.', del_visit: 'Borrar la visita', del_visit_confirm: 'Confirmar el borrado', close_confirm: 'Confirmar el cierre', close_none_confirm: '¿Cerrar sin registrar nada?',
   close_scope: 'Las paradas sin toma constarán como no buscadas. Una salida cerrada no se reabre.',
   close_none_scope: 'No hay ninguna toma: todas las paradas constarán como no buscadas. Una salida cerrada no se reabre.',
@@ -1124,6 +1132,19 @@ function commitDurable() {
     else rej(Object.assign(new Error('nothing durable to write to'), {name: 'NotDurableError'}));
   });
 }
+// Several keys in ONE transaction, awaited: all of them reach the disk or none does (a move between two stores must
+// never empty the origin when the destination was not written). Memory and the other tabs are told only afterwards.
+function putAllDurable(pairs) {
+  const told = () => { for (const [k, v] of pairs) { mem[k] = v; if (channel && idb) { try { channel.postMessage({k, v}); } catch {} } } return true; };
+  if (idb) return idbPutAll(pairs).then(told);
+  if (backend === 'localstorage') {
+    const old = pairs.map(([k]) => [k, localStorage.getItem(k)]);
+    try { for (const [k, v] of pairs) localStorage.setItem(k, v); }
+    catch (e) { for (const [k, v] of old) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } return Promise.reject(e); }
+    return Promise.resolve(told());
+  }
+  return Promise.reject(Object.assign(new Error('nothing durable to write to'), {name: 'NotDurableError'}));
+}
 // A change of the field that counts only once it is on disk. `mutate` changes `field`; if the write fails (or the tab
 // no longer belongs to the identity that made the change) the field is put back as it was, in place, and the promise
 // rejects: nothing has been told to other tabs, queued for synchronisation or announced as saved.
@@ -1194,6 +1215,52 @@ function linkMark(v) {
 
 function say(el, text) { if (el) { el.textContent = text; el.hidden = false; } }
 
+// ---------------------------------------------------------------- which copy is open, and how it gets a newer one
+// Terra Aperta is opened in two ways that keep two separate stores: the browser (also when installed from it) and the
+// Android app, which carries the portal inside (android/) under its own origin. Neither is told about the other, and
+// the Android copy never refreshes itself: it shows the edition of the day it was built. Mi mundo says which one this
+// is, the edition it holds and how a newer one arrives; a place's «Hoy» warns when the carried edition is old.
+async function renderCopy() {
+  const host = $('[data-mine]'), line = $('.placeline');
+  if (!host && !line) return;
+  const A = window.TerraApertaAndroid, android = !!A;
+  const t = lang === 'fr' ? {
+    h: 'Cette copie de Terra Aperta', web: 'Tu l’ouvres dans le navigateur (ou installée depuis celui-ci).',
+    android: 'Tu l’ouvres dans l’application Android, qui porte le portail en elle.',
+    ed: 'Édition des données', ago: 'il y a {n} jour(s)', ver: 'Version de l’application', rel: 'Version gardée pour l’usage hors réseau',
+    upWeb: 'Elle se met à jour seule : avec une connexion, la nouvelle version se charge à la prochaine ouverture. Sans connexion, la dernière gardée s’ouvre.',
+    upAndroid: 'Elle ne se met pas à jour seule : les données sont celles du jour où elle a été compilée. Pour une édition plus récente, il faut installer la nouvelle version de l’application ; tes relevés sont conservés si elle est signée avec la même clé.',
+    storeWeb: 'Ce que tu gardes ici vit dans ce navigateur. L’application Android, si tu l’utilises, garde le sien à part : on les réunit en exportant puis en important le paquet, ou par la synchronisation privée.',
+    storeAndroid: 'Ce que tu gardes ici vit dans l’application, à part de ce que tu as dans le navigateur : on les réunit en exportant puis en important le paquet, ou par la synchronisation privée.',
+    stale: 'Édition portée par l’application ({n} jours) : il peut en exister une plus récente.',
+  } : {
+    h: 'Esta copia de Terra Aperta', web: 'La estás abriendo en el navegador (o instalada desde él).',
+    android: 'La estás abriendo en la aplicación de Android, que lleva el portal dentro.',
+    ed: 'Edición de los datos', ago: 'hace {n} día(s)', ver: 'Versión de la aplicación', rel: 'Versión guardada para usar sin red',
+    upWeb: 'Se actualiza sola: con conexión, al volver a abrirla se carga la versión nueva. Sin conexión se abre la última guardada.',
+    upAndroid: 'No se actualiza sola: los datos son los del día en que se compiló. Para una edición más reciente hay que instalar la versión nueva de la aplicación; tus registros se conservan si viene firmada con la misma clave.',
+    storeWeb: 'Lo que guardas aquí vive en este navegador. La aplicación de Android, si la usas, guarda lo suyo aparte: se unen exportando e importando el paquete, o con la sincronización privada.',
+    storeAndroid: 'Lo que guardas aquí vive en la aplicación, aparte de lo que tengas en el navegador: se unen exportando e importando el paquete, o con la sincronización privada.',
+    stale: 'Edición que lleva la aplicación ({n} días): puede haber una más reciente.',
+  };
+  let gen = '';
+  try { const r = await fetch(href('estado.json')); if (r.ok) gen = String((await r.json()).generated || '').slice(0, 10); } catch {}
+  if (!/^\d{4}-\d\d-\d\d$/.test(gen)) gen = '';
+  let ver = ''; try { if (android && typeof A.version === 'function') ver = String(A.version() || ''); } catch {}
+  let rel = ''; try { if (!android && 'caches' in window) rel = ((await caches.keys()).find(k => k.startsWith('terra-aperta-release-')) || '').slice('terra-aperta-release-'.length); } catch {}
+  const days = gen ? Math.round((Date.parse(today()) - Date.parse(gen)) / 86400000) : null;
+  if (line && android && days !== null && days > 7 && !$('[data-copy-stale]', line.parentNode)) {
+    const p = document.createElement('p'); p.className = 'small'; p.dataset.copyStale = ''; p.textContent = t.stale.replace('{n}', days); line.after(p);
+  }
+  if (!host) return;
+  let box = $('[data-app-copy]', host);
+  if (!box) { box = document.createElement('section'); box.className = 'app-copy'; box.dataset.appCopy = ''; host.append(box); }
+  box.innerHTML = `<h3>${t.h}</h3><p data-copy-kind="${android ? 'android' : 'web'}">${android ? t.android : t.web}</p>
+    <dl class="facts"><dt>${t.ed}</dt><dd data-copy-edition>${gen ? `<time datetime="${gen}">${esc(fmtDate(gen, lang))}</time>${days > 0 ? ` · ${esc(t.ago.replace('{n}', days))}` : ''}` : '—'}</dd>
+    ${ver ? `<dt>${t.ver}</dt><dd data-copy-version>${esc(ver)}</dd>` : ''}${rel ? `<dt>${t.rel}</dt><dd data-copy-release><code>${esc(rel)}</code></dd>` : ''}</dl>
+    <p class="small" data-copy-update>${android ? t.upAndroid : t.upWeb}</p><p class="small" data-copy-store>${android ? t.storeAndroid : t.storeWeb}</p>`;
+}
+
 // ---------------------------------------------------------------- Explorar: plan, calendar, atlas layers
 function routeName(r) { return tr(r.name); }
 // A plan carries no free text: its title is the route's name in the catalogue, in the language of the page.
@@ -1249,7 +1316,7 @@ function stopHTML(card, date) {
     <dl class="facts"><dt>${tr(G.look)}</dt><dd>${tr(card.traits)}</dd><dt>${tr(G.shoot)}</dt><dd>${tr(card.photo)}</dd>
     <dt>${lang === 'fr' ? 'Si rien n’apparaît' : 'Si no aparece'}</dt><dd>${tr(card.fallback)}</dd></dl></details></li>`;
 }
-function renderPlan(form, out) {
+function renderPlan(form, out, implicit = false) {
   const f = new FormData(form);
   const place = f.get('place') === 'principal' ? (placesState().principal || '') : f.get('place');
   const c = {place, date: f.get('date') || today(), minutes: +f.get('minutes'), mobility: f.get('mobility'),
@@ -1269,20 +1336,26 @@ function renderPlan(form, out) {
   const no = res.discarded.map(({route, reasons}) => `<li data-route-no="${route.id}">${routeName(route)} — ${reasons.map(r => W[r]).join(', ')}</li>`).join('');
   out.innerHTML = (ok || `<p class="state">${W.none}</p>`) +
     (no ? `<details open><summary>${lang === 'fr' ? 'Écartées' : 'Descartadas'} (${res.discarded.length})</summary><ul class="plain small">${no}</ul></details>` : '');
-  for (const b of $$('[data-save-plan]', out)) b.onclick = () => {
-    const r = CAT.routes.find(x => x.id === b.dataset.savePlan);
-    const proto = CAT.protocols.find(p => p.id === $('[data-proto]', b.closest('article')).value);
+  for (const b of $$('[data-save-plan]', out)) b.onclick = async () => {
+    if (b.disabled) return;
+    const r = CAT.routes.find(x => x.id === b.dataset.savePlan), card = b.closest('article');
+    const proto = CAT.protocols.find(p => p.id === $('[data-proto]', card).value);
     const id = 'p' + uid().replace(/-/g, '').slice(0, 12);
-    field.plans[id] = {id, place: r.place, date: c.date, route: r.id, stops: r.stops,
+    b.disabled = true;                                       // «saved» only once the device holds the outing
+    try {
+      await durably(() => { field.plans[id] = {id, place: r.place, date: c.date, route: r.id, stops: r.stops,
                        protocol: proto.id, protocol_version: proto.version, catalog_version: CAT.version, state: 'planned',
-                       next_of: null, created: new Date().toISOString(), account: sync && sync.session ? sync.session.account : null};
-    commit(); queueAll();
-    say($('[data-plan-state]', b.closest('article')), W.saved_plan);
+                       next_of: null, created: new Date().toISOString(), account: sync && sync.session ? sync.session.account : null}; });
+    } catch { b.disabled = false; say($('[data-plan-state]', card), W.save_failed); return; }
+    b.disabled = false; queueAll();
+    say($('[data-plan-state]', card), W.saved_plan);
+    document.dispatchEvent(new CustomEvent('terra:plan-saved', {detail: {id}}));
   };
-  updateCalendar(c.date, c.place);
+  updateCalendar(c.date, c.place, implicit);
 }
-function updateCalendar(date, place) {
-  document.dispatchEvent(new CustomEvent('terra:plan', {detail: {date, place}}));
+// `implicit`: the place is the planner's default (the main place), not a choice made on this page.
+function updateCalendar(date, place, implicit = false) {
+  document.dispatchEvent(new CustomEvent('terra:plan', {detail: {date, place, implicit}}));
 }
 function wireExplore() {
   const form = $('[data-plan]'); if (!form) return;
@@ -1291,11 +1364,17 @@ function wireExplore() {
   const ps = placesState(); if (ps.principal && [...form.place.options].some(o => o.value === ps.principal)) form.place.value = ps.principal;
   // «Preparar una salida» from a place's Hoy brings that place: proposals there only.
   const asked = new URLSearchParams(location.search).get('lugar');
-  if (asked && [...form.place.options].some(o => o.value === asked)) form.place.value = asked;
+  const chosen = !!asked && [...form.place.options].some(o => o.value === asked);
+  if (chosen) form.place.value = asked;
+  // The rest of the selection the address carries (atlas.js writes it): day, habitat and group.
+  const q = new URLSearchParams(location.search), has = (name, v) => v && [...form[name].options].some(o => o.value === v);
+  if (/^\d{4}-\d\d-\d\d$/.test(q.get('dia') || '')) form.date.value = q.get('dia');
+  if (has('habitat', q.get('habitat'))) form.habitat.value = q.get('habitat');
+  if (has('group', q.get('grupo'))) form.group.value = q.get('grupo');
   const out = $('[data-plan-out]');
   form.addEventListener('submit', e => { e.preventDefault(); renderPlan(form, out); });
   for (const b of $$('[data-week]', form)) b.onclick = () => { form.date.value = addDays(form.date.value || today(), +b.dataset.week); renderPlan(form, out); };
-  renderPlan(form, out);
+  renderPlan(form, out, !chosen);
 }
 
 // ---------------------------------------------------------------- Observar: free note, protocols, Viriditas
@@ -1333,6 +1412,49 @@ function protocolForm(p, box, plan, onDone) {
     <p class="row" data-record-again-row hidden><button class="btn ghost" type="button" data-record-again>${W.record_again}</button></p></form>`;
   const form = $('form', box);
   $('[data-cancel]', form).onclick = () => { box.innerHTML = ''; };
+  // The record belongs to the place and the day where it was STARTED (its capture context), not to whatever the page
+  // shows when «Guardar» is pressed. The form says it; its draft and its timer hang from it (beta-observar.js reads
+  // data-ctx-*). The place of the page changing under a started record asks, inside the form, and either answer can
+  // be taken back; an empty form simply follows the page. A day that changed meanwhile is asked on saving.
+  const ctx = {place: plan ? plan.place : observePlace.id || null, date: today(), dayAsked: null};
+  form._ctx = ctx;
+  const pname = id => (id ? observePlace.names[id] || placeName(id) : '—');
+  const line = document.createElement('p'); line.className = 'small ctx-line'; line.dataset.ctxLine = '';
+  const notice = document.createElement('div'); notice.className = 'state ctx-ask'; notice.hidden = true;
+  form.prepend(line, notice);
+  const drawCtx = () => { form.dataset.ctxPlace = ctx.place || ''; form.dataset.ctxDate = ctx.date;
+    line.textContent = `${W.ctx_line}${COLON} ${pname(ctx.place)} · ${fmtDate(ctx.date, lang)}`; };
+  const rebind = change => { form.dispatchEvent(new CustomEvent('terra:ctx-leaving')); change(); drawCtx(); form.dispatchEvent(new CustomEvent('terra:ctx-changed')); };
+  const quiet = () => { notice.hidden = true; notice.innerHTML = ''; notice.removeAttribute('role'); delete notice.dataset.ctxAsk; delete notice.dataset.ctxAskDay; delete notice.dataset.ctxMoved; };
+  const tell = (html, mark, role = 'alert') => { quiet(); notice.dataset[mark] = ''; notice.setAttribute('role', role); notice.innerHTML = html; notice.hidden = false; };
+  const fill = (t, a, b) => esc(t.replace('{a}', a).replace('{b}', b));
+  drawCtx();
+  let sig0 = null;                                            // the form as it was offered (carried values are not «started»)
+  const started = () => (sig0 !== null && sigNow() !== sig0) || !!(form._boTimer && (form._boTimer.running || form._boTimer.elapsedMs > 0));
+  const onPlace = () => {
+    if (!form.isConnected) { document.removeEventListener('terra:observe-place', onPlace); return; }
+    if (plan) return;
+    const now = observePlace.id;
+    if (now === ctx.place) { if ('ctxAsk' in notice.dataset || 'ctxMoved' in notice.dataset) quiet(); return; }
+    if (!ctx.place || !started() || form.dataset.savedSig) { rebind(() => { ctx.place = now; }); quiet(); return; }
+    const a = ctx.place;
+    tell(`<p>${fill(W.ctx_ask, pname(a), pname(now))}</p><p class="row"><button type="button" class="btn ghost" data-ctx-move>${fill(W.ctx_move, '', pname(now))}</button>
+      <button type="button" class="btn ghost" data-ctx-stay>${fill(W.ctx_stay, pname(a), '')}</button></p>`, 'ctxAsk');
+    $('[data-ctx-stay]', notice).onclick = () => { observePlace.set(a); };
+    $('[data-ctx-move]', notice).onclick = () => {
+      rebind(() => { ctx.place = now; });
+      tell(`<p>${fill(W.ctx_moved, pname(a), pname(now))}</p><p class="row"><button type="button" class="btn ghost" data-ctx-back>${fill(W.ctx_back, pname(a), '')}</button></p>`, 'ctxMoved', 'status');
+      $('[data-ctx-back]', notice).onclick = () => { rebind(() => { ctx.place = a; }); quiet(); observePlace.set(a); };
+    };
+  };
+  document.addEventListener('terra:observe-place', onPlace);
+  const askDay = () => {
+    const d0 = ctx.date, d1 = today();
+    tell(`<p>${fill(W.ctx_ask_day, fmtDate(d0, lang), fmtDate(d1, lang))}</p><p class="row"><button type="button" class="btn ghost" data-ctx-keep-day>${fill(W.ctx_keep_day, fmtDate(d0, lang), '')}</button>
+      <button type="button" class="btn ghost" data-ctx-move-day>${fill(W.ctx_move_day, '', fmtDate(d1, lang))}</button></p>`, 'ctxAskDay');
+    $('[data-ctx-keep-day]', notice).onclick = () => { ctx.dayAsked = d1; quiet(); $('button[type="submit"]', form).focus(); };
+    $('[data-ctx-move-day]', notice).onclick = () => { rebind(() => { ctx.date = d1; }); ctx.dayAsked = d1; quiet(); $('button[type="submit"]', form).focus(); };
+  };
   const read = () => { const v = {}; for (const f of all) { const x = form.elements[f.id].value; v[f.id] = f.type === 'number' && x !== '' ? Number(x) : x; } return v; };
   const sigNow = () => JSON.stringify([read(), plan ? form.elements._stop.value : null]);
   // Review 5 (N3): after «Saved» the same values are not saved again by a second press. «Guardar» comes back when a
@@ -1342,6 +1464,7 @@ function protocolForm(p, box, plan, onDone) {
     const b = $('button[type="submit"]', form); if (b && !form.dataset.saving) b.disabled = same; again.hidden = !same;
     if (!same) delete form.dataset.savedSig; };
   for (const ev of ['input', 'change', 'click']) form.addEventListener(ev, e => { if (!e.target.closest('[data-record-again], button[type="submit"]')) queueMicrotask(refresh); });
+  sig0 = sigNow();
   $('[data-record-again]', form).onclick = () => { delete form.dataset.savedSig; again.hidden = true; const b = $('button[type="submit"]', form); if (b) { b.disabled = false; b.focus(); } };
   form.onsubmit = async e => {
     e.preventDefault();
@@ -1358,7 +1481,8 @@ function protocolForm(p, box, plan, onDone) {
       return;
     }
     if (p.submit === false) { box.innerHTML = `<p class="state">${tr(p.exclusions)}</p>`; return; }
-    if (!observePlace.id) {                                  // no place is ever supposed: the person names it first
+    if (!ctx.place && observePlace.id) rebind(() => { ctx.place = plan ? plan.place : observePlace.id; });
+    if (!ctx.place) {                                        // no place is ever supposed: the person names it first
       say($('[data-record-state]', form), W.obs_need_place);
       document.dispatchEvent(new CustomEvent('terra:observe-need-place')); return;
     }
@@ -1367,16 +1491,18 @@ function protocolForm(p, box, plan, onDone) {
       say($('[data-record-state]', form), `${W.invalid}${COLON} ${W.stop_of_plan} (${W.required})`); form.elements._stop.focus(); return;
     }
     if (identity !== openedAs) { say($('[data-record-state]', form), W.identity_changed); return; }
+    // Started one day, saved on another (midnight passed, or the phone slept): the date is the person's to choose.
+    if (!plan && today() !== ctx.date && ctx.dayAsked !== today()) { askDay(); say($('[data-record-state]', form), ''); return; }
     const btn = $('button[type="submit"]', form);
     form.dataset.saving = '1'; if (btn) btn.disabled = true;
     let ok = false, why = null;
-    try { ok = await onDone(canonicalRecord(v), stop); } catch (e) { ok = false; why = e && e.message; }
+    try { ok = await onDone(canonicalRecord(v), stop, {place: ctx.place, date: ctx.date}); } catch (e) { ok = false; why = e && e.message; }
     delete form.dataset.saving; if (btn) btn.disabled = false;
     // «Saved» only once the device holds it; otherwise the values stay in the form (and its draft) for a retry.
     // Review 5 (M-b): a record whose protocol differs from the one already open for this visit is refused for that
     // reason, not reported as a write the device did not confirm.
     say($('[data-record-state]', form), ok ? W.saved : why === 'protocol mismatch' ? W.protocol_mismatch : W.save_failed);
-    if (ok) { form.dataset.savedSig = sigNow(); if (btn) btn.disabled = true; again.hidden = false; $('[data-record-state]', form).focus(); }
+    if (ok) { quiet(); sig0 = sigNow(); form.dataset.savedSig = sigNow(); if (btn) btn.disabled = true; again.hidden = false; $('[data-record-state]', form).focus(); }
   };
 }
 function wireObserve() {
@@ -1384,11 +1510,32 @@ function wireObserve() {
   if (free) {
     free.innerHTML = `<label class="fld"><span class="small">${W.free_ph}</span><textarea rows="3" data-note></textarea></label>
       <p class="row"><button class="btn ghost" type="button" data-note-save>${W.save}</button><span class="small" role="status" data-note-state></span></p>`;
-    $('[data-note-save]', free).onclick = () => {
-      const t = $('[data-note]', free).value.trim(); if (!t) return;
-      const id = 'n' + uid().slice(0, 8);
-      field.notes[id] = {id, text: t, date: today(), place: observePlace.id || null};   // never synced
-      commit(); $('[data-note]', free).value = ''; say($('[data-note-state]', free), W.note_saved);
+    // What is being typed is a draft on this device (never synced, like the note): it survives a reload and a failed
+    // write. It carries the note's identifier, so a retry writes the same note again instead of a second one, and
+    // the place and day where the writing began. The box is emptied only once the device confirms the write.
+    const box = $('[data-note]', free), btn = $('[data-note-save]', free), st = $('[data-note-state]', free);
+    const NOTE_DRAFT = 'terra-aperta.observe.note-draft.v1' + (identity ? '@' + identity : '');
+    const readDraft = () => { try { const d = JSON.parse(localStorage.getItem(NOTE_DRAFT) || 'null'); return d && typeof d.text === 'string' && /^n[\w-]{1,16}$/.test(d.id || '') ? d : null; } catch { return null; } };
+    const writeDraft = d => { try { d ? localStorage.setItem(NOTE_DRAFT, JSON.stringify(d)) : localStorage.removeItem(NOTE_DRAFT); } catch {} };
+    let draft = readDraft();
+    if (draft && !Object.prototype.hasOwnProperty.call(field.notes, draft.id)) box.value = draft.text; else { draft = null; writeDraft(null); }
+    box.addEventListener('input', () => {
+      if (!box.value.trim()) { draft = null; writeDraft(null); return; }
+      draft = {id: (draft && draft.id) || 'n' + uid().slice(0, 8), text: box.value, date: (draft && draft.date) || today(), place: draft ? draft.place : observePlace.id || null};
+      writeDraft(draft); if (st.textContent) st.textContent = '';
+    });
+    btn.onclick = async () => {
+      const t = box.value.trim(); if (!t || btn.disabled) return;
+      const d = draft || {id: 'n' + uid().slice(0, 8), date: today(), place: observePlace.id || null};
+      draft = {...d, text: box.value}; writeDraft(draft);
+      btn.disabled = true;
+      let ok = false;
+      try { ok = await durably(() => { field.notes[d.id] = {id: d.id, text: t, date: d.date, place: d.place || observePlace.id || null}; }); }   // never synced
+      catch { ok = false; }
+      btn.disabled = false;
+      if (!ok) { say(st, W.save_failed); return; }           // the text stays in the box and in its draft
+      if (box.value.trim() === t) { box.value = ''; draft = null; writeDraft(null); }
+      say(st, W.note_saved);
     };
   }
   // ?plan=<id> continues a saved outing. An id that is not an outing of this identity (another account's, unknown,
@@ -1461,14 +1608,15 @@ function wireObserve() {
       continue;
     }
     b.hidden = false;
-    b.onclick = () => protocolForm(p, $(`[data-form="${p.id}"]`), visitPlan, async (v, stop) => {
-      // A protocol record is a one-stop visit of its own, or a record of one stop of the open outing.
+    b.onclick = () => protocolForm(p, $(`[data-form="${p.id}"]`), visitPlan, async (v, stop, ctx) => {
+      // A protocol record is a one-stop visit of its own, or a record of one stop of the open outing. Place and day
+      // are those of its capture context (where and when the form was started), never read again at saving time.
       const id = visitPlan ? 'v' + plan : 'v' + uid().replace(/-/g, '').slice(0, 12);
-      const place = observePlace.id;
+      const place = ctx.place;
       if (!place) return false;
       await durably(() => {
         const visit = field.visits[id] || {id, plan: visitPlan ? plan : null, place,
-          date: today(), protocol: p.id, protocol_version: p.version, minutes: 0, stops: [], closed: false};
+          date: ctx.date, protocol: p.id, protocol_version: p.version, minutes: 0, stops: [], closed: false};
         if (visit.protocol !== p.id || visit.protocol_version !== p.version) throw new Error('protocol mismatch');
         visit.minutes += +v.minutes || 0;
         visit.stops.push({...(stop ? {card: stop} : {}), record: v, outcome: v.outcome || stageOutcome(v.state), ...(v.state ? {state: v.state} : {}), omitted: false});
@@ -1617,7 +1765,10 @@ function wireToday() {
     const date = today(), dis = dismissedToday(date);
     const q = pickQuestion(CAT.questions, {place: id, date, minutes: outingMinutes(), dismissed: dis});
     if (!qBox) return;
-    qBox.innerHTML = q ? `<p>${tr(q.text)}</p><p class="small">${tr(q.why)}</p>
+    // Voluntary, and said so: what it costs, and that answering sends nothing (no campaign is open on this site).
+    const cost = q ? (lang === 'fr' ? `Facultative${q.minutes ? ` · environ ${q.minutes} min` : ''} · Rien n’est envoyé : ta réponse reste sur cet appareil.`
+                                     : `Voluntaria${q.minutes ? ` · unos ${q.minutes} min` : ''} · No se envía nada: tu respuesta se queda en este dispositivo.`) : '';
+    qBox.innerHTML = q ? `<p>${tr(q.text)}</p><p class="small">${tr(q.why)}</p><p class="small" data-q-cost>${esc(cost)}</p>
       ${q.local ? `<p class="small" data-q-local>${W.q_local}</p>` : ''}
       <p class="row"><a data-q-go href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?lugar=' + encodeURIComponent(id) + '#p-' + q.protocol)}">${(lang === 'fr' ? 'Répondre avec : ' : 'Responder con: ') + protoName(q.protocol)} →</a>
         <button class="btn ghost" type="button" data-q-skip="${esc(q.id)}">${W.q_skip}</button></p>`
@@ -1640,11 +1791,30 @@ function wireToday() {
       .sort((x, y) => x.date.localeCompare(y.date) || x.id.localeCompare(y.id));
     const p = mine.find(x => x.date >= t0) || mine[mine.length - 1];
     if (p) {
-      nextBox.innerHTML = `<h2>${esc(nextBox.dataset.title)}</h2><p><b>${planTitle(p)}</b> · <time datetime="${esc(p.date)}">${esc(fmtDate(p.date, lang))}</time><br>
-        <span class="small">${esc(protoName(p.protocol))}</span></p>
-        <p><a class="btn" data-hoy-open href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?plan=' + encodeURIComponent(p.id))}">${lang === 'fr' ? 'Ouvrir la sortie' : 'Abrir la salida'}</a></p>`;
+      // An outing with records and not yet closed is «under way»: the same button resumes it, and says how far it is.
+      const v = field.visits['v' + p.id], done = v && !v.deleted && !v.closed ? new Set((v.stops || []).filter(x => x.card && !x.omitted).map(x => x.card)).size : 0;
+      const total = (p.stops || []).length, under = !!(v && !v.deleted && !v.closed && (v.stops || []).length);
+      const prog = under && total ? ` · ${W.hoy_progress.replace('{a}', done).replace('{b}', total)}` : '';
+      nextBox.innerHTML = `<div><p class="eyebrow">${esc(under ? W.hoy_under : nextBox.dataset.title)}</p>
+        <p><b>${planTitle(p)}</b> · <time datetime="${esc(p.date)}">${esc(fmtDate(p.date, lang))}</time> · ${esc(protoName(p.protocol))}${esc(prog)}</p></div>
+        <a class="btn" data-hoy-open${under ? ' data-hoy-resume' : ''} href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?plan=' + encodeURIComponent(p.id))}">${under ? W.hoy_resume : W.hoy_open}</a>`;
       nextBox.hidden = false;
     }
+  }
+  // What can be looked for this week at this place, with the trait to notice and how to photograph it: the season cards
+  // of the catalogue whose window holds today. A window is a guide, never a sighting; none in window is said.
+  const weekBox = $('[data-hoy-week]');
+  if (weekBox && CAT && CAT.cards) {
+    const date = today(), here = CAT.cards.filter(c => (c.places || []).includes(id));
+    const now = here.filter(c => inWindow(c.window, date)).slice(0, 2);
+    const cal = href((lang === 'fr' ? 'fr/explorer/' : 'explorar/') + '?lugar=' + encodeURIComponent(id) + '#calendario');
+    const md = x => fmtDate(date.slice(0, 5) + x, lang, false);
+    const upcoming = here.filter(c => !inWindow(c.window, date)).sort((a, b) => ((a.window.from < date.slice(5)) - (b.window.from < date.slice(5))) || a.window.from.localeCompare(b.window.from))[0];
+    weekBox.innerHTML = `<h3>${esc(weekBox.dataset.title)}</h3>` + (now.length
+      ? `<ul>${now.map(c => `<li data-week-card="${esc(c.id)}"><b>${tr(c.name)}</b><span class="small">${tr(c.traits)}</span><span class="small"><b>${W.hoy_photo}${COLON}</b> ${tr(c.photo)}</span></li>`).join('')}</ul>`
+      : `<p class="small">${W.hoy_week_none}${upcoming ? ` ${W.hoy_week_next.replace('{n}', tr(upcoming.name)).replace('{d}', esc(md(upcoming.window.from)))}` : ''}</p>`)
+      + `<p><a data-hoy-photo href="${cal}">${W.hoy_calendar} →</a></p>`;
+    weekBox.hidden = false;
   }
   const last = field.seen[id];
   const since = $('[data-since]');
@@ -1652,6 +1822,17 @@ function wireToday() {
     since.innerHTML = (!last ? W.changed_first : last === edDate ? W.changed_same : `${W.changed_new}${COLON} ${editionLabel(last)} → ${editionLabel(edDate)}.`) +
       ` <button class="btn ghost" type="button" data-seen>${W.seen}</button><span class="small" role="status" data-seen-state></span>`;
     $('[data-seen]', since).onclick = () => { field.seen[id] = edDate; commit(); say($('[data-seen-state]', since), W.seen_ok); };
+    // Coming back: the person's own latest visit to this place (kept on this device), and one link to repeat it with the
+    // same protocol. The published evidence above and what the person wrote down are two things and are said apart.
+    const own = Object.values(field.visits).filter(v => v && !v.deleted && v.place === id && v.date && mineFor(v, sync && sync.session ? sync.session.account : null))
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (own) {
+      const pr = CAT.protocols.find(x => x.id === own.protocol && x.submit !== false && !(x.id === 'viriditas' && id === 'fr-saint-germain'));
+      const t = lang === 'fr' ? {last: 'Ta dernière visite ici', again: 'La refaire', open: 'non close'} : {last: 'Tu última visita aquí', again: 'Repetirla', open: 'sin cerrar'};
+      since.insertAdjacentHTML('beforeend', `<p class="small" data-hoy-mine>${t.last}${COLON} <time datetime="${esc(own.date)}">${esc(fmtDate(own.date, lang))}</time>`
+        + `${pr ? ' · ' + tr(pr.name) : ''}${own.closed ? '' : ` · ${t.open}`}`
+        + `${pr ? ` · <a data-hoy-again href="${href((lang === 'fr' ? 'fr/observer/' : 'observar/') + '?lugar=' + encodeURIComponent(id) + '#p-' + pr.id)}">${t.again} →</a>` : ''}</p>`);
+    }
     const sd = (() => { try { return JSON.parse(($('#since-data') || {}).textContent || 'null'); } catch { return null; } })();
     // the edition seen is «date/rN»; an older bare date means its last revision
     const pickEd = k => sd && (sd.editions[k] || sd.editions[Object.keys(sd.editions).filter(x => x.startsWith(k + '/r')).sort((x, y) => +x.split('/r')[1] - +y.split('/r')[1]).pop()]);
@@ -1819,6 +2000,24 @@ function renderMine() {
       <span class="small"> <time datetime="${esc(p.date)}">${esc(fmtDate(p.date, lang))}</time> · ${esc(placeName(p.place))}</span></li>`).join('')}</ul>
       <p class="small"><a href="#mundo">${W.next_all}</a></p>`;
   } else if (next) next.remove();
+  // Back from the field (documentacion/DISENO-RECORRIDO.md, step 4): what the last outing left, in one block, before
+  // the lists. Figures come from the visit itself (effortOf); nothing is estimated.
+  let back = $('[data-return]');
+  if (visits.length) {
+    if (!back) { back = document.createElement('section'); back.dataset.return = ''; back.className = 'next-outings return-summary'; if (next && next.isConnected) next.after(back); else host.prepend(back); }
+    const v = visits[0], e = effortOf(v), year = v.date.slice(0, 4);
+    const sameYear = visits.filter(x => x.date.slice(0, 4) === year);
+    const mins = sameYear.reduce((n, x) => n + (+effortOf(x).minutes || 0), 0);
+    const outs = Object.entries(e.outcomes || {}).map(([k, n]) => `${CAT.outcomes && CAT.outcomes[k] ? tr(CAT.outcomes[k]) : esc(k)} ${n}`).join(', ');
+    const R = lang === 'fr'
+      ? {h: 'Ta dernière sortie', min: 'min', stops: 'arrêts faits', omitted: 'omis', year: `En ${year}`, visits: n => `${n} visite${n > 1 ? 's' : ''}`, all: 'Voir toutes les visites'}
+      : {h: 'Tu última salida', min: 'min', stops: 'paradas hechas', omitted: 'omitidas', year: `En ${year}`, visits: n => `${n} visita${n > 1 ? 's' : ''}`, all: 'Ver todas las visitas'};
+    back.innerHTML = `<h2>${R.h}</h2>
+      <p><b><time datetime="${esc(v.date)}">${esc(fmtDate(v.date, lang))}</time> · ${esc(placeName(v.place))}</b><br>
+      ${esc(protoName(v.protocol))} · ${e.minutes} ${R.min} · ${e.stops_done} ${R.stops}${e.stops_omitted ? ` (${e.stops_omitted} ${R.omitted})` : ''}${outs ? ` · ${outs}` : ''}</p>
+      <p class="small" data-return-state>${itemState(v.id, v)}</p>
+      <p class="small" data-return-year>${R.year}${COLON} ${R.visits(sameYear.length)} · ${mins} ${R.min}. <a href="#mundo">${R.all}</a></p>`;
+  } else if (back) back.remove();
   box.innerHTML = `<p class="small" data-device>${W['store_' + backend] || W.store_memory} · ${plural(dls, W.dl_one, W.dl_many, lang)}</p>
     <h2>${W.plans}</h2>${plans.length ? `<ul class="plain">${plans.map(planRow).join('')}</ul>` : `<p class="small">${W.no_plans}</p>`}
     <p class="small"><b>${W.pending}${COLON}</b> ${pending.length}</p>
@@ -1964,25 +2163,41 @@ function offerAdoption(box) {
     <p class="row"><button class="btn ghost" type="button" data-adopt-move>${fr ? 'Les déplacer vers ce compte' : 'Moverlos a esta cuenta'}</button></p>`;
   if (undo) el.innerHTML += `<p class="small" data-adopt-report>${fr ? 'Déplacés vers ce compte' : 'Movidos a esta cuenta'}: ${undo.report.moved}${undo.report.renamed.length ? ` · ${fr ? 'gardés à côté sous un autre identifiant' : 'conservados al lado con otro identificador'}: ${esc(undo.report.renamed.map(r => r.join(' → ')).join(', '))}` : ''}${undo.report.series_merged.length ? ` · ${fr ? 'séries réunies' : 'series unidas'}: ${esc(undo.report.series_merged.map(r => r[0]).join(', '))}` : ''}${undo.report.kept.length ? ` · ${fr ? 'réponses du compte conservées' : 'respuestas de la cuenta conservadas'}: ${undo.report.kept.length}` : ''}</p>
     <p class="row"><button class="btn ghost" type="button" data-adopt-undo>${fr ? 'Annuler le déplacement' : 'Deshacer el traslado'}</button></p>`;
+  el.insertAdjacentHTML('beforeend', '<p class="small" role="alert" data-adopt-state hidden></p>');
   box.prepend(el);
   const move = $('[data-adopt-move]', el);
-  if (move) move.onclick = () => {
-    if (!fresh()) return;
-    const acc = identity, before = {field: JSON.parse(JSON.stringify(field)), anon, places: placesOf(acc), anonPlaces};
+  const failed = () => { const st = $('[data-adopt-state]', el); say(st, W.save_failed); };
+  if (move) move.onclick = async () => {
+    if (!fresh() || move.disabled) return;
+    move.disabled = true;
+    const acc = identity, mine0 = field, before = {field: JSON.parse(JSON.stringify(field)), anon, places: placesOf(acc), anonPlaces};
     const {field: merged, report} = mergeFields(field, anon, acc);
-    store.setItem(ADOPT_UNDO(acc), JSON.stringify({at: new Date().toISOString(), before, report}));
-    field = merged; if (!commit()) return;                 // the account's store first: the anonymous one is emptied only after it
-    saveJSON(store, FIELD_KEY, emptyField());
+    // The undo record, the account's store and the emptied anonymous store are ONE write: if the device does not
+    // confirm it, nothing has moved and the original is whole (a failed write used to empty it all the same).
+    field = merged;
+    try {
+      await putAllDurable([[ADOPT_UNDO(acc), JSON.stringify({at: new Date().toISOString(), before, report})],
+                           [fieldKey(acc), JSON.stringify(merged)], [FIELD_KEY, JSON.stringify(emptyField())]]);
+    } catch (e) {
+      if (field === merged) field = mine0;                   // same identity still: back to what it was, in memory too
+      warnWrite(e); move.disabled = false; failed(); return;
+    }
+    if (identity !== acc) return;                            // signed out meanwhile: both stores are already right on disk
     const mine = placesOf(acc);
     savePlaces({v: 1, places: [...new Set([...(mine.places || []), ...(anonPlaces.places || [])])], principal: mine.principal || anonPlaces.principal || null}, acc);
     savePlaces(emptyPlaces(), null);
     queueAll(); renderMine();
   };
   const back = $('[data-adopt-undo]', el);
-  if (back) back.onclick = () => {
-    if (!fresh()) return;
+  if (back) back.onclick = async () => {
+    if (!fresh() || back.disabled) return;
     const acc = identity, kept = loadJSON(store, ADOPT_UNDO(acc), () => null); if (!kept) return;
-    field = kept.before.field; commit(); saveJSON(store, FIELD_KEY, kept.before.anon);
+    back.disabled = true;
+    const now = field;
+    field = kept.before.field;
+    try { await putAllDurable([[fieldKey(acc), JSON.stringify(kept.before.field)], [FIELD_KEY, JSON.stringify(kept.before.anon)]]); }
+    catch (e) { if (field === kept.before.field) field = now; warnWrite(e); back.disabled = false; failed(); return; }
+    if (identity !== acc) return;
     savePlaces(kept.before.places, acc); savePlaces(kept.before.anonPlaces, null);
     store.removeItem(ADOPT_UNDO(acc));
     if (sync && sync.session) { const st = sync.state(); const ids = new Set([...Object.keys(field.plans), ...Object.keys(field.visits)]);
@@ -2266,7 +2481,7 @@ function wireAnalysis() {
     if (k === fieldKey(identity) && v !== null) { try { field = {...emptyField(), ...JSON.parse(v)}; } catch {} if (page === 'places') renderMine(); }
     else if (k.startsWith(SYNC_KEY) && page === 'places') { const pn = document.querySelector('[data-sync]'); if (pn && sync && sync.session) drawSync(pn); }
   };
-  window.TerraAperta = {Core, W, lang, esc, href, commit, commitDurable, renderMine, read: k => store.getItem(k), get backend() { return backend; },
+  window.TerraAperta = {Core, W, lang, esc, href, commit, commitDurable, renderMine, stopProtocol, read: k => store.getItem(k), get backend() { return backend; },
                         get identity() { return identity; }, fieldKey, placesKey, get writeError() { return writeError; },
                         get field() { return field; }, get lab() { return LAB; }, get service() { return SERVICE; }, get observePlace() { return observePlace; }, today, get catalog() { return CAT; }, get sync() { return sync; }};
   document.dispatchEvent(new CustomEvent('terra:ready'));
@@ -2278,6 +2493,7 @@ function wireAnalysis() {
   if (page === 'places') renderMine();
   // Back from a mailed link: the password form (or the notice that the link no longer works) is the one thing to do
   // here, and it sits below the list of places. Bring it into view and put the cursor in it.
+  renderCopy();
   if (page === 'places' && pendingLink) requestAnimationFrame(() => {
     const el = $('[data-set-password] input') || $('[data-sync-state]');
     if (!el) return;

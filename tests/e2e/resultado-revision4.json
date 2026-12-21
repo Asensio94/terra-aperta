@@ -40,7 +40,7 @@
   {
    "step": "C2.3 el enlace de la pregunta de Hoy lleva el lugar a Observar",
    "ok": true,
-   "detail": "http://127.0.0.1:18842/observar/?lugar=es-pas#p-birds-timed"
+   "detail": "http://127.0.0.1:18765/observar/?lugar=es-pas#p-birds-timed"
   },
   {
    "step": "C3.1 hay que elegir el tipo de copia (privada o para compartir), sin opción por defecto",
@@ -145,7 +145,7 @@
   {
    "step": "M3.1 las páginas declaran su icono en línea y ninguna página HTML pide /favicon.ico",
    "ok": true,
-   "detail": "2 peticiones en todo el recorrido; documentos: http://127.0.0.1:18842/icon-192.png http://127.0.0.1:19842/icon-192.png; al abrir icon-192.png ahora: 0"
+   "detail": "2 peticiones en todo el recorrido; documentos: http://127.0.0.1:18765/icon-192.png http://127.0.0.1:18766/icon-192.png; al abrir icon-192.png ahora: 0"
   },
   {
    "step": "sin errores de script en todo el recorrido",

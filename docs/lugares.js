@@ -120,10 +120,7 @@ function renderActions() {
   box.querySelector('[data-act=principal]').hidden = principal;
   box.querySelector('[data-act=remove]').hidden = !saved;
   box.querySelector('[data-tag]').textContent = principal ? T.principal : (saved ? T.saved : '');
-  // «Hoy» is the principal: another place being read is not «Hoy».
-  for (const a of document.querySelectorAll('[data-nav=hoy]')) {
-    if (principal) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  }
+  // Atlas: «Hoy» is the reading of the place in view, whichever it is; the mark stays as the page was generated.
 }
 const box = document.querySelector('[data-actions]');
 if (box) {
@@ -173,8 +170,19 @@ function renderMine() {
   if (!welcome || !mine) return;
   const sums = JSON.parse(document.getElementById('summaries').textContent);
   const empty = !state.places.length;
-  welcome.hidden = !empty;
-  mine.hidden = empty;
+  // Two functions, two views: without a place, «Hoy» is the welcome (what this is, choose a place); «Mi mundo»
+  // (#mundo) is always the person's own archive, also when it is still empty.
+  const asked = location.hash === '#mundo' || location.hash === '#guardados';
+  // Somebody who already keeps outings, visits or notes here is not a newcomer, even without a favourite place:
+  // their own things come first, never hidden behind the welcome.
+  const f = window.TerraAperta && window.TerraAperta.field;
+  const holds = !!f && ['plans', 'visits', 'notes'].some(k => Object.values(f[k] || {}).some(x => x && !x.deleted));
+  const showWelcome = empty && !asked && !holds;
+  welcome.hidden = !showWelcome;
+  mine.hidden = showWelcome;
+  for (const a of document.querySelectorAll('nav.main [data-nav=hoy]')) { if (showWelcome) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  for (const a of document.querySelectorAll('nav.main [data-nav=mine]')) { if (showWelcome) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', 'page'); }
+  document.querySelector('main').classList.toggle('is-welcome', showWelcome);   // the private panel (#mundo) is not part of the welcome
   for (const el of mine.querySelectorAll('[data-js-only],[data-saved]')) el.hidden = false;
   const list = mine.querySelector('[data-saved-list]');
   list.replaceChildren(...state.places.map(id => {
@@ -292,5 +300,7 @@ const reload = () => { state = load(); render(); };
 document.addEventListener('terra:identity', reload);
 addEventListener('storage', e => { if (e.key === IDENT || (e.key && e.key.startsWith(KEY))) reload(); });
 
+addEventListener('hashchange', () => { renderMine(); });
+document.addEventListener('terra:ready', () => { renderMine(); });   // the field store is read after this file runs
 render();
 })();

@@ -12,15 +12,16 @@ la primera pantalla.
 
 | Paso | Dónde | Qué tiene que verse sin desplazarse |
 |---|---|---|
-| 1. Elegir y situarse | **Hoy** (la casa de tu lugar) | Nombre del lugar, su mapa, «Observar aquí», «Preparar una salida», tu próxima salida |
+| 1. Elegir y situarse | **Hoy** (la casa de tu lugar) | Lugar y fecha, la pregunta, la figura que la contesta, «Preparar una salida», «Observar aquí», tu salida en curso |
 | 2. Preparar | **Salidas** (en Explorar) | Lugar ya elegido, propuestas con su protocolo, «Guardar» |
 | 3. Observar | **Observar** | La salida abierta, la parada, el formulario del protocolo, «Guardar» |
 | 4. Revisar | **Mi mundo** | Próximas salidas, visitas hechas, exportar, sincronizar |
 
 ## Reglas
 
-1. **El lugar es el título.** La pregunta editorial (caudal, hayas, acuífero) es contenido de «Lo que se sabe hoy»,
-   no la portada.
+1. **La pregunta del lugar es el título** (corregido el 21 de diciembre, noche: la regla anterior, «el lugar es el
+   título», contradecía `ATLAS-ARQUITECTURA.md` §1 y `Atlas.html`, que mandan). Encima van el lugar y la fecha real;
+   debajo, la figura que contesta la pregunta. El nombre del lugar no desaparece: es la primera línea.
 2. **Un mapa de verdad o ninguno.** El mapa de «Hoy» se genera al compilar con el mismo fondo oficial que Explorar. Un
    lugar sin contorno acreditado no se dibuja y se dice con palabras. No se inventa geometría.
 3. **Dos acciones primarias, siempre las mismas:** observar y preparar. Guardar el lugar o hacerlo principal son
@@ -36,8 +37,8 @@ la primera pantalla.
 |---|---|
 | «Hoy» por lugar (título, mapa, acciones, próxima salida) | hecho en esta tanda |
 | App Android (envoltorio nativo con el portal dentro, compilada en GitHub Actions) | proyecto escrito; primera compilación pendiente |
-| Navegación: cinco destinos según el recorrido, el resto en «Más» | pendiente |
-| Explorar → Salidas como paso 2 directo | pendiente |
+| Navegación: los cinco destinos de `Atlas.html` (Hoy · Explorar · Observar · Participar · Mi mundo), el resto en segundo plano | hecho (21-dic, noche) |
+| Explorar con un solo estado para mapa, lista, calendario y salidas | hecho (21-dic, noche) |
 | Mi mundo como resumen de vuelta (qué hice, qué falta por enviar) | pendiente |
 
 ## App Android: qué es y qué no

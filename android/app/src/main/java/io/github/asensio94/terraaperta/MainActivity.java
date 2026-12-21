@@ -161,6 +161,17 @@ public class MainActivity extends Activity {
             + "if(a&&save(a))e.preventDefault();},true);})();";
 
     private class Saver {
+        /** The version name of this build (workflow: date and run number), shown in «Mi mundo». Empty if unknown. */
+        @JavascriptInterface
+        public String version() {
+            try {
+                String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                return v == null ? "" : v;
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
         @JavascriptInterface
         public void save(String name, String mime, String base64) {
             String safe = name.replaceAll("[^A-Za-z0-9._ -]", "_");

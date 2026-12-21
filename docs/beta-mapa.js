@@ -211,6 +211,7 @@ function setView(k) {
   for (const a of $$('a', nav)) { const on = a.dataset.view === k; a.setAttribute('aria-current', on ? 'page' : 'false'); }
   if (regionTabs) regionTabs.classList.toggle('bm-off', k !== 'mapa' );
   main.dataset.betaView = k;
+  // The header has one «Explorar» destination for every space of this page (Atlas): nothing to move there.
   if (k === 'mapa') requestAnimationFrame(drawAll);
 }
 function route(scroll) {

@@ -19,6 +19,7 @@ class Shell(unittest.TestCase):
     def test_five_destinations_and_secondary(self):
         html = (DOCS / "lugares" / "es-pas" / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<nav class="main".*?</nav>', html, re.S).group(0)
+        # the five destinations of Atlas.html (ENCARGO-TERRA-APERTA §1), recovered on 21-dic-2026 from «Salidas … Mapa»
         self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Hoy", "Explorar", "Observar", "Participar", "Mi mundo"])
         sub = re.search(r'<nav class="sub".*?</nav>', html, re.S).group(0)
         for word in ("Ediciones", "Directorio", "Método", "Fuentes", "Estado del servicio", "Atlas del Pas", "Estoy aquí", "Français"):
@@ -183,7 +184,7 @@ class TodayLead(unittest.TestCase):
         r.pop("series", None)
         for lang in ("es", "fr"):
             html = tw.render_place(self.places["es-pas"], z, lang)
-            q = re.search(r'<h2 class="q">([^<]*)', html).group(1)
+            q = re.search(r'<h1 class="q[^"]*">([^<]*)', html).group(1)
             self.assertIn("2026", q, q)
         self.assertIn("0 de 30", tw.render_place(self.places["es-pas"], z, "es"))
 
