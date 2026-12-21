@@ -261,7 +261,7 @@ async function snapshot(w) {
   const set = w.stores.get(RELEASE);
   assert.deepEqual([...set.keys()].sort(), ['analisis.js','app.js','app.webmanifest','atlas.js','estado.json','fr/index.html','fr/methode.html',
     'icon-192.png','icon-512.png','index.html','metodo.html',
-    'seguimiento.js','plataforma.js','plataforma/catalogo.json','plataforma/contrato-sincronizacion.json','plataforma/servicio.json',
+    'seguimiento.js','plataforma.js','plataforma/catalogo.json','plataforma/laminas.json','plataforma/trazados.json','plataforma/cartera.json','plataforma/contrato-sincronizacion.json','plataforma/servicio.json',
     // an outing with no network, before any visit: the destinations, their layers and the favourites module
     'lugares.js','beta-mapa.js','beta-mapa.css','beta-observar.js','beta-observar.css','beta-geo/fuentes.json',
     'lugares/index.html','explorar/index.html','observar/index.html','fr/lieux/index.html','fr/explorer/index.html','fr/observer/index.html'].sort());

@@ -4,7 +4,7 @@ const cacheName = prefix + '1';   // visited pages and fresh copies; kept on pur
 const base = self.registration.scope;
 const files = ['index.html','fr/index.html','metodo.html','fr/methode.html','app.js',
                'app.webmanifest','icon-192.png','icon-512.png','estado.json',
-               'plataforma.js','atlas.js','seguimiento.js','analisis.js','plataforma/catalogo.json','plataforma/contrato-sincronizacion.json','plataforma/servicio.json',
+               'plataforma.js','atlas.js','seguimiento.js','analisis.js','plataforma/catalogo.json','plataforma/laminas.json','plataforma/trazados.json','plataforma/cartera.json','plataforma/contrato-sincronizacion.json','plataforma/servicio.json',
                // What an outing needs with no network, before any of it was visited: the destinations and their layers.
                'lugares.js','beta-mapa.js','beta-mapa.css','beta-observar.js','beta-observar.css','beta-geo/fuentes.json',
                'lugares/index.html','explorar/index.html','observar/index.html',
@@ -26,7 +26,7 @@ const mime = response => (response.headers.get('content-type') || '').split(';')
 // active worker always serves its own app.js with its own pages, and an update that fails part-way leaves the
 // previous version's set whole. The name is a hash of this file and of every installed file, written by the
 // generator (terra/worker.py): a change to any of them is a new worker with a new set.
-const release = 'terra-aperta-release-e03674a26c8c';
+const release = 'terra-aperta-release-40b26aff77ad';
 const releases = 'terra-aperta-release-';
 const legacy = ['terra-aperta-install-1'];   // staging cache of an earlier version of this file
 

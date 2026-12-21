@@ -137,7 +137,7 @@ class Gateway(Lab):
             self.sub("s6", effort={**EFFORT, "protocol": "water-photo"})
         # review C6: nothing unvalidated reaches a scientific result; operational counts are the coordinator's
         agg = gateway.aggregate(self.g, p1, "c1")
-        self.assertEqual(agg["cells"][0], {"zone": "Z-A", "n": 0, "suppressed": False})
+        self.assertEqual(agg["cells"][0], {"zone": "Z-A", "n": 0, "suppressed": False, "minutes": 0, "outcomes": None, "outcomes_suppressed": False})
         self.assertFalse([k for k in agg if "total" in k], "no total that could reveal a suppressed cell")
         self.assertEqual(gateway.participation(self.g, coord, "c1")["by_state"], {"received": 3})
         with self.assertRaises(gateway.Forbidden):
@@ -158,7 +158,8 @@ class Gateway(Lab):
         with self.assertRaises(sync.Bad):                                  # closed: no further verdict can reopen it
             gateway.review(self.g, rev, "s3", {"verdict": "reject"})
         # accepted, consent current and publication authorised: it counts, and under the threshold it is suppressed
-        self.assertEqual(gateway.aggregate(self.g, p1, "c1")["cells"][0], {"zone": "Z-A", "n": None, "suppressed": True})
+        self.assertEqual(gateway.aggregate(self.g, p1, "c1")["cells"][0],
+                         {"zone": "Z-A", "n": None, "suppressed": True, "minutes": None, "outcomes": None, "outcomes_suppressed": False})
         ex = gateway.export(self.g, coord, "c1")
         self.assertEqual(ex["manifest"]["rows"], 1)
         gateway.consent(self.g, self.u("participante-2"), {"campaign": "c1", "grant": False})

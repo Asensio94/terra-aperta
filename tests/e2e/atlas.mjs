@@ -177,7 +177,7 @@ try {
   check('A2 teclado: − aleja, + acerca, 0 vuelve a la vista completa', o1[2] > p2[2] && i1[2] < o1[2] && r0.join() === '0,0,420,300');
   for (let i = 0; i < 12; i++) await key('+');
   const max = await box();
-  check('A2 zoom máximo acotado y dentro del dibujo', Math.abs(max[2] - 420 / 16) < 0.01 && max[0] >= 0 && max[0] + max[2] <= 420.01 && await b.eval(`document.querySelector('[data-region]:not([hidden]) [data-zoom=in]').disabled`));
+  check('A2 zoom máximo acotado y dentro del dibujo', Math.abs(max[2] - 420 / 32) < 0.01 && max[0] >= 0 && max[0] + max[2] <= 420.01 && await b.eval(`document.querySelector('[data-region]:not([hidden]) [data-zoom=in]').disabled`));
   await key('0');
 
   // ------------------------------------------------------------------ A3 · layers
@@ -270,11 +270,11 @@ try {
   check('A8 al planificar el 20 de abril de 2027 el calendario se mueve a esa semana', /^Semana del 19 al 25 de abril de 2027 · \d+ fenómenos? dentro de su ventana general$/.test(cal.week) && Math.abs(cal.mark - 109.5) < 0.01, cal.week);
   check('A8 cada ficha dice si está en su ventana ese día', cal.beech === 'en su ventana' && cal.water === 'fuera de ventana', `haya: ${cal.beech}; agua: ${cal.water}`);
   const stops = await b.eval(`({n: document.querySelectorAll('[data-plan-out] ol.stops details').length, facts: document.querySelector('[data-plan-out] ol.stops details dl')?.textContent || '',
-    minutes: document.querySelector('[data-plan-out] .card p.small')?.textContent || '', raw: /\\d\\d-\\d\\d\\b(?!-)/.test(document.querySelector('[data-plan-out]').innerText)})`);
+    minutes: document.querySelector('[data-plan-out] .plan-card .route-sum')?.textContent || '', raw: /\\d\\d-\\d\\d\\b(?!-)/.test(document.querySelector('[data-plan-out]').innerText)})`);
   check('A8 cada parada de una salida dice qué mirar, qué fotografiar y qué hacer si no aparece', stops.n >= 3 && /Qué mirar/.test(stops.facts) && /Si no aparece/.test(stops.facts), `${stops.n} paradas`);
   check('A8 duraciones y motivos legibles', /\b\d+ min\b/.test(stops.minutes) && /parada(s)? de temporada/.test(stops.minutes) && !stops.raw, stops.minutes.trim());
   const art = await b.eval(`[...document.querySelectorAll('details.card.cal')].map(d => !!d.querySelector('figure.art svg.art-svg') && !d.querySelector('figure.art img, figure.art image, figure.art [href], figure.art [style*=url]'))`);
-  check('A8 cada fenómeno lleva una ilustración propia, sin recursos de terceros', art.length === 6 && art.every(Boolean), `${art.length} fichas`);
+  check('A8 cada fenómeno lleva una ilustración propia, sin recursos de terceros', art.length === JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'plataforma', 'catalogo.json'), 'utf8')).cards.length && art.length >= 6 && art.every(Boolean), `${art.length} fichas`);
 
   // ------------------------------------------------------------------ A9 · no remote request, no script error
   const foreign = [...new Set(requests.filter(u => !u.startsWith(PUB) && !/^(data|blob|about|chrome|edge):/.test(u)))];
