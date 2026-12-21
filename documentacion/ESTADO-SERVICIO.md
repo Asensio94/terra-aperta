@@ -14,8 +14,8 @@ Autoridad de cada dato:
 |---|---|---|---|---|
 | Proyecto «Terra Aperta», referencia `keeueirdoatfkklaojsb`, región `eu-west-1`, plan gratuito, facturación no activada | **Existe**. Ya no hay que crearlo: la decisión 1 de §11 del acta está cumplida | Creado y declarado por Pablo; la región y la referencia constan en `terra/platform/servicio.json` | 2026-12-20 | Acta §12 |
 | Migraciones (5) y semilla de referencia | Aplicadas con `db push --include-seed --remote` | Medido (salida de la orden en la sesión de Pablo, que ejecutó `supabase link`) | 2026-12-20 | Acta §12 |
-| Migración nueva `20261221000001_export_origins.sql` (revisión 4, I2: origen en la exportación) | **No aplicada en destino**. Solo en la pila local de ensayo | Medido en local | 2026-12-21 | Este documento; `ENCARGO-REVISION-CODEX-5.md` |
-| Migración nueva `20261221000002_sync_contract_r4.sql` (revisión 5, N1: la lista de campos permitidos del proyecto alojado se quedó en la semilla del 20-dic; sin ella, toda visita cerrada con «origen» se rechaza) | **No aplicada en destino**. Probada en local sobre la lista del 20-dic: antes faltaban 2 campos y 3 valores; después, ninguno; aplicada dos veces, igual | Medido en local | 2026-12-21 | Este documento; acta §17 |
+| Migración nueva `20261221000001_export_origins.sql` (revisión 4, I2: origen en la exportación) | **Aplicada en destino** con `db push --linked` (sin semilla); `migration list` la muestra en local y remoto | Medido (salida de la orden en la sesión de Pablo) | 2026-12-21 | Este documento; `ENCARGO-REVISION-CODEX-5.md` |
+| Migración nueva `20261221000002_sync_contract_r4.sql` (revisión 5, N1: la lista de campos permitidos del proyecto alojado se quedó en la semilla del 20-dic; sin ella, toda visita cerrada con «origen» se rechaza) | **Aplicada en destino** con `db push --linked` (sin semilla); `migration list` la muestra en local y remoto. Probada antes en local sobre la lista del 20-dic: antes faltaban 2 campos y 3 valores; después, ninguno; aplicada dos veces, igual | Medido (salida de la orden en la sesión de Pablo); efecto sobre la lista, medido en local | 2026-12-21 | Este documento; acta §17 |
 | Configuración: registro libre cerrado, contraseña mínima de 12, retornos de GitHub Pages, esquema `atlas` expuesto, 500 filas, archivos de 300 KiB | Aplicada con `config push`; `config diff` sin diferencias tras restaurar los retornos | Medido | 2026-12-20 | Acta §12 y §13 |
 | Cliente público | Lleva solo dirección del proyecto y clave publicable (`terra/platform/servicio.json`, `invite_only: true`); `serviceOf` en `docs/plataforma.js` la reconoce como publicable | Medido (lectura y pruebas) | 2026-12-21 | Revisión 4, M2 |
 | Alta por invitación con correo real, enlace que abre sesión | Hecha una vez | **Declarado por Pablo** | 2026-12-20 | Acta §13 |
@@ -30,8 +30,10 @@ Lo que no hay que hacer siguiendo §11 del acta: **no crear otro proyecto**. Las
 son 2 (correo), 3 (estilo común), 4 (rectificación por adición), 5 (Android físico) y 6 (confirmar y proponer). A ellas
 se suma la de participación real, que antes faltaba.
 
-Las dos migraciones pendientes se aplican juntas con un solo `db push` **sin** `--include-seed` (la semilla ya está
-cargada y no se vuelve a cargar). Lo hace Pablo desde su terminal.
+Las dos migraciones de las revisiones 4 y 5 se aplicaron juntas el 2026-12-21 con un solo `db push --linked` **sin**
+`--include-seed` (la semilla no se volvió a cargar), lanzado por Pablo desde el árbol gestionado tras una prueba en seco
+que listó exactamente esas dos. `migration list` muestra las 7 migraciones en local y remoto. No se ha medido todavía
+en destino una visita cerrada con «origen» de extremo a extremo.
 
 Antes de que nada llegue al proyecto gestionado (por ejemplo, las migraciones de las revisiones 4 y 5), Claude dirá en
 palabras llanas qué cambia y esperará el visto bueno de Pablo.
