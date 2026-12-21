@@ -47,6 +47,15 @@
      "emitted": "2026-12-21T15:12Z",
      "substance": "5229c85850281ba3749e1b88dfb46634e1dfee57233c99a2f5e1ae2620ad6243",
      "reason": null
+    },
+    {
+     "revision": 2,
+     "emitted": "2026-12-21T17:11Z",
+     "substance": "687b53936cd655c3bd679214cc6768845e06eed32e09635ecf5554ff2726e24c",
+     "reason": {
+      "es": "Nueva lectura de las fuentes. Cambia: Caudal Ecológico, Carandía; Caudal Ecológico, conjunto evaluado.",
+      "fr": "Nouvelle lecture des sources. Change : Caudal Ecológico, Carandía ; Caudal Ecológico, ensemble évalué."
+     }
     }
    ]
   }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T16:52Z",
+ "generated": "2026-12-21T17:11Z",
  "projects": [
   {
    "slug": "sub-nocte",
@@ -59,7 +59,7 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/centinela-natura/fr/",
-   "signals": 599,
+   "signals": 597,
    "figures": [
     {
      "country": "ES",
@@ -74,7 +74,7 @@
      "fr": "changements confirmés à l'intérieur de sites Natura 2000 des Pyrénées-Atlantiques depuis le 30 septembre 2025"
     }
    ],
-   "updated": "2026-12-20T13:22:00+00:00",
+   "updated": "2026-12-21T17:01:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -126,22 +126,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": null,
-   "signals": 620,
+   "signals": 629,
    "figures": [
     {
      "country": "ES",
-     "value": 319,
+     "value": 323,
      "es": "anuncios del BOE y del Boletín de Cantabria con trámite ambiental desde el 27 de julio de 2026",
      "fr": "avis du Journal officiel espagnol (BOE) et du Bulletin de Cantabrie avec procédure environnementale depuis le 27 juillet 2026"
     },
     {
      "country": "ES",
-     "value": 301,
+     "value": 306,
      "es": "resoluciones finales leídas, con sus condiciones",
      "fr": "décisions finales lues, avec leurs prescriptions"
     }
    ],
-   "updated": "2026-12-19T13:28:00+00:00",
+   "updated": "2026-12-21T17:04:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -157,7 +157,7 @@
    "fr_url": null,
    "signals": null,
    "figures": [],
-   "updated": "2026-12-19T13:32:44+00:00",
+   "updated": "2026-12-21T17:10:38+00:00",
    "updated_from": "repo",
    "countries": [
     "ES"
@@ -198,12 +198,12 @@
    "figures": [
     {
      "country": "ES",
-     "value": 3,
+     "value": 1,
      "es": "puntos de aforo por debajo del mínimo en la última lectura, de 22 que lo estuvieron algún día de los últimos 30 (datos provisionales)",
      "fr": "stations sous le minimum au dernier relevé, sur 22 qui l'ont été un jour des 30 derniers (données provisoires)"
     }
    ],
-   "updated": "2026-12-20T13:24:00+00:00",
+   "updated": "2026-12-21T16:57:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
