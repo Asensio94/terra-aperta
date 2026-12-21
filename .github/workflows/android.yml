@@ -69,6 +69,8 @@ jobs:
           ls -l out
           echo "### APK: firma ${{ steps.key.outputs.signing }}" >> "$GITHUB_STEP_SUMMARY"
           sha256sum out/*.apk >> "$GITHUB_STEP_SUMMARY"
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --print-certs out/*.apk | grep -i "SHA-256" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
