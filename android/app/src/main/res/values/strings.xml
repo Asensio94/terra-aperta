@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Terra Aperta</string>
+    <string name="saved_in_downloads">Guardado en Descargas: %1$s</string>
+    <string name="save_failed">No se ha podido guardar el archivo.</string>
+</resources>

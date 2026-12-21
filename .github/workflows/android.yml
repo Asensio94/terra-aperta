@@ -1,0 +1,79 @@
+name: App Android
+
+# Builds the Android app: the portal of docs/ inside a native shell (android/). It runs when the shell changes or on
+# request; the daily page does not trigger it. The APK is kept as an artifact of the run. With the stable signing key
+# (secrets ANDROID_KEYSTORE_B64 and ANDROID_KEYSTORE_PASSWORD) one build updates the previous one in place; without
+# it the build is signed with the runner's debug key and says so.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Put the portal inside the app
+        run: |
+          rm -rf android/app/src/main/assets/www
+          mkdir -p android/app/src/main/assets/www
+          cp -r docs/. android/app/src/main/assets/www/
+          rm -f android/app/src/main/assets/www/sw.js
+          du -sh android/app/src/main/assets/www
+
+      - name: Signing key
+        id: key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/terra-aperta.p12"
+            echo "file=$RUNNER_TEMP/terra-aperta.p12" >> "$GITHUB_OUTPUT"
+            echo "signing=stable" >> "$GITHUB_OUTPUT"
+          else
+            echo "signing=debug" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_KEYSTORE_FILE: ${{ steps.key.outputs.file }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          export APP_VERSION_NAME="$(date -u +%Y.%m.%d).${{ github.run_number }}"
+          gradle -p android --no-daemon assembleRelease
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/terra-aperta-$APP_VERSION_NAME-${{ steps.key.outputs.signing }}.apk"
+          ls -l out
+          echo "### APK: firma ${{ steps.key.outputs.signing }}" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum out/*.apk >> "$GITHUB_STEP_SUMMARY"
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --print-certs out/*.apk | grep -i "SHA-256" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terra-aperta-android-${{ steps.key.outputs.signing }}
+          path: out/*.apk
+          if-no-files-found: error

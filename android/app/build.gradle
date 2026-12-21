@@ -1,0 +1,39 @@
+plugins { id "com.android.application" }
+
+// The web portal (docs/) is copied into assets/www by the workflow before the build: the app carries its own copy and
+// works with no coverage from the first start. Version and signing come from the environment of the workflow.
+def code = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+def name = System.getenv("APP_VERSION_NAME") ?: "local"
+def store = System.getenv("ANDROID_KEYSTORE_FILE")
+
+android {
+    namespace "io.github.asensio94.terraaperta"
+    compileSdk 34
+    defaultConfig {
+        applicationId "io.github.asensio94.terraaperta"
+        minSdk 29
+        targetSdk 34
+        versionCode code
+        versionName name
+    }
+    signingConfigs {
+        stable {
+            if (store) {
+                storeFile file(store)
+                storeType "PKCS12"
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: "terra-aperta"
+                keyPassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Without the stable key the build is signed with the runner's debug key: it installs, but the next build
+            // cannot update it in place. The workflow says which one was used.
+            signingConfig store ? signingConfigs.stable : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
