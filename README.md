@@ -54,6 +54,11 @@ cada fuente. Si el navegador borra los datos del sitio se pierden la copia local
 - El estado es el que declara cada README. Un proyecto sin línea de estado se enseña sin etiqueta.
 - La actualización es diaria: una cifra puede ir hasta un día por detrás de la web del proyecto.
 
+## Diseño de la próxima etapa
+
+El [dossier de diseño](design/README.md) propone cómo preparar una salida, citar un parte y
+convivir con el Cuaderno de Campo. Distingue las funciones previstas de las que ya están disponibles.
+
 ## Uso
 
 ```
