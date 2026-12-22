@@ -296,12 +296,16 @@ def _csp() -> str:
     or handler, connections only to the site and to the sync service configured at build time (servicio.json). A
     trial that points a copy of the pages at another service rewrites this policy in its copy as well."""
     from urllib.parse import urlsplit
+    from .edition_web import SITE
     from .platform import service
     try:
         cfg = service.load()
     except Exception:
         cfg = {"engine": "none"}
-    conn = ["'self'"]
+    # The published site by its own name: on the web it is 'self'; in the Android app, which serves these pages from
+    # its package under another origin, it is where a newer edition is looked for (android-edicion.js).
+    published = urlsplit(SITE)
+    conn = ["'self'", f"{published.scheme}://{published.netloc}"]
     if cfg.get("engine") == "supabase" and cfg.get("url"):
         u = urlsplit(cfg["url"])
         conn += [f"{u.scheme}://{u.netloc}", f"{'wss' if u.scheme == 'https' else 'ws'}://{u.netloc}"]

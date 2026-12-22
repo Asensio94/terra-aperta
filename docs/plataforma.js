@@ -57,6 +57,48 @@ function fmtMinutes(min) {
   return n % 60 ? `${Math.floor(n / 60)} h ${n % 60} min` : `${n / 60} h`;
 }
 
+// Minutes a stop asks for: the card says it; a card that does not, ten.
+const STOP_MINUTES = 10;
+const stopMinutes = card => (card && +card.minutes > 0 ? +card.minutes : STOP_MINUTES);
+// Effort of an outing: the walk the route documents (`walk_minutes`; a fixed observation has none) plus the stops that
+// were accepted. Never a constant of the route: one stop less is less effort (review of 21-12-2026).
+function planEffort(cat, route, stops) {
+  const cards = new Map(cat.cards.map(k => [k.id, k]));
+  return (+route.walk_minutes || 0) + (stops || []).reduce((n, s) => n + stopMinutes(cards.get(s)), 0);
+}
+// Which stops an outing asks for on a day. Accepted: the route's stops in season that day, in the route's order, while
+// they fit the time. Optional: the rest, each with its reason («out_of_season», «no_time»); never part of what must be
+// completed. Swaps: other cards of the place, in season and of a habitat the route crosses, that can replace a stop.
+function planStops(cat, route, c) {
+  const cards = new Map(cat.cards.map(k => [k.id, k]));
+  const accepted = [], optional = [];
+  let minutes = +route.walk_minutes || 0;
+  const fits = k => (!route.habitats || !route.habitats.length || route.habitats.includes(k.habitat) || k.habitat === 'sky');
+  const wanted = k => (!c.group || c.group === 'any' || k.group === c.group) && (!c.habitat || c.habitat === 'any' || k.habitat === c.habitat);
+  const atPeak = k => { if (!k.peak || !c.date) return false; const [from, to] = k.peak.split('..'); return inWindow({from, to}, c.date); };
+  // The route's own stops first; then, where the route allows it, the place's other cards in season of a habitat the
+  // route crosses: what was asked for (group, habitat) before the rest, at its peak before the rest, by name last.
+  const own = new Set(route.stops);
+  const extra = !route.auto_stops ? [] : cat.cards.filter(k => !own.has(k.id) && (k.places || []).includes(route.place) && fits(k) && (!c.date || inWindow(k.window, c.date)))
+    .sort((a, b) => wanted(b) - wanted(a) || atPeak(b) - atPeak(a) || a.id.localeCompare(b.id));
+  const cap = route.max_stops || 3, swaps = [];
+  const inSeasonOwn = [];
+  for (const s of route.stops) {
+    const k = cards.get(s); if (!k) continue;
+    if (c.date && !inWindow(k.window, c.date)) optional.push({card: s, reason: 'out_of_season'}); else inSeasonOwn.push(k);
+  }
+  // What was asked for goes first, whether the route names it or the calendar brings it.
+  const asked = (c.group && c.group !== 'any') || (c.habitat && c.habitat !== 'any');
+  const line = asked ? [...inSeasonOwn, ...extra].map((k, i) => [k, i]).sort((x, y) => wanted(y[0]) - wanted(x[0]) || x[1] - y[1]).map(x => x[0]) : [...inSeasonOwn, ...extra];
+  for (const k of line) {
+    const isOwn = own.has(k.id);
+    if (accepted.length >= cap) { if (isOwn) optional.push({card: k.id, reason: 'spare'}); else swaps.push(k.id); continue; }
+    if (c.minutes && minutes + stopMinutes(k) > c.minutes) { if (isOwn) optional.push({card: k.id, reason: 'no_time'}); else swaps.push(k.id); continue; }
+    accepted.push(k.id); minutes += stopMinutes(k);
+  }
+  return {accepted, optional, swaps, minutes};
+}
+
 // Itinera: first discard what cannot be offered, with the reason; then order what remains, with the reason.
 // Unknown is never accessible: a route without verified trace, access or review is never ordered.
 function planRoutes(cat, c) {
@@ -72,7 +114,16 @@ function planRoutes(cat, c) {
       if (!k.date) { if (!no.includes('closed')) no.push('closed'); }
       else if (c.date && k.date === c.date && !no.includes(k.reason === 'hunt' ? 'hunt_day' : 'closed')) no.push(k.reason === 'hunt' ? 'hunt_day' : 'closed');
     }
-    if (c.minutes && r.minutes > c.minutes) no.push('too_long');
+    // A seasonal closure (`months`: «11-01..03-31») applies on any day inside it.
+    for (const k of r.seasonal_closures || [])
+      if (c.date && inWindow({from: k.from, to: k.to}, c.date) && !no.includes('closed')) no.push('closed');
+    const plan = planStops(cat, r, c);
+    const inSeason = [...r.stops.filter(s => cards.has(s) && (!c.date || inWindow(cards.get(s).window, c.date))), ...plan.accepted, ...plan.swaps].filter((x, i, a) => a.indexOf(x) === i);
+    // Too long: the walk plus its shortest stop in season does not fit. With nothing in season there is no accepted
+    // plan to measure, and the time the route documents stands.
+    const least = inSeason.length ? (+r.walk_minutes || 0) + Math.min(...inSeason.map(s => stopMinutes(cards.get(s)))) : r.minutes;
+    if (c.minutes && least > c.minutes) no.push('too_long');
+    if (!inSeason.length && !no.includes('too_long')) no.push('out_of_season');
     if (c.mobility === 'flat' && r.climb_m !== 0) no.push('climb_unknown');
     if (c.mobility === 'reduced' && (r.climb_m !== 0 || r.surface == null || r.barriers == null || r.barriers.length))
       no.push('access_unproven');
@@ -84,13 +135,15 @@ function planRoutes(cat, c) {
     if (c.group && c.group !== 'any') {
       if (r.groups.includes(c.group)) { score += 2; why.push(['group', c.group]); }
     }
-    const season = r.stops.filter(s => cards.has(s) && c.date && inWindow(cards.get(s).window, c.date));
+    const season = plan.accepted;
     score += season.length;
+    // A documented walk is worth more than a point chosen by the walker, other things equal.
+    if (r.kind === 'walk') score += 1;
     if (season.length) why.push(['season', season]);
-    if (c.minutes) why.push(['fits', r.minutes]);
-    ok.push({route: r, score, why, season});
+    if (c.minutes) why.push(['fits', plan.minutes]);
+    ok.push({route: r, score, why, season, accepted: plan.accepted, optional: plan.optional, swaps: plan.swaps, minutes: plan.minutes});
   }
-  ok.sort((a, b) => b.score - a.score || a.route.minutes - b.route.minutes || a.route.id.localeCompare(b.route.id));
+  ok.sort((a, b) => b.score - a.score || a.minutes - b.minutes || a.route.id.localeCompare(b.route.id));
   return {ok, discarded};
 }
 
@@ -875,7 +928,7 @@ function serviceOf(cfg) {
   if (!key || /^sb_secret_/.test(key) || /service_role|supabase_admin/.test(keyRole(key))) return {on: false, why: 'key'};
   return {on: true, engine: 'supabase', url: url.replace(/\/$/, ''), key, local: !!local, invite_only: cfg.invite_only !== false};
 }
-const Core = {localDay, serviceOf, stageOutcome, coverageCsv, hgCsv, exportManifest, inWindow, addDays, fmtDate, fmtRange, plural, fmtMinutes, planRoutes, validateRecord, filterForSync, typeOk, realDate, syncCandidates, effortOf, planData, mineFor,
+const Core = {localDay, serviceOf, stageOutcome, coverageCsv, hgCsv, exportManifest, inWindow, addDays, fmtDate, fmtRange, plural, fmtMinutes, planRoutes, planStops, planEffort, stopMinutes, validateRecord, filterForSync, typeOk, realDate, syncCandidates, effortOf, planData, mineFor,
               mergeFields, splitByAccount, fieldCount, storageStamp, IDENT_KEY, PLACES_KEY,
               SyncClient, LabTransport, SupabaseTransport, exportPackage, readPackage, mergeInto, viriditasInterval, viriditasCampaigns, compareCampaigns, compareEvidence, canonicalRecord, isoWeek, weekIndex, panelZone, suggestZone, pickQuestion, viriditasVisitAllowed, viriditasTreeTaken, viriditasSubstituteOf, closePlan, queueChanges, downloadAllowed, emptyField, sha256,
               FIELD_KEY, SYNC_KEY, DOWNLOAD_PREFIX};
@@ -909,7 +962,7 @@ const tr = d => esc(d ? (d[lang] ?? d.es) : '');
 const today = () => localDay();
 const W = lang === 'fr' ? {
   unverified: 'tracé, accès ou révision non vérifiés', expired: 'révision périmée', closed: 'fermeture signalée', hunt_day: 'jour de chasse annoncé, zone variable : pas ce jour-là',
-  too_long: 'demande plus de temps', climb_unknown: 'dénivelé inconnu', access_unproven: 'accessibilité non prouvée',
+  too_long: 'demande plus de temps', out_of_season: 'rien en saison ce jour-là', climb_unknown: 'dénivelé inconnu', access_unproven: 'accessibilité non prouvée',
   habitat: 'habitat choisi', group: 'groupe choisi', season: 'de saison', fits: 'tient dans le temps',
   save_plan: 'Enregistrer la sortie', saved_plan: 'Sortie enregistrée dans Mon monde.', protocol: 'Protocole',
   exported: 'Téléchargé. Somme du tableau :', own_none: 'Aucune visite close sur cet appareil.', own_visit: 'visite close', own_visits: 'visites closes', none: 'Aucune sortie possible avec ces critères.', seasonal_day: 'dans sa fenêtre ce jour-là', stop_season: 'arrêt de saison', stops_season: 'arrêts de saison',
@@ -969,7 +1022,7 @@ const W = lang === 'fr' ? {
   file_one: 'fichier', file_many: 'fichiers', revision: 'révision',
 } : {
   unverified: 'trazado, acceso o revisión sin verificar', expired: 'revisión caducada', closed: 'cierre señalado', hunt_day: 'día de caza anunciado, zona variable: ese día no',
-  too_long: 'requiere más tiempo', climb_unknown: 'desnivel desconocido', access_unproven: 'accesibilidad no acreditada',
+  too_long: 'requiere más tiempo', out_of_season: 'nada en temporada ese día', climb_unknown: 'desnivel desconocido', access_unproven: 'accesibilidad no acreditada',
   habitat: 'hábitat elegido', group: 'grupo elegido', season: 'de temporada', fits: 'cabe en el tiempo',
   save_plan: 'Guardar salida', saved_plan: 'Salida guardada en Mi mundo.', protocol: 'Protocolo',
   exported: 'Descargado. Suma de la tabla:', own_none: 'Ninguna visita cerrada en este dispositivo.', own_visit: 'visita cerrada', own_visits: 'visitas cerradas', none: 'Ninguna salida posible con estos criterios.', seasonal_day: 'en su ventana ese día', stop_season: 'parada de temporada', stops_season: 'paradas de temporada',
@@ -1218,8 +1271,9 @@ function say(el, text) { if (el) { el.textContent = text; el.hidden = false; } }
 // ---------------------------------------------------------------- which copy is open, and how it gets a newer one
 // Terra Aperta is opened in two ways that keep two separate stores: the browser (also when installed from it) and the
 // Android app, which carries the portal inside (android/) under its own origin. Neither is told about the other, and
-// the Android copy never refreshes itself: it shows the edition of the day it was built. Mi mundo says which one this
-// is, the edition it holds and how a newer one arrives; a place's «Hoy» warns when the carried edition is old.
+// the Android copy looks for a newer edition by itself when there is network (android-edicion.js) and keeps the one
+// it has if the download fails. Mi mundo says which copy this is, the edition it holds and how a newer one arrives,
+// and lets the person look now, open a ready edition or turn the automatic look off.
 async function renderCopy() {
   const host = $('[data-mine]'), line = $('.placeline');
   if (!host && !line) return;
@@ -1233,6 +1287,11 @@ async function renderCopy() {
     storeWeb: 'Ce que tu gardes ici vit dans ce navigateur. L’application Android, si tu l’utilises, garde le sien à part : on les réunit en exportant puis en important le paquet, ou par la synchronisation privée.',
     storeAndroid: 'Ce que tu gardes ici vit dans l’application, à part de ce que tu as dans le navigateur : on les réunit en exportant puis en important le paquet, ou par la synchronisation privée.',
     stale: 'Édition portée par l’application ({n} jours) : il peut en exister une plus récente.',
+    upAuto: 'Avec une connexion, elle cherche seule une édition plus récente du portail, la télécharge en entier, la vérifie fichier par fichier et l’ouvre au prochain démarrage de l’application. Sans connexion, ou si le téléchargement échoue, elle garde celle qu’elle a. La requête ne porte rien de toi.',
+    look: 'Chercher maintenant', open: 'Ouvrir maintenant', autoLabel: 'Chercher seule quand il y a du réseau',
+    s_asking: 'Recherche en cours…', s_down: 'Téléchargement : {a} sur {b} fichiers', s_ready: 'Nouvelle édition prête ({d}) : elle s’ouvrira au prochain démarrage.',
+    s_same: 'Tu as déjà l’édition publiée.', s_offline: 'Sans connexion : l’édition que tu as est conservée.', s_failed: 'Le téléchargement n’a pas abouti : l’édition précédente est conservée.',
+    s_checked: 'Dernière recherche : {d}', s_never: 'Aucune recherche encore.', from_dl: 'téléchargée', from_pkg: 'portée par l’application',
   } : {
     h: 'Esta copia de Terra Aperta', web: 'La estás abriendo en el navegador (o instalada desde él).',
     android: 'La estás abriendo en la aplicación de Android, que lleva el portal dentro.',
@@ -1242,6 +1301,11 @@ async function renderCopy() {
     storeWeb: 'Lo que guardas aquí vive en este navegador. La aplicación de Android, si la usas, guarda lo suyo aparte: se unen exportando e importando el paquete, o con la sincronización privada.',
     storeAndroid: 'Lo que guardas aquí vive en la aplicación, aparte de lo que tengas en el navegador: se unen exportando e importando el paquete, o con la sincronización privada.',
     stale: 'Edición que lleva la aplicación ({n} días): puede haber una más reciente.',
+    upAuto: 'Con conexión busca sola una edición más reciente del portal, la descarga entera, la comprueba archivo por archivo y la abre la próxima vez que inicies la aplicación. Sin conexión, o si la descarga falla, sigue con la que tiene. La petición no lleva nada tuyo.',
+    look: 'Buscar ahora', open: 'Abrir ahora', autoLabel: 'Buscar sola cuando haya conexión',
+    s_asking: 'Buscando…', s_down: 'Descargando: {a} de {b} archivos', s_ready: 'Edición nueva lista ({d}): se abrirá la próxima vez que inicies la aplicación.',
+    s_same: 'Ya tienes la edición publicada.', s_offline: 'Sin conexión: se conserva la edición que tienes.', s_failed: 'La descarga no se completó: se conserva la edición anterior.',
+    s_checked: 'Última búsqueda: {d}', s_never: 'Aún no se ha buscado.', from_dl: 'descargada', from_pkg: 'la que lleva la aplicación',
   };
   let gen = '';
   try { const r = await fetch(href('estado.json')); if (r.ok) gen = String((await r.json()).generated || '').slice(0, 10); } catch {}
@@ -1258,7 +1322,30 @@ async function renderCopy() {
   box.innerHTML = `<h3>${t.h}</h3><p data-copy-kind="${android ? 'android' : 'web'}">${android ? t.android : t.web}</p>
     <dl class="facts"><dt>${t.ed}</dt><dd data-copy-edition>${gen ? `<time datetime="${gen}">${esc(fmtDate(gen, lang))}</time>${days > 0 ? ` · ${esc(t.ago.replace('{n}', days))}` : ''}` : '—'}</dd>
     ${ver ? `<dt>${t.ver}</dt><dd data-copy-version>${esc(ver)}</dd>` : ''}${rel ? `<dt>${t.rel}</dt><dd data-copy-release><code>${esc(rel)}</code></dd>` : ''}</dl>
-    <p class="small" data-copy-update>${android ? t.upAndroid : t.upWeb}</p><p class="small" data-copy-store>${android ? t.storeAndroid : t.storeWeb}</p>`;
+    <p class="small" data-copy-update>${android ? (window.TerraEdition ? t.upAuto : t.upAndroid) : t.upWeb}</p>${android && window.TerraEdition ? '<div class="copy-edition" data-edition></div>' : ''}
+    <p class="small" data-copy-store>${android ? t.storeAndroid : t.storeWeb}</p>`;
+  const E = window.TerraEdition, slot = $('[data-edition]', box);
+  if (!android) return;
+  if (!E) { if (!renderCopy.waiting) { renderCopy.waiting = true; window.addEventListener('terra-edition', () => renderCopy(), {once: true}); } return; }
+  const paint = st => {
+    const pr = st.progress || {}, day = x => (x && x.data_date ? esc(fmtDate(String(x.data_date).slice(0, 10), lang)) : '—');
+    let msg = st.checked ? t.s_checked.replace('{d}', new Date(st.checked).toLocaleString(lang === 'fr' ? 'fr-FR' : 'es-ES', {dateStyle: 'long', timeStyle: 'short'})) : t.s_never;
+    if (pr.phase === 'asking') msg = t.s_asking;
+    else if (pr.phase === 'downloading') msg = t.s_down.replace('{a}', pr.done).replace('{b}', pr.total);
+    else if (st.ready) msg = t.s_ready.replace('{d}', day(st.ready));
+    else if (pr.outcome === 'same' || pr.outcome === 'older') msg = t.s_same;
+    else if (pr.outcome === 'offline') msg = t.s_offline;
+    else if (['failed', 'no_list', 'bad_list', 'no_room'].includes(pr.outcome) || st.error) msg = t.s_failed;
+    slot.innerHTML = `<p class="small" data-edition-state role="status" data-outcome="${esc(pr.outcome || '')}">${msg}${st.active ? ` · <span data-edition-from>${st.active.from === 'downloaded' ? t.from_dl : t.from_pkg}</span>` : ''}</p>
+      <p class="actions"><button type="button" class="btn sm" data-edition-check${st.busy ? ' disabled' : ''}>${t.look}</button>${st.ready ? ` <button type="button" class="btn sm" data-edition-apply>${t.open}</button>` : ''}</p>
+      <label class="check small"><input type="checkbox" data-edition-auto${st.auto ? ' checked' : ''}> ${t.autoLabel}</label>`;
+    $('[data-edition-check]', slot).addEventListener('click', () => { E.check(true); paint(E.state()); });
+    const ap = $('[data-edition-apply]', slot); if (ap) ap.addEventListener('click', () => E.apply());
+    $('[data-edition-auto]', slot).addEventListener('change', e => E.auto(e.target.checked));
+  };
+  if (renderCopy.off) renderCopy.off();
+  renderCopy.off = E.on(paint);
+  paint(E.state());
 }
 
 // ---------------------------------------------------------------- Explorar: plan, calendar, atlas layers
@@ -1300,21 +1387,50 @@ function stopProtocol(card, place) {
   const p = CAT.protocols.find(x => x.submit !== false && x.group === card.group);
   return p && !(p.id === 'viriditas' && place === 'fr-saint-germain') ? p.id : null;
 }
-// Default protocol of a proposal: the first stop in season that has one; else the first stop that has one; else none.
-function defaultProtocol(route, date) {
-  const cards = route.stops.map(s => CAT.cards.find(k => k.id === s)).filter(Boolean);
-  const pick = list => { for (const k of list) { const p = stopProtocol(k, route.place); if (p) return p; } return null; };
-  // No stop with a protocol: the first one that can be sent, never Viriditas in Saint-Germain (the browser would
-  // otherwise preselect whatever comes first in the list).
+// Default protocol of a proposal: the first accepted stop that has one; else none of the stops decides and the first
+// protocol that can be sent stands, never Viriditas in Saint-Germain (the browser would otherwise preselect whatever
+// comes first in the list).
+function defaultProtocol(route, date, stops) {
+  const ids = stops || route.stops.filter(s => { const k = CAT.cards.find(x => x.id === s); return k && inWindow(k.window, date); });
+  const cards = (ids.length ? ids : route.stops).map(s => CAT.cards.find(k => k.id === s)).filter(Boolean);
+  for (const k of cards) { const p = stopProtocol(k, route.place); if (p) return p; }
   const safe = CAT.protocols.find(x => x.submit !== false && !(x.id === 'viriditas' && route.place === 'fr-saint-germain'));
-  return pick(cards.filter(k => inWindow(k.window, date))) || pick(cards) || (safe ? safe.id : null);
+  return safe ? safe.id : null;
 }
-function stopHTML(card, date) {
+const PL = lang === 'fr'
+  ? {drop: 'Retirer', swap: 'Remplacer par', add: 'Ajouter', effort: 'Effort du plan', stop: 'arrêt', stops: 'arrêts', over: 'dépasse le temps indiqué',
+     optional: 'Facultatif, hors du plan', off: 'hors saison', back: 'à partir du', no_time: 'ne tient pas dans le temps', spare: 'en réserve', dropped: 'retiré par toi',
+     none_left: 'Sans arrêt, il n’y a pas de sortie à enregistrer : ajoute-en un.', if_none: 'Si rien n’apparaît', more: 'Comment le photographier, et si rien n’apparaît',
+     walk: 'marche', where: 'Où', anyway: 'Ajouter quand même', source: 'Tracé et source', written: 'Motif',
+     itinera: 'Itinera', k_walk: 'Promenade documentée', k_fixed: 'Observation fixe, sans tracé', before: 'Avant de partir', edit: 'Personnaliser les arrêts', edit_done: 'Terminé',
+     lead_time: 'Tu disposes de {t}.', lead_group: 'Tu t’intéresses à : {g}.', lead_n: 'Le calendrier propose {n} pour le {d}.', lead_none: 'Aucun arrêt dans le plan.',
+     short: 'Si je n’ai que vingt minutes', short_text: 'Choisis un arrêt accessible au lieu de compléter l’itinéraire. Une visite partielle s’enregistre comme telle.', short_walk: 'La promenade entière demande {t} de marche : avec vingt minutes, reste au premier arrêt et reviens.',
+     short_do: 'Raccourcir à vingt minutes', open: 'Voir cette sortie', others: 'Autres sorties possibles', art: 'Illustration propre, schématique'}
+  : {drop: 'Quitar', swap: 'Cambiar por', add: 'Añadir', effort: 'Esfuerzo del plan', stop: 'parada', stops: 'paradas', over: 'supera el tiempo que has dicho',
+     optional: 'Opcional, fuera del plan', off: 'fuera de temporada', back: 'desde el', no_time: 'no cabe en el tiempo', spare: 'de reserva', dropped: 'la has quitado',
+     none_left: 'Sin paradas no hay salida que guardar: añade una.', if_none: 'Si no aparece', more: 'Cómo fotografiarlo y qué hacer si no aparece',
+     walk: 'caminar', where: 'Dónde', anyway: 'Añadir de todos modos', source: 'Trazado y fuente', written: 'Motivo',
+     itinera: 'Itinera', k_walk: 'Paseo documentado', k_fixed: 'Observación fija, sin trazado', before: 'Antes de salir', edit: 'Personalizar paradas', edit_done: 'Hecho',
+     lead_time: 'Dispones de {t}.', lead_group: 'Te interesan: {g}.', lead_n: 'El calendario propone {n} para el {d}.', lead_none: 'No queda ninguna parada en el plan.',
+     short: 'Si solo tengo veinte minutos', short_text: 'Elige una parada accesible en vez de completar el itinerario. Una visita parcial se guarda como tal.', short_walk: 'El paseo entero pide {t} de camino: con veinte minutos, quédate en la primera parada y vuelve.',
+     short_do: 'Acortar a veinte minutos', open: 'Ver esta salida', others: 'Otras salidas posibles', art: 'Ilustración propia, esquemática'};
+const cardOf = id => CAT.cards.find(k => k.id === id);
+const windowOpens = (k, date) => fmtDate(`${(date || today()).slice(0, 4)}-${k.window.from}`, lang).replace(/ de \d{4}$| \d{4}$/, '');
+// One stop of the plan, told as the mock-up tells it: number, habitat and status, what to do, and the two controls
+// that shape the outing (drop it, or swap it for another card in season).
+function stopHTML(card, date, i = 0, swaps = []) {
   if (!card) return '';
   const G = CAT.stop_guide, season = inWindow(card.window, date);
-  return `<li><details><summary>${tr(card.name)} <span class="small">· ${season ? W.seasonal_day : W.out}</span></summary>
-    <dl class="facts"><dt>${tr(G.look)}</dt><dd>${tr(card.traits)}</dd><dt>${tr(G.shoot)}</dt><dd>${tr(card.photo)}</dd>
-    <dt>${lang === 'fr' ? 'Si rien n’apparaît' : 'Si no aparece'}</dt><dd>${tr(card.fallback)}</dd></dl></details></li>`;
+  const swap = swaps.length ? `<label class="stop-swap"><span>${PL.swap}</span> <select data-stop-swap><option value="">—</option>${swaps.map(id => `<option value="${id}">${tr(cardOf(id).name)}</option>`).join('')}</select></label>` : '';
+  const plate = document.querySelector(`#card-${card.id} figure.art svg`);
+  const art = plate ? `<figure class="stop-art" aria-hidden="true">${plate.outerHTML}</figure>` : '';
+  return `<li data-stop="${card.id}">${art}<p class="eyebrow">${String(i + 1).padStart(2, '0')} · ${tr(CAT.habitats[card.habitat] || CAT.groups[card.group])} · ${tr(CAT.status[card.status])} · ${fmtMinutes(stopMinutes(card))}</p>
+    <h4>${tr(card.name)}${season ? '' : ` <span class="small">· ${W.out}</span>`}</h4>
+    <p>${tr(card.what || card.traits)}</p>
+    <details><summary>${PL.more}</summary>
+    <dl class="facts">${card.where ? `<dt>${PL.where}</dt><dd>${tr(card.where)}</dd>` : ''}<dt>${tr(G.look)}</dt><dd>${tr(card.traits)}</dd><dt>${tr(G.shoot)}</dt><dd>${tr(card.photo)}</dd>
+    <dt>${PL.if_none}</dt><dd>${tr(card.fallback)}</dd></dl></details>
+    <p class="row stop-edit"><button type="button" class="btn ghost sm" data-stop-drop>${PL.drop}</button>${swap}</p></li>`;
 }
 function renderPlan(form, out, implicit = false) {
   const f = new FormData(form);
@@ -1325,25 +1441,94 @@ function renderPlan(form, out, implicit = false) {
   const protos = CAT.protocols.filter(p => p.submit !== false);
   const opts = dflt => protos.map(p => `<option value="${p.id}"${p.id === dflt ? ' selected' : ''}>${tr(p.name)} · v${esc(p.version)}</option>`).join('');
   const why = w => w.map(([k, v]) => k === 'season' ? `${plural(v.length, W.stop_season, W.stops_season, lang)}` : k === 'fits' ? `${W.fits} (${fmtMinutes(v)})` : W[k]).join(' · ');
-  const ok = res.ok.map(({route, why: w}) => `<article class="card" data-route-ok="${route.id}"><h3>${routeName(route)} <span class="small" data-route-place>· ${placeName(route.place)}</span></h3>
-    <p class="small">${fmtMinutes(route.minutes)} · <b>${lang === 'fr' ? 'Motif' : 'Motivo'}:</b> ${why(w) || '—'}</p>
-    <p class="small">${tr(route.note)}</p>
-    <ol class="stops">${route.stops.map(s => stopHTML(CAT.cards.find(k => k.id === s), c.date)).join('')}</ol>
-    <p class="small"><b>${tr(CAT.stop_guide.avoid)}:</b> ${tr(CAT.stop_guide.avoid_text)}<br><b>${tr(CAT.stop_guide.quit)}:</b> ${tr(CAT.stop_guide.quit_text)}</p>
-    <label class="fld"><span>${W.protocol}</span><select data-proto>${opts(defaultProtocol(route, c.date))}</select></label>
-    <p class="row"><button type="button" class="btn" data-save-plan="${route.id}">${W.save_plan}</button>
-    <span class="small" role="status" data-plan-state></span></p></article>`).join('');
+  // What the walker has shaped, per proposal: the accepted stops, what was dropped, and whether the protocol was chosen by hand.
+  const shape = new Map(res.ok.map(x => [x.route.id, {accepted: x.accepted.slice(), dropped: [], pool: x.swaps.slice(),
+                                                     late: x.optional.filter(o => o.reason !== 'out_of_season').map(o => o.card), why: Object.fromEntries(x.optional.map(o => [o.card, o.reason])),
+                                                     off: x.optional.filter(o => o.reason === 'out_of_season').map(o => o.card), protoTouched: false}]));
+  const source = r => r.kind === 'walk' && r.source_url
+    ? `<p class="small" data-route-source><b>${PL.source}:</b> <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_body || r.source_url)}</a>${r.read_on ? ` · ${esc(fmtDate(r.read_on, lang))}` : ''}${r.license ? ` · ${esc(r.license)}` : ''}${r.km ? ` · ${String(r.km).replace('.', lang === 'fr' ? ',' : ',')} km` : ''}${r.access_notes ? `<br>${tr(r.access_notes)}` : ''}</p>` : '';
+  const ok = res.ok.map(({route, why: w}, i) => `<article class="plan-card route-read${i ? ' collapsed' : ''}" data-route-ok="${route.id}">
+    <header class="route-head"><p class="eyebrow">${PL.itinera} · ${route.kind === 'walk' ? PL.k_walk : PL.k_fixed} <span data-route-place>· ${placeName(route.place)}</span></p>
+    <h3>${routeName(route)}<span class="vh"> · ${placeName(route.place)}</span></h3><p class="route-lead" data-plan-lead></p>
+    <p class="small route-sum"><span data-plan-effort></span> · <b>${PL.written}:</b> ${why(w) || '—'}</p>
+    <p class="row route-open"><button type="button" class="btn ghost sm" data-route-open>${PL.open}</button></p></header>
+    <div class="route-grid"><div class="route-main">
+      <ol class="stops" data-plan-stops></ol>
+      <p class="row"><button type="button" class="btn ghost sm" data-plan-edit aria-pressed="false">${PL.edit}</button></p>
+      <div class="small" data-plan-optional></div></div>
+    <aside class="route-aside"><p class="eyebrow">${PL.before}</p>
+      <p>${tr(route.note)}</p>${source(route)}
+      <details data-plan-short><summary>${PL.short}</summary><p>${PL.short_text}${+route.walk_minutes ? ' ' + PL.short_walk.replace('{t}', fmtMinutes(route.walk_minutes)) : ''}</p>
+        <p class="row"><button type="button" class="btn ghost sm" data-plan-shorten>${PL.short_do}</button></p></details>
+      <p class="small"><b>${tr(CAT.stop_guide.avoid)}:</b> ${tr(CAT.stop_guide.avoid_text)}<br><b>${tr(CAT.stop_guide.quit)}:</b> ${tr(CAT.stop_guide.quit_text)}</p>
+      <label class="fld"><span>${W.protocol}</span><select data-proto>${opts(defaultProtocol(route, c.date, shape.get(route.id).accepted))}</select></label>
+      <p class="row"><button type="button" class="btn" data-save-plan="${route.id}">${W.save_plan}</button>
+      <span class="small" role="status" data-plan-state></span></p></aside></div></article>`).join('');
   const no = res.discarded.map(({route, reasons}) => `<li data-route-no="${route.id}">${routeName(route)} — ${reasons.map(r => W[r]).join(', ')}</li>`).join('');
   out.innerHTML = (ok || `<p class="state">${W.none}</p>`) +
-    (no ? `<details open><summary>${lang === 'fr' ? 'Écartées' : 'Descartadas'} (${res.discarded.length})</summary><ul class="plain small">${no}</ul></details>` : '');
+    (no ? `<details${ok ? '' : ' open'}><summary>${lang === 'fr' ? 'Écartées' : 'Descartadas'} (${res.discarded.length})</summary><ul class="plain small">${no}</ul></details>` : '');
+  const paint = card => {
+    const r = CAT.routes.find(x => x.id === card.dataset.routeOk), st = shape.get(r.id);
+    const free = [...st.pool, ...st.late, ...st.dropped].filter((id, i, a) => a.indexOf(id) === i && !st.accepted.includes(id));
+    $('[data-plan-stops]', card).innerHTML = st.accepted.map((s, i) => stopHTML(cardOf(s), c.date, i, free)).join('');
+    const minutes = planEffort(CAT, r, st.accepted), over = c.minutes && minutes > c.minutes;
+    $('[data-plan-effort]', card).innerHTML = `<b>${PL.effort}:</b> ${fmtMinutes(minutes)} · ${plural(st.accepted.length, PL.stop, PL.stops, lang)}` +
+      (+r.walk_minutes ? ` · ${fmtMinutes(r.walk_minutes)} ${PL.walk}` : '') + (over ? ` · <strong data-plan-over>${PL.over} (${fmtMinutes(c.minutes)})</strong>` : '');
+    const item = (id, why, label) => `<li data-optional="${id}">${tr(cardOf(id).name)} <span>· ${why} · ${fmtMinutes(stopMinutes(cardOf(id)))}</span> <button type="button" class="btn ghost sm" data-stop-add="${id}">${label}</button></li>`;
+    const rows = [...st.dropped.filter(id => !st.accepted.includes(id)).map(id => item(id, PL.dropped, PL.add)),
+                  ...st.late.filter(id => !st.accepted.includes(id) && !st.dropped.includes(id)).map(id => item(id, st.why[id] === 'spare' ? PL.spare : PL.no_time, PL.add)),
+                  ...st.off.filter(id => !st.accepted.includes(id) && !st.dropped.includes(id)).map(id => item(id, `${PL.off}, ${PL.back} ${windowOpens(cardOf(id), c.date)}`, PL.anyway))];
+    $('[data-plan-optional]', card).innerHTML = (rows.length ? `<p class="eyebrow">${PL.optional}</p><ul class="plain optional-stops">${rows.join('')}</ul>` : '') +
+      (st.accepted.length ? '' : `<p class="state" data-plan-empty>${PL.none_left}</p>`);
+    $('[data-save-plan]', card).disabled = !st.accepted.length;
+    const g = c.group && c.group !== 'any' && CAT.groups[c.group] ? PL.lead_group.replace('{g}', tr(CAT.groups[c.group]).toLowerCase()) + ' ' : '';
+    $('[data-plan-lead]', card).textContent = `${c.minutes ? PL.lead_time.replace('{t}', fmtMinutes(c.minutes)) + ' ' : ''}${g}` +
+      (st.accepted.length ? PL.lead_n.replace('{n}', plural(st.accepted.length, PL.stop, PL.stops, lang)).replace('{d}', fmtDate(c.date, lang)) : PL.lead_none);
+    card.classList.toggle('editing', !!st.editing);
+    const eb = $('[data-plan-edit]', card); eb.textContent = st.editing ? PL.edit_done : PL.edit; eb.setAttribute('aria-pressed', st.editing ? 'true' : 'false');
+    if (!st.protoTouched) { const d = defaultProtocol(r, c.date, st.accepted); if (d) $('[data-proto]', card).value = d; }
+    for (const b of $$('[data-stop-drop]', card)) b.onclick = () => {
+      const id = b.closest('[data-stop]').dataset.stop; st.accepted = st.accepted.filter(x => x !== id);
+      if (!st.dropped.includes(id)) st.dropped.push(id); paint(card);
+    };
+    for (const sel of $$('[data-stop-swap]', card)) sel.onchange = () => {
+      const id = sel.closest('[data-stop]').dataset.stop, to = sel.value; if (!to) return;
+      st.accepted = st.accepted.map(x => x === id ? to : x); st.dropped = st.dropped.filter(x => x !== to);
+      if (!st.dropped.includes(id)) st.dropped.push(id); paint(card);
+      const h = $(`[data-stop="${to}"] h4`, card); if (h) { h.tabIndex = -1; h.focus(); }
+    };
+    for (const b of $$('[data-stop-add]', card)) b.onclick = () => {
+      const id = b.dataset.stopAdd; if (!st.accepted.includes(id)) st.accepted.push(id);
+      st.dropped = st.dropped.filter(x => x !== id); paint(card);
+    };
+  };
+  for (const card of $$('[data-route-ok]', out)) {
+    paint(card);
+    const st = shape.get(card.dataset.routeOk);
+    $('[data-plan-edit]', card).onclick = () => { st.editing = !st.editing; paint(card); };
+    // «If I only have twenty minutes»: the stops that fit in twenty, at least the first; the rest stay at hand.
+    $('[data-plan-shorten]', card).onclick = () => {
+      let used = 0; const keep = [];
+      for (const id of st.accepted) { const m = stopMinutes(cardOf(id)); if (!keep.length || used + m <= 20) { keep.push(id); used += m; } }
+      for (const id of st.accepted) if (!keep.includes(id) && !st.dropped.includes(id)) st.dropped.push(id);
+      st.accepted = keep; paint(card);
+    };
+    $('[data-route-open]', card).onclick = () => {
+      for (const other of $$('[data-route-ok]', out)) other.classList.toggle('collapsed', other !== card);
+      const h = $('h3', card); h.tabIndex = -1; h.focus(); card.scrollIntoView({block: 'start', behavior: 'smooth'});
+    };
+    $('[data-proto]', card).onchange = () => { shape.get(card.dataset.routeOk).protoTouched = true; };
+  }
   for (const b of $$('[data-save-plan]', out)) b.onclick = async () => {
     if (b.disabled) return;
-    const r = CAT.routes.find(x => x.id === b.dataset.savePlan), card = b.closest('article');
+    const r = CAT.routes.find(x => x.id === b.dataset.savePlan), card = b.closest('article'), st = shape.get(r.id);
+    if (!st.accepted.length) return;
     const proto = CAT.protocols.find(p => p.id === $('[data-proto]', card).value);
     const id = 'p' + uid().replace(/-/g, '').slice(0, 12);
     b.disabled = true;                                       // «saved» only once the device holds the outing
     try {
-      await durably(() => { field.plans[id] = {id, place: r.place, date: c.date, route: r.id, stops: r.stops,
+      await durably(() => { field.plans[id] = {id, place: r.place, date: c.date, route: r.id, stops: st.accepted.slice(),
+                       minutes_planned: planEffort(CAT, r, st.accepted),
                        protocol: proto.id, protocol_version: proto.version, catalog_version: CAT.version, state: 'planned',
                        next_of: null, created: new Date().toISOString(), account: sync && sync.session ? sync.session.account : null}; });
     } catch { b.disabled = false; say($('[data-plan-state]', card), W.save_failed); return; }
@@ -1411,6 +1596,7 @@ function protocolForm(p, box, plan, onDone) {
     <p class="small" role="status" data-record-state tabindex="-1"></p>
     <p class="row" data-record-again-row hidden><button class="btn ghost" type="button" data-record-again>${W.record_again}</button></p></form>`;
   const form = $('form', box);
+  choiceTiles(form);
   $('[data-cancel]', form).onclick = () => { box.innerHTML = ''; };
   // The record belongs to the place and the day where it was STARTED (its capture context), not to whatever the page
   // shows when «Guardar» is pressed. The form says it; its draft and its timer hang from it (beta-observar.js reads
@@ -1502,9 +1688,135 @@ function protocolForm(p, box, plan, onDone) {
     // Review 5 (M-b): a record whose protocol differs from the one already open for this visit is refused for that
     // reason, not reported as a write the device did not confirm.
     say($('[data-record-state]', form), ok ? W.saved : why === 'protocol mismatch' ? W.protocol_mismatch : W.save_failed);
-    if (ok) { quiet(); sig0 = sigNow(); form.dataset.savedSig = sigNow(); if (btn) btn.disabled = true; again.hidden = false; $('[data-record-state]', form).focus(); }
+    if (ok) { quiet(); sig0 = sigNow(); form.dataset.savedSig = sigNow(); if (btn) btn.disabled = true; again.hidden = false; $('[data-record-state]', form).focus();
+      document.dispatchEvent(new CustomEvent('terra:record-saved', {detail: {stop, protocol: p.id}})); }
   };
 }
+// A question with a handful of answers is answered with one touch: each <select> of up to six options gets a row of
+// large buttons. The select remains the field (its value, its draft, its validation); the buttons only write to it.
+function choiceTiles(form) {
+  const groups = [];
+  for (const sel of $$('label.fld > select', form)) {
+    const opts = [...sel.options].filter(o => o.value !== '');
+    if (sel.name === '_stop' || !opts.length || opts.length > 6) continue;
+    const label = sel.closest('label'), name = ($('span', label) || {}).textContent || sel.name;
+    const g = document.createElement('div'); g.className = 'tiles'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', name); g.dataset.tilesFor = sel.name;
+    g.innerHTML = opts.map(o => `<button type="button" class="tile" data-tile="${esc(o.value)}" aria-pressed="false">${esc(o.textContent)}</button>`).join('');
+    sel.classList.add('vh'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    sel.after(g); label.classList.add('has-tiles');
+    g.addEventListener('click', e => {
+      const b = e.target.closest('[data-tile]'); if (!b) return;
+      e.preventDefault();
+      sel.value = sel.value === b.dataset.tile && !sel.required ? '' : b.dataset.tile;
+      sel.dispatchEvent(new Event('input', {bubbles: true})); sel.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+    groups.push([sel, g]);
+  }
+  const sync = () => { for (const [sel, g] of groups) for (const b of $$('[data-tile]', g)) b.setAttribute('aria-pressed', b.dataset.tile === sel.value ? 'true' : 'false'); };
+  for (const ev of ['input', 'change', 'click', 'focusin']) form.addEventListener(ev, () => queueMicrotask(sync));
+  sync(); setTimeout(sync, 0); setTimeout(sync, 500);          // a restored draft writes the selects without an event
+}
+
+// With an outing open, Observar starts at the stop itself: its plate, what to look at, one question and its answers.
+// The general chooser stays below for anything else. The record is the outing's own protocol form, opened here with
+// the stop already chosen; nothing about how it is validated or stored changes.
+let portfolioOnce = null;
+function wireOuting(plan) {
+  const main = $('main'); if (!main || $('[data-outing]')) return;
+  const O = lang === 'fr'
+    ? {book: 'Carnet · Sortie du', stop: 'Arrêt', of: 'sur', record: 'Noter cet arrêt', next: 'Arrêt suivant', saved: 'Arrêt enregistré sur cet appareil.',
+       done: 'fait', all: 'Tous les arrêts ont une réponse', all_p: 'Tu peux en noter un autre passage, ou clore la sortie : complète si tu as répondu à tous les arrêts acceptés.',
+       close: 'Clore la sortie dans Mon monde', kept: 'Brouillon de cet arrêt retrouvé sur cet appareil.', other: 'Autre chose à noter', steps: 'Arrêts de la sortie',
+       q: {birds: 'Tu l’entends, tu le vois ?', plants: 'L’as-tu trouvé ?', insects: 'Qui vient, et combien ?', fungi: 'L’as-tu trouvé ?', habitat: 'Comment est-ce aujourd’hui ?', 'beech-budburst': 'La feuille s’est-elle ouverte ?', 'winter-water': 'Comment coule l’eau aujourd’hui ?'}}
+    : {book: 'Cuaderno · Salida del', stop: 'Parada', of: 'de', record: 'Registrar esta parada', next: 'Siguiente parada', saved: 'Parada guardada en este dispositivo.',
+       done: 'hecha', all: 'Todas las paradas tienen respuesta', all_p: 'Puedes registrar otra toma, o cerrar la salida: queda completa si has respondido a todas las paradas aceptadas.',
+       close: 'Cerrar la salida en Mi mundo', kept: 'Borrador de esta parada recuperado en este dispositivo.', other: 'Otra cosa que apuntar', steps: 'Paradas de la salida',
+       q: {birds: '¿Lo oyes o lo ves?', plants: '¿Lo has encontrado?', insects: '¿Quién viene, y cuántos?', fungi: '¿Lo has encontrado?', habitat: '¿Cómo está hoy?', 'beech-budburst': '¿Se ha abierto la hoja?', 'winter-water': '¿Cómo baja hoy el agua?'}};
+  const stops = (plan.stops || []).filter(s => cardOf(s));
+  if (!stops.length) return;
+  const sec = document.createElement('section'); sec.className = 'outing'; sec.dataset.outing = plan.id; sec.setAttribute('aria-label', O.steps);
+  sec.innerHTML = '<div data-outing-head></div><p class="small" role="status" data-outing-state></p><div data-outing-form></div>';
+  main.prepend(sec);                                         // the stop first; the notes about the outing follow it
+  document.body.classList.add('has-outing');
+  const head = $('[data-outing-head]', sec), holder = $('[data-outing-form]', sec);
+  const answered = () => new Set(((field.visits['v' + plan.id] || {}).stops || []).filter(s => s.card && !s.omitted && s.record).map(s => s.card));
+  let plates = null, current = stops.find(s => !answered().has(s)) || null, formOf = null;
+  fetch(href('plataforma/laminas.json')).then(r => (r.ok ? r.json() : null)).then(j => { plates = j; paint(); }).catch(() => {});
+  // What is being typed at a stop is a draft on this device, one per outing and stop: it survives a look at another
+  // stop, a reload or a closed tab, and is never read as the answer of another stop. Never synced.
+  const DRAFTS = 'terra-aperta.observe.outing-draft.v1' + (identity ? '@' + identity : '');
+  const drafts = () => { try { const d = JSON.parse(localStorage.getItem(DRAFTS) || '{}'); return d && typeof d === 'object' ? d : {}; } catch { return {}; } };
+  const draftOf = s => `${plan.id}|${s}|${plan.protocol}|${plan.protocol_version}`;
+  const putDraft = (s, values) => { try {
+    const d = Object.fromEntries(Object.entries(drafts()).filter(([k]) => field.plans[k.split('|')[0]]));
+    if (values) d[draftOf(s)] = values; else delete d[draftOf(s)];
+    if (Object.keys(d).length) localStorage.setItem(DRAFTS, JSON.stringify(d)); else localStorage.removeItem(DRAFTS);
+  } catch {} };
+  const shut = () => { if (formOf) { const src = $(`[data-form="${plan.protocol}"]`, holder); if (src) src.innerHTML = ''; formOf = null; } };
+  function paint() {
+    const got = answered(), i = stops.indexOf(current), k = current && cardOf(current);
+    const steps = `<ol class="outing-steps">${stops.map((s, n) => `<li class="${got.has(s) ? 'done' : ''}${s === current ? ' current' : ''}"><button type="button" data-outing-go="${s}"${s === current ? ' aria-current="step"' : ''}>
+      <span class="n" aria-hidden="true">${got.has(s) ? '✓' : n + 1}</span><span>${tr(cardOf(s).name)}${got.has(s) ? ` <span class="vh">(${O.done})</span>` : ''}</span></button></li>`).join('')}</ol>`;
+    const eyebrow = `<p class="eyebrow">${O.book} ${esc(fmtDate(plan.date, lang))} · ${placeName(plan.place)}</p>`;
+    if (!k) {
+      head.innerHTML = `${eyebrow}<h1 data-outing-q tabindex="-1">${O.all}</h1>${steps}<p class="lead">${O.all_p}</p>
+        <p class="row"><a class="btn" data-outing-close href="${href(lang === 'fr' ? 'fr/lieux/' : 'lugares/')}#mundo">${O.close}</a></p>`;
+    } else {
+      const G = CAT.stop_guide, art = plates && plates[k.id] ? `<figure class="stop-art" aria-hidden="true">${plates[k.id]}</figure>` : '';
+      const nextId = stops.find((s, n) => n > i && !got.has(s)) || stops.find(s => s !== current && !got.has(s));
+      head.innerHTML = `${eyebrow}${steps}<div class="outing-stop" data-outing-stop="${k.id}">${art}<div>
+        <p class="eyebrow">${O.stop} ${i + 1} ${O.of} ${stops.length} · ${tr(CAT.habitats[k.habitat] || CAT.groups[k.group])} · ${fmtMinutes(stopMinutes(k))}</p>
+        <h1 data-outing-q tabindex="-1">${O.q[k.id] || O.q[k.group] || O.q.plants}</h1>
+        <p class="outing-name">${tr(k.name)}${k.scientific ? ` · <i>${esc(k.scientific)}</i>` : ''}</p>
+        ${k.what ? `<p class="lead">${tr(k.what)}</p>` : ''}
+        <dl class="facts"><dt>${tr(G.look)}</dt><dd>${tr(k.traits)}</dd></dl>
+        <p class="row"><button type="button" class="btn" data-outing-record${formOf === k.id ? ' hidden' : ''}>${O.record}</button>${nextId ? ` <button type="button" class="btn ghost" data-outing-next="${nextId}">${O.next}</button>` : ''}</p>
+        <details class="outing-more"><summary>${PL.more}</summary><dl class="facts"><dt>${tr(G.shoot)}</dt><dd>${tr(k.photo)}</dd><dt>${PL.if_none}</dt><dd>${tr(k.fallback)}</dd></dl></details></div></div>`;
+    }
+    for (const b of $$('[data-outing-go], [data-outing-next]', head)) b.onclick = () => { shut(); current = b.dataset.outingGo || b.dataset.outingNext; say($('[data-outing-state]', sec), ''); paint(); $('[data-outing-q]', head).focus(); };
+    const rec = $('[data-outing-record]', head);
+    if (rec) rec.onclick = () => {
+      const start = $(`[data-start="${plan.protocol}"]`), src = $(`[data-form="${plan.protocol}"]`);
+      if (!start || !src) return;
+      holder.append(src); start.click();
+      const f = $('form', src); if (!f) return;
+      f.elements._stop.value = k.id; const sf = $('[data-stop-field]', f); if (sf) sf.hidden = true;
+      if (f.elements.minutes && f.elements.minutes.value === '') f.elements.minutes.value = stopMinutes(k);
+      // The question about the phenomenon comes first; how the visit went (origin, minutes, conditions) follows it.
+      // The outing was proposed by the planner: its origin is offered as «suggested», and can be changed.
+      const proto = CAT.protocols.find(x => x.id === plan.protocol), effort = (proto && proto.effort) || [];
+      const last = [...$$('label.fld', f)].filter(l => !l.hidden).pop();
+      let after = last;
+      for (const e of effort) { const l = f.elements[e.id] && f.elements[e.id].closest('label'); if (l && after && l !== after) { after.after(l); after = l; } }
+      const carriedNote = $('[data-carried]', f); if (carriedNote && after) after.after(carriedNote);
+      const origin = f.elements.origin;
+      if (origin && origin.value === '' && [...origin.options].some(o => o.value === 'suggested')) origin.value = 'suggested';
+      const kept = drafts()[draftOf(k.id)];
+      if (kept) { for (const [name, v] of Object.entries(kept)) if (name !== '_stop' && f.elements[name]) f.elements[name].value = v; say($('[data-outing-state]', sec), O.kept); }
+      f.dispatchEvent(new Event('input', {bubbles: true}));
+      const keep = () => putDraft(k.id, Object.fromEntries([...f.elements].filter(e => e.name && e.name !== '_stop' && e.value !== '').map(e => [e.name, e.value])));
+      f.addEventListener('input', keep); f.addEventListener('change', keep);
+      // «Cancel» drops the draft and leaves the stop as it was, with its button to record it.
+      const cancel = $('[data-cancel]', f);
+      if (cancel) cancel.onclick = () => { putDraft(k.id, null); shut(); say($('[data-outing-state]', sec), ''); paint(); $('[data-outing-q]', head).focus(); };
+      formOf = k.id; rec.hidden = true;
+      const t = $('.tile, input:not([type=hidden]), select:not(.vh)', f); if (t) t.focus({preventScroll: true});
+      f.scrollIntoView({block: 'start', behavior: 'smooth'});
+    };
+  }
+  document.addEventListener('terra:record-saved', e => {
+    if (!sec.isConnected || !e.detail || !stops.includes(e.detail.stop)) return;
+    putDraft(e.detail.stop, null);
+    // A record made from the general form below keeps its own notice and focus: here only the steps are brought up to date.
+    if (!formOf) { if (answered().has(current)) current = stops.find(s => !answered().has(s)) || null; paint(); return; }
+    shut();
+    current = stops.find(s => !answered().has(s)) || null;
+    paint(); say($('[data-outing-state]', sec), O.saved);
+    const h = $('[data-outing-q]', head); if (h) { h.focus({preventScroll: true}); sec.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+  });
+  paint();
+}
+
 function wireObserve() {
   const free = $('[data-free-note]');
   if (free) {
@@ -1637,6 +1949,7 @@ function wireObserve() {
     rep.innerHTML = last ? `<p class="small">${esc(fmtDate(last.date, lang))} · ${esc(SD && SD.places[last.place] || last.place)} · ${proto ? tr(proto.name) : esc(last.protocol)}</p>
       <p><a class="btn ghost" href="#p-${esc(last.protocol)}">${W.start}</a></p>` : `<p class="small">—</p>`;
   }
+  if (visitPlan && !clash) wireOuting(visitPlan);
   wireViriditas();
 }
 function wireViriditas() {
@@ -2373,8 +2686,43 @@ function wireParticipate() {
     const q = CAT.questions.find(x => x.id === el.dataset.zones); if (!q) continue;
     el.textContent = `${q.zones.join(', ')} · ${zoneLine(q, date, (window.TerraApertaZoneCells || {})[q.id] || null)}`;
   } };
+  // The return: what the accepted contributions of everybody say so far, question by question. Only what the
+  // gateway publishes (cells under its threshold come hidden); without a campaign, it says there is nothing yet.
+  const R = lang === 'fr'
+    ? {h: 'Ce que l’on sait jusqu’ici', none: 'Pas encore de résultat collectif publié pour cette question.', zone: 'Zone', n: 'Contributions', min: 'Effort', what: 'Réponses',
+       hidden: 'moins de {k} : masqué', split: 'réponses masquées (une réponse compte moins de {k})', zero: 'aucune', camp: 'Campagne {c} · contributions acceptées, consentement en vigueur et publication autorisée.',
+       total: '{z} zones sur {t} ont déjà une réponse publiable.', err: 'Résultats illisibles pour l’instant (erreur de lecture, pas absence de résultat).', amb: 'Plusieurs campagnes répondent à cette question ({c}) : leurs résultats ne sont pas additionnés.',
+       mine: 'Ta part : {m} sur cet appareil.', trial: 'Essai du laboratoire avec des données synthétiques : pas un résultat scientifique.'}
+    : {h: 'Lo que se sabe hasta ahora', none: 'Todavía no hay resultados colectivos publicados para esta pregunta.', zone: 'Zona', n: 'Aportaciones', min: 'Esfuerzo', what: 'Respuestas',
+       hidden: 'menos de {k}: oculto', split: 'respuestas ocultas (alguna tiene menos de {k})', zero: 'ninguna', camp: 'Campaña {c} · aportaciones aceptadas, con consentimiento vigente y publicación autorizada.',
+       total: '{z} de {t} zonas tienen ya una respuesta publicable.', err: 'Resultados ilegibles por ahora (error de lectura, no ausencia de resultados).', amb: 'Varias campañas responden a esta pregunta ({c}): sus resultados no se suman.',
+       mine: 'Tu parte: {m} en este dispositivo.', trial: 'Ensayo del laboratorio con datos sintéticos: no es un resultado científico.'};
+  const results = () => { for (const el of $$('[data-zones]')) {
+    const q = CAT.questions.find(x => x.id === el.dataset.zones); if (!q) continue;
+    const host = el.closest('article, section, li, .card') || el.parentNode.parentNode;
+    let box = $(`[data-q-results="${q.id}"]`); if (!box) { box = document.createElement('div'); box.className = 'q-results'; box.dataset.qResults = q.id; host.append(box); }
+    const data = (window.TerraApertaZoneCells || {})[q.id] || null, own = $(`[data-own-effort="${q.protocol}"]`, host);
+    const mine = own && own.textContent && own.textContent !== W.own_none ? `<p class="small" data-q-mine>${R.mine.replace('{m}', esc(own.textContent))}</p>` : '';
+    if (!data) { box.dataset.state = 'none'; box.innerHTML = `<h4>${R.h}</h4><p class="small">${R.none}</p>${mine}`; continue; }
+    if (data.error) { box.dataset.state = 'error'; box.innerHTML = `<h4>${R.h}</h4><p class="small">${R.err}</p>${mine}`; continue; }
+    if (data.ambiguous) { box.dataset.state = 'ambiguous'; box.innerHTML = `<h4>${R.h}</h4><p class="small">${R.amb.replace('{c}', esc(data.ambiguous.join(', ')))}</p>${mine}`; continue; }
+    const k = (data.policy && data.policy.min_cell) || 3, cells = data.cells || [];
+    const max = Math.max(1, ...cells.map(c => c.n || 0));
+    // A collective table speaks in the third person: the record's own labels («busqué y no detecté») are one person's.
+    const OUT = lang === 'fr' ? {detected: 'avec détection', searched_not_detected: 'cherché sans détecter', not_searched: 'non cherché', not_determinable: 'non déterminable', no_visit: 'sans visite'}
+                              : {detected: 'con detección', searched_not_detected: 'buscado sin detectar', not_searched: 'no buscado', not_determinable: 'no determinable', no_visit: 'sin visita'};
+    const out = o => Object.entries(o).map(([id, n]) => `${n} ${esc(OUT[id] || id)}`).join(' · ');
+    const rows = cells.map(c => `<tr data-q-cell="${esc(c.zone)}"><th scope="row">${esc(c.zone)}</th>
+      <td>${c.suppressed ? `<span class="small">${R.hidden.replace('{k}', k)}</span>` : `<span class="q-bar" style="--w:${Math.round((c.n || 0) / max * 100)}%"></span> <b>${c.n}</b>`}</td>
+      <td>${c.suppressed || c.minutes == null ? '—' : fmtMinutes(c.minutes)}</td>
+      <td>${c.suppressed ? '—' : c.outcomes ? out(c.outcomes) : c.outcomes_suppressed ? `<span class="small">${R.split.replace('{k}', k)}</span>` : c.n ? '—' : R.zero}</td></tr>`).join('');
+    const answered = cells.filter(c => c.outcomes).length;
+    box.dataset.state = 'published';
+    box.innerHTML = `<h4>${R.h}</h4><div class="scroll"><table class="q-table"><thead><tr><th scope="col">${R.zone}</th><th scope="col">${R.n}</th><th scope="col">${R.min}</th><th scope="col">${R.what}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="small">${R.total.replace('{z}', answered).replace('{t}', cells.length)} ${R.camp.replace('{c}', esc(data.campaign))}${LAB ? ' ' + R.trial : ''}</p>${mine}`;
+  } };
   zones();
-  document.addEventListener('terra:zones', zones);   // the lab build publishes the aggregate cells of its campaigns
+  document.addEventListener('terra:zones', () => { zones(); results(); });   // the lab build publishes the aggregate cells of its campaigns
   for (const row of $$('[data-commit]')) {
     row.hidden = false; const id = row.dataset.commit;
     const show = () => { const c = field.commitments[id]; $('[data-commit-state]', row).textContent = c ? (c === 'accept' ? W.accept : W.decline) : ''; };
@@ -2391,6 +2739,7 @@ function wireParticipate() {
       el.textContent = vs.length ? `${plural(vs.length, W.own_visit, W.own_visits, lang)} · ${fmtMinutes(vs.reduce((k, v) => k + (v.minutes | 0), 0))}` : W.own_none;
     }
   }
+  results();
   document.dispatchEvent(new CustomEvent('terra:participate'));   // the lab build adds its gateway panel here
 }
 
@@ -2481,9 +2830,11 @@ function wireAnalysis() {
     if (k === fieldKey(identity) && v !== null) { try { field = {...emptyField(), ...JSON.parse(v)}; } catch {} if (page === 'places') renderMine(); }
     else if (k.startsWith(SYNC_KEY) && page === 'places') { const pn = document.querySelector('[data-sync]'); if (pn && sync && sync.session) drawSync(pn); }
   };
-  window.TerraAperta = {Core, W, lang, esc, href, commit, commitDurable, renderMine, stopProtocol, read: k => store.getItem(k), get backend() { return backend; },
+  window.TerraAperta = {Core, W, lang, esc, href, commit, commitDurable, renderMine, renderCopy, stopProtocol, read: k => store.getItem(k), get backend() { return backend; },
                         get identity() { return identity; }, fieldKey, placesKey, get writeError() { return writeError; },
-                        get field() { return field; }, get lab() { return LAB; }, get service() { return SERVICE; }, get observePlace() { return observePlace; }, today, get catalog() { return CAT; }, get sync() { return sync; }};
+                        get field() { return field; }, get lab() { return LAB; }, get service() { return SERVICE; }, get observePlace() { return observePlace; }, today, get catalog() { return CAT; }, get sync() { return sync; },
+                        // what each project of the portfolio knows about each place: a file of this same edition, read once
+                        portfolio: () => (portfolioOnce = portfolioOnce || fetch(href('plataforma/cartera.json')).then(r => (r.ok ? r.json() : null)).catch(() => null))};
   document.dispatchEvent(new CustomEvent('terra:ready'));
   if (page === 'explore') wireExplore();
   if (page === 'observe') wireObserve();

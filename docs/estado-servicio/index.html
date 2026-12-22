@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f2">
 <meta name="referrer" content="same-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://asensio94.github.io https://keeueirdoatfkklaojsb.supabase.co wss://keeueirdoatfkklaojsb.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="../app.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <title>Estado del servicio · Terra Aperta</title>
@@ -310,6 +310,44 @@ figure.art{margin:12px 0;background:#fff;border:1px solid var(--rule);border-rad
 svg.art-svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
 figure.art figcaption{text-align:center}
 ol.stops{padding-left:22px;margin:8px 0;font:15px/1.4 var(--sans)}
+/* a stop told as the mock-up tells it: number and habitat above, what to do, and the two controls that shape the plan */
+/* A proposed outing read as the Atlas tells a route: the stops narrated on the left, «before leaving» on the right. */
+[data-plan-out]{display:block}
+.route-read{border-top:1px solid var(--ink);padding:26px 0 30px;margin:0}
+.route-read .route-head .eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.route-read .route-head h3{font:400 clamp(34px,5.2vw,64px)/1 var(--serif,Georgia,serif);letter-spacing:-.01em;margin:0 0 14px;color:var(--ink);max-width:17ch}
+.route-read .route-lead{font:400 clamp(19px,2.2vw,24px)/1.4 var(--serif,Georgia,serif);margin:0 0 10px;max-width:42ch}
+.route-read .route-sum{margin:0 0 6px}
+.route-read .route-open{display:none;margin:10px 0 0}
+.route-read.collapsed{padding:18px 0}
+.route-read.collapsed .route-head h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px;max-width:none}
+.route-read.collapsed .route-grid,.route-read.collapsed .route-lead{display:none}
+.route-read.collapsed .route-open{display:flex}
+.route-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:18px}
+@media(min-width:900px){.route-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:56px}}
+.route-aside{border-top:6px solid var(--ink);padding-top:14px;align-self:start}
+.route-aside .eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.route-aside>p{font:17px/1.45 var(--serif,Georgia,serif);margin:0 0 12px}
+.route-aside>p.small,.route-aside [data-route-source]{font:14px/1.5 var(--sans);overflow-wrap:anywhere}
+.route-aside details{border-top:1px solid var(--soft-rule,#afc0b5);border-bottom:1px solid var(--soft-rule,#afc0b5);padding:12px 0;margin:0 0 14px}
+.route-aside details summary{font:600 15px var(--sans);cursor:pointer;min-height:32px}
+.route-aside details p{font:16px/1.45 var(--serif,Georgia,serif);margin:8px 0}
+.route-read:not(.editing) .stop-edit{display:none}
+.stop-art{margin:0 0 10px;max-width:260px;background:var(--paper-2,#f1efe4);border-radius:4px;padding:6px}
+.stop-art svg{display:block;width:100%;height:auto}
+@media(min-width:620px){.plan-card ol.stops>li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px}.plan-card ol.stops>li>*{grid-column:2}.plan-card ol.stops>li>.stop-art{grid-column:1;grid-row:1/span 6;align-self:start;margin:4px 0 0}}
+.plan-card ol.stops{list-style:none;padding:0;margin:14px 0 6px}
+.plan-card ol.stops>li{border-top:1px solid var(--soft-rule,#afc0b5);padding:14px 0 10px}
+.plan-card ol.stops h4{font:400 clamp(26px,3vw,34px)/1.08 var(--serif,Georgia,serif);margin:4px 0 8px;color:var(--ink)}
+.plan-card ol.stops>li>p{font:17px/1.45 var(--serif,Georgia,serif);margin:0 0 6px}
+.plan-card ol.stops>li>p.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.plan-card .stop-edit{gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 0}
+.plan-card .stop-swap{display:inline-flex;gap:8px;align-items:center;font:14px var(--sans)}
+.plan-card .stop-swap select{min-height:44px;max-width:100%}
+.btn.sm{min-height:44px;padding:0 14px;font-size:13px}
+.optional-stops li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--soft-rule,#afc0b5)}
+.optional-stops li span{color:var(--muted,#51675f)}
+[data-plan-over]{color:var(--accent)}
 ol.stops summary{min-height:44px;padding:10px 0;cursor:pointer}
 ol.stops summary .small{white-space:nowrap}
 [data-plan-out]>details{grid-column:1/-1}
@@ -543,6 +581,56 @@ main.is-welcome>#mundo,main.is-welcome>[data-next-outings],main.is-welcome>[data
 .app-copy dl.facts dt{margin-top:6px;font-weight:700}
 .app-copy dl.facts dd{margin:0;overflow-wrap:anywhere}
 
+/* Observar with an outing open: the stop first (plate, question, answers), as the Atlas mock-up stands before a branch. */
+.outing{border-top:6px solid var(--ink);padding:18px 0 26px;margin:0 0 26px}
+.outing .eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.outing h1{font:400 clamp(36px,6vw,68px)/1 var(--serif,Georgia,serif);letter-spacing:-.01em;margin:0 0 12px;color:var(--ink);max-width:16ch}
+.outing h1:focus{outline:none}
+.outing .outing-name{font:600 15px/1.4 var(--sans);margin:0 0 8px;color:var(--ink)}
+.outing .lead{font:400 clamp(18px,2.1vw,22px)/1.45 var(--serif,Georgia,serif);margin:0 0 12px;max-width:46ch}
+.outing dl.facts{display:block;margin:0 0 14px;max-width:60ch}
+.outing dl.facts dt{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#51675f);margin:10px 0 2px}
+.outing dl.facts dd{margin:0;font:16px/1.45 var(--serif,Georgia,serif)}
+.outing-steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 18px}
+.outing-steps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:1px solid var(--soft-rule,#afc0b5);border-radius:999px;background:transparent;font:14px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.outing-steps .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--paper-2,#e8ede3);font-weight:600}
+.outing-steps .current button{border-color:var(--ink);background:var(--ink);color:#fff}
+.outing-steps .current .n{background:#fff;color:var(--ink)}
+.outing-steps .done .n{background:var(--accent);color:#fff}
+.outing-stop{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.outing-stop .stop-art{max-width:420px;margin:0}
+@media(min-width:900px){.outing-stop{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start}.outing-stop .stop-art{max-width:none}}
+[data-outing-form] form{border-top:1px solid var(--soft-rule,#afc0b5);margin-top:18px;padding-top:16px}
+[data-outing-state]:empty{display:none}
+/* Choices answered with one touch */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.tile{min-height:48px;padding:8px 16px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:15px/1.25 var(--sans);cursor:pointer;text-align:left;max-width:100%}
+.tile[aria-pressed=true]{background:var(--ink);color:#fff}
+.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label.has-tiles{display:block}
+
+/* Documented walks on the map */
+.map-draw path.walk{fill:none;stroke:var(--accent,#a44021);stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.map-draw path.walk-start{fill:none;stroke:var(--accent,#a44021);stroke-width:11;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.map-draw path.walk-start.in{stroke:#fff;stroke-width:6}
+.map-draw a[data-walk]{cursor:pointer}
+.map-draw a[data-walk]:hover path.walk,.map-draw a[data-walk]:focus path.walk{stroke-width:4}
+
+/* Participar: the return of the collective result */
+.q-results{border-top:1px solid var(--soft-rule,#afc0b5);margin-top:14px;padding-top:12px}
+.q-results h4{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.q-table{width:100%;border-collapse:collapse;font:15px/1.35 var(--sans)}
+.q-table th,.q-table td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--soft-rule,#afc0b5);vertical-align:baseline}
+.q-table thead th{font:600 11.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#51675f)}
+.q-bar{display:inline-block;height:10px;width:calc(var(--w) * .6);min-width:2px;max-width:90px;background:var(--accent);vertical-align:middle;border-radius:2px}
+
+/* On the phone the question and its button come within the first screen: a short plate, the rest folded. */
+@media(max-width:899px){.outing{padding-top:12px}.outing-stop .stop-art{max-width:none}.outing-stop .stop-art svg{display:block;width:100%;height:118px}
+  .outing h1{font-size:34px;margin-bottom:8px}.outing-steps{margin-bottom:12px;gap:6px}.outing-steps button{min-height:44px;padding-right:10px;font-size:13px}
+  .outing-steps li:not(.current) button span:not(.n){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .outing-steps li:not(.current) button{padding:0 6px}}
+.outing-more{margin-top:10px;max-width:60ch}.outing-more summary{cursor:pointer;font:600 14px var(--sans);min-height:44px;display:flex;align-items:center}
+
 </style>
 <script defer src="../app.js"></script>
 
@@ -563,7 +651,7 @@ main.is-welcome>#mundo,main.is-welcome>[data-next-outings],main.is-welcome>[data
 <p id="session" class="notice" role="status" hidden>Solo durante esta visita</p>
 <main class="platform health" id="main">
 <div class="title"><div><p class="eyebrow">Terra Aperta</p><h1>Estado del servicio</h1></div></div>
-<p class="lede">Lo que esta página puede ver: el contenido servido por cada productor y su edad. La ejecución y el envío de cada robot no son observables desde aquí.</p><p class="small">Lectura de Terra Aperta: 21 de diciembre de 2026, 22:46 UTC · Versión instalada del lector: <code data-release>e03674a26c8c</code></p>
+<p class="lede">Lo que esta página puede ver: el contenido servido por cada productor y su edad. La ejecución y el envío de cada robot no son observables desde aquí.</p><p class="small">Lectura de Terra Aperta: 21 de diciembre de 2026, 22:46 UTC · Versión instalada del lector: <code data-release>585d248ecb81</code></p>
 <div class="tbl"><table class="data"><thead><tr><th>Productor</th><th>Actualizado</th><th>Edad</th><th>Estado</th>
 <th>Causa</th><th>Fuente</th></tr></thead><tbody><tr><th scope="row">Sub Nocte</th><td><time datetime="2026-12-21T13:12:00+00:00">21 dic 2026, 13:12</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>señales</td></tr><tr><th scope="row">Vigía de incendios</th><td><time datetime="2026-12-21T18:57:00+00:00">21 dic 2026, 18:57</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>señales</td></tr><tr><th scope="row">Centinela Natura</th><td><time datetime="2026-12-21T17:01:00+00:00">21 dic 2026, 17:01</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>señales</td></tr><tr><th scope="row">Estado de las IBA</th><td><time datetime="2026-12-21T17:56:11+00:00">21 dic 2026, 17:56</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>repositorio</td></tr><tr><th scope="row">Riesgo de tendidos para aves</th><td><time datetime="2026-12-19T09:13:52+00:00">19 dic 2026, 09:13</time></td><td>2 d</td><td>Vigente</td><td>No se pudieron leer las señales del proyecto</td><td>repositorio</td></tr><tr><th scope="row">Observatorio de alegaciones</th><td><time datetime="2026-12-21T17:04:00+00:00">21 dic 2026, 17:04</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>señales</td></tr><tr><th scope="row">Grafo de promotores</th><td><time datetime="2026-12-21T17:10:38+00:00">21 dic 2026, 17:10</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>repositorio</td></tr><tr><th scope="row">Vigilancia de humedales</th><td><time datetime="2026-12-21T15:43:00+00:00">21 dic 2026, 15:43</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>señales</td></tr><tr><th scope="row">Caudal ecológico</th><td><time datetime="2026-12-21T16:57:00+00:00">21 dic 2026, 16:57</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>señales</td></tr><tr><th scope="row">Acuíferos de Francia</th><td><time datetime="2026-12-21T16:03:00+00:00">21 dic 2026, 16:03</time></td><td>0 d</td><td>Vigente</td><td>—</td><td>señales</td></tr><tr><th scope="row">Depuración y baño</th><td><time datetime="2026-10-22T10:41:00+00:00">22 oct 2026, 10:41</time></td><td>60 d</td><td>Caducado</td><td>—</td><td>señales</td></tr><tr><th scope="row">Construir en zona inundable</th><td><time datetime="2026-12-04T05:07:00+00:00">4 dic 2026, 05:07</time></td><td>17 d</td><td>Vigente</td><td>—</td><td>señales</td></tr></tbody></table></div>
 </main>

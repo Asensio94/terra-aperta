@@ -65,13 +65,15 @@ L = {
                     "No promete nada para un día ni para un lugar.",
         "cal_what": "Fenómeno", "cal_year": "El año", "all_year": "Todo el año", "window": "Ventana", "rule": "Regla",
         "evidence": "Evidencia", "none_evidence": "Sin evidencia específica verificada", "traits": "Qué mirar",
+        "walks": "Paseos documentados (línea granate; toca uno para prepararlo)",
+        "where": "Dónde", "ethics": "Sin molestar", "src_pending": "localizada, pendiente de leer entera",
         "confusions": "Confusiones", "photo": "Qué fotografiar", "fallback": "Si no aparece", "place": "Lugar",
         "art": "Ilustración propia, esquemática",
         "months": "E F M A M J J A S O N D",
         "t": {"published_say": "Lo publicado hasta el {d}.", "edition": "Edición del {e}.",
               "no_rev": "Ninguna edición publicada hasta ese día.",
               "observed_say": "Lo observado {p}: la última revisión que describe ese día y tus visitas de ese periodo.",
-              "no_period": "Ninguna edición describe ese día.", "visit": "visita", "visits": "visitas",
+              "no_period": "Ninguna edición describe ese día.", "no_day": "La edición que cubre ese día no da su valor.", "visit": "visita", "visits": "visitas",
               "none_local": "Ninguna visita cerrada en este dispositivo para ese tiempo.",
               "mine": "Mis visitas", "here_only": "Solo en este dispositivo, por lugar, sin posición.",
               "open_place": "Abrir {p}", "in_window": "en su ventana", "out_window": "fuera de ventana",
@@ -106,13 +108,15 @@ L = {
                     "Elle ne promet rien pour un jour ni pour un lieu.",
         "cal_what": "Phénomène", "cal_year": "L’année", "all_year": "Toute l’année", "window": "Fenêtre", "rule": "Règle",
         "evidence": "Preuve", "none_evidence": "Aucune preuve spécifique vérifiée", "traits": "Quoi regarder",
+        "walks": "Promenades documentées (ligne grenat ; touche-en une pour la préparer)",
+        "where": "Où", "ethics": "Sans déranger", "src_pending": "repérée, pas encore lue en entier",
         "confusions": "Confusions", "photo": "Quoi photographier", "fallback": "Si rien n’apparaît", "place": "Lieu",
         "art": "Illustration propre, schématique",
         "months": "J F M A M J J A S O N D",
         "t": {"published_say": "Ce qui était publié au {d}.", "edition": "Édition du {e}.",
               "no_rev": "Aucune édition publiée à cette date.",
               "observed_say": "Ce qui a été observé {p} : la dernière révision qui décrit ce jour et tes visites de la période.",
-              "no_period": "Aucune édition ne décrit ce jour.", "visit": "visite", "visits": "visites",
+              "no_period": "Aucune édition ne décrit ce jour.", "no_day": "L’édition qui couvre ce jour n’en donne pas la valeur.", "visit": "visite", "visits": "visites",
               "none_local": "Aucune visite close sur cet appareil pour cette période.",
               "mine": "Mes visites", "here_only": "Seulement sur cet appareil, par lieu, sans position.",
               "open_place": "Ouvrir {p}", "in_window": "dans sa fenêtre", "out_window": "hors fenêtre",
@@ -229,6 +233,22 @@ def map_figure(lang: str, region: dict, docs: Path) -> str:
         anchor, lx = ("start", 4.0) if cx < half + 4 else ("end", W - 4.0) if cx > W - half - 4 else ("middle", cx)
         labels.append(f'<text class="lab" data-label="{pid}" data-layer="{layer}" x="{lx:.1f}" y="{cy:.1f}" '
                       f'text-anchor="{anchor}">{escape(name)}</text>')
+    # Documented walks whose trace may be reused (terra/platform/traces.json): the line as its source publishes it,
+    # simplified, with its start. A walk without a reusable trace is not drawn at all.
+    walks, credits = [], []
+    traces = json.loads(Path(__file__).with_name("traces.json").read_text(encoding="utf-8"))["traces"]
+    for r in catalog.ROUTES:
+        t = traces.get(r["id"])
+        if not t or r["place"] not in region["places"]:
+            continue
+        d = " ".join("M" + " ".join(f"{x:.2f},{y:.2f}" for x, y in (p(*c) for c in line)) for line in t["lines"])
+        sx, sy = p(*t["start"])
+        title = f'{tr(r["name"], lang)} · {str(t["km_geometry"]).replace(".", ",")} km · {t["license"]}'
+        walks.append(f'<a href="#salidas" data-walk="{r["id"]}" data-walk-place="{r["place"]}" data-walk-minutes="{r["minutes"]}">'
+                     f'<title>{escape(title)}</title><path class="walk" d="{d}"/><path class="walk-start" d="M{sx:.2f},{sy:.2f}h0"/><path class="walk-start in" d="M{sx:.2f},{sy:.2f}h0"/></a>')
+        if t["license"] not in credits:
+            credits.append(t["license"])
+    walk_note = (f'<p class="small walk-credit" data-walk-credit>{A["walks"]}: {escape(" · ".join(credits))}</p>' if walks else "")
     km = _nice_km(kmpx)
     rname = region["name"][lang]
     unm = [BY_ID[pid].name[lang] for pid in region["places"] if pid not in DRAWN]
@@ -245,13 +265,14 @@ def map_figure(lang: str, region: dict, docs: Path) -> str:
             f'<div class="map-frame"><svg class="map-draw" viewBox="0 0 {W} {H}" role="group" tabindex="0" '
             f'aria-label="{escape(A["map_of"].format(r=rname))}" aria-describedby="map-keys">'
             f'<g data-layer="water">{"".join(groups["water"])}</g><g data-layer="territory">{"".join(groups["territory"])}</g>'
+            f'<g data-layer="walks">{"".join(walks)}</g>'
             f'<g class="labels">{"".join(labels)}</g>'
             f'<g data-layer="effort" data-symbols="effort"></g><g data-layer="visits" data-symbols="visits"></g></svg>'
             f'<svg class="map-over" viewBox="0 0 {W} {H}" aria-hidden="true"><g class="scale" data-scale>'
             f'<line x1="{PAD}" y1="{H - 14}" x2="{PAD + km / kmpx:.1f}" y2="{H - 14}"/>'
             f'<text x="{PAD}" y="{H - 20}">{km} km</text></g>'
             f'<g class="north"><path d="M{W - 24} 30 l6 -18 l6 18 l-6 -5z"/><text x="{W - 18}" y="44" text-anchor="middle">{A["north"]}</text></g>'
-            f'</svg></div>{note}</figure>')
+            f'</svg></div>{note}{walk_note}</figure>')
 
 
 # --- time: what each revision says about each place ----------------------------------------------------------------
@@ -262,18 +283,23 @@ def _water(rec: dict | None, pid: str, lang: str) -> dict | None:
         return None
     mag, tm, st = rec.get("magnitude") or {}, rec.get("time") or {}, rec.get("state")
     period = [tm.get("period_start"), tm.get("period_end")] if tm.get("period_start") and tm.get("period_end") else None
-    text = None
+    text = days = None
     if st == "measured" and pid == "es-pas":
         last = mag.get("last")
         if isinstance(last, dict) and isinstance(last.get("value"), (int, float)) and isinstance(last.get("minimum"), (int, float)):
             text = A["pas_last"].format(d=day(last["date"], lang), v=_num(last["value"]), m=_num(last["minimum"]))
+            # «Observed» asks for one day: its own figure, never the last one of the edition that covers it.
+            series = (rec.get("series") or {}).get("days") or []
+            days = {d["date"]: A["pas_last"].format(d=day(d["date"], lang), v=_num(d["q"]), m=_num(d["minimum"])) for d in series
+                    if isinstance(d.get("q"), (int, float)) and isinstance(d.get("minimum"), (int, float))}
+            days[last["date"]] = text
         elif isinstance(mag.get("value"), int) and isinstance(mag.get("of"), int) and period:
             text = A["pas_days"].format(v=mag["value"], of=mag["of"], a=day(period[0], lang), b=day(period[1], lang))
     if st == "measured" and pid == "fr-hg103" and all(isinstance(mag.get(k), int) for k in ("low", "very_low", "classified", "points")) and tm.get("month"):
         text = A["hg"].format(low=mag["low"], vlow=mag["very_low"], c=mag["classified"], p=mag["points"], m=_month(tm["month"], lang))
     if text is None:
         text = A["state"].get(st, A["no_water"])
-    return {"text": text, "period": period, "state": st}
+    return {"text": text, "period": period, "state": st, **({"days": days} if days else {})}
 
 
 def timeline(docs: Path, lang: str) -> list[dict]:
@@ -288,6 +314,14 @@ def timeline(docs: Path, lang: str) -> list[dict]:
             water = {pid: w for pid, key in WATER_KEY.items() if (w := _water(tw.evidence_for(ed, key), pid, lang))}
             out.append({"date": d, "revision": r["revision"], "emitted": r["emitted"], "water": water,
                         "label": T(f"{day(d, 'es')}, revisión {r['revision']}", f"{day(d, 'fr')}, révision {r['revision']}")[lang]})
+    # Only the latest revision that covers a day answers for it: earlier ones do not carry that day (one text per day).
+    later: dict[str, list] = {}
+    for r in reversed(out):
+        for pid, w in r["water"].items():
+            if "days" in w:
+                w["days"] = {d: t for d, t in w["days"].items() if not any(a <= d <= b for a, b in later.get(pid, []))}
+            if w["period"]:
+                later.setdefault(pid, []).append(w["period"])
     return out
 
 
@@ -407,15 +441,22 @@ def calendar_html(lang: str, up: str, src_link) -> str:
                     f'<span class="tag st-{c["status"]}">{status}</span><span class="small win-text">{escape(win)}</span></th>'
                     f'<td>{_ribbon(c)}</td></tr>')
         ev = src_link(c["evidence"], lang, up) if c["evidence"] else A["none_evidence"]
+        if c.get("sources"):
+            ev = " · ".join(f'<a href="{escape(s["url"])}" rel="noopener">{escape(s["body"])}</a>'
+                            + ("" if s.get("opened") else f' <span class="small">({A["src_pending"]})</span>') for s in c["sources"])
+        sci = f' <i class="sci">{escape(c["scientific"])}</i>' if c.get("scientific") else ""
+        lead = (f'<p class="what">{tr(c["what"], lang)}</p>' if c.get("what") else "")
+        where = (f'<dt>{A["where"]}</dt><dd>{tr(c["where"], lang)}</dd>' if c.get("where") else "")
+        ethics = (f'<dt>{A["ethics"]}</dt><dd>{tr(c["ethics"], lang)}</dd>' if c.get("ethics") else "")
         places = ", ".join(escape(BY_ID[p].name[lang]) for p in c["places"])
         art = CARD_ART.get(c["id"], "")
         fig = f'<figure class="art">{art}<figcaption class="small">{A["art"]}</figcaption></figure>' if art else ""
         cards.append(f'<details class="card cal" id="card-{c["id"]}" data-card="{c["id"]}" {attrs}>'
                      f'<summary><span class="eyebrow">{tr(catalog.GROUPS[c["group"]], lang)} <span>/</span> {tr(catalog.HABITATS[c["habitat"]], lang)}</span>'
-                     f'<h3>{tr(c["name"], lang)}</h3><span class="tag st-{c["status"]}">{status}</span> <span class="small">{escape(win)}</span></summary>'
-                     f'{fig}<dl class="facts"><dt>{A["rule"]}</dt><dd>{tr(c["rule"], lang)}</dd><dt>{A["evidence"]}</dt><dd>{ev}</dd>'
+                     f'<h3>{tr(c["name"], lang)}{sci}</h3><span class="tag st-{c["status"]}">{status}</span> <span class="small">{escape(win)}</span></summary>'
+                     f'{fig}{lead}<dl class="facts">{where}<dt>{A["rule"]}</dt><dd>{tr(c["rule"], lang)}</dd><dt>{A["evidence"]}</dt><dd>{ev}</dd>'
                      f'<dt>{A["traits"]}</dt><dd>{tr(c["traits"], lang)}</dd><dt>{A["confusions"]}</dt><dd>{tr(c["confusions"], lang)}</dd>'
-                     f'<dt>{A["photo"]}</dt><dd>{tr(c["photo"], lang)}</dd><dt>{A["fallback"]}</dt><dd>{tr(c["fallback"], lang)}</dd>'
+                     f'<dt>{A["photo"]}</dt><dd>{tr(c["photo"], lang)}</dd><dt>{A["fallback"]}</dt><dd>{tr(c["fallback"], lang)}</dd>{ethics}'
                      f'<dt>{A["place"]}</dt><dd>{places}</dd></dl></details>')
     return (f'<section id="calendario" aria-labelledby="h-cal"><h2 id="h-cal">{A["calendar"]}</h2><p class="small">{A["cal_lede"]}</p>'
             f'<p class="state" data-cal-week role="status"></p>'

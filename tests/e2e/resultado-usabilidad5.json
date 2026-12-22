@@ -20,22 +20,22 @@
   {
    "step": "U1.4 cada propuesta dice en su título de qué lugar es",
    "ok": true,
-   "detail": "Observación fija junto a un camino público · Valle del Pas"
+   "detail": "Observación fija junto a un camino público · Valle del Pas / Camino Natural del Valle de Toranzo, ruta de Corvera · Valle del Pas"
   },
   {
    "step": "U1.5 en diciembre, el punto fijo del Pas propone por defecto la foto del agua (la parada en temporada)",
    "ok": true,
-   "detail": "[{\"route\":\"pas-fixed-point\",\"title\":\"Observación fija junto a un camino público · Valle del Pas\",\"proto\":\"water-photo\"}]"
+   "detail": "[{\"route\":\"pas-fixed-point\",\"title\":\"Observación fija junto a un camino público · Valle del Pas\",\"proto\":\"water-photo\"},{\"route\":\"pas-toranzo-corvera\",\"title\":\"Camino Natural del Valle de Toranzo, ruta de Corvera · Valle del Pas\",\"proto\":\"water-photo\"}]"
   },
   {
    "step": "U1.6 en abril, la misma ruta propone la escucha de aves (la parada en temporada)",
    "ok": true,
-   "detail": "[{\"route\":\"pas-fixed-point\",\"title\":\"Observación fija junto a un camino público · Valle del Pas\",\"proto\":\"birds-timed\"}]"
+   "detail": "[{\"route\":\"pas-fixed-point\",\"title\":\"Observación fija junto a un camino público · Valle del Pas\",\"proto\":\"birds-timed\"},{\"route\":\"pas-toranzo-corvera\",\"title\":\"Camino Natural del Valle de Toranzo, ruta de Corvera · Valle del Pas\",\"proto\":\"birds-timed\"}]"
   },
   {
    "step": "U1.7 en Saint-Germain nunca se propone Viriditas por defecto (desactivado para trabajo real)",
    "ok": true,
-   "detail": "[{\"route\":\"sgl-fixed-point\",\"title\":\"Observación fija en un camino abierto · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"},{\"route\":\"sgl-fixed-point\",\"title\":\"Observación fija en un camino abierto · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"}]"
+   "detail": "[{\"route\":\"sgl-beaumont-trail\",\"title\":\"Sendero de descubrimiento de la Étoile de Beaumont · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"},{\"route\":\"sgl-val-trail\",\"title\":\"Sendero del Val, llamado de la Salamandra · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"},{\"route\":\"sgl-fixed-point\",\"title\":\"Observación fija en un camino abierto · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"},{\"route\":\"sgl-beaumont-trail\",\"title\":\"Sendero de descubrimiento de la Étoile de Beaumont · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"},{\"route\":\"sgl-val-trail\",\"title\":\"Sendero del Val, llamado de la Salamandra · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"},{\"route\":\"sgl-fixed-point\",\"title\":\"Observación fija en un camino abierto · Saint-Germain-en-Laye\",\"proto\":\"birds-timed\"}]"
   },
   {
    "step": "U2.1 origen, condiciones y las dos «completa» llevan una línea de ayuda",

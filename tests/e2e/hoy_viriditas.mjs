@@ -46,8 +46,11 @@ try {
   await open('lugares/es-pas/');
   await waitFor(() => b.eval(`!!document.querySelector('[data-since-values]')`), {what: 'since values'});
   const since = await b.eval(`[...document.querySelectorAll('[data-since-values] li')].map(li => li.dataset.sinceKind + ' | ' + li.textContent)`);
+  // The robot publishes every day: what must be said is read from the two archived editions being compared.
+  const mag = d => JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'ediciones', ...d.split('/'), 'edicion.json'), 'utf8')).evidence.find(e => e.key === 'caudal-ecologico/cantabrico-1216').magnitude;
+  const was = mag(prev), is = mag(edDate), m3 = g => g.last.value.toLocaleString('es-ES', {maximumFractionDigits: 3});
   check('H1 desde la última visita compara valores de la misma medida y dice el solape de las ventanas',
-        since.length === 1 && /^compared \| Carandía: 7 de 30 días .*→ 6 de 30 días .*comparten 29 días/.test(since[0]) && /9,597 m³\/s/.test(since[0]), since.join(' / '));
+        since.length === 1 && since[0].startsWith(`compared | Carandía: ${was.value} de ${was.of} días`) && since[0].includes(`→ ${is.value} de ${is.of} días`) && /comparten \d+ días/.test(since[0]) && since[0].includes(`${m3(is)} m³/s`), since.join(' / '));
   const vt = await b.eval(`(() => { const el = document.querySelector('[data-vir-today="PAS-T1"]'); const a = document.querySelector('[data-vir-today] a, [data-vir-today] + p a, div[data-vir-today] a');
     return {text: el && el.textContent, href: a && a.getAttribute('href')}; })()`);
   check('H2 la rama de Viriditas del lugar aparece en Hoy con su última visita y el intervalo de su año',

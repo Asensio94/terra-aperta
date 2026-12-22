@@ -220,6 +220,24 @@ def review(con, u: dict, sid: str, b: dict) -> dict:
     return {"submission_id": sid, "state": state}
 
 
+def cell(zone: str, mine: list[dict]) -> dict:
+    """One zone of a published result: how many contributions, with how much effort and what they answered.
+
+    Under the threshold the zone says nothing. The answers are given only when every answer that occurs reaches the
+    threshold (a lone «detected» among five would be one person's record); otherwise the zone says how many
+    contributions and minutes, and no more."""
+    n = len(mine)
+    hidden = 0 < n < POLICY["min_cell"]
+    by: dict[str, int] = {}
+    for p in mine:
+        by[p.get("outcome") or "unknown"] = by.get(p.get("outcome") or "unknown", 0) + 1
+    split_ok = not hidden and n > 0 and all(v >= POLICY["min_cell"] for v in by.values())
+    return {"zone": zone, "n": None if hidden else n, "suppressed": hidden,
+            "minutes": None if hidden else sum(int((p.get("effort") or {}).get("minutes") or 0) for p in mine),
+            "outcomes": dict(sorted(by.items())) if split_ok else None,
+            "outcomes_suppressed": bool(n) and not hidden and not split_ok}
+
+
 def aggregate(con, u: dict, cid: str) -> dict:
     """Scientific result: only accepted submissions, with current consent and an explicit authorisation to publish.
     Cells under the threshold are suppressed and no total is given (a total would reveal a lone suppressed cell)."""
@@ -229,10 +247,8 @@ def aggregate(con, u: dict, cid: str) -> dict:
     c = con.execute("select zones from campaigns where id=?", (cid,)).fetchone()
     if not c:
         raise Bad("unknown campaign")
-    cells = []
-    for z in json.loads(c["zones"]):
-        n = sum(json.loads(r["payload"])["zone"] == z for r in rows)
-        cells.append({"zone": z, "n": None if 0 < n < POLICY["min_cell"] else n, "suppressed": 0 < n < POLICY["min_cell"]})
+    payloads = [json.loads(r["payload"]) for r in rows]
+    cells = [cell(z, [p for p in payloads if p["zone"] == z]) for z in json.loads(c["zones"])]
     return {"campaign": cid, "policy": POLICY, "basis": "accepted, consent current, publication authorised", "cells": cells}
 
 

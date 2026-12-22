@@ -1,6 +1,6 @@
 {
- "total": 69,
- "passed": 69,
+ "total": 133,
+ "passed": 133,
  "results": [
   {
    "step": "K1.1 con la escritura abortada, el texto sigue en la caja",
@@ -40,12 +40,12 @@
   {
    "step": "K2.2 el formulario dice a qué lugar pertenece el recuento (Valle del Pas)",
    "ok": true,
-   "detail": "Registro en: Valle del Pas · 21 de diciembre de 2026"
+   "detail": "Registro en: Valle del Pas · 22 de diciembre de 2026"
   },
   {
    "step": "K2.3 sin decidir, el recuento de 11 se guarda donde se empezó: en el Pas, no en Francia",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":11}]"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":11}]"
   },
   {
    "step": "K2.4 y no queda un borrador huérfano en ningún lugar",
@@ -55,47 +55,47 @@
   {
    "step": "K2.5 «pasarlo» lleva el recuento a Saint-Germain y lo dice",
    "ok": true,
-   "detail": "Registro en: Saint-Germain-en-Laye · 21 de diciembre de 2026"
+   "detail": "Registro en: Saint-Germain-en-Laye · 22 de diciembre de 2026"
   },
   {
    "step": "K2.6 el borrador se muda con él: uno solo, en Saint-Germain",
    "ok": true,
-   "detail": "[\"birds-timed||fr-saint-germain|2026-12-21|1.0\"]"
+   "detail": "[\"birds-timed||fr-saint-germain|2026-12-22|1.0\"]"
   },
   {
    "step": "K2.7 «devolverlo» lo deshace: recuento y borrador vuelven al Pas, y el lugar de la página también",
    "ok": true,
-   "detail": "[\"birds-timed||es-pas|2026-12-21|1.0\"]"
+   "detail": "[\"birds-timed||es-pas|2026-12-22|1.0\"]"
   },
   {
    "step": "K2.8 tras pasarlo a propósito, se guarda en Saint-Germain y no queda borrador",
    "ok": true,
-   "detail": "[{\"place\":\"fr-saint-germain\",\"date\":\"2026-12-21\",\"count\":7}]"
+   "detail": "[{\"place\":\"fr-saint-germain\",\"date\":\"2026-12-22\",\"count\":7}]"
   },
   {
    "step": "K2.9 un formulario sin nada escrito sigue al lugar sin preguntar",
    "ok": true,
-   "detail": "Registro en: Luena · 21 de diciembre de 2026"
+   "detail": "Registro en: Luena · 22 de diciembre de 2026"
   },
   {
    "step": "K3.1 al guardar tras medianoche se pregunta por la fecha, sin guardar todavía",
    "ok": true,
-   "detail": "2026-12-21 → 2026-12-22 · "
+   "detail": "2026-12-22 → 2026-12-23 · "
   },
   {
    "step": "K3.2 «mantener» guarda con el día en que se empezó y no deja borrador de ningún día",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":5}] []"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":5}] []"
   },
   {
    "step": "K3.3 «fechar hoy» muda también el borrador: uno solo, del día nuevo",
    "ok": true,
-   "detail": "[\"birds-timed||es-pas|2026-12-22|1.0\"]"
+   "detail": "[\"birds-timed||es-pas|2026-12-23|1.0\"]"
   },
   {
    "step": "K3.4 y guarda con la fecha nueva",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":6}]"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-23\",\"count\":6}]"
   },
   {
    "step": "K4.1 con la escritura abortada, el original de invitado sigue entero en el disco",
@@ -135,7 +135,7 @@
   {
    "step": "H1.3 en el móvil manda la pregunta del lugar, con su nombre y su fecha encima",
    "ok": true,
-   "detail": "¿Cuánta agua bajó por el Pas en Carandía el 18 de diciembre de 2026?"
+   "detail": "¿Cuánta agua bajó por el Pas en Carandía el 20 de diciembre de 2026?"
   },
   {
    "step": "H1.4 la figura va antes que las listas, y todo cabe en 390 px",
@@ -185,7 +185,7 @@
   {
    "step": "H1.12 con una salida en curso, «Reanudar» está arriba y lleva a ella en un toque",
    "ok": true,
-   "detail": "{\"href\":\"http://127.0.0.1:18765/observar/?plan=pdae10402083c\",\"y\":211,\"h\":48}"
+   "detail": "{\"href\":\"http://127.0.0.1:18765/observar/?plan=p2cb688ffdd8e\",\"y\":211,\"h\":48}"
   },
   {
    "step": "E1.1 llegando con un lugar, el calendario, el planificador y el resumen hablan de él",
@@ -220,7 +220,7 @@
   {
    "step": "E1.7 en francés, desde Saint-Germain: el mismo estado con sus palabras",
    "ok": true,
-   "detail": "[\"fr-saint-germain\",\"Sélection Saint-Germain-en-Laye · semaine du 21 au 27 décembre 2026 Effacer\",[\"· Saint-Germain-en-Laye\"],\"mapa\"]"
+   "detail": "[\"fr-saint-germain\",\"Sélection Saint-Germain-en-Laye · semaine du 21 au 27 décembre 2026 Effacer\",[\"· Saint-Germain-en-Laye\",\"· Saint-Germain-en-Laye\",\"· Saint-Germain-en-Laye\"],\"mapa\"]"
   },
   {
    "step": "O1.1 en el Pas, la primera pantalla propone lo de esta semana (el agua del tramo), antes que la nota",
@@ -245,7 +245,7 @@
   {
    "step": "O1.5 en Saint-Germain la propuesta es otra: ni el agua del Pas ni Viriditas",
    "ok": true,
-   "detail": "Aquí, esta semana El suelo del bosque Fíjate enHojarasca, claros y regeneración visibles desde el camino.FotoEncuadre amplio, sin personas. Ningún protocolo res"
+   "detail": "Aquí, esta semana Petirrojo: canto de invierno Fíjate enCara, garganta y pecho naranja con borde gris; dorso pardo oliváceo. Canta también en otoño-invierno par"
   },
   {
    "step": "O1.6 en francés y en Luena: sus palabras, y la última visita propia con su fecha",
@@ -260,17 +260,17 @@
   {
    "step": "M1.1 en el navegador, Mi mundo dice que es la copia web, de qué edición y que se actualiza sola",
    "ok": true,
-   "detail": "{\"kind\":\"web\",\"edition\":\"19 de diciembre de 2026 · hace 2 día(s)\",\"version\":\"\",\"update\":\"Se actualiza sola: con conexión, al volver a abrirla se carga la versión nueva. Sin conexión se abre la última guardada.\",\"store\":\"Lo que guardas aquí vive en este navegador. La aplicación de Android, si la usas, guarda lo suyo aparte: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
+   "detail": "{\"kind\":\"web\",\"edition\":\"21 de diciembre de 2026 · hace 1 día(s)\",\"version\":\"\",\"update\":\"Se actualiza sola: con conexión, al volver a abrirla se carga la versión nueva. Sin conexión se abre la última guardada.\",\"store\":\"Lo que guardas aquí vive en este navegador. La aplicación de Android, si la usas, guarda lo suyo aparte: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
   },
   {
    "step": "M1.2 en la aplicación de Android (simulada): su versión, que NO se actualiza sola y que su almacén va aparte del navegador",
    "ok": true,
-   "detail": "{\"kind\":\"android\",\"edition\":\"19 de diciembre de 2026 · hace 2 día(s)\",\"version\":\"2026.12.21.7\",\"update\":\"No se actualiza sola: los datos son los del día en que se compiló. Para una edición más reciente hay que instalar la versión nueva de la aplicación; tus registros se conservan si viene firmada con la misma clave.\",\"store\":\"Lo que guardas aquí vive en la aplicación, aparte de lo que tengas en el navegador: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
+   "detail": "{\"kind\":\"android\",\"edition\":\"21 de diciembre de 2026 · hace 1 día(s)\",\"version\":\"2026.12.21.7\",\"update\":\"No se actualiza sola: los datos son los del día en que se compiló. Para una edición más reciente hay que instalar la versión nueva de la aplicación; tus registros se conservan si viene firmada con la misma clave.\",\"store\":\"Lo que guardas aquí vive en la aplicación, aparte de lo que tengas en el navegador: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
   },
   {
    "step": "M1.3 un mes después, «Hoy» en la aplicación avisa de que la edición que lleva dentro puede estar superada",
    "ok": true,
-   "detail": "Edición que lleva la aplicación (32 días): puede haber una más reciente."
+   "detail": "Edición que lleva la aplicación (31 días): puede haber una más reciente."
   },
   {
    "step": "M1.4 y en el navegador ese aviso no aparece",
@@ -325,7 +325,7 @@
   {
    "step": "R1.1 al volver al día siguiente, «Hoy» recuerda la visita propia de ayer con su fecha y su protocolo",
    "ok": true,
-   "detail": "{\"text\":\"Tu última visita aquí: 21 de diciembre de 2026 · Aves · escucha de duración conocida · Repetirla →\",\"dt\":\"2026-12-21\",\"href\":\"http://127.0.0.1:18765/observar/?lugar=es-pas#p-birds-timed\"}"
+   "detail": "{\"text\":\"Tu última visita aquí: 22 de diciembre de 2026 · Aves · escucha de duración conocida · Repetirla →\",\"dt\":\"2026-12-22\",\"href\":\"http://127.0.0.1:18765/observar/?lugar=es-pas#p-birds-timed\"}"
   },
   {
    "step": "R1.2 y ofrece repetirla con el mismo protocolo en el mismo lugar",
@@ -335,12 +335,332 @@
   {
    "step": "R1.3 un toque abre un registro nuevo, de hoy y en ese lugar, sin arrastrar el recuento de ayer",
    "ok": true,
-   "detail": "{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":\"\"}"
+   "detail": "{\"place\":\"es-pas\",\"date\":\"2026-12-23\",\"count\":\"\"}"
   },
   {
    "step": "R1.4 «Mi mundo» conserva la visita de ayer",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":7}]"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":7}]"
+  },
+  {
+   "step": "D2.1 en diciembre la salida del Pas pide solo lo que está en temporada",
+   "ok": true,
+   "detail": "[\"winter-water\",\"blue-tit-nuthatch\",\"brambling-flocks\"]"
+  },
+  {
+   "step": "D2.2 lo de primavera queda aparte, como opcional y con su motivo",
+   "ok": true,
+   "detail": "riparian-song:Cantos en la ribera · fuera de temporada, desde el 1 de marzo · 10 min Añadir de todos modos | beech-budburst:Brotación del haya · fuera de temporada, desde el 15 de marzo · 10 min Añadir de todos modos"
+  },
+  {
+   "step": "D2.3 el esfuerzo es el del plan aceptado: la suma de sus paradas",
+   "ok": true,
+   "detail": "Esfuerzo del plan: 25 min · 3 paradas · 25"
+  },
+  {
+   "step": "D2.4 la salida guardada lleva solo las paradas aceptadas y su esfuerzo",
+   "ok": true,
+   "detail": "[[\"winter-water\",\"blue-tit-nuthatch\",\"brambling-flocks\"],25]"
+  },
+  {
+   "step": "D2.5 responder a las paradas aceptadas cierra la salida completa; dejar una sin hacer, no",
+   "ok": true,
+   "detail": "{\"complete\":true,\"omitted\":0,\"n\":3,\"partial\":false}"
+  },
+  {
+   "step": "D2.6 en abril entran las paradas de primavera y sale la de invierno",
+   "ok": true,
+   "detail": "{\"stops\":[\"riparian-song\",\"beech-budburst\",\"brimstone-late-winter\"],\"optional\":[\"winter-water:El agua del tramo · fuera de temporada, desde el 1 de noviembre · 5 min Añadir de todos modos\"],\"effort\":\"Esfuerzo del plan: 30 min · 3 paradas\",\"proto\":\"birds-timed\",\"disabled\":false}"
+  },
+  {
+   "step": "D2.7 «Quitar» saca la parada del plan y baja el esfuerzo",
+   "ok": true,
+   "detail": "{\"stops\":[\"beech-budburst\",\"brimstone-late-winter\"],\"optional\":[\"riparian-song:Cantos en la ribera · la has quitado · 10 min Añadir\",\"winter-water:El agua del tramo · fuera de temporada, desde el 1 de noviembre · 5 min Añadir de todos modos\"],\"effort\":\"Esfuerzo del plan: 20 min · 2 paradas\",\"proto\":\"viriditas\",\"disabled\":false}"
+  },
+  {
+   "step": "D2.8 «Cambiar por» sustituye la parada por otra ficha en temporada del lugar",
+   "ok": true,
+   "detail": "[\"dipper-river\",[\"dipper-river\",\"brimstone-late-winter\"]]"
+  },
+  {
+   "step": "D2.9 sin paradas no se puede guardar, y se dice",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "step": "D2.10 «Añadir» la devuelve al plan",
+   "ok": true,
+   "detail": "[\"riparian-song\"]"
+  },
+  {
+   "step": "D2.11 con diez minutos se propone un plan más corto, no ninguno",
+   "ok": true,
+   "detail": "{\"stops\":[\"riparian-song\"],\"optional\":[\"beech-budburst:Brotación del haya · no cabe en el tiempo · 10 min Añadir\",\"winter-water:El agua del tramo · fuera de temporada, desde el 1 de noviembre · 5 min Añadir de todos modos\"],\"effort\":\"Esfuerzo del plan: 10 min · 1 parada\",\"proto\":\"birds-timed\",\"disabled\":false}"
+  },
+  {
+   "step": "D1 es-luena ofrece al menos una salida con paradas en temporada un 15 de abril",
+   "ok": true,
+   "detail": "luena-fixed-point:3"
+  },
+  {
+   "step": "D1 es-pisuena ofrece al menos una salida con paradas en temporada un 15 de abril",
+   "ok": true,
+   "detail": "sgl-beaumont-trail:3 sgl-val-trail:3 pas-toranzo-corvera:3 pisuena-la-garma:3 pas-ruyemas-beechwood:3 luena-fixed-point:3 pas-fixed-point:3 sgl-fixed-point:3 hg103-fixed-point:3 pisuena-fixed-point:3"
+  },
+  {
+   "step": "D1 fr-hg103 ofrece al menos una salida con paradas en temporada un 15 de abril",
+   "ok": true,
+   "detail": "sgl-beaumont-trail:3 sgl-val-trail:3 pas-toranzo-corvera:3 pisuena-la-garma:3 pas-ruyemas-beechwood:3 luena-fixed-point:3 pas-fixed-point:3 sgl-fixed-point:3 hg103-fixed-point:3 pisuena-fixed-point:3"
+  },
+  {
+   "step": "D1 fr-saint-germain ofrece al menos una salida con paradas en temporada un 15 de abril",
+   "ok": true,
+   "detail": "sgl-beaumont-trail:3 sgl-val-trail:3 sgl-fixed-point:3"
+  },
+  {
+   "step": "D1 Saint-Germain propone un paseo documentado, con su fuente, fecha de lectura y licencia del trazado",
+   "ok": true,
+   "detail": "{\"source\":\"Trazado y fuente: Office de Tourisme Intercommunal Saint Germain Boucles de Seine · 21 de diciembre de 2026 · ODbL 1.0 · © OpenStreetMap · 2,4 kmLa oficina de turismo lo publica como bucle de 2,4 km, 8 m de desnivel y 1 h 30 con sus paneles, «adaptado a personas con movilidad reducida y con deficiencia visual». No publica anchura, firme ni pendiente: aquí no se da por accesible en silla hasta comprobarlo. Trece martes de caza de noviembre a marzo, de 9 a 18 h, con zona variable.\",\"href\":\"https://www.seine-saintgermain.fr/en/touristic_sheet/le-sentier-de-letoile-de-beaumont-en-foret-de-saint-germain-saint-germain-en-laye-en-5356902\",\"effort\":\"Esfuerzo del plan: 56 min · 3 paradas · 36 min caminar\"}"
+  },
+  {
+   "step": "D1 un martes de caza anunciado no se propone ningún paseo por el bosque",
+   "ok": true,
+   "detail": "Lindero del bosque domanial — trazado, acceso o revisión sin verificar | Observación fija en un camino abierto — día de caza anunciado, zona variable: ese día no | Sendero de descubrimiento de la Étoi"
+  },
+  {
+   "step": "O2.1 con la salida abierta, lo primero es la parada concreta: su lámina, su pregunta y qué mirar",
+   "ok": true,
+   "detail": "[\"riparian-song\",\"¿Lo oyes o lo ves?\",true]"
+  },
+  {
+   "step": "O2.2 dice qué parada es de cuántas, y las muestra todas",
+   "ok": true,
+   "detail": "Parada 1 de 3 · Ribera · 10 min C:riparian-song :beech-budburst :brimstone-late-winter"
+  },
+  {
+   "step": "O2.3 un botón grande abre el registro, en la primera pantalla del teléfono y sin desbordar a 390",
+   "ok": true,
+   "detail": "[{\"h\":44,\"bottom\":580},0]"
+  },
+  {
+   "step": "O2.4 el registro viene con la parada puesta, los minutos de la ficha y el origen «sugerencia»",
+   "ok": true,
+   "detail": "[\"riparian-song\",\"10\",\"suggested\"]"
+  },
+  {
+   "step": "O2.5 primero la pregunta del fenómeno y después cómo fue la visita",
+   "ok": true,
+   "detail": "list_type outcome count uncertain origin minutes conditions complete"
+  },
+  {
+   "step": "O2.6 las respuestas son botones grandes; no queda ningún desplegable a la vista",
+   "ok": true,
+   "detail": "[[\"list_type\",\"outcome\",\"origin\",\"conditions\",\"complete\"],0,0]"
+  },
+  {
+   "step": "O2.7 tocar una respuesta la marca y es el valor que se guarda",
+   "ok": true,
+   "detail": "{\"sel\":\"searched_not_detected\",\"tile\":\"searched_not_detected\"}"
+  },
+  {
+   "step": "O2.8 al guardar pasa sola a la parada siguiente y lo dice",
+   "ok": true,
+   "detail": "[\"beech-budburst\",\"Parada guardada en este dispositivo.\",[\"D:riparian-song\",\"C:beech-budburst\",\":brimstone-late-winter\"],\"\"]"
+  },
+  {
+   "step": "O2.9 el dispositivo guarda el registro en la parada de la salida, con su protocolo",
+   "ok": true,
+   "detail": "[[\"riparian-song\",\"searched_not_detected\"]]"
+  },
+  {
+   "step": "O2.10 con todas las paradas respondidas, propone cerrar la salida",
+   "ok": true,
+   "detail": "[\"Todas las paradas tienen respuesta\",\"http://127.0.0.1:18765/lugares/#mundo\"]"
+  },
+  {
+   "step": "O2.11 sin salida abierta no aparece la vista de parada",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O4.1 al pasar a otra parada sin guardar, el registro es de la parada que se ve",
+   "ok": true,
+   "detail": "{\"shown\":\"beech-budburst\",\"stop\":\"beech-budburst\",\"outcome\":\"\",\"count\":\"\"}"
+  },
+  {
+   "step": "O4.2 y no hereda lo que se apuntó en la anterior",
+   "ok": true,
+   "detail": "{\"shown\":\"beech-budburst\",\"stop\":\"beech-budburst\",\"outcome\":\"\",\"count\":\"\"}"
+  },
+  {
+   "step": "O4.3 al volver a la primera, su borrador sigue ahí",
+   "ok": true,
+   "detail": "{\"shown\":\"riparian-song\",\"stop\":\"riparian-song\",\"outcome\":\"detected\",\"count\":\"4\"}"
+  },
+  {
+   "step": "O4.4 y también tras recargar la página",
+   "ok": true,
+   "detail": "{\"shown\":\"riparian-song\",\"stop\":\"riparian-song\",\"outcome\":\"detected\",\"count\":\"4\"}"
+  },
+  {
+   "step": "O4.5 «Cancelar» descarta el borrador y devuelve el botón para registrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O4.6 y el registro vuelve a abrirse vacío",
+   "ok": true,
+   "detail": "{\"shown\":\"riparian-song\",\"stop\":\"riparian-song\",\"outcome\":\"\",\"count\":\"\"}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde lugares/#mundo",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde fr/lieux/#mundo",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde explorar/",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde observar/",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.2 la petición llegó a salir de la página",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "M3.1 el mapa dibuja cada paseo que tiene trazado reutilizable, y ninguno más",
+   "ok": true,
+   "detail": "pas-toranzo-corvera,sgl-beaumont-trail,sgl-val-trail"
+  },
+  {
+   "step": "M3.2 con la licencia de cada trazado a la vista",
+   "ok": true,
+   "detail": "Paseos documentados (línea granate; toca uno para prepararlo): Uso libre y gratuito · © Ministerio de Agricultura, Pesca y Alimentación | Paseos documentados (línea granate; toca uno para prepararlo):"
+  },
+  {
+   "step": "M3.3 un paseo sin trazado reutilizable no se dibuja (no se inventa la línea)",
+   "ok": true,
+   "detail": "pas-river-forest,sgl-forest-walk,pas-ruyemas-beechwood,pisuena-la-garma"
+  },
+  {
+   "step": "M3.4 cada paseo dibujado tiene su encuadre",
+   "ok": true,
+   "detail": "Luena | Toda la región | Camino Natural del Valle de Toranzo, ruta de Corvera | Saint-Germain-en-Laye | Acuífero de Champigny | Toda la región | Sendero de descubrimiento de la Étoile de Beaumont | Sendero del Val, llamado de la Salamandra"
+  },
+  {
+   "step": "M3.5 al encuadrarlo, el trazado se lee entero dentro del mapa",
+   "ok": true,
+   "detail": "{\"h\":131.31085205078125,\"w\":28.837677001953125,\"inside\":true}"
+  },
+  {
+   "step": "M3.6 tocar el paseo en el mapa lo prepara: su lugar, tiempo bastante y la propuesta abierta",
+   "ok": true,
+   "detail": "{\"place\":\"es-pas\",\"minutes\":180,\"hash\":\"#salidas\",\"open\":true}"
+  },
+  {
+   "step": "M3.7 la ficha del lugar dice qué hay esa semana allí, solo fichas en temporada y de ese lugar",
+   "ok": true,
+   "detail": "beech-budburst,riparian-song,forest-floor,dipper-river"
+  },
+  {
+   "step": "M3.8 enumera sus salidas verificadas, y la dibujada se abre desde la ficha",
+   "ok": true,
+   "detail": "[3,[\"pas-toranzo-corvera\"]]"
+  },
+  {
+   "step": "M3.9 y qué sabe de él cada proyecto de la cartera: los doce, con su relación (dato, contexto o nada)",
+   "ok": true,
+   "detail": "caudal-ecologico:data sub-nocte:context vigia-incendios:context centinela-natura:context estado-iba:context riesgo-tendidos-aves:context observatorio-alegaciones:context grafo-promotores:context depuracion-y-bano:context vigilancia-humedales:none acuiferos-francia:none zona-inundable:none"
+  },
+  {
+   "step": "M3.10 con la fecha en que se leyeron",
+   "ok": true,
+   "detail": "2026-12-21"
+  },
+  {
+   "step": "M3.11 sin desbordar a 390",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "M3.12 y sin pedir nada fuera de la propia edición",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P1.1 cada pregunta dice qué se sabe; sin campaña, que aún no hay resultado colectivo",
+   "ok": true,
+   "detail": "[\"none\",\"none\",\"none\",\"none\"]"
+  },
+  {
+   "step": "P1.2 con resultado publicado: por zona, aportaciones, esfuerzo y respuestas",
+   "ok": true,
+   "detail": "Z-A 7 1 h 10 min 4 con detección · 3 buscado sin detectar"
+  },
+  {
+   "step": "P1.3 una celda bajo el umbral se oculta entera, sin número",
+   "ok": true,
+   "detail": "Z-B menos de 3: oculto — —"
+  },
+  {
+   "step": "P1.4 si una respuesta tiene menos del umbral, se da el recuento pero no el reparto",
+   "ok": true,
+   "detail": "Z-C 5 50 min respuestas ocultas (alguna tiene menos de 3)"
+  },
+  {
+   "step": "P1.5 una zona sin aportaciones dice «ninguna», no la oculta",
+   "ok": true,
+   "detail": "Z-D 0 0 min ninguna"
+  },
+  {
+   "step": "P1.6 dice de qué campaña y con qué base, y cuántas zonas tienen respuesta",
+   "ok": true,
+   "detail": "n detectar Z-B menos de 3: oculto — — Z-C 5 50 min respuestas ocultas (alguna tiene menos de 3) Z-D 0 0 min ninguna 1 de 4 zonas tienen ya una respuesta publicable. Campaña c-prueba · aportaciones aceptadas, con consentimiento vigente y publicación autorizada."
+  },
+  {
+   "step": "P1.7 un resultado ilegible o repartido entre campañas se dice como tal, no como ausencia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "P1.8 sin desbordar a 390",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "E1.1 en Android, Mi mundo dice de dónde salen los datos que se ven (los del paquete) y que aún no se ha buscado",
+   "ok": true,
+   "detail": "{\"kind\":\"android\",\"text\":\"Aún no se ha buscado. · la que lleva la aplicación\",\"apply\":false,\"auto\":true,\"busy\":false,\"h\":44,\"over\":0}"
+  },
+  {
+   "step": "E1.2 con una edición descargada y verificada, ofrece abrirla y dice su fecha",
+   "ok": true,
+   "detail": "Edición nueva lista (21 de diciembre de 2026): se abrirá la próxima vez que inicies la aplicación. · la que lleva la aplicación"
+  },
+  {
+   "step": "E1.3 abrir, dejar de buscar sola y buscar ahora llegan al puente tal cual",
+   "ok": true,
+   "detail": "apply,auto:false,check:true"
+  },
+  {
+   "step": "E1.4 sin cobertura lo dice y sigue con la edición que ya tenía (la descargada)",
+   "ok": true,
+   "detail": "Sin conexión: se conserva la edición que tienes. · descargada"
+  },
+  {
+   "step": "E1.5 mientras descarga dice cuánto lleva y no deja pedirlo dos veces",
+   "ok": true,
+   "detail": "Descargando: 3 de 34 archivos · la que lleva la aplicación"
   },
   {
    "step": "sin errores de script en todo el recorrido",

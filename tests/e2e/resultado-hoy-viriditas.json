@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T18:11:17.100Z",
+ "when": "2026-12-22T11:15:05.481Z",
  "phone": "emulated (Edge device metrics, 390 px)",
  "ok": 25,
  "total": 25,
@@ -7,12 +7,12 @@
   {
    "step": "H0 la página lleva las cifras de las ediciones archivadas y la vigente",
    "ok": true,
-   "detail": "2026-12-18/r1,2026-12-19/r1,2026-12-19/r2 · vigente 2026-12-19/r2"
+   "detail": "2026-12-18/r1,2026-12-19/r1,2026-12-19/r2,2026-12-20/r1,2026-12-21/r1,2026-12-21/r2 · vigente 2026-12-21/r2"
   },
   {
    "step": "H1 desde la última visita compara valores de la misma medida y dice el solape de las ventanas",
    "ok": true,
-   "detail": "compared | Carandía: 7 de 30 días (del 18 de noviembre al 17 de diciembre de 2026) → 6 de 30 días (del 19 de noviembre al 18 de diciembre de 2026). Las dos ventanas comparten 29 días. Último dato: 6,646 → 9,597 m³/s (17 de diciembre → 18 de diciembre)."
+   "detail": "compared | Carandía: 5 de 30 días (del 20 de noviembre al 19 de diciembre de 2026) → 4 de 30 días (del 21 de noviembre al 20 de diciembre de 2026). Las dos ventanas comparten 29 días. Último dato: 7,537 → 103,394 m³/s (19 de diciembre → 20 de diciembre)."
   },
   {
    "step": "H2 la rama de Viriditas del lugar aparece en Hoy con su última visita y el intervalo de su año",
@@ -72,7 +72,7 @@
   {
    "step": "V7 la sustituta enlaza con la serie previa, mismo árbol, análisis aparte",
    "ok": true,
-   "detail": "{\"s\":{\"id\":\"PAS-T1B\",\"visits\":[],\"created\":\"2026-12-21\",\"previous\":\"PAS-T1\",\"analysis\":\"aparte\",\"place\":\"es-pas\",\"plot\":\"PB\",\"tree\":\"B01\",\"branch\":\"R2\"},\"note\":\"Sustituta de PAS-T1: se analiza aparte y no cuenta como árbol nuevo.\"}"
+   "detail": "{\"s\":{\"id\":\"PAS-T1B\",\"visits\":[],\"created\":\"2026-12-22\",\"previous\":\"PAS-T1\",\"analysis\":\"aparte\",\"place\":\"es-pas\",\"plot\":\"PB\",\"tree\":\"B01\",\"branch\":\"R2\"},\"note\":\"Sustituta de PAS-T1: se analiza aparte y no cuenta como árbol nuevo.\"}"
   },
   {
    "step": "V8 tras recargar, serie cerrada y sustituta siguen ahí",

@@ -80,3 +80,20 @@ MARKED_TREES = _svg(
 
 CARD_ART = {"beech-budburst": BUDS, "riparian-song": RIPARIAN, "flower-visitors": FLOWER, "winter-water": WATER_REACH,
             "forest-floor": FOREST_FLOOR, "tree-marking": MARKED_TREES}
+
+# A card without a drawing of its own shows the scene of its habitat: a schematic aid, never a portrait of the species.
+HABITAT_ART = {"riparian": RIPARIAN, "meadow": FLOWER, "forest": FOREST_FLOOR, "village": FLOWER, "sky": RIPARIAN}
+
+
+def _fill() -> None:
+    from . import catalog
+    try:
+        from .illustrations_cards import ART as own
+    except ImportError:
+        own = {}
+    for c in catalog.CARDS:
+        if c["id"] not in CARD_ART:
+            CARD_ART[c["id"]] = own.get(c["id"]) or HABITAT_ART[c["habitat"]]
+
+
+_fill()

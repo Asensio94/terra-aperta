@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T17:57:36.357Z",
+ "when": "2026-12-22T11:07:55.088Z",
  "phone": "emulated (Edge device metrics)",
  "ok": 98,
  "total": 98,
@@ -307,12 +307,12 @@
   {
    "step": "A4 al abrir: lo publicado hasta hoy, con la edición vigente",
    "ok": true,
-   "detail": "Lo publicado hasta el 21 de diciembre de 2026. Edición del 19 de diciembre de 2026, revisión 2."
+   "detail": "Lo publicado hasta el 22 de diciembre de 2026. Edición del 21 de diciembre de 2026, revisión 2."
   },
   {
    "step": "A4 hoy: el Pas dice su caudal y su fecha",
    "ok": true,
-   "detail": "Carandía, 18 de diciembre de 2026: 9,60 m³/s de media diaria (mínimo de referencia 2,65)"
+   "detail": "Carandía, 20 de diciembre de 2026: 103,39 m³/s de media diaria (mínimo de referencia 2,65)"
   },
   {
    "step": "A4 publicado hasta el 18: la edición de ese día, no la corrección posterior",
@@ -397,7 +397,7 @@
   {
    "step": "A5 publicado hasta una fecha anterior: las visitas posteriores no cuentan",
    "ok": true,
-   "detail": "1 visita"
+   "detail": "0 visitas"
   },
   {
    "step": "A6 elegir en el mapa marca la fila y abre la ficha del lugar",
@@ -427,12 +427,12 @@
   {
    "step": "A7 fechas, cifras y plurales en francés",
    "ok": true,
-   "detail": "Ce qui était publié au 21 décembre 2026. Édition du 19 décembre 2026, révision 2. · 2 visites"
+   "detail": "Ce qui était publié au 22 décembre 2026. Édition du 21 décembre 2026, révision 2. · 2 visites"
   },
   {
    "step": "A7 la semana del calendario, en francés",
    "ok": true,
-   "detail": "Semaine du 21 au 27 décembre 2026 · 3 phénomènes dans la fenêtre générale"
+   "detail": "Semaine du 21 au 27 décembre 2026 · 17 phénomènes dans la fenêtre générale"
   },
   {
    "step": "A7 en el teléfono las capas empiezan plegadas",
@@ -442,12 +442,12 @@
   {
    "step": "A8 la marca del calendario está en el día de hoy",
    "ok": true,
-   "detail": "x=354.5, día 355"
+   "detail": "x=355.5, día 356"
   },
   {
    "step": "A8 al planificar el 20 de abril de 2027 el calendario se mueve a esa semana",
    "ok": true,
-   "detail": "Semana del 19 al 25 de abril de 2027 · 4 fenómenos dentro de su ventana general"
+   "detail": "Semana del 19 al 25 de abril de 2027 · 20 fenómenos dentro de su ventana general"
   },
   {
    "step": "A8 cada ficha dice si está en su ventana ese día",
@@ -462,12 +462,12 @@
   {
    "step": "A8 duraciones y motivos legibles",
    "ok": true,
-   "detail": "20 min · Motivo: 2 paradas de temporada · cabe en el tiempo (20 min)"
+   "detail": "Esfuerzo del plan: 25 min · 3 paradas · Motivo: 3 paradas de temporada · cabe en el tiempo (25 min)"
   },
   {
    "step": "A8 cada fenómeno lleva una ilustración propia, sin recursos de terceros",
    "ok": true,
-   "detail": "6 fichas"
+   "detail": "49 fichas"
   },
   {
    "step": "A9 ninguna petición fuera del propio origen",
@@ -482,7 +482,7 @@
   {
    "step": "A10 sin red: el mapa, sus herramientas y el tiempo siguen funcionando",
    "ok": true,
-   "detail": "61 trazos"
+   "detail": "70 trazos · Carandía, 20 de diciembre de 2026: 103,39 m³/s de media diaria (mínimo de referencia 2,65)"
   },
   {
    "step": "A10 sin red: las visitas del dispositivo siguen en el mapa",

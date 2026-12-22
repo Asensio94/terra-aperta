@@ -11,7 +11,7 @@ const Base = typeof module === 'object' ? require('./plataforma.js') : globalThi
 const {addDays, fmtDate, fmtRange, plural, fmtMinutes, mineFor} = Base;
 
 const FULL = {x: 0, y: 0, w: 420, h: 300};
-const MAX_ZOOM = 16;
+const MAX_ZOOM = 32;                  // enough to read a two-kilometre walk inside a region
 
 // A period of `span` days that ends on `date`.
 const periodOf = (date, span) => ({from: addDays(date, -(span - 1)), to: date});
@@ -211,6 +211,7 @@ function waterOf(pid) {
   const rev = revisionAt(DATA.revisions, state.date, state.mode, pid);
   if (!rev) return {text: state.mode === 'observed' ? S.no_period : S.no_rev, rev: null};
   const w = rev.water[pid];
+  if (state.mode === 'observed' && w && w.days) return {text: w.days[state.date] || S.no_day, rev};
   return {text: w ? w.text : DATA.no_water, rev};
 }
 function local() {
@@ -315,6 +316,17 @@ function drawSelection() {
     <p><a class="btn" href="${esc(new URL(p.href, HERE).href)}">${esc(S.open_place.replace('{p}', p.name))}</a></p>`;
 }
 for (const a of $$('a[data-entity]')) a.addEventListener('click', e => { e.preventDefault(); select(a.dataset.entity, false); });
+// A documented walk drawn on the map: touching it prepares that outing (its place, and time enough to walk it).
+for (const a of $$('a[data-walk]')) a.addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  const need = +a.dataset.walkMinutes || 0, opts = [...planForm.minutes.options].map(o => +o.value).sort((x, y) => x - y);
+  planForm.place.value = a.dataset.walkPlace;
+  planForm.minutes.value = String(opts.find(v => v >= need + 15) || opts[opts.length - 1]);
+  X.implicit = false; markSel(a.dataset.walkPlace); planForm.requestSubmit();
+  location.hash = '#salidas';
+  requestAnimationFrame(() => { const card = document.querySelector(`[data-route-ok="${a.dataset.walk}"]`), open = card && card.querySelector('[data-route-open]');
+    if (card && card.classList.contains('collapsed') && open) open.click(); else if (card) card.scrollIntoView({block: 'start'}); });
+});
 for (const tr of $$('[data-entity-row]')) tr.addEventListener('click', e => { if (!e.target.closest('a')) select(tr.dataset.entityRow, false); });
 
 // ---------------------------------------------------------------- natural calendar: marker, window and place

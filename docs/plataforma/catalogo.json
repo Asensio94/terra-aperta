@@ -13,6 +13,7 @@
    "group": "plants",
    "habitat": "forest",
    "id": "beech-budburst",
+   "minutes": 10,
    "name": {
     "es": "Brotación del haya",
     "fr": "Débourrement du hêtre"
@@ -54,6 +55,7 @@
    "group": "birds",
    "habitat": "riparian",
    "id": "riparian-song",
+   "minutes": 10,
    "name": {
     "es": "Cantos en la ribera",
     "fr": "Chants en ripisylve"
@@ -65,7 +67,9 @@
    "places": [
     "es-pas",
     "es-luena",
-    "fr-saint-germain"
+    "es-pisuena",
+    "fr-saint-germain",
+    "fr-hg103"
    ],
    "rule": {
     "es": "Sin fuente específica verificada para este lugar y semana: se propone escuchar, no se promete especie.",
@@ -95,6 +99,7 @@
    "group": "insects",
    "habitat": "meadow",
    "id": "flower-visitors",
+   "minutes": 10,
    "name": {
     "es": "Visitantes de flores",
     "fr": "Visiteurs des fleurs"
@@ -124,8 +129,8 @@
   },
   {
    "confusions": {
-    "es": "Lo que ves no es el caudal de Carandía.",
-    "fr": "Ce que tu vois n’est pas le débit de Carandía."
+    "es": "Lo que ves no es un caudal: una foto no sustituye a la estación de aforo.",
+    "fr": "Ce que tu vois n’est pas un débit : une photo ne remplace pas la station de mesure."
    },
    "evidence": "edition",
    "fallback": {
@@ -135,6 +140,7 @@
    "group": "habitat",
    "habitat": "riparian",
    "id": "winter-water",
+   "minutes": 5,
    "name": {
     "es": "El agua del tramo",
     "fr": "L’eau du tronçon"
@@ -145,7 +151,8 @@
    },
    "places": [
     "es-pas",
-    "es-luena"
+    "es-luena",
+    "es-pisuena"
    ],
    "rule": {
     "es": "Cambio del hábitat, no organismo: el tramo de siempre se puede fotografiar cualquier semana.",
@@ -175,6 +182,7 @@
    "group": "habitat",
    "habitat": "forest",
    "id": "forest-floor",
+   "minutes": 5,
    "name": {
     "es": "El suelo del bosque",
     "fr": "Le sol forestier"
@@ -215,6 +223,7 @@
    "group": "habitat",
    "habitat": "forest",
    "id": "tree-marking",
+   "minutes": 5,
    "name": {
     "es": "Señalamiento de árboles",
     "fr": "Martelage"
@@ -240,6 +249,3220 @@
     "from": "10-01",
     "to": "05-31"
    }
+  },
+  {
+   "confusions": {
+    "es": "El joven es pardo moteado, sin naranja.",
+    "fr": "Le jeune est brun tacheté, sans orange."
+   },
+   "ethics": {
+    "es": "No uses reclamos grabados para atraerlo: estresa a un ave territorial.",
+    "fr": "Pas de repasse : cela stresse un oiseau territorial."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no ves al ave, anota solo el canto grabado: sirve igual como observación sonora.",
+    "fr": "Si l'oiseau reste caché, note seulement le chant enregistré : c'est une observation sonore valable."
+   },
+   "group": "birds",
+   "habitat": "forest",
+   "id": "robin-winter-song",
+   "minutes": 10,
+   "name": {
+    "es": "Petirrojo: canto de invierno",
+    "fr": "Rouge-gorge : chant d'hiver"
+   },
+   "peak": "12-01..02-15",
+   "photo": {
+    "es": "Quieto, a 8–15 m, con tele; encuadra el pecho y el ojo; luz lateral de primera hora. Graba el canto aparte.",
+    "fr": "Immobile, à 8–15 m, avec téléobjectif ; cadre poitrine et œil ; lumière rasante du matin. Enregistre le chant à part."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Erithacus rubecula",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/petirrojo-europeo/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/rougegorge.familier.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Cara, garganta y pecho naranja con borde gris; dorso pardo oliváceo. Canta también en otoño-invierno para defender territorio.",
+    "fr": "Face, gorge et poitrine orange bordées de gris ; dos brun olive. Il chante aussi en automne-hiver pour défendre son territoire."
+   },
+   "version": 1,
+   "what": {
+    "es": "Un pájaro con el pecho naranja cantando desde una rama a media altura en plena estación fría.",
+    "fr": "Un oiseau à poitrine orange chantant sur une branche mi-hauteur en pleine saison froide."
+   },
+   "where": {
+    "es": "Setos, linderos y bosque claro con sotobosque, también riberas y jardines.",
+    "fr": "Haies, lisières et bois clair avec sous-bois, aussi ripisylves et jardins."
+   },
+   "window": {
+    "from": "11-01",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Reyezuelo o chochín grande de lejos; la lavandera cascadeña es amarilla y estilizada.",
+    "fr": "De loin, un gros troglodyte ; la bergeronnette des ruisseaux est jaune et élancée."
+   },
+   "ethics": {
+    "es": "En primavera evita pasar largo rato junto a taludes y puentes donde puede criar; no busques el nido.",
+    "fr": "Au printemps, évite de stationner près des talus et ponts où il peut nicher ; ne cherche pas le nid."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no está, busca excrementos blancos sobre piedras del cauce y revisa a otras horas.",
+    "fr": "S'il est absent, cherche des fientes blanches sur les pierres et reviens à une autre heure."
+   },
+   "group": "birds",
+   "habitat": "riparian",
+   "id": "dipper-river",
+   "minutes": 10,
+   "name": {
+    "es": "Mirlo acuático",
+    "fr": "Cincle plongeur"
+   },
+   "peak": "02-15..05-15",
+   "photo": {
+    "es": "Desde la orilla opuesta, a 15 m o más, sin entrar al cauce; encuadra el babero y la piedra de posada; velocidad rápida.",
+    "fr": "Depuis la rive opposée, à 15 m ou plus, sans entrer dans le lit ; cadre le plastron et la pierre de repos ; vitesse rapide."
+   },
+   "places": [
+    "es-pas",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Cinclus cinclus",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/mirlo-acuatico-europeo/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/cincle.plongeur.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Silueta rechoncha de cola corta; pecho blanco nítido sobre fondo pardo oscuro; vuelo rasante sobre el agua y ritmo de flexiones.",
+    "fr": "Silhouette trapue à queue courte ; plastron blanc net sur fond brun sombre ; vol rasant et flexions rythmées."
+   },
+   "version": 1,
+   "what": {
+    "es": "Un pájaro oscuro con babero blanco que se posa en piedras del cauce, flexiona las patas y se zambulle.",
+    "fr": "Un oiseau sombre à bavette blanche qui se pose sur les pierres du lit, fléchit les pattes et plonge."
+   },
+   "where": {
+    "es": "Tramos de río de montaña, aguas limpias y rápidas con piedras emergidas.",
+    "fr": "Tronçons de rivière de montagne, eaux claires et rapides avec pierres émergées."
+   },
+   "window": {
+    "from": "01-01",
+    "to": "12-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Lavandera boyera (dorso verdoso, cola corta) y blanca (sin amarillo).",
+    "fr": "Bergeronnette printanière (dos verdâtre, queue courte) et grise (sans jaune)."
+   },
+   "ethics": {
+    "es": "Evita acercarte a muros y puentes con posibles nidos entre marzo y agosto.",
+    "fr": "Évite d'approcher murs et ponts susceptibles d'abriter un nid de mars à août."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Prueba en un puente o azud al amanecer, o en otro tramo con corriente.",
+    "fr": "Essaie à un pont ou un seuil à l'aube, ou sur un autre tronçon courant."
+   },
+   "group": "birds",
+   "habitat": "riparian",
+   "id": "grey-wagtail-stream",
+   "minutes": 10,
+   "name": {
+    "es": "Lavandera cascadeña",
+    "fr": "Bergeronnette des ruisseaux"
+   },
+   "peak": "03-01..07-31",
+   "photo": {
+    "es": "Desde 10–15 m, esperando junto a una piedra; busca el perfil con cola larga y el dorso gris.",
+    "fr": "Depuis 10–15 m, en attendant près d'une pierre ; vise le profil à longue queue et le dos gris."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Motacilla cinerea",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/lavandera-cascadena/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/bergeronnette.des.ruisseaux.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Dorso gris ceniza, obispillo y partes inferiores amarillos, cola muy larga; el macho en cría lleva babero negro.",
+    "fr": "Dos gris cendré, croupion et dessous jaunes, très longue queue ; le mâle nuptial porte une bavette noire."
+   },
+   "version": 1,
+   "what": {
+    "es": "Un ave estilizada de vientre amarillo que sacude la cola sin parar junto al agua.",
+    "fr": "Un oiseau élancé à ventre jaune qui bat la queue sans cesse au bord de l'eau."
+   },
+   "where": {
+    "es": "Orillas pedregosas de ríos y arroyos, azudes y presas; en invierno también tramos bajos y charcas.",
+    "fr": "Berges caillouteuses de rivières et ruisseaux, seuils et barrages ; l'hiver aussi tronçons bas et mares."
+   },
+   "window": {
+    "from": "01-01",
+    "to": "12-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Carbonero garrapinos y herrerillo: más pequeños.",
+    "fr": "Mésange noire et mésange bleue : plus petites."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si el bosque está mudo, prueba un seto o el borde del pueblo.",
+    "fr": "Si le bois est silencieux, essaie une haie ou la lisière du village."
+   },
+   "group": "birds",
+   "habitat": "forest",
+   "id": "great-tit-flocks",
+   "minutes": 10,
+   "name": {
+    "es": "Carbonero común y bandos mixtos de invierno",
+    "fr": "Mésange charbonnière et bandes mixtes d'hiver"
+   },
+   "peak": "11-15..02-15",
+   "photo": {
+    "es": "Pasa 10 minutos quieto junto a una zona con bandos; usa ráfaga y enfoca el ojo.",
+    "fr": "Reste 10 minutes immobile près d'une zone à bandes ; rafale et mise au point sur l'œil."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Parus major",
+   "sources": [
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/mesange.charbonniere.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Cabeza negra con mejillas blancas y banda negra central en el pecho amarillo; más ancha en el macho.",
+    "fr": "Tête noire à joues blanches et bande noire médiane sur la poitrine jaune ; plus large chez le mâle."
+   },
+   "version": 1,
+   "what": {
+    "es": "Bandos mixtos de páridos, trepadores y agateadores recorriendo el bosque.",
+    "fr": "Bandes mixtes de mésanges, sittelles et grimpereaux parcourant le bois."
+   },
+   "where": {
+    "es": "Robledal, hayedo y bosque de ribera; en invierno, bordes de pueblos y comederos.",
+    "fr": "Chênaie, hêtraie et ripisylve ; en hiver, lisières de villages et mangeoires."
+   },
+   "window": {
+    "from": "10-15",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Carbonero común (más grande, cabeza negra).",
+    "fr": "Mésange charbonnière (plus grosse, tête noire)."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Escucha el silbido repetido del trepador en robles viejos.",
+    "fr": "Écoute le sifflement répété de la sittelle dans les vieux chênes."
+   },
+   "group": "birds",
+   "habitat": "forest",
+   "id": "blue-tit-nuthatch",
+   "minutes": 10,
+   "name": {
+    "es": "Herrerillo y trepador azul",
+    "fr": "Mésange bleue et sittelle torchepot"
+   },
+   "peak": "10-15..03-15",
+   "photo": {
+    "es": "Fotografía el tronco desde 8–12 m; el trepador se detiene unos segundos: espera con el foco ya hecho.",
+    "fr": "Photographie le tronc depuis 8–12 m ; la sittelle s'arrête quelques secondes : prépare la mise au point."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Cyanistes caeruleus; Sitta europaea",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/herrerillo-comun/"
+    },
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/trepador-azul/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/mesange.bleue.html"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/sittelle.torchepot.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Herrerillo: gorra azul, collar oscuro, mejillas blancas. Trepador: dorso azulado, antifaz negro y flancos teja; baja cabeza abajo.",
+    "fr": "Mésange bleue : calotte bleue, collier sombre, joues blanches. Sittelle : dos gris-bleu, bandeau noir et flancs roux ; descend la tête en bas."
+   },
+   "version": 1,
+   "what": {
+    "es": "Un ave azul y amarilla colgando de ramitas y otra que baja por el tronco cabeza abajo.",
+    "fr": "Un oiseau bleu et jaune pendu aux brindilles et un autre qui descend le tronc la tête en bas."
+   },
+   "where": {
+    "es": "Robledal y hayedo maduro, parques y setos arbolados.",
+    "fr": "Chênaie et hêtraie mûres, parcs et haies arborées."
+   },
+   "window": {
+    "from": "01-01",
+    "to": "12-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Urraca: blanca y negra, con brillos azulados y cola larga. Grajilla: gris y negra.",
+    "fr": "Pie bavarde : noire et blanche, à reflets bleutés et longue queue. Choucas : gris et noir."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si no ves aves, busca bellotas con picotazos y suelo removido bajo robles.",
+    "fr": "Sans oiseau, cherche des glands entamés et du sol remué sous les chênes."
+   },
+   "group": "birds",
+   "habitat": "forest",
+   "id": "jay-acorns",
+   "minutes": 10,
+   "name": {
+    "es": "Arrendajo y bellotas",
+    "fr": "Geai des chênes et glands"
+   },
+   "peak": "10-01..11-15",
+   "photo": {
+    "es": "Espera junto a robles con bellotas; encuadra la bellota en el pico y la pluma azul; no te acerques a menos de 15 m.",
+    "fr": "Attends près des chênes à glands ; cadre le gland au bec et la plume bleue ; reste à plus de 15 m."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Garrulus glandarius",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/arrendajo-euroasiatico/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/geai.des.chenes.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Plumaje rosado-ocre, bigotera negra, panel azul turquesa y obispillo blanco en vuelo; grazna áspero.",
+    "fr": "Plumage rosé-ocre, moustache noire, miroir bleu turquoise et croupion blanc en vol ; cri rauque."
+   },
+   "version": 1,
+   "what": {
+    "es": "Un córvido rosado con panel alar azul que entierra bellotas bajo el musgo.",
+    "fr": "Un corvidé rosé à miroir alaire bleu qui enfouit des glands sous la mousse."
+   },
+   "where": {
+    "es": "Robledal y hayedo con claros, parques arbolados.",
+    "fr": "Chênaie et hêtraie avec clairières, parcs arborés."
+   },
+   "window": {
+    "from": "09-15",
+    "to": "11-30"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Pinzón vulgar: tiene barras alares blancas y rabadilla verdosa.",
+    "fr": "Pinson des arbres : barres alaires blanches et croupion verdâtre."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Algunos inviernos no llegan: anota el bando de pinzones de todas formas.",
+    "fr": "Certains hivers ils ne viennent pas : note quand même la bande de pinsons."
+   },
+   "group": "birds",
+   "habitat": "forest",
+   "id": "brambling-flocks",
+   "minutes": 10,
+   "name": {
+    "es": "Pinzón real y bandos de fringílidos",
+    "fr": "Pinson du Nord et bandes de fringilles"
+   },
+   "peak": "12-01..02-15",
+   "photo": {
+    "es": "Fotografía el bando desde un tocón oculto; ráfaga al despegar y encuadra el obispillo.",
+    "fr": "Photographie la bande depuis une souche discrète ; rafale à l'envol, cadre le croupion."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Fringilla montifringilla",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/pinzon-real/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/pinson.du.nord.html"
+    }
+   ],
+   "status": "expected",
+   "traits": {
+    "es": "Obispillo blanco muy visible en vuelo; pecho naranja. Llamada nasal. Su número varía cada invierno según el fruto.",
+    "fr": "Croupion blanc bien visible en vol ; poitrine orange. Cri nasal. Les effectifs varient selon la fructification."
+   },
+   "version": 1,
+   "what": {
+    "es": "Bandos de pinzones en el suelo del hayedo o en rastrojos, con un obispillo blanco al alzar el vuelo.",
+    "fr": "Bandes de pinsons au sol sous les hêtres ou en chaumes, avec croupion blanc à l'envol."
+   },
+   "where": {
+    "es": "Hayedo con hayucos, bordes de campos y prados con setos.",
+    "fr": "Hêtraie à faînes, bordures de champs et prairies à haies."
+   },
+   "window": {
+    "from": "10-20",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Zorzal común: sin ceja marcada ni flancos rojos.",
+    "fr": "Grive musicienne : sans sourcil marqué ni flancs roux."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Revisa setos con bayas tras una helada.",
+    "fr": "Inspecte les haies à baies après une gelée."
+   },
+   "group": "birds",
+   "habitat": "meadow",
+   "id": "redwing-thrush",
+   "minutes": 10,
+   "name": {
+    "es": "Zorzal alirrojo",
+    "fr": "Grive mauvis"
+   },
+   "peak": "12-01..02-15",
+   "photo": {
+    "es": "Desde un coche aparcado o parapeto, a 20 m; encuadra ceja y flanco.",
+    "fr": "Depuis une voiture ou un abri, à 20 m ; cadre sourcil et flanc."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Turdus iliacus",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/zorzal-alirrojo/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/grive.mauvis.html"
+    }
+   ],
+   "status": "expected",
+   "traits": {
+    "es": "Ceja crema marcada y flancos rojizos; pecho listado.",
+    "fr": "Sourcil crème marqué et flancs roux ; poitrine striée."
+   },
+   "version": 1,
+   "what": {
+    "es": "Bandos de zorzales con ceja blanca que comen bayas o buscan lombrices en prados.",
+    "fr": "Bandes de grives à sourcil blanc qui mangent baies ou cherchent des vers en prairie."
+   },
+   "where": {
+    "es": "Prados con setos, acebos y espinos, campiña abierta.",
+    "fr": "Prairies à haies, houx et aubépines, campagne ouverte."
+   },
+   "window": {
+    "from": "11-01",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Garza real: pliega el cuello al volar.",
+    "fr": "Héron cendré : cou replié en vol."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Consulta el pasillo migratorio en portales como LPO o Trektellen antes de salir.",
+    "fr": "Consulte les alertes de migration (LPO, Trektellen) avant de sortir."
+   },
+   "group": "birds",
+   "habitat": "sky",
+   "id": "crane-autumn-passage",
+   "minutes": 10,
+   "name": {
+    "es": "Paso otoñal de grullas",
+    "fr": "Passage automnal des grues cendrées"
+   },
+   "peak": null,
+   "photo": {
+    "es": "Mira arriba al oír el grito; foto del bando con el cielo despejado, ráfaga corta, sin zoom excesivo.",
+    "fr": "Regarde en l'air au cri ; photo de la bande en ciel dégagé, rafale courte, sans zoom excessif."
+   },
+   "places": [
+    "fr-saint-germain",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Grus grus",
+   "sources": [
+    {
+     "body": "LPO Champagne-Ardenne",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://champagne-ardenne.lpo.fr/grue-cendree/pesentation-de-la-grue-cendree/la-migration-c-est-quand"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/grue.cendree.html"
+    }
+   ],
+   "status": "expected",
+   "traits": {
+    "es": "Cuello y patas extendidos en vuelo; grito resonante audible a más de un kilómetro; formación en V o línea.",
+    "fr": "Cou et pattes tendus en vol ; cri sonore audible à plus d'un kilomètre ; formation en V ou ligne."
+   },
+   "version": 1,
+   "what": {
+    "es": "Bandadas en V con graznidos sonoros, a gran altura. Pasan por oleadas y el eje principal queda más al este: aquí es posible, no seguro.",
+    "fr": "Vols en V à cris sonores, très haut. Ils passent par vagues et l'axe principal est plus à l'est : ici c'est possible, pas certain."
+   },
+   "where": {
+    "es": "Cielo abierto desde claros del bosque o terrazas del Sena.",
+    "fr": "Ciel ouvert depuis clairières ou terrasses de la Seine."
+   },
+   "window": {
+    "from": "10-15",
+    "to": "11-30"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Pico dorsiblanco o mediano (poco habituales); revisa el patrón de la cabeza.",
+    "fr": "Pic mar ou syriaque (peu fréquents) ; vérifie le dessin de la tête."
+   },
+   "ethics": {
+    "es": "No te acerques a árboles con huecos de nido.",
+    "fr": "N'approche pas des arbres à cavités de nid."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Graba el tamborileo (10 s) aunque no veas al ave.",
+    "fr": "Enregistre le tambourinage (10 s) même sans voir l'oiseau."
+   },
+   "group": "birds",
+   "habitat": "forest",
+   "id": "great-spotted-drumming",
+   "minutes": 10,
+   "name": {
+    "es": "Pico picapinos tamborileando",
+    "fr": "Pic épeiche en tambourinage"
+   },
+   "peak": "02-15..04-15",
+   "photo": {
+    "es": "Localiza el sonido, párate a 20 m y espera; encuadra la mancha roja y el tronco.",
+    "fr": "Repère le son, arrête-toi à 20 m et attends ; cadre la tache rouge et le tronc."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Dendrocopos major",
+   "sources": [
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.oiseaux.net/oiseaux/pic.epeiche.html"
+    },
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/pico-picapinos/"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Dorso blanquinegro con hombro blanco; nuca roja en el macho; subcaudales rojos.",
+    "fr": "Dos noir et blanc à épaulette blanche ; nuque rouge chez le mâle ; sous-caudales rouges."
+   },
+   "version": 1,
+   "what": {
+    "es": "Un repiqueteo seco y muy rápido sobre una rama o tronco muerto.",
+    "fr": "Un roulement sec et très rapide sur une branche ou un tronc mort."
+   },
+   "where": {
+    "es": "Robledal, hayedo, bosque de ribera y parques.",
+    "fr": "Chênaie, hêtraie, ripisylve et parcs."
+   },
+   "window": {
+    "from": "02-01",
+    "to": "05-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Avión común (obispillo blanco, cola corta) y vencejo (todo oscuro).",
+    "fr": "Hirondelle de fenêtre (croupion blanc, queue courte) et martinet (tout sombre)."
+   },
+   "ethics": {
+    "es": "No te acerques a nidos bajo aleros.",
+    "fr": "Ne t'approche pas des nids sous les avant-toits."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Anota la fecha del primer ejemplar; si no hay, comprueba otra semana.",
+    "fr": "Note la date de la première ; sinon, revérifie la semaine suivante."
+   },
+   "group": "birds",
+   "habitat": "sky",
+   "id": "swallow-arrival",
+   "minutes": 10,
+   "name": {
+    "es": "Golondrina común: llegada",
+    "fr": "Hirondelle rustique : arrivée"
+   },
+   "peak": "04-10..05-10",
+   "photo": {
+    "es": "Cuando se posan en un cable, a 10–15 m; encuadra garganta roja y cola.",
+    "fr": "Quand elles se posent sur un fil, à 10–15 m ; cadre gorge rouge et queue."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Hirundo rustica",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/golondrina-comun/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/hirondelle.rustique.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Frente y garganta rojas, collar negro, cola larga y ahorquillada, dorso azul metálico.",
+    "fr": "Front et gorge rouges, collier noir, longue queue fourchue, dos bleu métallique."
+   },
+   "version": 1,
+   "what": {
+    "es": "Las primeras golondrinas llegando a cuadras, puentes y cables.",
+    "fr": "Les premières hirondelles arrivant aux étables, ponts et fils."
+   },
+   "where": {
+    "es": "Pueblos, cabañas y prados, siempre cerca del agua o del ganado.",
+    "fr": "Villages, cabanes et prairies, près d'eau ou de bétail."
+   },
+   "window": {
+    "from": "03-15",
+    "to": "10-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Golondrina y avión: vientre claro y cola más larga.",
+    "fr": "Hirondelles : ventre clair et queue plus longue."
+   },
+   "ethics": {
+    "es": "No molestes colonias en huecos de edificios.",
+    "fr": "Ne dérange pas les colonies dans les cavités des bâtiments."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si hay nubes bajas, espera a una tarde despejada.",
+    "fr": "Si le ciel est bas, attends un soir dégagé."
+   },
+   "group": "birds",
+   "habitat": "sky",
+   "id": "swift-summer",
+   "minutes": 10,
+   "name": {
+    "es": "Vencejo común",
+    "fr": "Martinet noir"
+   },
+   "peak": "05-10..07-20",
+   "photo": {
+    "es": "Mira hacia arriba; usa velocidad rápida y deja salir el bando por el encuadre.",
+    "fr": "Regarde en l'air ; vitesse rapide et laisse la bande traverser le cadre."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Apus apus",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/vencejo-comun/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/martinet.noir.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Silueta de ballesta, todo oscuro, alas largas; no se posa en el suelo.",
+    "fr": "Silhouette en arbalète, tout sombre, ailes longues ; ne se pose pas au sol."
+   },
+   "version": 1,
+   "what": {
+    "es": "Bandos que gritan a la altura de los tejados, en las tardes de verano.",
+    "fr": "Bandes criardes à hauteur des toits les soirs d'été."
+   },
+   "where": {
+    "es": "Cielo sobre pueblos, tejados y torres.",
+    "fr": "Ciel au-dessus de villages, toits et clochers."
+   },
+   "window": {
+    "from": "04-20",
+    "to": "08-05"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Gavilán o cernícalo en vuelo; distingue por el canto.",
+    "fr": "Épervier ou faucon crécerelle en vol ; distingue par le chant."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Anota solo si lo oyes: la audición vale como registro.",
+    "fr": "Note si tu l'entends : l'audition suffit comme donnée."
+   },
+   "group": "birds",
+   "habitat": "forest",
+   "id": "cuckoo-song",
+   "minutes": 10,
+   "name": {
+    "es": "Cuco común",
+    "fr": "Coucou gris"
+   },
+   "peak": "04-20..06-10",
+   "photo": {
+    "es": "Es difícil de ver; graba el canto y anota la hora.",
+    "fr": "Difficile à voir ; enregistre le chant et note l'heure."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Cuculus canorus",
+   "sources": [
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/cuco-comun/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/coucou.gris.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Grisáceo, vuelo de pequeño halcón; macho con canto de dos notas.",
+    "fr": "Gris, vol de petit faucon ; mâle au chant bisyllabique."
+   },
+   "version": 1,
+   "what": {
+    "es": "El «cu-cú» de dos notas desde el borde del bosque.",
+    "fr": "Le «cou-cou» à deux notes depuis la lisière."
+   },
+   "where": {
+    "es": "Lindes de bosque, prados con setos y matorral.",
+    "fr": "Lisières, prairies à haies et broussailles."
+   },
+   "window": {
+    "from": "04-10",
+    "to": "07-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Aliso: amentos verdes que pasan a amarillos (hasta 6 cm) y piñitas leñosas pardas del año anterior; el avellano no tiene piñitas.",
+    "fr": "Aulne : chatons verts puis jaunes (jusqu'à 6 cm) et petits cônes ligneux bruns de l'année précédente ; le noisetier n'a pas de cônes."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si el invierno es muy frío, retrasa la visita dos semanas.",
+    "fr": "En hiver très froid, retarde la sortie de deux semaines."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "hazel-catkins",
+   "minutes": 5,
+   "name": {
+    "es": "Amentos de avellano",
+    "fr": "Chatons du noisetier"
+   },
+   "peak": "01-15..02-28",
+   "photo": {
+    "es": "Macro con fondo oscuro; soplar suavemente o sacudir, no cortar ramas.",
+    "fr": "Macro sur fond sombre ; souffle doucement ou secoue, sans couper."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Corylus avellana",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/hazel"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/blog/2025/01/which-trees-have-catkins-and-how-to-tell-them-apart/"
+    },
+    {
+     "body": "Arbolapp (Real Jardín Botánico, CSIC)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.arbolapp.es/en/species/info/corylus-avellana/"
+    },
+    {
+     "body": "AEMET",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.aemet.es/documentos/es/serviciosclimaticos/datosclimatologicos/fenologia/feno_primavera_2008.pdf"
+    },
+    {
+     "body": "AEMET",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.aemet.es/documentos/es/serviciosclimaticos/datosclimatologicos/fenologia/feno_primavera_2010.pdf"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Amentos amarillos colgantes, como colas de cordero, antes de las hojas; las flores femeninas son diminutas yemas en forma de vaso con estilos rojos.",
+    "fr": "Chatons jaunes pendants, comme des queues d'agneau, avant les feuilles ; les fleurs femelles sont de minuscules bourgeons en vase à styles rouges."
+   },
+   "version": 1,
+   "what": {
+    "es": "Amentos amarillos colgando que sueltan polen al golpearlos.",
+    "fr": "Chatons jaunes pendants qui libèrent du pollen au moindre choc."
+   },
+   "where": {
+    "es": "Setos, sotobosque claro y bordes de caminos.",
+    "fr": "Haies, sous-bois clair et bords de chemins."
+   },
+   "window": {
+    "from": "12-15",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Acederilla de los bosques (Oxalis acetosella): hojas en trébol y venas rosadas; también anémona amarilla y ranúnculos.",
+    "fr": "Oxalis petite oseille (Oxalis acetosella) : feuilles en trèfle et veines roses ; aussi anémone fausse-renoncule et renoncules."
+   },
+   "ethics": {
+    "es": "Pisa solo en caminos; no recojas.",
+    "fr": "Reste sur les sentiers ; ne cueille pas."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no florece, busca hojas en grupos en claros húmedos.",
+    "fr": "Si elle ne fleurit pas, cherche les feuilles en touffes dans les clairières humides."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "wood-anemone",
+   "minutes": 5,
+   "name": {
+    "es": "Anémona de bosque",
+    "fr": "Anémone sylvie"
+   },
+   "peak": "03-15..04-30",
+   "photo": {
+    "es": "A ras de suelo, desde arriba y de lado; evita pisar; luz difusa.",
+    "fr": "À ras du sol, du dessus et de côté ; évite de piétiner ; lumière diffuse."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Anemone nemorosa",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/wood-anemone"
+    },
+    {
+     "body": "Woodland Trust (Nature's Calendar)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/flowers/wood-anemone"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Flor blanca (a veces rosada) solitaria sobre hojas muy divididas; florece antes de la brotación del arbolado.",
+    "fr": "Fleur blanche (parfois rosée) solitaire sur feuilles très découpées ; fleurit avant le débourrement des arbres."
+   },
+   "version": 1,
+   "what": {
+    "es": "Alfombras blancas de flores solitarias antes de que el bosque se cierre.",
+    "fr": "Tapis de fleurs blanches solitaires avant la fermeture de la canopée."
+   },
+   "where": {
+    "es": "Sotobosque de robledales y hayedos, suelos frescos.",
+    "fr": "Sous-bois de chênaies et hêtraies, sols frais."
+   },
+   "window": {
+    "from": "03-01",
+    "to": "05-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Jacinto español e híbrido: porte erguido, flores alrededor del tallo, anteras azules (la nativa, crema) y hojas más anchas.",
+    "fr": "Jacinthe d'Espagne et hybride : port dressé, fleurs tout autour de la tige, anthères bleues (crème chez l'indigène) et feuilles plus larges."
+   },
+   "ethics": {
+    "es": "Planta frágil: no pisar ni recolectar.",
+    "fr": "Plante fragile : ne pas piétiner ni cueillir."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no hay, revisa en otras zonas de bosque fresco.",
+    "fr": "Sinon, vérifie d'autres zones de bois frais."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "bluebell-forest",
+   "minutes": 5,
+   "name": {
+    "es": "Jacinto de bosque (jacinthe des bois)",
+    "fr": "Jacinthe des bois"
+   },
+   "peak": "04-20..05-15",
+   "photo": {
+    "es": "Plano bajo con el sotobosque difuminado.",
+    "fr": "Plan bas, sous-bois flou."
+   },
+   "places": [
+    "fr-saint-germain"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Hyacinthoides non-scripta",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bluebell"
+    },
+    {
+     "body": "Woodland Trust (Nature's Calendar)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/flowers/bluebell/"
+    }
+   ],
+   "status": "expected",
+   "traits": {
+    "es": "Racimos que se inclinan hacia un lado con campanillas estrechas.",
+    "fr": "Grappes recourbées d'un côté, clochettes étroites."
+   },
+   "version": 1,
+   "what": {
+    "es": "Nubes azul-violeta bajo robles y carpes, con perfume suave.",
+    "fr": "Nappes bleu-violet sous chênes et charmes, au parfum doux."
+   },
+   "where": {
+    "es": "Sotobosque fresco de robledal-hayedo.",
+    "fr": "Sous-bois frais de chênaie-hêtraie."
+   },
+   "window": {
+    "from": "04-10",
+    "to": "05-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Roble: hojas lobuladas; carpe: hojas dentadas con nervios marcados.",
+    "fr": "Chêne : feuilles lobées ; charme : feuilles dentées à nervures marquées."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Compara con otro hayedo a distinta altitud.",
+    "fr": "Compare avec une autre hêtraie à altitude différente."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "beech-leaf-out",
+   "minutes": 5,
+   "name": {
+    "es": "Brotación del haya",
+    "fr": "Débourrement du hêtre"
+   },
+   "peak": "04-15..05-15",
+   "photo": {
+    "es": "Contraluz hacia el dosel; fondo de tronco gris liso.",
+    "fr": "Contre-jour vers la canopée ; fond de tronc gris lisse."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Fagus sylvatica",
+   "sources": [
+    {
+     "body": "MITECO, Red de Parques Nacionales (Picos de Europa)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/seguimiento/informe_resultados_2021_fenologia_final_tcm30-549699.pdf"
+    },
+    {
+     "body": "AEMET",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.aemet.es/documentos/es/serviciosclimaticos/datosclimatologicos/fenologia/feno_primavera_2010.pdf"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/common-beech"
+    },
+    {
+     "body": "Arbolapp (Real Jardín Botánico, CSIC)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.arbolapp.es/en/species/info/fagus-sylvatica/"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Yemas largas y puntiagudas; hojas jóvenes con borde ciliado.",
+    "fr": "Bourgeons longs et pointus ; jeunes feuilles à bord cilié."
+   },
+   "version": 1,
+   "what": {
+    "es": "Hojas jóvenes verde claro y sedosas que se abren en el hayedo.",
+    "fr": "Jeunes feuilles vert clair et soyeuses qui s'ouvrent en hêtraie."
+   },
+   "where": {
+    "es": "Hayedos y bosque mixto en ladera.",
+    "fr": "Hêtraies et bois mixtes de versant."
+   },
+   "window": {
+    "from": "04-10",
+    "to": "05-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Roble albar (Q. petraea): hojas con pecíolo largo y bellotas sin pedúnculo; también carpe y haya.",
+    "fr": "Chêne sessile (Q. petraea) : feuilles à long pétiole et glands sans pédoncule ; aussi charme et hêtre."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si el roble es de hoja marcescente, busca hojas secas persistentes.",
+    "fr": "Si le chêne est marcescent, cherche les feuilles sèches persistantes."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "oak-leaf-out",
+   "minutes": 5,
+   "name": {
+    "es": "Brotación del roble",
+    "fr": "Débourrement du chêne"
+   },
+   "peak": "04-20..05-15",
+   "photo": {
+    "es": "Primer plano de hoja joven contra cielo.",
+    "fr": "Gros plan de jeune feuille sur ciel."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Quercus robur",
+   "sources": [
+    {
+     "body": "MITECO, Red de Parques Nacionales (Picos de Europa)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/seguimiento/informe_resultados_2021_fenologia_final_tcm30-549699.pdf"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/english-oak"
+    },
+    {
+     "body": "Arbolapp (Real Jardín Botánico, CSIC)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.arbolapp.es/en/species/info/quercus-robur/"
+    },
+    {
+     "body": "AEMET",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.aemet.es/documentos/es/serviciosclimaticos/datosclimatologicos/fenologia/feno_primavera_2008.pdf"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Hoja lobulada con pecíolo muy corto; el roble pedunculado lleva bellotas con pedúnculo.",
+    "fr": "Feuille lobée à pétiole très court ; le chêne pédonculé porte des glands pédonculés."
+   },
+   "version": 1,
+   "what": {
+    "es": "Hojas pequeñas y amentos masculinos que cuelgan al abrir yemas.",
+    "fr": "Petites feuilles et chatons mâles qui pendent à l'ouverture des bourgeons."
+   },
+   "where": {
+    "es": "Robledal y bosque mixto.",
+    "fr": "Chênaie et bois mixtes."
+   },
+   "window": {
+    "from": "04-10",
+    "to": "05-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Nogal u otros árboles de hoja compuesta: las hojas del saúco son opuestas, con 5-7 foliolos dentados y huelen mal al estrujarlas.",
+    "fr": "Noyer ou autres arbres à feuilles composées : les feuilles du sureau sont opposées, à 5-7 folioles dentées et sentent mauvais froissées."
+   },
+   "ethics": {
+    "es": "Foto y observación; sin recolectar para consumo en esta ficha.",
+    "fr": "Observation et photo ; pas de cueillette pour consommation ici."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no florece, revisa a menor altitud.",
+    "fr": "S'il ne fleurit pas, vérifie à plus basse altitude."
+   },
+   "group": "plants",
+   "habitat": "village",
+   "id": "elder-flowering",
+   "minutes": 5,
+   "name": {
+    "es": "Floración del saúco",
+    "fr": "Floraison du sureau noir"
+   },
+   "peak": "05-15..06-15",
+   "photo": {
+    "es": "Fotografía los insectos visitantes también; no arranques ramas.",
+    "fr": "Photographie aussi les insectes visiteurs ; ne casse pas de branches."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Sambucus nigra",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/elder"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://woodlandtrust.org.uk/blog/2021/06/how-to-identify-elder"
+    },
+    {
+     "body": "Arbolapp (Real Jardín Botánico, CSIC)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.arbolapp.es/en/species/info/sambucus-nigra/"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Ramilletes planos blanco-crema de 10–30 cm; corteza fisurada y médula blanca en las ramas.",
+    "fr": "Bouquets plats blanc crème de 10–30 cm ; écorce fissurée et moelle blanche."
+   },
+   "version": 1,
+   "what": {
+    "es": "Ramilletes planos de florecillas cremas con aroma dulce.",
+    "fr": "Bouquets plats de petites fleurs crème au parfum sucré."
+   },
+   "where": {
+    "es": "Linderos, setos, bordes de camino y cercanías de pueblo.",
+    "fr": "Lisières, haies, bords de chemin et abords de village."
+   },
+   "window": {
+    "from": "05-01",
+    "to": "06-30"
+   }
+  },
+  {
+   "confusions": {
+    "es": "No confundir con yezgo (herbáceo).",
+    "fr": "À ne pas confondre avec l'yèble (herbacée)."
+   },
+   "ethics": {
+    "es": "No es una ficha para comer: solo identificar y fotografiar.",
+    "fr": "Fiche d'observation, pas de consommation."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si ya no hay frutos, busca la huella en las aves.",
+    "fr": "S'il n'y a plus de fruits, cherche les oiseaux qui les ont mangés."
+   },
+   "group": "plants",
+   "habitat": "village",
+   "id": "elder-berries",
+   "minutes": 5,
+   "name": {
+    "es": "Bayas del saúco",
+    "fr": "Baies du sureau noir"
+   },
+   "peak": "09-01..09-30",
+   "photo": {
+    "es": "Primer plano de la baya con una gota de rocío; observa los pájaros que las comen.",
+    "fr": "Gros plan de la baie avec une goutte de rosée ; observe les oiseaux qui s'en nourrissent."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "La fuente dice «de finales de verano al otoño», sin meses: la ventana de agosto a octubre es prudente.",
+    "fr": "La source dit « de la fin de l’été à l’automne », sans mois : la fenêtre d’août à octobre est prudente."
+   },
+   "scientific": "Sambucus nigra",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/elder"
+    },
+    {
+     "body": "Arbolapp (Real Jardín Botánico, CSIC)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.arbolapp.es/en/species/info/sambucus-nigra/"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://woodlandtrust.org.uk/blog/2021/06/how-to-identify-elder"
+    }
+   ],
+   "status": "to_confirm",
+   "traits": {
+    "es": "Bayas pequeñas (menores que un guisante), negro-púrpura brillante, en racimos colgantes planos.",
+    "fr": "Petites baies (plus petites qu'un pois), noir-violacé brillant, en grappes plates pendantes."
+   },
+   "version": 1,
+   "what": {
+    "es": "Racimos de bayas negro-violáceas que maduran y se inclinan.",
+    "fr": "Grappes de baies noir-violet qui mûrissent et s'inclinent."
+   },
+   "where": {
+    "es": "Linderos, setos y cercanías de pueblo.",
+    "fr": "Lisières, haies et abords de village."
+   },
+   "window": {
+    "from": "08-15",
+    "to": "10-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Hiedra juvenil sin flor: hojas lobuladas.",
+    "fr": "Lierre juvénile sans fleur : feuilles lobées."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si no hay insectos, repite en un día soleado.",
+    "fr": "Sans insectes, reviens par temps ensoleillé."
+   },
+   "group": "plants",
+   "habitat": "village",
+   "id": "ivy-bloom",
+   "minutes": 5,
+   "name": {
+    "es": "Hiedra en flor",
+    "fr": "Lierre en fleur"
+   },
+   "peak": "10-01..10-31",
+   "photo": {
+    "es": "Fotografía de lado los insectos que la visitan.",
+    "fr": "Photographie de côté les insectes visiteurs."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Hedera helix",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/ivy"
+    },
+    {
+     "body": "Vigie-Nature (MNHN)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.vigienature.fr/fr/tous-nos-articles/l-incontournable-lierre"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Umbelas redondas verde-amarillas; hojas adultas ovales y no lobuladas en la rama florífera.",
+    "fr": "Ombelles rondes vert-jaune ; feuilles adultes ovales non lobées sur rameau florifère."
+   },
+   "version": 1,
+   "what": {
+    "es": "Globos verdosos de flores que se llenan de insectos en otoño.",
+    "fr": "Ombelles vertes de fleurs qui se couvrent d'insectes en automne."
+   },
+   "where": {
+    "es": "Muros, troncos de árbol y cabañas.",
+    "fr": "Murs, troncs et cabanes."
+   },
+   "window": {
+    "from": "09-15",
+    "to": "11-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Castaña: cúpula espinosa y rígida.",
+    "fr": "Châtaigne : bogue épineuse rigide."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Un año de poca cosecha también es un dato.",
+    "fr": "Une année pauvre est aussi une donnée."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "beech-mast-year",
+   "minutes": 5,
+   "name": {
+    "es": "Hayucos y años de vecería",
+    "fr": "Faînes et années de fructification"
+   },
+   "peak": "10-01..10-31",
+   "photo": {
+    "es": "Foto cenital del suelo con una moneda como escala.",
+    "fr": "Photo zénithale du sol avec une pièce comme échelle."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Fagus sylvatica",
+   "sources": [
+    {
+     "body": "MITECO",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/recursos-geneticos/mfr_Fagus%20sylvatica_caract_MFR_tcm30-139368.pdf"
+    },
+    {
+     "body": "MITECO, OAPN (Producción y manejo de semillas)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/publicaciones/Semillas%20-%20Fichas%20de%20especies%20F-J_tcm30-100338.pdf"
+    },
+    {
+     "body": "MITECO, Red de Parques Nacionales (Picos de Europa)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/seguimiento/informe_resultados_2021_fenologia_final_tcm30-549699.pdf"
+    },
+    {
+     "body": "AEMET",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.aemet.es/documentos/es/serviciosclimaticos/datosclimatologicos/fenologia/feno_otono_2018.pdf"
+    },
+    {
+     "body": "Arbolapp (Real Jardín Botánico, CSIC)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.arbolapp.es/en/species/info/fagus-sylvatica/"
+    }
+   ],
+   "status": "expected",
+   "traits": {
+    "es": "Cúpulas pardas con espinas blandas que contienen dos o tres hayucos triangulares.",
+    "fr": "Cupules brunes à piquants mous contenant deux ou trois faînes triangulaires."
+   },
+   "version": 1,
+   "what": {
+    "es": "Suelo cubierto de cúpulas partidas con hayucos en años de mucha producción.",
+    "fr": "Sol couvert de cupules ouvertes avec faînes les bonnes années."
+   },
+   "where": {
+    "es": "Hayedo maduro de ladera.",
+    "fr": "Hêtraie mûre de versant."
+   },
+   "window": {
+    "from": "09-15",
+    "to": "11-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Hojas secas por sequía estival: marchitas antes de tiempo.",
+    "fr": "Feuilles desséchées par sécheresse estivale : flétries avant l'heure."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Compara con otro árbol cercano el mismo día.",
+    "fr": "Compare avec un autre arbre proche le même jour."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "autumn-colours",
+   "minutes": 5,
+   "name": {
+    "es": "Cambio de color otoñal",
+    "fr": "Coloration automnale"
+   },
+   "peak": "10-20..11-15",
+   "photo": {
+    "es": "Contraluz con el sol bajo; fondo de ladera completa.",
+    "fr": "Contre-jour avec soleil bas ; fond de versant entier."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Fagus sylvatica; Quercus robur",
+   "sources": [
+    {
+     "body": "AEMET",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.aemet.es/documentos/es/serviciosclimaticos/datosclimatologicos/fenologia/feno_otono_2018.pdf"
+    },
+    {
+     "body": "MITECO, Red de Parques Nacionales (Picos de Europa)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/seguimiento/informe_resultados_2021_fenologia_final_tcm30-549699.pdf"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/english-oak"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Se anota cuando el 10% y el 50% de las hojas han perdido el verde original.",
+    "fr": "On note quand 10 % et 50 % des feuilles ont perdu leur vert d'origine."
+   },
+   "version": 1,
+   "what": {
+    "es": "Hojas que pasan de verde a amarillo-bronce en hayedos y robledales.",
+    "fr": "Feuilles qui passent du vert au jaune-bronze en hêtraies et chênaies."
+   },
+   "where": {
+    "es": "Bosques caducifolios de ladera.",
+    "fr": "Bois caducifoliés de versant."
+   },
+   "window": {
+    "from": "10-10",
+    "to": "11-30"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Otras blancas y amarillas de bordes redondeados.",
+    "fr": "Autres piérides à bords arrondis."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Prueba al mediodía de un día templado; vuelve otro día si hace frío.",
+    "fr": "Essaie à midi par jour doux ; reviens si le temps refroidit."
+   },
+   "group": "insects",
+   "habitat": "forest",
+   "id": "brimstone-late-winter",
+   "minutes": 10,
+   "name": {
+    "es": "Limonera",
+    "fr": "Citron"
+   },
+   "peak": "03-15..04-30",
+   "photo": {
+    "es": "Posada con las alas cerradas, de perfil, a 1–1,5 m; sin sombras duras.",
+    "fr": "Posé ailes fermées, de profil, à 1–1,5 m ; sans ombres dures."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Gonepteryx rhamni",
+   "sources": [
+    {
+     "body": "Butterfly Conservation",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://butterfly-conservation.org/news-and-blog/species-of-the-month-brimstone"
+    },
+    {
+     "body": "UK Butterflies",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.ukbutterflies.co.uk/species.php?species=rhamni"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Machos amarillo limón; hembras verdosas pálidas; ala en forma de hoja con una pequeña mancha naranja.",
+    "fr": "Mâles jaune citron ; femelles vert pâle ; ailes en forme de feuille avec une petite tache orange."
+   },
+   "version": 1,
+   "what": {
+    "es": "Una mariposa amarilla en forma de hoja en la primera tarde soleada.",
+    "fr": "Un papillon jaune en forme de feuille au premier après-midi ensoleillé."
+   },
+   "where": {
+    "es": "Linderos soleados, setos y claros de robledal.",
+    "fr": "Lisières ensoleillées, haies et clairières de chênaie."
+   },
+   "window": {
+    "from": "02-01",
+    "to": "05-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Vanesa de las ortigas: manchas crema, sin ocelos.",
+    "fr": "Petite tortue : taches crème, sans ocelles."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si no ves ninguno, busca ortigas en lindes soleadas.",
+    "fr": "Sinon, cherche des orties en lisières ensoleillées."
+   },
+   "group": "insects",
+   "habitat": "meadow",
+   "id": "peacock-early",
+   "minutes": 10,
+   "name": {
+    "es": "Pavo real (hibernante)",
+    "fr": "Paon du jour (hivernant)"
+   },
+   "peak": "03-25..04-30",
+   "photo": {
+    "es": "Desde arriba con las alas abiertas, ángulo suave.",
+    "fr": "Du dessus ailes ouvertes, angle doux."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Aglais io",
+   "sources": [
+    {
+     "body": "UK Butterflies",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.ukbutterflies.co.uk/species.php?species=io"
+    },
+    {
+     "body": "Butterfly Conservation",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://butterfly-conservation.org/butterflies/peacock"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Alas rojizas con cuatro ocelos azules; revés oscuro que camufla en reposo.",
+    "fr": "Ailes rousses à quatre ocelles bleus ; revers sombre qui camoufle au repos."
+   },
+   "version": 1,
+   "what": {
+    "es": "Mariposas rojizas con cuatro ocelos que despiertan en cuanto hay sol.",
+    "fr": "Papillons roux à quatre ocelles qui s'éveillent dès les premiers soleils."
+   },
+   "where": {
+    "es": "Linderos, setos, prados con ortigas.",
+    "fr": "Lisières, haies, prairies à orties."
+   },
+   "window": {
+    "from": "03-01",
+    "to": "05-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Blancas comunes sin puntas naranjas.",
+    "fr": "Piérides blanches sans bouts oranges."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Prueba más tarde en altura: sale más tarde en el monte.",
+    "fr": "Cherche plus tard en altitude : il émerge plus tard en montagne."
+   },
+   "group": "insects",
+   "habitat": "meadow",
+   "id": "orange-tip-spring",
+   "minutes": 10,
+   "name": {
+    "es": "Aurora",
+    "fr": "Aurore"
+   },
+   "peak": "04-20..05-20",
+   "photo": {
+    "es": "Fotografía el revés posado en una flor con la cámara paralela.",
+    "fr": "Photographie le revers posé sur une fleur, boîtier parallèle."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Anthocharis cardamines",
+   "sources": [
+    {
+     "body": "UK Butterflies",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.ukbutterflies.co.uk/species.php?species=cardamines"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Macho: puntas anaranjadas; reverso moteado verdoso. Hembra: sin naranja.",
+    "fr": "Mâle : bouts d'ailes orange ; revers marbré de vert. Femelle : sans orange."
+   },
+   "version": 1,
+   "what": {
+    "es": "Un macho blanco con las puntas de las alas naranja en prados húmedos y bordes de camino.",
+    "fr": "Un mâle blanc aux bouts d'ailes orange en prairies humides et bords de chemin."
+   },
+   "where": {
+    "es": "Lindes húmedos con crucíferas (berros, cardamina).",
+    "fr": "Lisières humides à crucifères (cardamines)."
+   },
+   "window": {
+    "from": "04-01",
+    "to": "06-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Moscas sírfidos imitadoras (solo 2 alas).",
+    "fr": "Syrphes imitateurs (2 ailes seulement)."
+   },
+   "ethics": {
+    "es": "No la manipules; está buscando nido.",
+    "fr": "Ne la manipule pas ; elle cherche un nid."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Anota «reina de abejorro» sin forzar especie si no es seguro.",
+    "fr": "Note «reine de bourdon» sans forcer l'espèce si tu doutes."
+   },
+   "group": "insects",
+   "habitat": "meadow",
+   "id": "bumblebee-queens",
+   "minutes": 10,
+   "name": {
+    "es": "Abejorros reina",
+    "fr": "Bourdons reines"
+   },
+   "peak": "03-15..04-30",
+   "photo": {
+    "es": "Fotografía desde varios ángulos (cola, bandas del tórax y del abdomen, patas, antenas y cara), sin flash y sin tocarla.",
+    "fr": "Photographie sous plusieurs angles (queue, bandes du thorax et de l'abdomen, pattes, antennes et face), sans flash et sans la toucher."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Bombus spp.",
+   "sources": [
+    {
+     "body": "Bumblebee Conservation Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.bumblebeeconservation.org/learn-about-bumblebees/species-guide/buff-tailed-bumblebee/"
+    },
+    {
+     "body": "Bumblebee Conservation Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.bumblebeeconservation.org/learn-about-bumblebees/identifying-bumblebees/"
+    },
+    {
+     "body": "Vigie-Nature",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://vigienature.fr/fr/actualites/bourdons-printemps-reines-cherchent-nid-rase-motte-3592"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Grande, peluda, con bandas de color según la especie; vuelo muy bajo.",
+    "fr": "Grosse, velue, bandes colorées selon l'espèce ; vol très bas."
+   },
+   "version": 1,
+   "what": {
+    "es": "Reinas grandes que vuelan bajo y se posan en flores tempranas.",
+    "fr": "Grosses reines qui volent bas et se posent sur les premières fleurs."
+   },
+   "where": {
+    "es": "Linderos soleados con sauces, prímulas y lamium.",
+    "fr": "Lisières ensoleillées à saules, primevères et lamiers."
+   },
+   "window": {
+    "from": "02-15",
+    "to": "05-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Hembras de otras especies: es difícil separarlas en foto.",
+    "fr": "Femelles d'autres espèces : difficile à séparer en photo."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si no están, vuelve con sol y poco viento.",
+    "fr": "Sinon, reviens par temps ensoleillé et peu de vent."
+   },
+   "group": "insects",
+   "habitat": "riparian",
+   "id": "demoiselle-river",
+   "minutes": 10,
+   "name": {
+    "es": "Caballitos del diablo del río",
+    "fr": "Demoiselles de rivière"
+   },
+   "peak": "06-01..08-15",
+   "photo": {
+    "es": "Posadas en una caña, a 2–3 m con tele; encuadra las alas.",
+    "fr": "Posées sur une tige, à 2–3 m au télé ; cadre les ailes."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Calopteryx virgo / C. splendens",
+   "sources": [
+    {
+     "body": "British Dragonfly Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://british-dragonflies.org.uk/species/beautiful-demoiselle/"
+    },
+    {
+     "body": "British Dragonfly Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://british-dragonflies.org.uk/species/banded-demoiselle/"
+    },
+    {
+     "body": "British Dragonfly Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://british-dragonflies.org.uk/british-demoiselles-not-american-tourists/"
+    },
+    {
+     "body": "British Dragonfly Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://british-dragonflies.org.uk/wp-content/uploads/2025/03/Dragonflies-in-Devon-v11ill.pdf"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "El macho de C. virgo tiene las alas casi totalmente oscuras e iridiscentes; el de C. splendens lleva solo una banda oscura central y deja transparentes la punta y la base.",
+    "fr": "Le mâle de C. virgo a les ailes presque entièrement sombres et irisées ; celui de C. splendens n'a qu'une bande sombre centrale et laisse la pointe et la base transparentes."
+   },
+   "version": 1,
+   "what": {
+    "es": "Caballitos azul metálico que revolotean sobre la vegetación del cauce.",
+    "fr": "Demoiselles bleu métallique qui volettent sur la végétation du cours d'eau."
+   },
+   "where": {
+    "es": "Ríos de corriente moderada con vegetación en la orilla.",
+    "fr": "Rivières à courant modéré avec végétation de berge."
+   },
+   "window": {
+    "from": "05-01",
+    "to": "09-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Avispas: cuatro alas y cintura marcada.",
+    "fr": "Guêpes : quatre ailes, taille marquée."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si hace frío, espera un día soleado.",
+    "fr": "S'il fait froid, attends un jour ensoleillé."
+   },
+   "group": "insects",
+   "habitat": "village",
+   "id": "ivy-hoverflies",
+   "minutes": 10,
+   "name": {
+    "es": "Sírfidos y abejas en la hiedra",
+    "fr": "Syrphes et abeilles sur le lierre"
+   },
+   "peak": "10-01..10-31",
+   "photo": {
+    "es": "Protocolo SPIPOLL: 20 minutos ante una misma especie de flor, fotografiando todos los insectos que la visitan en unos 5 m, con varias fotos de cada uno; anota la meteo.",
+    "fr": "Protocole SPIPOLL : 20 minutes devant une même espèce de fleur, en photographiant tous les insectes qui la visitent dans environ 5 m, avec plusieurs photos de chacun ; note la météo."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Hedera helix",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/ivy"
+    },
+    {
+     "body": "Vigie-Nature (MNHN)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.vigienature.fr/fr/tous-nos-articles/l-incontournable-lierre"
+    },
+    {
+     "body": "Bumblebee Conservation Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.bumblebeeconservation.org/learn-about-bumblebees/solitarybees/ivy-bee/"
+    },
+    {
+     "body": "Vigie-Nature (SPIPOLL)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.vigienature.fr/fr/spipoll"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Los sírfidos tienen dos alas y ojos grandes; la colletes de la hiedra es una abeja solitaria que vuela hasta principios de noviembre.",
+    "fr": "Les syrphes ont deux ailes et de grands yeux ; la collète du lierre est une abeille solitaire qui vole jusqu'au début novembre."
+   },
+   "version": 1,
+   "what": {
+    "es": "Moscas con aspecto de avispa y abejas tardías sobre las flores de hiedra.",
+    "fr": "Mouches ressemblant à des guêpes et abeilles tardives sur les fleurs de lierre."
+   },
+   "where": {
+    "es": "Muros y árboles cubiertos de hiedra.",
+    "fr": "Murs et arbres couverts de lierre."
+   },
+   "window": {
+    "from": "09-15",
+    "to": "11-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Moscas que imitan abejas.",
+    "fr": "Mouches qui imitent des abeilles."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si no hay insectos, repite en un día más cálido.",
+    "fr": "Sans insectes, reviens un jour plus chaud."
+   },
+   "group": "insects",
+   "habitat": "meadow",
+   "id": "spipoll-session",
+   "minutes": 10,
+   "name": {
+    "es": "Sesión de polinizadores (SPIPOLL)",
+    "fr": "Séance pollinisateurs (SPIPOLL)"
+   },
+   "peak": "05-15..07-31",
+   "photo": {
+    "es": "A 5 m a la redonda; fotos de cada insecto desde 30 cm.",
+    "fr": "Dans un rayon de 5 m ; photos de chaque insecte à 30 cm."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Insecta",
+   "sources": [
+    {
+     "body": "Vigie-Nature / MNHN (SPIPOLL)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.vigienature.fr/fr/spipoll"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Fotografías de planta (flor, hoja y planta entera), meteorología y paisaje.",
+    "fr": "Photos de la plante (fleur, feuille, plante entière), météo et paysage."
+   },
+   "version": 1,
+   "what": {
+    "es": "Una flor, 20 minutos y todas las visitas fotografiadas.",
+    "fr": "Une fleur, 20 minutes et toutes les visites photographiées."
+   },
+   "where": {
+    "es": "Prados floridos, jardines y linderos.",
+    "fr": "Prairies fleuries, jardins et lisières."
+   },
+   "window": {
+    "from": "04-15",
+    "to": "09-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Musgos con líquenes que crecen sobre ellos.",
+    "fr": "Mousses avec lichens qui y poussent."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "En día lluvioso, observa solo la forma general.",
+    "fr": "Par jour de pluie, n'observe que la forme générale."
+   },
+   "group": "fungi",
+   "habitat": "forest",
+   "id": "lichens-mosses-winter",
+   "minutes": 5,
+   "name": {
+    "es": "Líquenes y musgos en invierno",
+    "fr": "Lichens et mousses en hiver"
+   },
+   "peak": "12-01..02-28",
+   "photo": {
+    "es": "Macro con luz suave; anota el color en seco y en húmedo (cambia mucho), añade una referencia de escala y no arranques nada.",
+    "fr": "Macro en lumière douce ; note la couleur à sec et humide (elle change beaucoup), ajoute une échelle et n'arrache rien."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Lichenes; Bryophyta",
+   "sources": [
+    {
+     "body": "British Lichen Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://britishlichensociety.org.uk/learning/lichen-morphology"
+    },
+    {
+     "body": "British Lichen Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://britishlichensociety.org.uk/identification/tips/general"
+    },
+    {
+     "body": "British Bryological Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.britishbryologicalsociety.org.uk/wp-content/uploads/2020/12/BBS-Field-Guide-Field-Key.pdf"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Líquenes: costras, láminas o arbustitos (hongo con alga), sin tallos ni hojas; musgos: plantas verdes con tallitos y hojas, y en invierno solo algunos muestran cápsulas sobre un pedúnculo.",
+    "fr": "Lichens : croûtes, lames ou petits arbustes (champignon et algue), sans tiges ni feuilles ; mousses : plantes vertes à tiges et feuilles, et en hiver seules certaines montrent des capsules sur un pédicelle."
+   },
+   "version": 1,
+   "what": {
+    "es": "Costras, barbas y cojines verdes más visibles con humedad.",
+    "fr": "Croûtes, barbes et coussins verts plus visibles avec l'humidité."
+   },
+   "where": {
+    "es": "Troncos, muros de piedra y tejados.",
+    "fr": "Troncs, murs de pierre et toits."
+   },
+   "window": {
+    "from": "11-15",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Perro doméstico: huella más redondeada y dedos más separados; el zorro deja un rombo estrecho de cuatro dedos y avanza en línea recta (prueba de la diagonal: no toca los dedos).",
+    "fr": "Chien domestique : empreinte plus ronde et doigts plus écartés ; le renard laisse un losange étroit à quatre doigts et avance en ligne droite (test de la diagonale : elle ne touche pas les doigts)."
+   },
+   "ethics": {
+    "es": "No sigas rastros hasta refugios o madrigueras.",
+    "fr": "Ne suis pas les traces jusqu'aux abris ou terriers."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no hay barro, prueba tras la lluvia.",
+    "fr": "Sans boue, essaie après la pluie."
+   },
+   "group": "habitat",
+   "habitat": "forest",
+   "id": "tracks-snow-mud",
+   "minutes": 5,
+   "name": {
+    "es": "Huellas en nieve o barro",
+    "fr": "Traces dans la neige ou la boue"
+   },
+   "peak": "12-15..02-15",
+   "photo": {
+    "es": "Fotografía cenital con una moneda o regla.",
+    "fr": "Photo zénithale avec une pièce ou une règle."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Las fuentes sostienen el método y el sustrato (nieve o barro húmedo), no los meses: depende de que haya nieve o barro.",
+    "fr": "Les sources étayent la méthode et le substrat (neige ou boue humide), pas les mois : cela dépend de la neige ou de la boue."
+   },
+   "scientific": "Mammalia",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/blog/2022/01/animal-tracks-snow-print-identification/"
+    },
+    {
+     "body": "Mammal Society",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://mammal.org.uk/british-mammals/red-fox"
+    }
+   ],
+   "status": "to_confirm",
+   "traits": {
+    "es": "Cuenta dedos, mide longitud y anchura y fotografía con una regla.",
+    "fr": "Compte les doigts, mesure longueur et largeur et photographie avec une règle."
+   },
+   "version": 1,
+   "what": {
+    "es": "Impresiones en el suelo blando de caminos y orillas.",
+    "fr": "Empreintes dans le sol mou des chemins et berges."
+   },
+   "where": {
+    "es": "Barro de caminos, orillas y nieve fresca.",
+    "fr": "Boue de chemins, berges et neige fraîche."
+   },
+   "window": {
+    "from": "11-15",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Fusión nival primaveral.",
+    "fr": "Fonte des neiges printanière."
+   },
+   "ethics": {
+    "es": "Seguridad: no te acerques al agua en crecida; avisos oficiales.",
+    "fr": "Sécurité : ne t'approche pas de l'eau en crue ; suis les avis officiels."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Compara con la misma vista en estiaje.",
+    "fr": "Compare avec la même vue à l'étiage."
+   },
+   "group": "habitat",
+   "habitat": "riparian",
+   "id": "river-winter-flood",
+   "minutes": 5,
+   "name": {
+    "es": "Crecidas del río",
+    "fr": "Crues de la rivière"
+   },
+   "peak": "11-15..03-31",
+   "photo": {
+    "es": "Fotografía desde un puente alto y seguro con referencia.",
+    "fr": "Photo depuis un pont haut et sûr avec repère."
+   },
+   "places": [
+    "es-pas",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "hydro",
+   "sources": [
+    {
+     "body": "IGN, Atlas Nacional de España",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://atlasnacional.ign.es/index.php?mobileaction=toggle_view_mobile&title=Aguas_continentales_y_marinas"
+    },
+    {
+     "body": "Confederación Hidrográfica del Cantábrico",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.chcantabrico.es/documents/20143/662175/caudalesecologicos_web.pdf/298b63f8-97b8-3b36-9a88-27b02d0078e8"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Marcas de basura vegetal, arena fresca y nivel elevado.",
+    "fr": "Laisses de débris végétaux, sable frais et niveau élevé."
+   },
+   "version": 1,
+   "what": {
+    "es": "Caudal alto, aguas turbias y ramas arrastradas en el cauce.",
+    "fr": "Débit fort, eaux troubles et branches charriées dans le lit."
+   },
+   "where": {
+    "es": "Cauce, orillas y puentes con seguridad.",
+    "fr": "Lit, berges et ponts avec prudence."
+   },
+   "window": {
+    "from": "10-15",
+    "to": "04-30"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Corte de río por obra.",
+    "fr": "Coupure par travaux."
+   },
+   "ethics": {
+    "es": "No pises el lecho ni muevas piedras.",
+    "fr": "Ne piétine pas le lit ni ne déplace de pierres."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Anota si aparecen peces atrapados sin tocarlos.",
+    "fr": "Note si des poissons sont piégés sans les toucher."
+   },
+   "group": "habitat",
+   "habitat": "riparian",
+   "id": "river-low-water",
+   "minutes": 5,
+   "name": {
+    "es": "Estiaje del río",
+    "fr": "Étiage de la rivière"
+   },
+   "peak": "08-01..09-15",
+   "photo": {
+    "es": "Foto comparativa con la misma toma en crecida.",
+    "fr": "Photo comparative avec la même vue en crue."
+   },
+   "places": [
+    "es-pas",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "hydro",
+   "sources": [
+    {
+     "body": "Confederación Hidrográfica del Cantábrico",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.chcantabrico.es/documents/20143/662175/caudalesecologicos_web.pdf/298b63f8-97b8-3b36-9a88-27b02d0078e8"
+    },
+    {
+     "body": "IGN, Atlas Nacional de España",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://atlasnacional.ign.es/index.php?mobileaction=toggle_view_mobile&title=Aguas_continentales_y_marinas"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Aparecen islotes y pozas aisladas.",
+    "fr": "Îlots et vasques isolées apparaissent."
+   },
+   "version": 1,
+   "what": {
+    "es": "Cauce descubierto, pozas y piedras secas.",
+    "fr": "Lit découvert, vasques et pierres sèches."
+   },
+   "where": {
+    "es": "Cauce y orillas.",
+    "fr": "Lit et berges."
+   },
+   "window": {
+    "from": "07-01",
+    "to": "10-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Cencellada: depósito de hielo por congelación de gotitas de niebla sobre objetos; la escarcha, en cambio, se forma al depositarse el vapor como hielo en superficies frías (escamas, agujas, plumas).",
+    "fr": "Givre dur (cencellada) : dépôt de glace par congélation de gouttelettes de brouillard sur les objets ; la gelée blanche se forme par dépôt direct de vapeur en glace sur les surfaces froides (écailles, aiguilles, plumes)."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Registra la temperatura del móvil si puedes.",
+    "fr": "Note la température du téléphone si possible."
+   },
+   "group": "habitat",
+   "habitat": "meadow",
+   "id": "frost-patterns",
+   "minutes": 5,
+   "name": {
+    "es": "Heladas y escarcha",
+    "fr": "Gelées et givre"
+   },
+   "peak": "12-15..01-31",
+   "photo": {
+    "es": "Contraluz con sol bajo, enfoque manual.",
+    "fr": "Contre-jour avec soleil bas, mise au point manuelle."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "meteo",
+   "sources": [
+    {
+     "body": "AEMET",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.aemet.es/documentos/es/conocermas/montana/lexico_montana/Lexico_de_montana.pdf"
+    },
+    {
+     "body": "Météo-France",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://meteofrance.com/actualites/meteo-dautomne-pourquoi-les-brouillards-et-nuits-froides-font-ils-leur-apparition"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Se ve mejor en mañanas despejadas y sin viento.",
+    "fr": "Mieux visible par matins dégagés et sans vent."
+   },
+   "version": 1,
+   "what": {
+    "es": "Cristales de hielo sobre hojas, telas de araña y hierba.",
+    "fr": "Cristaux de glace sur feuilles, toiles d'araignée et herbe."
+   },
+   "where": {
+    "es": "Prados, linderos y charcos.",
+    "fr": "Prairies, lisières et flaques."
+   },
+   "window": {
+    "from": "11-01",
+    "to": "03-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Nubes bajas de montaña.",
+    "fr": "Nuages bas de montagne."
+   },
+   "ethics": {
+    "es": "Cuidado con el tráfico en carretera.",
+    "fr": "Prudence avec la circulation sur la route."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Vuelve otro día de calma.",
+    "fr": "Reviens un autre jour calme."
+   },
+   "group": "habitat",
+   "habitat": "meadow",
+   "id": "valley-fog",
+   "minutes": 5,
+   "name": {
+    "es": "Nieblas de valle",
+    "fr": "Brumes de vallée"
+   },
+   "peak": "11-01..01-31",
+   "photo": {
+    "es": "Desde una ladera alta, a primera hora.",
+    "fr": "Depuis un versant élevé, au lever du jour."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "meteo",
+   "sources": [
+    {
+     "body": "Météo-France",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://meteofrance.com/meteo-a-z/le-brouillard"
+    },
+    {
+     "body": "Météo-France",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://meteofrance.com/actualites/meteo-dautomne-pourquoi-les-brouillards-et-nuits-froides-font-ils-leur-apparition"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Aire frío y húmedo atrapado en el fondo del valle.",
+    "fr": "Air froid et humide piégé au fond de la vallée."
+   },
+   "version": 1,
+   "what": {
+    "es": "Mares de niebla en el fondo del valle al amanecer.",
+    "fr": "Mers de brume au fond de la vallée à l'aube."
+   },
+   "where": {
+    "es": "Fondos de valle vistos desde una ladera o una terraza más alta.",
+    "fr": "Fonds de vallée vus depuis un versant ou une terrasse plus haute."
+   },
+   "window": {
+    "from": "10-15",
+    "to": "02-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Garza real: en vuelo recoge el cuello; la grulla lo lleva estirado.",
+    "fr": "Héron cendré : en vol il replie le cou ; la grue le garde tendu."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Es un fenómeno que depende del tiempo: no se garantiza verlo; si no pasan, escucha el cielo en días secos y despejados.",
+    "fr": "Phénomène dépendant de la météo : rien n'est garanti ; sinon écoute le ciel par temps sec et dégagé."
+   },
+   "group": "birds",
+   "habitat": "sky",
+   "id": "crane-spring-passage",
+   "minutes": 10,
+   "name": {
+    "es": "Paso primaveral de grullas",
+    "fr": "Passage printanier des grues cendrées"
+   },
+   "peak": "02-15..03-10",
+   "photo": {
+    "es": "Como en otoño, pero sin contar con viento del sur: lo que frena el paso es el viento del nordeste y la lluvia. Mira al cielo en una ráfaga con teleobjetivo y oye antes el trompeteo.",
+    "fr": "Comme en automne, mais sans compter sur le vent de sud : ce qui freine le passage, c'est le vent de nord-est et la pluie. Scrute le ciel en rafale au téléobjectif et écoute d'abord le trompettement."
+   },
+   "places": [
+    "fr-saint-germain",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Grus grus",
+   "sources": [
+    {
+     "body": "LPO Champagne-Ardenne",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://champagne-ardenne.lpo.fr/grue-cendree/pesentation-de-la-grue-cendree/la-migration-c-est-quand"
+    },
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/llegan-las-grullas/"
+    },
+    {
+     "body": "SEO/BirdLife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://seo.org/ave/grulla-comun/"
+    },
+    {
+     "body": "oiseaux.net (LPO)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.oiseaux.net/oiseaux/grue.cendree.html"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Cuello y patas estirados en vuelo, alas largas de batido lento y un trompeteo sonoro que se oye a más de un kilómetro.",
+    "fr": "Cou et pattes tendus en vol, longues ailes à battement lent et un trompettement sonore audible à plus d'un kilomètre."
+   },
+   "version": 1,
+   "what": {
+    "es": "Bandadas en V o en línea que regresan hacia el norte, con un paso rápido y muy ligado al tiempo.",
+    "fr": "Vols en V ou en ligne qui remontent vers le nord, avec un passage rapide et très lié à la météo."
+   },
+   "where": {
+    "es": "Cielo abierto, sobre todo en la mañana y en campo abierto.",
+    "fr": "Ciel dégagé, surtout le matin et en plaine."
+   },
+   "window": {
+    "from": "02-01",
+    "to": "03-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Avellano: amentos amarillos desde enero, flores femeninas con estilos rojos y sin piñitas; sus hojas son suaves y pilosas.",
+    "fr": "Noisetier : chatons jaunes dès janvier, fleurs femelles à styles rouges et pas de cônes ; ses feuilles sont douces et velues."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si no florece aún, busca las piñitas negras del año anterior en otro tramo de ribera.",
+    "fr": "S'il ne fleurit pas encore, cherche les cônes noirs de l'an dernier sur un autre tronçon de rive."
+   },
+   "group": "plants",
+   "habitat": "riparian",
+   "id": "alder-catkins",
+   "minutes": 5,
+   "name": {
+    "es": "Aliso: amentos y piñitas",
+    "fr": "Aulne glutineux : chatons et cônes"
+   },
+   "peak": "02-15..03-31",
+   "photo": {
+    "es": "Macro de amentos y piñitas con el río desenfocado de fondo; mejor con luz suave.",
+    "fr": "Macro des chatons et cônes avec la rivière floue en fond ; mieux en lumière douce."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena",
+    "fr-hg103"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Alnus glutinosa",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/alder"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/blog/2025/01/which-trees-have-catkins-and-how-to-tell-them-apart/"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Amentos masculinos verdes que pasan a amarillos (hasta 6 cm), flores femeninas rojizas que se vuelven piñitas leñosas que perduran; hojas redondeadas y brillantes, nunca puntiagudas; ramillas purpúreas con lenticelas naranjas.",
+    "fr": "Chatons mâles verts puis jaunes (jusqu'à 6 cm), fleurs femelles rougeâtres qui deviennent des cônes ligneux persistants ; feuilles arrondies et brillantes, jamais pointues ; rameaux violacés à lenticelles orange."
+   },
+   "version": 1,
+   "what": {
+    "es": "Amentos masculinos colgantes junto a las piñitas leñosas del año anterior, en árboles de ribera.",
+    "fr": "Chatons mâles pendants près des petits cônes ligneux de l'année précédente, sur des arbres de rive."
+   },
+   "where": {
+    "es": "Riberas y suelos húmedos, junto a ríos, estanques y bosques húmedos.",
+    "fr": "Ripisylves et sols humides, près des rivières, étangs et bois humides."
+   },
+   "window": {
+    "from": "02-01",
+    "to": "04-15"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Prado intensivo: pocas especies y verde uniforme, muy fertilizado.",
+    "fr": "Prairie intensive : peu d'espèces et vert uniforme, très fertilisée."
+   },
+   "ethics": {
+    "es": "Es propiedad agraria: respeta cierres y no pises hierba de siega.",
+    "fr": "Propriété agricole : respecte les clôtures et ne piétine pas l'herbe de fauche."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Tras la siega, busca flores en lindes y muros.",
+    "fr": "Après la fauche, cherche des fleurs sur les lisières et murets."
+   },
+   "group": "plants",
+   "habitat": "meadow",
+   "id": "hay-meadow-bloom",
+   "minutes": 5,
+   "name": {
+    "es": "Floración de los prados de siega",
+    "fr": "Floraison des prairies de fauche"
+   },
+   "peak": "05-25..06-30",
+   "photo": {
+    "es": "Desde el borde del camino con fondo despejado; no pises la hierba que se va a segar.",
+    "fr": "Depuis le bord du chemin sur fond dégagé ; ne piétine pas l'herbe à faucher."
+   },
+   "places": [
+    "es-pas",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "La fuente sostiene el hábitat y que se siega tras la floración de las gramíneas, pero no da meses: la ventana es orientativa.",
+    "fr": "La source étaye l’habitat et la fauche après la floraison des graminées, mais ne donne pas de mois : la fenêtre est indicative."
+   },
+   "scientific": "Arrhenatherion (hábitat 6510)",
+   "sources": [
+    {
+     "body": "MITECO (hábitat 6510, Bases ecológicas)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/espacios-protegidos/6510_tcm30-196853.pdf"
+    }
+   ],
+   "status": "to_confirm",
+   "traits": {
+    "es": "Prado denso de varios decímetros: fondo de gramíneas (Arrhenatherum, Dactylis, Holcus) con tréboles, vezas y centáureas; se siega una o dos veces al año.",
+    "fr": "Prairie dense de plusieurs décimètres : fond de graminées (Arrhenatherum, Dactylis, Holcus) avec trèfles, vesces et centaurées ; fauchée une ou deux fois par an."
+   },
+   "version": 1,
+   "what": {
+    "es": "Prados altos con margaritas, tréboles, vezas y gramíneas, que no se siegan hasta que florecen las gramíneas.",
+    "fr": "Prairies hautes à marguerites, trèfles, vesces et graminées, non fauchées avant la floraison des graminées."
+   },
+   "where": {
+    "es": "Prados de siega de ladera y fondo de valle en la cornisa cantábrica.",
+    "fr": "Prairies de fauche de versant et de fond de vallée du versant cantabrique."
+   },
+   "window": {
+    "from": "05-10",
+    "to": "07-10"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Otros arbustos de fruto rojo, sin esas hojas espinosas y brillantes.",
+    "fr": "Autres arbustes à fruits rouges, sans ces feuilles épineuses et brillantes."
+   },
+   "ethics": {
+    "es": "No cortes ramas. En varias comunidades españolas el acebo está protegido o su recogida exige autorización.",
+    "fr": "Ne coupe pas de branches. En Espagne, plusieurs régions protègent le houx ou soumettent sa cueillette à autorisation."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no hay fruto, puede ser un pie macho, o un pie hembra cuyos frutos ya se comieron las aves.",
+    "fr": "Pas de fruit : cela peut être un pied mâle, ou une femelle dont les oiseaux ont déjà mangé les fruits."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "holly-berries",
+   "minutes": 5,
+   "name": {
+    "es": "Frutos del acebo",
+    "fr": "Fruits du houx"
+   },
+   "peak": "12-01..01-31",
+   "photo": {
+    "es": "Fruto con fondo oscuro y luz suave y nublada.",
+    "fr": "Fruit sur fond sombre, lumière douce de ciel couvert."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Ilex aquifolium",
+   "sources": [
+    {
+     "body": "MITECO, OAPN (Producción y manejo de semillas)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/publicaciones/Semillas%20-%20Fichas%20de%20especies%20F-J_tcm30-100338.pdf"
+    },
+    {
+     "body": "MITECO, CENEAM",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://www.miteco.gob.es/en/ceneam/recursos/mini-portales-tematicos/guadarrama/guadarrama-calendaria-natural-invierno.html"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/holly"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Hojas coriáceas, brillantes y espinosas en pies jóvenes; planta dioica: solo los pies hembra dan drupas rojas de 7-10 mm que maduran en otoño y permanecen en el árbol.",
+    "fr": "Feuilles coriaces, brillantes et épineuses chez les jeunes pieds ; plante dioïque : seules les femelles portent des drupes rouges de 7-10 mm qui mûrissent à l'automne et persistent."
+   },
+   "version": 1,
+   "what": {
+    "es": "Frutos rojos brillantes sobre hojas espinosas en pleno invierno.",
+    "fr": "Fruits rouges brillants sur feuilles épineuses en plein hiver."
+   },
+   "where": {
+    "es": "Hayedo y robledal con acebos, bosques húmedos de ladera.",
+    "fr": "Hêtraie et chênaie à houx, bois humides de versant."
+   },
+   "window": {
+    "from": "10-25",
+    "to": "02-28"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Fresno y saúco, también de hoja compuesta: el serbal tiene foliolos aserrados y puntiagudos y frutos rojos en corimbo.",
+    "fr": "Frêne et sureau, aussi à feuilles composées : le sorbier a des folioles dentées et pointues et des fruits rouges en corymbe."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Si el árbol ya está pelado, busca posaderos de aves frugívoras: los frutos pueden quedar hasta el invierno.",
+    "fr": "Si l'arbre est déjà nu, cherche les perchoirs d'oiseaux frugivores : les fruits peuvent rester jusqu'à l'hiver."
+   },
+   "group": "plants",
+   "habitat": "forest",
+   "id": "rowan-berries",
+   "minutes": 5,
+   "name": {
+    "es": "Serbal de cazadores: frutos",
+    "fr": "Sorbier des oiseleurs : fruits"
+   },
+   "peak": "08-20..09-30",
+   "photo": {
+    "es": "Fruto con fondo azul o nublado.",
+    "fr": "Fruit sur ciel bleu ou couvert."
+   },
+   "places": [
+    "es-pas",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Sorbus aucuparia",
+   "sources": [
+    {
+     "body": "MITECO",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/recursos-geneticos/mfr_Sorbus%20aucuparia_caract_MFR_tcm30-139510.pdf"
+    },
+    {
+     "body": "Arbolapp (Real Jardín Botánico, CSIC)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.arbolapp.es/en/species/info/sorbus-aucuparia/"
+    },
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/rowan"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Hojas compuestas con 5-8 pares de foliolos aserrados y frutos globosos del tamaño de un guisante en corimbo.",
+    "fr": "Feuilles composées à 5-8 paires de folioles dentées et fruits globuleux gros comme un pois en corymbe."
+   },
+   "version": 1,
+   "what": {
+    "es": "Racimos de bayas rojas o anaranjadas que atraen a zorzales y mirlos.",
+    "fr": "Grappes de baies rouges ou orangées qui attirent grives et merles."
+   },
+   "where": {
+    "es": "Bordes de hayedo y robledal y laderas húmedas de montaña.",
+    "fr": "Lisières de hêtraie et de chênaie et versants humides de montagne."
+   },
+   "window": {
+    "from": "08-01",
+    "to": "10-31"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Difíciles de separar por especie solo con la foto; el canto ayuda.",
+    "fr": "Difficiles à séparer par espèce sur photo seule ; le chant aide."
+   },
+   "ethics": null,
+   "evidence": null,
+   "fallback": {
+    "es": "Graba el canto 10 segundos.",
+    "fr": "Enregistre le chant 10 secondes."
+   },
+   "group": "insects",
+   "habitat": "meadow",
+   "id": "meadow-grasshoppers",
+   "minutes": 10,
+   "name": {
+    "es": "Saltamontes y grillos de prado",
+    "fr": "Criquets et sauterelles de prairie"
+   },
+   "peak": "07-15..09-15",
+   "photo": {
+    "es": "Foto de perfil con fondo despejado y antenas visibles.",
+    "fr": "Photo de profil sur fond dégagé avec les antennes visibles."
+   },
+   "places": [
+    "es-pas",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Solo hay fuentes británicas leídas: la ventana es orientativa para estos territorios.",
+    "fr": "Seules des sources britanniques ont été lues : la fenêtre est indicative pour ces territoires."
+   },
+   "scientific": "Orthoptera",
+   "sources": [
+    {
+     "body": "Orthoptera Recording Scheme (Reino Unido)",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://orthoptera.org.uk/about_orthoptera"
+    },
+    {
+     "body": "Buglife",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.buglife.org.uk/blog/whats-the-difference-between-a-cricket-and-a-grasshopper/"
+    }
+   ],
+   "status": "to_confirm",
+   "traits": {
+    "es": "Antenas cortas y gruesas en los saltamontes; largas y finas (a menudo mayores que el cuerpo) en los grillos de matorral. El canto es propio de cada especie.",
+    "fr": "Antennes courtes et épaisses chez les criquets ; longues et fines (souvent plus longues que le corps) chez les sauterelles. Le chant est propre à chaque espèce."
+   },
+   "version": 1,
+   "what": {
+    "es": "Cantos de saltamontes en el prado soleado a mediodía; los grillos de matorral cantan sobre todo al atardecer y de noche.",
+    "fr": "Chants de criquets en prairie ensoleillée à midi ; les sauterelles chantent surtout au crépuscule et la nuit."
+   },
+   "where": {
+    "es": "Prados y herbazales soleados.",
+    "fr": "Prairies et friches ensoleillées."
+   },
+   "window": {
+    "from": "07-01",
+    "to": "09-30"
+   }
+  },
+  {
+   "confusions": {
+    "es": "Muchas especies son casi idénticas; una foto rara vez basta para llegar a la especie.",
+    "fr": "Beaucoup d'espèces sont presque identiques ; une photo suffit rarement pour déterminer l'espèce."
+   },
+   "ethics": {
+    "es": "Observa y fotografía; no arranques ni pises los ejemplares, forman parte del ecosistema.",
+    "fr": "Observe et photographie ; n'arrache ni ne piétine les exemplaires, ils font partie de l'écosystème."
+   },
+   "evidence": null,
+   "fallback": {
+    "es": "Si no hay, espera lluvia seguida de tiempo fresco y vuelve a los mismos lugares.",
+    "fr": "Sinon, attends la pluie suivie de temps frais et reviens aux mêmes endroits."
+   },
+   "group": "fungi",
+   "habitat": "forest",
+   "id": "autumn-fungi",
+   "minutes": 5,
+   "name": {
+    "es": "Setas otoñales (solo observación)",
+    "fr": "Champignons d'automne (observation seule)"
+   },
+   "peak": null,
+   "photo": {
+    "es": "Sombrero desde arriba, láminas o poros desde abajo y pie con la base, sin arrancarlo: aparta con cuidado la hojarasca y añade una foto del entorno.",
+    "fr": "Chapeau vu de dessus, lames ou pores vus de dessous et pied avec sa base, sans l'arracher : écarte délicatement la litière et ajoute une photo du milieu."
+   },
+   "places": [
+    "es-pas",
+    "fr-saint-germain",
+    "es-luena",
+    "es-pisuena"
+   ],
+   "rule": {
+    "es": "Guía general: ventana prudente por meses según las fuentes citadas, de ámbito general o nacional. No acredita presencia reciente en este lugar.",
+    "fr": "Guide général : fenêtre prudente par mois d’après les sources citées, de portée générale ou nationale. N’atteste aucune présence récente dans ce lieu."
+   },
+   "scientific": "Fungi",
+   "sources": [
+    {
+     "body": "Woodland Trust",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "general",
+     "url": "https://www.woodlandtrust.org.uk/blog/2018/10/foraging-in-autumn-wild-mushrooms/"
+    },
+    {
+     "body": "Société mycologique de France",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "nacional",
+     "url": "https://www.mycofrance.fr/champignons-toxiques-comestibles/"
+    }
+   ],
+   "status": "habitual",
+   "traits": {
+    "es": "Observa el sombrero (forma, color, superficie), si debajo hay láminas o poros, el pie con su anillo y su base, y sobre qué crece.",
+    "fr": "Observe le chapeau (forme, couleur, surface), s'il y a des lames ou des pores dessous, le pied avec son anneau et sa base, et ce sur quoi il pousse."
+   },
+   "version": 1,
+   "what": {
+    "es": "Sombreros en hojarasca, madera muerta y pastos tras días de lluvia y tiempo más fresco.",
+    "fr": "Chapeaux dans la litière, le bois mort et les pâtures après des jours de pluie et de temps plus frais."
+   },
+   "where": {
+    "es": "Bosque, prado húmedo y madera en descomposición.",
+    "fr": "Bois, prairie humide et bois en décomposition."
+   },
+   "window": {
+    "from": "09-15",
+    "to": "11-30"
+   }
   }
  ],
  "documented_routes": [],
@@ -247,6 +3470,10 @@
   "birds": {
    "es": "Aves",
    "fr": "Oiseaux"
+  },
+  "fungi": {
+   "es": "Hongos y líquenes",
+   "fr": "Champignons et lichens"
   },
   "habitat": {
    "es": "Hábitat",
@@ -712,6 +3939,14 @@
   "riparian": {
    "es": "Ribera",
    "fr": "Ripisylve"
+  },
+  "sky": {
+   "es": "Cielo",
+   "fr": "Ciel"
+  },
+  "village": {
+   "es": "Pueblo y huertas",
+   "fr": "Village et jardins"
   }
  },
  "layers": [
@@ -1872,6 +5107,7 @@
   },
   {
    "access": "public_path_chosen_by_you",
+   "auto_stops": true,
    "barriers": [],
    "climb_m": 0,
    "closures": [],
@@ -1950,6 +5186,7 @@
   },
   {
    "access": "public_path_chosen_by_you",
+   "auto_stops": true,
    "barriers": [],
    "climb_m": 0,
    "closures": [
@@ -2064,6 +5301,548 @@
    "surface": null,
    "trace_source": "none-needed",
    "version": 1
+  },
+  {
+   "access": "public_path_chosen_by_you",
+   "auto_stops": true,
+   "barriers": [],
+   "climb_m": 0,
+   "closures": [],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "plants",
+    "habitat"
+   ],
+   "habitats": [
+    "riparian",
+    "forest"
+   ],
+   "id": "luena-fixed-point",
+   "kind": "fixed",
+   "license": "n/a",
+   "minutes": 20,
+   "name": {
+    "es": "Observación fija junto a un camino público de Luena",
+    "fr": "Observation fixe au bord d’un chemin public de Luena"
+   },
+   "note": {
+    "es": "Sin trazado: eliges tú un punto de un camino público que ya conoces. Luena es cabecera: en invierno puede haber nieve o hielo en los accesos altos; si dudas, quédate en el fondo del valle.",
+    "fr": "Sans tracé : tu choisis un point d’un chemin public que tu connais déjà. Luena est en tête de bassin : en hiver, neige ou verglas possibles sur les accès hauts ; dans le doute, reste au fond de la vallée."
+   },
+   "place": "es-luena",
+   "return": "same_point",
+   "reviewed": "2026-12-19",
+   "stops": [
+    "winter-water",
+    "riparian-song",
+    "beech-budburst"
+   ],
+   "surface": null,
+   "trace_source": "none-needed",
+   "version": 1
+  },
+  {
+   "access": "public_path_chosen_by_you",
+   "auto_stops": true,
+   "barriers": [],
+   "climb_m": 0,
+   "closures": [],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "habitat"
+   ],
+   "habitats": [
+    "riparian"
+   ],
+   "id": "pisuena-fixed-point",
+   "kind": "fixed",
+   "license": "n/a",
+   "minutes": 15,
+   "name": {
+    "es": "Observación fija junto al Pisueña, desde un camino público",
+    "fr": "Observation fixe près du Pisueña, depuis un chemin public"
+   },
+   "note": {
+    "es": "Sin trazado: un punto de un camino o puente público que ya conoces, sin bajar al cauce. Este lugar no tiene estación de aforo propia en esta edición: lo que anotes es lo que ves, no una medida.",
+    "fr": "Sans tracé : un point d’un chemin ou d’un pont public que tu connais déjà, sans descendre au lit. Ce lieu n’a pas de station de mesure propre dans cette édition : ce que tu notes est ce que tu vois, pas une mesure."
+   },
+   "place": "es-pisuena",
+   "return": "same_point",
+   "reviewed": "2026-12-19",
+   "stops": [
+    "winter-water",
+    "riparian-song"
+   ],
+   "surface": null,
+   "trace_source": "none-needed",
+   "version": 1
+  },
+  {
+   "access": "public_path_chosen_by_you",
+   "auto_stops": true,
+   "barriers": [],
+   "climb_m": 0,
+   "closures": [],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "habitat"
+   ],
+   "habitats": [
+    "riparian"
+   ],
+   "id": "hg103-fixed-point",
+   "kind": "fixed",
+   "license": "n/a",
+   "minutes": 10,
+   "name": {
+    "es": "Observación fija sobre el acuífero, desde un camino abierto",
+    "fr": "Observation fixe au-dessus de la nappe, depuis un chemin ouvert"
+   },
+   "note": {
+    "es": "Sin trazado: un punto de un camino abierto que tú eliges. El acuífero no se ve: una fuente, un arroyo o una charca no indican por sí solos el nivel de la masa de agua subterránea.",
+    "fr": "Sans tracé : un point d’un chemin ouvert que tu choisis. La nappe ne se voit pas : une source, un ruisseau ou une mare n’indiquent pas à eux seuls le niveau de la masse d’eau souterraine."
+   },
+   "place": "fr-hg103",
+   "return": "same_point",
+   "reviewed": "2026-12-19",
+   "stops": [
+    "riparian-song"
+   ],
+   "surface": null,
+   "trace_source": "none-needed",
+   "version": 1
+  },
+  {
+   "access": "public_forest_path",
+   "access_notes": {
+    "es": "La oficina de turismo lo publica como bucle de 2,4 km, 8 m de desnivel y 1 h 30 con sus paneles, «adaptado a personas con movilidad reducida y con deficiencia visual». No publica anchura, firme ni pendiente: aquí no se da por accesible en silla hasta comprobarlo. Trece martes de caza de noviembre a marzo, de 9 a 18 h, con zona variable.",
+    "fr": "L’office de tourisme le publie comme une boucle de 2,4 km, 8 m de dénivelé et 1 h 30 avec ses panneaux, « adapté pour les personnes à mobilité réduite et déficients visuels ». Ni largeur, ni revêtement, ni pente ne sont publiés : ici il n’est pas tenu pour accessible en fauteuil avant vérification. Treize mardis de chasse de novembre à mars, de 9 h à 18 h, zone variable."
+   },
+   "auto_stops": true,
+   "barriers": null,
+   "climb_m": 8,
+   "closures": [
+    {
+     "date": "2026-11-17",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2026-11-24",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2026-12-08",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2026-12-15",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-01-12",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-01-19",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-01-26",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-02-02",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-02-23",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-02",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-09",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-16",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-23",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    }
+   ],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "plants",
+    "habitat"
+   ],
+   "habitats": [
+    "forest"
+   ],
+   "id": "sgl-beaumont-trail",
+   "kind": "walk",
+   "km": 2.4,
+   "license": "ODbL 1.0 · © OpenStreetMap",
+   "minutes": 90,
+   "name": {
+    "es": "Sendero de descubrimiento de la Étoile de Beaumont",
+    "fr": "Sentier découverte de l’Étoile de Beaumont"
+   },
+   "note": {
+    "es": "Bucle señalizado en el bosque domanial, con paneles sobre la vida del bosque. Sigue la señalización del propio sendero.",
+    "fr": "Boucle balisée en forêt domaniale, avec des panneaux sur la vie de la forêt. Suis le balisage du sentier."
+   },
+   "osm_relation": 17380325,
+   "place": "fr-saint-germain",
+   "read_on": "2026-12-21",
+   "return": "loop",
+   "reviewed": "2026-12-21",
+   "source_body": "Office de Tourisme Intercommunal Saint Germain Boucles de Seine",
+   "source_url": "https://www.seine-saintgermain.fr/en/touristic_sheet/le-sentier-de-letoile-de-beaumont-en-foret-de-saint-germain-saint-germain-en-laye-en-5356902",
+   "start": {
+    "es": "Étoile de Beaumont, route des Princesses",
+    "fr": "Étoile de Beaumont, route des Princesses"
+   },
+   "stops": [
+    "forest-floor",
+    "tree-marking",
+    "beech-budburst"
+   ],
+   "surface": null,
+   "trace_source": "osm-relation-17380325",
+   "version": 1,
+   "walk_minutes": 36,
+   "walk_minutes_basis": "estimated_4kmh"
+  },
+  {
+   "access": "public_forest_path",
+   "access_notes": {
+    "es": "La oficina de turismo lo publica como bucle de 3 km y 40 minutos en nueve etapas, desde el panel del aparcamiento. Otra fuente regional dice 2,5 km. No declara accesibilidad ni desnivel. Mismos martes de caza.",
+    "fr": "L’office de tourisme le publie comme une boucle de 3 km et 40 minutes en neuf étapes, depuis le panneau du parking. Une autre source régionale indique 2,5 km. Ni accessibilité ni dénivelé déclarés. Mêmes mardis de chasse."
+   },
+   "auto_stops": true,
+   "barriers": null,
+   "climb_m": null,
+   "closures": [
+    {
+     "date": "2026-11-17",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2026-11-24",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2026-12-08",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2026-12-15",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-01-12",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-01-19",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-01-26",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-02-02",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-02-23",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-02",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-09",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-16",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    },
+    {
+     "date": "2027-03-23",
+     "reason": "hunt",
+     "source": "lemesnil-hunt-2026",
+     "zone": "variable"
+    }
+   ],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "plants",
+    "habitat"
+   ],
+   "habitats": [
+    "forest"
+   ],
+   "id": "sgl-val-trail",
+   "kind": "walk",
+   "km": 3.0,
+   "license": "ODbL 1.0 · © OpenStreetMap",
+   "minutes": 40,
+   "name": {
+    "es": "Sendero del Val, llamado de la Salamandra",
+    "fr": "Sentier du Val, dit de la Salamandre"
+   },
+   "note": {
+    "es": "Bucle señalizado con una salamandra. Sus etapas hablan del árbol muerto y del cultivo del bosque.",
+    "fr": "Boucle balisée d’une salamandre. Ses étapes parlent de l’arbre mort et de la culture de la forêt."
+   },
+   "osm_relation": 15509775,
+   "place": "fr-saint-germain",
+   "read_on": "2026-12-21",
+   "return": "loop",
+   "reviewed": "2026-12-21",
+   "source_body": "Office de Tourisme Intercommunal Saint Germain Boucles de Seine",
+   "source_url": "https://www.seine-saintgermain.fr/en/touristic_sheet/sentier-du-val-discovery-trail-known-as-the-sentier-de-la-salamandre-saint-germain-en-laye-en-5356652/",
+   "start": {
+    "es": "Aparcamiento del Château du Val",
+    "fr": "Parking du Château du Val"
+   },
+   "stops": [
+    "forest-floor",
+    "tree-marking",
+    "beech-budburst"
+   ],
+   "surface": null,
+   "trace_source": "osm-relation-15509775",
+   "version": 1,
+   "walk_minutes": 40,
+   "walk_minutes_basis": "source"
+  },
+  {
+   "access": "signposted_path",
+   "access_notes": {
+    "es": "La ficha oficial da 4,84 km, 3 horas, 280 m de desnivel y recorrido circular por senda y pista, con nieve y frío en invierno. Remite a un teléfono de información y reservas (942 049 438): no hemos confirmado si hoy hace falta reservar, llama antes. En Cantabria hay batidas de jabalí del 1 de septiembre al 28 de febrero en martes, jueves, sábados, domingos y festivos (Orden DES/07/2026, leída en una copia y pendiente de contrastar en el boletín oficial): si ves una batida señalizada, da la vuelta.",
+    "fr": "La fiche officielle indique 4,84 km, 3 heures, 280 m de dénivelé et une boucle sur sentier et piste, avec neige et froid en hiver. Elle renvoie à un téléphone d’information et de réservation (942 049 438) : nous n’avons pas confirmé si une réservation est requise aujourd’hui, appelle avant. En Cantabrie, des battues au sanglier ont lieu du 1er septembre au 28 février les mardis, jeudis, samedis, dimanches et jours fériés (arrêté DES/07/2026, lu sur une copie et à vérifier au bulletin officiel) : si une battue est signalée, fais demi-tour."
+   },
+   "auto_stops": true,
+   "barriers": null,
+   "climb_m": 280,
+   "closures": [],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "plants",
+    "insects",
+    "habitat"
+   ],
+   "habitats": [
+    "forest",
+    "meadow"
+   ],
+   "id": "pas-ruyemas-beechwood",
+   "kind": "walk",
+   "km": 4.84,
+   "license": "Ficha oficial; sin traza reutilizable: no se dibuja la línea",
+   "minutes": 180,
+   "name": {
+    "es": "Praderas de Ruyemas y hayedo del monte Las Garmas",
+    "fr": "Prairies de Ruyemas et hêtraie du mont Las Garmas"
+   },
+   "note": {
+    "es": "Del barrio a las praderas de siega con cabañas pasiegas, y de ahí al hayedo. Sigue las marcas blancas y amarillas del sendero.",
+    "fr": "Du hameau aux prairies de fauche avec leurs cabanes, puis à la hêtraie. Suis le balisage blanc et jaune du sentier."
+   },
+   "place": "es-pas",
+   "read_on": "2026-12-21",
+   "return": "loop",
+   "reviewed": "2026-12-21",
+   "source_body": "Gobierno de Cantabria · Naturea Cantabria (Red Cántabra de Desarrollo Rural), sendero PR-S 076",
+   "source_url": "https://redcantabrarural.com/wp-content/uploads/RUYEMAS_EN.pdf",
+   "start": {
+    "es": "Barrio de Pandillo (Vega de Pas), a 525 m",
+    "fr": "Hameau de Pandillo (Vega de Pas), à 525 m"
+   },
+   "stops": [
+    "beech-budburst",
+    "forest-floor"
+   ],
+   "surface": "path_and_track",
+   "trace_source": "official-sheet",
+   "version": 1,
+   "walk_minutes": 180,
+   "walk_minutes_basis": "source"
+  },
+  {
+   "access": "signposted_path",
+   "access_notes": {
+    "es": "La ficha oficial da 5,45 km, 2 horas y media, 165 m de desnivel y recorrido circular, por el camino del Tujo hasta el nacimiento y vuelta por el puente de Guzmazán. Mismo teléfono de información y reservas (942 049 438): llama antes. En Cantabria hay batidas de jabalí del 1 de septiembre al 28 de febrero en martes, jueves, sábados, domingos y festivos (Orden DES/07/2026, leída en una copia y pendiente de contrastar en el boletín oficial): si ves una batida señalizada, da la vuelta.",
+    "fr": "La fiche officielle indique 5,45 km, 2 heures et demie, 165 m de dénivelé et une boucle, par le chemin du Tujo jusqu’à la source et retour par le pont de Guzmazán. Même téléphone d’information et de réservation (942 049 438) : appelle avant. En Cantabrie, des battues au sanglier ont lieu du 1er septembre au 28 février les mardis, jeudis, samedis, dimanches et jours fériés (arrêté DES/07/2026, lu sur une copie et à vérifier au bulletin officiel) : si une battue est signalée, fais demi-tour."
+   },
+   "auto_stops": true,
+   "barriers": null,
+   "climb_m": 165,
+   "closures": [],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "plants",
+    "insects",
+    "habitat"
+   ],
+   "habitats": [
+    "riparian",
+    "meadow"
+   ],
+   "id": "pisuena-la-garma",
+   "kind": "walk",
+   "km": 5.45,
+   "license": "Ficha oficial; sin traza reutilizable: no se dibuja la línea",
+   "minutes": 150,
+   "name": {
+    "es": "La Garma, nacimiento del Pisueña",
+    "fr": "La Garma, source du Pisueña"
+   },
+   "note": {
+    "es": "Ribera de sauces, fresnos, avellanos y alisos hasta donde nace el río. La ficha cita el mirlo acuático entre sus aves.",
+    "fr": "Ripisylve de saules, frênes, noisetiers et aulnes jusqu’à la source. La fiche cite le cincle plongeur parmi ses oiseaux."
+   },
+   "place": "es-pisuena",
+   "read_on": "2026-12-21",
+   "return": "loop",
+   "reviewed": "2026-12-21",
+   "source_body": "Gobierno de Cantabria · Naturea Cantabria (Red Cántabra de Desarrollo Rural), sendero PR-S 069",
+   "source_url": "https://redcantabrarural.com/wp-content/uploads/LA_GARMA_EN.pdf",
+   "start": {
+    "es": "Plaza de Pisueña, a 380 m",
+    "fr": "Place de Pisueña, à 380 m"
+   },
+   "stops": [
+    "winter-water",
+    "dipper-river",
+    "riparian-song"
+   ],
+   "surface": "path_and_track",
+   "trace_source": "official-sheet",
+   "version": 1,
+   "walk_minutes": 150,
+   "walk_minutes_basis": "source"
+  },
+  {
+   "access": "public_natural_way",
+   "access_notes": {
+    "es": "La capa oficial del programa da 7,24 km. No publica duración: los 109 minutos son una estimación a 4 km/h. La ficha descriptiva no pudo releerse el 21-12-2026, así que el punto de inicio y el firme quedan por confirmar. Junto al río, no bajes al cauce con el agua alta. En Cantabria hay batidas de jabalí del 1 de septiembre al 28 de febrero en martes, jueves, sábados, domingos y festivos (Orden DES/07/2026, leída en una copia y pendiente de contrastar en el boletín oficial): si ves una batida señalizada, da la vuelta.",
+    "fr": "La couche officielle du programme indique 7,24 km. Aucune durée publiée : les 109 minutes sont une estimation à 4 km/h. La fiche descriptive n’a pas pu être relue le 21-12-2026 : départ et revêtement restent à confirmer. Près de la rivière, ne descends pas au lit en hautes eaux. En Cantabrie, des battues au sanglier ont lieu du 1er septembre au 28 février les mardis, jeudis, samedis, dimanches et jours fériés (arrêté DES/07/2026, lu sur une copie et à vérifier au bulletin officiel) : si une battue est signalée, fais demi-tour."
+   },
+   "auto_stops": true,
+   "barriers": null,
+   "climb_m": null,
+   "closures": [],
+   "expires": "2027-06-30",
+   "groups": [
+    "birds",
+    "plants",
+    "insects",
+    "habitat"
+   ],
+   "habitats": [
+    "riparian",
+    "meadow"
+   ],
+   "id": "pas-toranzo-corvera",
+   "kind": "walk",
+   "km": 7.24,
+   "license": "Uso libre y gratuito · © Ministerio de Agricultura, Pesca y Alimentación",
+   "minutes": 109,
+   "name": {
+    "es": "Camino Natural del Valle de Toranzo, ruta de Corvera",
+    "fr": "Chemin naturel de la vallée de Toranzo, boucle de Corvera"
+   },
+   "note": {
+    "es": "Por la vega del Pas y las turberas de Corvera, que el programa señala como punto de interés.",
+    "fr": "Par la plaine du Pas et les tourbières de Corvera, que le programme signale comme point d’intérêt."
+   },
+   "place": "es-pas",
+   "read_on": "2026-12-21",
+   "return": "loop",
+   "reviewed": "2026-12-21",
+   "source_body": "Ministerio de Agricultura, Pesca y Alimentación · Programa de Caminos Naturales",
+   "source_url": "https://www.mapa.gob.es/es/desarrollo-rural/temas/caminos-naturales/",
+   "start": {
+    "es": "Prases (Corvera de Toranzo)",
+    "fr": "Prases (Corvera de Toranzo)"
+   },
+   "stops": [
+    "winter-water",
+    "riparian-song"
+   ],
+   "surface": null,
+   "trace_source": "mapa-ccnn-etapas-011302",
+   "version": 1,
+   "walk_minutes": 109,
+   "walk_minutes_basis": "estimated_4kmh"
   }
  ],
  "schema": "terra-aperta/catalogo/1",

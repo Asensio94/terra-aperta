@@ -65,7 +65,7 @@
   {
    "step": "C3.5 la copia para compartir no lleva notas, códigos de árbol ni la serie original",
    "ok": true,
-   "detail": "terra-aperta-copia-para-compartir-2026-12-21.json · 317 B"
+   "detail": "terra-aperta-copia-para-compartir-2026-12-22.json · 317 B"
   },
   {
    "step": "C4.1 con una salida, solo su protocolo y versión, y cada toma elige su parada",
@@ -105,7 +105,7 @@
   {
    "step": "I2.1 la pregunta se cruza solo con la campaña de su protocolo, versión y zonas exactas",
    "ok": true,
-   "detail": "{\"campaign\":\"aves-1\",\"cells\":[{\"zone\":\"Z-A\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-B\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-C\",\"n\":0,\"suppressed\":false},{\"zone\":\"Z-D\",\"n\":0,\"suppressed\":false}]}"
+   "detail": "{\"campaign\":\"aves-1\",\"policy\":{\"name\":\"Política de supresión del laboratorio (ensayo, no científica)\",\"min_cell\":3},\"cells\":[{\"zone\":\"Z-A\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false},{\"zone\":\"Z-B\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false},{\"zone\":\"Z-C\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false},{\"zone\":\"Z-D\",\"n\":0,\"suppressed\":false,\"minutes\":0,\"outcomes\":null,\"outcomes_suppressed\":false}]}"
   },
   {
    "step": "I2.2 dos campañas para la misma pregunta: ambigua, sin sugerencia por cobertura",
