@@ -49,7 +49,7 @@ try {
         await b.eval(`[...document.querySelectorAll('[data-coverage] tbody th')].map(t => t.textContent).join() === 'Cantábrico,Guadalquivir,Guadiana,Júcar' && !/\\d{4}-\\d\\d-\\d\\d/.test(document.querySelector('[data-analysis] select[name=rev]').textContent + document.querySelector('[data-analysis-meta]').textContent)`));
   check('A1 cada fila suma su total', await b.eval(`[...document.querySelectorAll('[data-coverage] tbody tr')].every(r => { const n = [...r.querySelectorAll('td')].map(t => +t.textContent); return n[0] + n[1] + n[2] === n[3]; })`));
   for (const mode of ['published', 'observed']) {
-    await b.eval(`(() => { const f = document.querySelector('[data-analysis]'); f.rev.value = String([...f.rev.options].length - 2); f.mode.value = '${mode}'; f.dispatchEvent(new Event('change')); return true; })()`);
+    await b.eval(`(() => { const f = document.querySelector('[data-analysis]'); f.rev.value = [...f.rev.options].find(o => /^19 de diciembre de 2026 .* 1$/.test(o.textContent)).value; f.mode.value = '${mode}'; f.dispatchEvent(new Event('change')); return true; })()`);
     await b.eval(`document.querySelector('[data-export]').click()`);
     await files(['cobertura.csv', 'hg103.csv', 'manifiesto.json']);
     const csv = take('cobertura.csv'), hg = take('hg103.csv'), m = JSON.parse(take('manifiesto.json'));

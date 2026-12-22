@@ -1726,11 +1726,11 @@ function wireOuting(plan) {
   const O = lang === 'fr'
     ? {book: 'Carnet · Sortie du', stop: 'Arrêt', of: 'sur', record: 'Noter cet arrêt', next: 'Arrêt suivant', saved: 'Arrêt enregistré sur cet appareil.',
        done: 'fait', all: 'Tous les arrêts ont une réponse', all_p: 'Tu peux en noter un autre passage, ou clore la sortie : complète si tu as répondu à tous les arrêts acceptés.',
-       close: 'Clore la sortie dans Mon monde', other: 'Autre chose à noter', steps: 'Arrêts de la sortie',
+       close: 'Clore la sortie dans Mon monde', kept: 'Brouillon de cet arrêt retrouvé sur cet appareil.', other: 'Autre chose à noter', steps: 'Arrêts de la sortie',
        q: {birds: 'Tu l’entends, tu le vois ?', plants: 'L’as-tu trouvé ?', insects: 'Qui vient, et combien ?', fungi: 'L’as-tu trouvé ?', habitat: 'Comment est-ce aujourd’hui ?', 'beech-budburst': 'La feuille s’est-elle ouverte ?', 'winter-water': 'Comment coule l’eau aujourd’hui ?'}}
     : {book: 'Cuaderno · Salida del', stop: 'Parada', of: 'de', record: 'Registrar esta parada', next: 'Siguiente parada', saved: 'Parada guardada en este dispositivo.',
        done: 'hecha', all: 'Todas las paradas tienen respuesta', all_p: 'Puedes registrar otra toma, o cerrar la salida: queda completa si has respondido a todas las paradas aceptadas.',
-       close: 'Cerrar la salida en Mi mundo', other: 'Otra cosa que apuntar', steps: 'Paradas de la salida',
+       close: 'Cerrar la salida en Mi mundo', kept: 'Borrador de esta parada recuperado en este dispositivo.', other: 'Otra cosa que apuntar', steps: 'Paradas de la salida',
        q: {birds: '¿Lo oyes o lo ves?', plants: '¿Lo has encontrado?', insects: '¿Quién viene, y cuántos?', fungi: '¿Lo has encontrado?', habitat: '¿Cómo está hoy?', 'beech-budburst': '¿Se ha abierto la hoja?', 'winter-water': '¿Cómo baja hoy el agua?'}};
   const stops = (plan.stops || []).filter(s => cardOf(s));
   if (!stops.length) return;
@@ -1742,6 +1742,16 @@ function wireOuting(plan) {
   const answered = () => new Set(((field.visits['v' + plan.id] || {}).stops || []).filter(s => s.card && !s.omitted && s.record).map(s => s.card));
   let plates = null, current = stops.find(s => !answered().has(s)) || null, formOf = null;
   fetch(href('plataforma/laminas.json')).then(r => (r.ok ? r.json() : null)).then(j => { plates = j; paint(); }).catch(() => {});
+  // What is being typed at a stop is a draft on this device, one per outing and stop: it survives a look at another
+  // stop, a reload or a closed tab, and is never read as the answer of another stop. Never synced.
+  const DRAFTS = 'terra-aperta.observe.outing-draft.v1' + (identity ? '@' + identity : '');
+  const drafts = () => { try { const d = JSON.parse(localStorage.getItem(DRAFTS) || '{}'); return d && typeof d === 'object' ? d : {}; } catch { return {}; } };
+  const draftOf = s => `${plan.id}|${s}|${plan.protocol}|${plan.protocol_version}`;
+  const putDraft = (s, values) => { try {
+    const d = Object.fromEntries(Object.entries(drafts()).filter(([k]) => field.plans[k.split('|')[0]]));
+    if (values) d[draftOf(s)] = values; else delete d[draftOf(s)];
+    if (Object.keys(d).length) localStorage.setItem(DRAFTS, JSON.stringify(d)); else localStorage.removeItem(DRAFTS);
+  } catch {} };
   const shut = () => { if (formOf) { const src = $(`[data-form="${plan.protocol}"]`, holder); if (src) src.innerHTML = ''; formOf = null; } };
   function paint() {
     const got = answered(), i = stops.indexOf(current), k = current && cardOf(current);
@@ -1781,7 +1791,14 @@ function wireOuting(plan) {
       const carriedNote = $('[data-carried]', f); if (carriedNote && after) after.after(carriedNote);
       const origin = f.elements.origin;
       if (origin && origin.value === '' && [...origin.options].some(o => o.value === 'suggested')) origin.value = 'suggested';
+      const kept = drafts()[draftOf(k.id)];
+      if (kept) { for (const [name, v] of Object.entries(kept)) if (name !== '_stop' && f.elements[name]) f.elements[name].value = v; say($('[data-outing-state]', sec), O.kept); }
       f.dispatchEvent(new Event('input', {bubbles: true}));
+      const keep = () => putDraft(k.id, Object.fromEntries([...f.elements].filter(e => e.name && e.name !== '_stop' && e.value !== '').map(e => [e.name, e.value])));
+      f.addEventListener('input', keep); f.addEventListener('change', keep);
+      // «Cancel» drops the draft and leaves the stop as it was, with its button to record it.
+      const cancel = $('[data-cancel]', f);
+      if (cancel) cancel.onclick = () => { putDraft(k.id, null); shut(); say($('[data-outing-state]', sec), ''); paint(); $('[data-outing-q]', head).focus(); };
       formOf = k.id; rec.hidden = true;
       const t = $('.tile, input:not([type=hidden]), select:not(.vh)', f); if (t) t.focus({preventScroll: true});
       f.scrollIntoView({block: 'start', behavior: 'smooth'});
@@ -1789,6 +1806,7 @@ function wireOuting(plan) {
   }
   document.addEventListener('terra:record-saved', e => {
     if (!sec.isConnected || !e.detail || !stops.includes(e.detail.stop)) return;
+    putDraft(e.detail.stop, null);
     // A record made from the general form below keeps its own notice and focus: here only the steps are brought up to date.
     if (!formOf) { if (answered().has(current)) current = stops.find(s => !answered().has(s)) || null; paint(); return; }
     shut();

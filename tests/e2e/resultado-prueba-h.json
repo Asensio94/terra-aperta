@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-21T22:27:45.516Z",
+ "fecha": "2026-12-22T11:08:37.299Z",
  "telefono": "emulado (Edge, 390×844, agente Android, táctil)",
  "perfiles": "dos perfiles de Edge aislados, servidor común 127.0.0.1:18766",
  "resultados": [
@@ -11,7 +11,7 @@
   {
    "step": "H1 salida guardada con paradas, protocolo, fecha y versión",
    "ok": true,
-   "detail": "{\"id\":\"p9bab55b492e6\",\"stops\":[\"beech-budburst\",\"wood-anemone\",\"beech-leaf-out\"]}"
+   "detail": "{\"id\":\"p9192cd04f869\",\"stops\":[\"beech-budburst\",\"wood-anemone\",\"beech-leaf-out\"]}"
   },
   {
    "step": "H1 al entrar, lo creado sin cuenta sigue fuera de la cuenta y se ofrece moverlo",
@@ -36,12 +36,12 @@
   {
    "step": "H1 sincronizado con hora de confirmación",
    "ok": true,
-   "detail": "registros=1, confirmado=2026-12-21T22:27:09Z"
+   "detail": "registros=1, confirmado=2026-12-22T11:08:00Z"
   },
   {
    "step": "H2 teléfono abre la misma salida desde Mi mundo",
    "ok": true,
-   "detail": "p9bab55b492e6"
+   "detail": "p9192cd04f869"
   },
   {
    "step": "H2 favoritos y temas llegan al teléfono",
@@ -61,7 +61,7 @@
   {
    "step": "H2 descarga explícita y vigencia visible",
    "ok": true,
-   "detail": "Recorrido válido hasta el 30 de junio de 2027 · Descargado en este dispositivo (21 dic 2026, 23:27, 12 archivos)"
+   "detail": "Recorrido válido hasta el 30 de junio de 2027 · Descargado en este dispositivo (22 dic 2026, 12:08, 12 archivos)"
   },
   {
    "step": "H2 la descarga es propia del dispositivo (no está en el escritorio)",
@@ -86,7 +86,7 @@
   {
    "step": "H4 respuesta perdida tras guardar: reintento sin duplicados (ids, revisiones y operaciones)",
    "ok": true,
-   "detail": "cola=2; aplicadas +2, tras reintento +0; p9bab55b492e6 rev 2, vp9bab55b492e6 rev 1"
+   "detail": "cola=2; aplicadas +2, tras reintento +0; p9192cd04f869 rev 2, vp9192cd04f869 rev 1"
   },
   {
    "step": "H5 escritorio recupera resumen, esfuerzo, pendientes y comparativa",
@@ -126,7 +126,7 @@
   {
    "step": "H8 caída del servicio: recorrido básico intacto y estado visible",
    "ok": true,
-   "detail": "Cuenta de ensayo: ensayo-ana · Servicio no disponible: todo sigue en este dispositivo. · Última confirmación: 21 dic 2026, 23:27 · 1 en cola"
+   "detail": "Cuenta de ensayo: ensayo-ana · Servicio no disponible: todo sigue en este dispositivo. · Última confirmación: 22 dic 2026, 12:08 · 1 en cola"
   },
   {
    "step": "H8 al recuperar la conexión sincroniza sola",
@@ -166,7 +166,7 @@
   {
    "step": "H10 paquete sin notas, fotos ni posiciones",
    "ok": true,
-   "detail": "9 elementos, sha256 c28e295aab7c"
+   "detail": "9 elementos, sha256 8e7d2a831f86"
   },
   {
    "step": "H10 almacén del cliente en IndexedDB",

@@ -73,7 +73,7 @@ L = {
         "t": {"published_say": "Lo publicado hasta el {d}.", "edition": "Edición del {e}.",
               "no_rev": "Ninguna edición publicada hasta ese día.",
               "observed_say": "Lo observado {p}: la última revisión que describe ese día y tus visitas de ese periodo.",
-              "no_period": "Ninguna edición describe ese día.", "visit": "visita", "visits": "visitas",
+              "no_period": "Ninguna edición describe ese día.", "no_day": "La edición que cubre ese día no da su valor.", "visit": "visita", "visits": "visitas",
               "none_local": "Ninguna visita cerrada en este dispositivo para ese tiempo.",
               "mine": "Mis visitas", "here_only": "Solo en este dispositivo, por lugar, sin posición.",
               "open_place": "Abrir {p}", "in_window": "en su ventana", "out_window": "fuera de ventana",
@@ -116,7 +116,7 @@ L = {
         "t": {"published_say": "Ce qui était publié au {d}.", "edition": "Édition du {e}.",
               "no_rev": "Aucune édition publiée à cette date.",
               "observed_say": "Ce qui a été observé {p} : la dernière révision qui décrit ce jour et tes visites de la période.",
-              "no_period": "Aucune édition ne décrit ce jour.", "visit": "visite", "visits": "visites",
+              "no_period": "Aucune édition ne décrit ce jour.", "no_day": "L’édition qui couvre ce jour n’en donne pas la valeur.", "visit": "visite", "visits": "visites",
               "none_local": "Aucune visite close sur cet appareil pour cette période.",
               "mine": "Mes visites", "here_only": "Seulement sur cet appareil, par lieu, sans position.",
               "open_place": "Ouvrir {p}", "in_window": "dans sa fenêtre", "out_window": "hors fenêtre",
@@ -283,18 +283,23 @@ def _water(rec: dict | None, pid: str, lang: str) -> dict | None:
         return None
     mag, tm, st = rec.get("magnitude") or {}, rec.get("time") or {}, rec.get("state")
     period = [tm.get("period_start"), tm.get("period_end")] if tm.get("period_start") and tm.get("period_end") else None
-    text = None
+    text = days = None
     if st == "measured" and pid == "es-pas":
         last = mag.get("last")
         if isinstance(last, dict) and isinstance(last.get("value"), (int, float)) and isinstance(last.get("minimum"), (int, float)):
             text = A["pas_last"].format(d=day(last["date"], lang), v=_num(last["value"]), m=_num(last["minimum"]))
+            # «Observed» asks for one day: its own figure, never the last one of the edition that covers it.
+            series = (rec.get("series") or {}).get("days") or []
+            days = {d["date"]: A["pas_last"].format(d=day(d["date"], lang), v=_num(d["q"]), m=_num(d["minimum"])) for d in series
+                    if isinstance(d.get("q"), (int, float)) and isinstance(d.get("minimum"), (int, float))}
+            days[last["date"]] = text
         elif isinstance(mag.get("value"), int) and isinstance(mag.get("of"), int) and period:
             text = A["pas_days"].format(v=mag["value"], of=mag["of"], a=day(period[0], lang), b=day(period[1], lang))
     if st == "measured" and pid == "fr-hg103" and all(isinstance(mag.get(k), int) for k in ("low", "very_low", "classified", "points")) and tm.get("month"):
         text = A["hg"].format(low=mag["low"], vlow=mag["very_low"], c=mag["classified"], p=mag["points"], m=_month(tm["month"], lang))
     if text is None:
         text = A["state"].get(st, A["no_water"])
-    return {"text": text, "period": period, "state": st}
+    return {"text": text, "period": period, "state": st, **({"days": days} if days else {})}
 
 
 def timeline(docs: Path, lang: str) -> list[dict]:
@@ -309,6 +314,14 @@ def timeline(docs: Path, lang: str) -> list[dict]:
             water = {pid: w for pid, key in WATER_KEY.items() if (w := _water(tw.evidence_for(ed, key), pid, lang))}
             out.append({"date": d, "revision": r["revision"], "emitted": r["emitted"], "water": water,
                         "label": T(f"{day(d, 'es')}, revisión {r['revision']}", f"{day(d, 'fr')}, révision {r['revision']}")[lang]})
+    # Only the latest revision that covers a day answers for it: earlier ones do not carry that day (one text per day).
+    later: dict[str, list] = {}
+    for r in reversed(out):
+        for pid, w in r["water"].items():
+            if "days" in w:
+                w["days"] = {d: t for d, t in w["days"].items() if not any(a <= d <= b for a, b in later.get(pid, []))}
+            if w["period"]:
+                later.setdefault(pid, []).append(w["period"])
     return out
 
 

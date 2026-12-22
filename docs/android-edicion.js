@@ -10,7 +10,7 @@
  */
 (function (root) {
   'use strict';
-  const HOUR = 3600e3, EVERY = 12 * HOUR, MAX_FILES = 600, MAX_BYTES = 60e6;
+  const HOUR = 3600e3, EVERY = 12 * HOUR, MAX_FILES = 6000, MAX_BYTES = 60e6;
   const SAFE = /^(?!\/)(?!.*\.\.)(?!.*\/\/)[A-Za-z0-9._\/-]+$/, HEX = /^[0-9a-f]{64}$/;
 
   function make(A, env) {

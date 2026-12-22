@@ -100,9 +100,12 @@ final class Editions {
 
     synchronized boolean begin(String id) {
         if (id == null || !ID.matcher(id).matches()) return false;
+        // What an earlier try of this same edition left is kept: keep() takes from it only what matches the list.
         File part = part(id);
+        if (!part.isDirectory() && !part.mkdirs()) return false;
+        if (part.getUsableSpace() > ROOM) return true;
         wipe(part);
-        return root.getUsableSpace() > ROOM || !root.exists() ? part.mkdirs() && part.getUsableSpace() > ROOM : part.mkdirs();
+        return false;
     }
 
     /** A downloaded file. The page already checked it; commit() checks it again. */
@@ -117,10 +120,13 @@ final class Editions {
         }
     }
 
-    /** A file the edition in use already has with this very content: copied here, no download. */
+    /** A file already here from a cut download, or that the edition in use has, with this very content: no download. */
     synchronized boolean keep(String id, String path, String sha256) {
         File target = target(id, path);
         if (target == null) return false;
+        try {
+            if (target.isFile() && sha256(target).equals(sha256)) return true;
+        } catch (Exception ignored) { }
         try (InputStream in = current("/" + path)) {
             if (in == null) return false;
             MessageDigest md = MessageDigest.getInstance("SHA-256");

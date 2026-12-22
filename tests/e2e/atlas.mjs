@@ -37,6 +37,11 @@ const key = k => b.eval(`(() => { const s = ${visibleMap}; s.focus(); s.dispatch
 const setDate = d => b.eval(`(() => { const f = document.querySelector('[data-time]'); f.tdate.value = ${JSON.stringify(d)}; f.tdate.dispatchEvent(new Event('change', {bubbles: true})); return true; })()`);
 const setMode = m => b.eval(`(() => { const r = document.querySelector('[data-time] input[name=tmode][value=${m}]'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); return true; })()`);
 const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const EDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'ediciones', 'index.json'), 'utf8')).editions;
+const lastDay = Object.keys(EDS).sort().pop(), lastRev = Math.max(...EDS[lastDay].revisions.map(r => r.revision));
+const lastPas = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'ediciones', lastDay, 'r' + lastRev, 'edicion.json'), 'utf8')).evidence.find(e => e.key === 'caudal-ecologico/cantabrico-1216').magnitude.last;
+const longDay = (d, l) => new Date(d + 'T12:00:00Z').toLocaleDateString(l, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).replace(/^1 (?=\S+ \d)/, l === 'fr-FR' ? '1er ' : '1 ');
+const flow = lastPas.value.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false});
 const today = localDay();                                         // the product uses the person's LOCAL day
 
 try {
@@ -192,8 +197,8 @@ try {
 
   // ------------------------------------------------------------------ A4 · time: published until then / observed in that period
   const say = () => q('[data-time-say]'), water = pid => q(`[data-water-cell="${pid}"]`);
-  check('A4 al abrir: lo publicado hasta hoy, con la edición vigente', /Lo publicado hasta el .* Edición del 19 de diciembre de 2026, revisión 2\./.test(await say()), await say());
-  check('A4 hoy: el Pas dice su caudal y su fecha', /Carandía, 18 de diciembre de 2026: 9,60 m³\/s/.test(await water('es-pas')), await water('es-pas'));
+  check('A4 al abrir: lo publicado hasta hoy, con la edición vigente', /Lo publicado hasta el /.test(await say()) && (await say()).includes(`Edición del ${longDay(lastDay, 'es-ES')}, revisión ${lastRev}.`), await say());
+  check('A4 hoy: el Pas dice su caudal y su fecha', (await water('es-pas')).includes(`Carandía, ${longDay(lastPas.date, 'es-ES')}: ${flow} m³/s`), await water('es-pas'));
   await setDate('2026-12-18');
   check('A4 publicado hasta el 18: la edición de ese día, no la corrección posterior', /Edición del 18 de diciembre de 2026, revisión 1\./.test(await say()), await say());
   const pas18 = await water('es-pas');
@@ -205,7 +210,7 @@ try {
   await b.click('[data-tstep="1"]'); const s2 = await q('[data-time] input[name=tdate]', 'value');
   check('A4 «edición siguiente» salta de edición en edición', s1 === '2026-12-18' && s2 === '2026-12-19', `${s1}, ${s2}`);
   await setMode('observed'); await setDate('2026-12-18');
-  check('A4 observado el 18: la última revisión que describe ese día', /9,60 m³\/s/.test(await water('es-pas')) && /^Lo observado del .* al 18 de diciembre de 2026/.test(await say()), await say());
+  check('A4 observado el 18: la última revisión que describe ese día', /18 de diciembre de 2026: 9,60 m³\/s/.test(await water('es-pas')) && /^Lo observado del .* al 18 de diciembre de 2026/.test(await say()), await say());
   check('A4 observado: el acuífero dice que nadie describe ese día', /Ninguna edición describe ese día/.test(await water('fr-hg103')), await water('fr-hg103'));
   await setDate('2026-11-15');
   check('A4 observado el 15 de noviembre: el acuífero sí, con su mes', /noviembre de 2026/.test(await water('fr-hg103')), await water('fr-hg103'));
@@ -251,7 +256,7 @@ try {
     hg: document.querySelector('[data-water-cell="fr-hg103"]').textContent, visits: document.querySelector('[data-visits-cell="es-luena"]').textContent,
     week: document.querySelector('[data-cal-week]').textContent, fold: document.querySelector('[data-layers-fold]').open})`);
   check('A7 en francés se abre por Île-de-France', fr.region === 'idf');
-  check('A7 fechas, cifras y plurales en francés', /Ce qui était publié au \d+(er)? \S+ \d{4}\. Édition du 19 décembre 2026, révision 2\./.test(fr.say) && /2 bas et 2 très bas sur 15 piézomètres classés \(22 points\), novembre 2026/.test(fr.hg) && fr.visits === '2 visites',
+  check('A7 fechas, cifras y plurales en francés', /Ce qui était publié au \d+(er)? \S+ \d{4}\. /.test(fr.say) && fr.say.includes(`Édition du ${longDay(lastDay, 'fr-FR')}, révision ${lastRev}.`) && /2 bas et 2 très bas sur 15 piézomètres classés \(22 points\), novembre 2026/.test(fr.hg) && fr.visits === '2 visites',
     `${fr.say} · ${fr.visits}`);
   check('A7 la semana del calendario, en francés', /^Semaine du \d+(er)?( \S+)?( \d{4})? au \d+(er)? \S+ \d{4} · \d+ phénomènes? dans la fenêtre générale$/.test(fr.week), fr.week);
   check('A7 en el teléfono las capas empiezan plegadas', fr.fold === false);
@@ -290,7 +295,7 @@ try {
   const off = await b.eval(`({atlas: !!window.TerraApertaAtlas, tools: !document.querySelector('[data-region]:not([hidden]) [data-map-tools]')?.hidden,
     paths: document.querySelectorAll('svg.map-draw path').length, water: document.querySelector('[data-water-cell="es-pas"]')?.textContent || '',
     visits: document.querySelector('[data-visits-cell="es-luena"]')?.textContent || ''})`);
-  check('A10 sin red: el mapa, sus herramientas y el tiempo siguen funcionando', off.atlas && off.tools && off.paths >= 3 && /9,60/.test(off.water), `${off.paths} trazos`);
+  check('A10 sin red: el mapa, sus herramientas y el tiempo siguen funcionando', off.atlas && off.tools && off.paths >= 3 && off.water.includes(flow), `${off.paths} trazos · ${off.water}`);
   check('A10 sin red: las visitas del dispositivo siguen en el mapa', off.visits === '2 visitas', off.visits);
   await b.click('[data-region]:not([hidden]) [data-zoom=in]');
   check('A10 sin red: el zum responde', (await box())[2] < 420);

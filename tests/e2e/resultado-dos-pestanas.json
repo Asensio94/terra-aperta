@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-21T22:29:56.392Z",
+ "fecha": "2026-12-22T11:10:51.236Z",
  "perfil": "un solo perfil de Edge con dos pestañas reales; servidor 127.0.0.1:18766; datos sintéticos",
  "resultados": [
   {
@@ -105,7 +105,7 @@
   {
    "step": "P12 deshacer importación: la copia es de la cuenta y de esa fusión; sin sesión ni se ofrece ni toca lo anónimo",
    "ok": true,
-   "detail": "copia de ensayo-bruno, operación 2aff0ee2-61f0-4df8-9014-3bdcc6ab313c"
+   "detail": "copia de ensayo-bruno, operación 18958cf0-191a-4650-82d2-2c23b92dd600"
   }
  ],
  "superadas": 21,

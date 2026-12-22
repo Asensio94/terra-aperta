@@ -90,6 +90,17 @@ class Time(unittest.TestCase):
         self.assertEqual(set(last["water"]), {"es-pas", "fr-hg103"}, "Luena and Saint-Germain inherit nothing")
         self.assertNotIn("9,60", json.dumps(catalog.public_catalog(), ensure_ascii=False))
 
+    def test_an_observed_day_has_its_own_figure_from_the_latest_revision_that_covers_it(self):
+        """Seen with the edition of 21-12: asking for the 18th showed the flood of the 20th (103,39 m³/s)."""
+        revs = atlas.timeline(DOCS, "es")
+        covering = [r["water"]["es-pas"] for r in revs if r["water"].get("es-pas", {}).get("period")
+                    and r["water"]["es-pas"]["period"][0] <= "2026-12-18" <= r["water"]["es-pas"]["period"][1]]
+        self.assertIn("18 de diciembre de 2026: 9,60 m³/s", covering[-1]["days"]["2026-12-18"])
+        self.assertTrue(all("2026-12-18" not in w.get("days", {}) for w in covering[:-1]), "one text per day")
+        for r in revs:
+            for d in r["water"].get("es-pas", {}).get("days", {}):
+                self.assertTrue(r["water"]["es-pas"]["period"][0] <= d <= r["water"]["es-pas"]["period"][1])
+
     def test_state_without_a_figure_is_said_not_invented(self):
         rec = {"state": "no_data", "magnitude": None, "time": {}}
         self.assertEqual(atlas._water(rec, "es-pas", "es")["text"], "Sin datos en esta edición")

@@ -456,6 +456,48 @@ try {
     check('O2.11 sin salida abierta no aparece la vista de parada', !(await has('[data-outing]')));
   });
 
+  // ---- O4 · Review of 22-12-2026: a draft left at one stop is never the answer of another ----
+  await section('O4', async () => {
+    await size(390); await wipe(); await open('explorar/?lugar=es-pas&dia=2027-04-10#salidas'); await sleep(300);
+    await b.eval(`document.querySelector('[data-route-ok=pas-fixed-point] [data-save-plan]').click()`); await sleep(700);
+    const plan = Object.values((await onDisk()).plans)[0];
+    const [A, B] = plan.stops;
+    await open('observar/?plan=' + plan.id); await waitFor(() => has('[data-outing] [data-outing-stop]'), {what: 'outing view'});
+    const record = async () => { await b.eval(`document.querySelector('[data-outing-record]').click()`); await waitFor(() => has('[data-outing-form] form[data-record]'), {what: 'record form'}); await sleep(700); };
+    const now = () => b.eval(`(() => { const f = document.querySelector('[data-outing-form] form'); return {shown: document.querySelector('[data-outing-stop]').dataset.outingStop, stop: f.elements._stop.value, outcome: f.elements.outcome.value, count: f.elements.count.value}; })()`);
+    const tap = (name, value) => b.eval(`(() => { const t = document.querySelector('[data-outing-form] .tiles[data-tiles-for="${name}"] [data-tile="${value}"]'); if (!t) return false; t.click(); return true; })()`);
+    await record(); await tap('outcome', 'detected');
+    await b.eval(`(() => { const c = document.querySelector('[data-outing-form] form').elements.count; c.value = '4'; c.dispatchEvent(new Event('input', {bubbles: true})); return true; })()`); await sleep(200);
+    await b.eval(`document.querySelector('[data-outing-next]').click()`); await sleep(300); await record();
+    let v = await now();
+    check('O4.1 al pasar a otra parada sin guardar, el registro es de la parada que se ve', v.shown === B && v.stop === B, JSON.stringify(v));
+    check('O4.2 y no hereda lo que se apuntó en la anterior', v.outcome === '' && v.count === '', JSON.stringify(v));
+    await b.eval(`document.querySelector('[data-outing-go="${A}"]').click()`); await sleep(300); await record();
+    v = await now();
+    check('O4.3 al volver a la primera, su borrador sigue ahí', v.shown === A && v.stop === A && v.outcome === 'detected' && v.count === '4', JSON.stringify(v));
+    await open('observar/?plan=' + plan.id); await waitFor(() => has('[data-outing-stop]'), {what: 'outing after reload'}); await record();
+    v = await now();
+    check('O4.4 y también tras recargar la página', v.stop === A && v.outcome === 'detected' && v.count === '4', JSON.stringify(v));
+    await b.eval(`document.querySelector('[data-outing-form] [data-cancel]').click()`); await sleep(200);
+    check('O4.5 «Cancelar» descarta el borrador y devuelve el botón para registrar', await b.eval(`(() => { const r = document.querySelector('[data-outing-record]'); return !!r && !r.hidden && !localStorage.getItem('terra-aperta.observe.outing-draft.v1'); })()`));
+    await record(); v = await now();
+    check('O4.6 y el registro vuelve a abrirse vacío', v.stop === A && v.outcome === '' && v.count === '', JSON.stringify(v));
+  });
+
+  // ---- A2 · Review of 22-12-2026: from «Mi mundo» the Android app reaches the published site (answered here, no network) ----
+  await section('A2', async () => {
+    let asked = 0;
+    b.page.listeners.push(m => { if (m.method === 'Fetch.requestPaused') { asked++; b.page.send('Fetch.fulfillRequest', {requestId: m.params.requestId, responseCode: 200, responseHeaders: [{name: 'Access-Control-Allow-Origin', value: '*'}], body: Buffer.from('{}').toString('base64')}); } });
+    await b.page.send('Fetch.enable', {patterns: [{urlPattern: 'https://asensio94.github.io/*'}]});
+    for (const rel of ['lugares/#mundo', 'fr/lieux/#mundo', 'explorar/', 'observar/']) {
+      await open(rel);
+      const out = await b.eval(`fetch('https://asensio94.github.io/terra-aperta/edicion.json', {cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'}).then(r => r.text(), e => 'bloqueado: ' + e.message)`);
+      check('A2.1 la política de seguridad deja pedir la edición publicada desde ' + rel, out === '{}', out);
+    }
+    check('A2.2 la petición llegó a salir de la página', asked === 4, asked);
+    await b.page.send('Fetch.disable');
+  });
+
   // ---- M3 · the map carries the documented walks and the place's card links calendar, outings and portfolio ----
   await section('M3', async () => {
     const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'plataforma', 'catalogo.json'), 'utf8'));

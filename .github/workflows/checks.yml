@@ -22,8 +22,4 @@ jobs:
         with:
           node-version: "20"
       - run: python -m unittest -v
-      - run: node tests/places_state.test.js
-      - run: node tests/sw.test.js
-      - run: node tests/app_notice.test.js
-      - run: node tests/servicio.test.js
-      - run: node tests/revision5.test.js
+      - run: node --test tests/*.test.js

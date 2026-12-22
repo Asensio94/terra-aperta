@@ -618,8 +618,8 @@
   },
   {
    "confusions": {
-    "es": "Grajilla u otros córvidos: no tienen azul ni rosa.",
-    "fr": "Choucas et autres corvidés : ni bleu ni rose."
+    "es": "Urraca: blanca y negra, con brillos azulados y cola larga. Grajilla: gris y negra.",
+    "fr": "Pie bavarde : noire et blanche, à reflets bleutés et longue queue. Choucas : gris et noir."
    },
    "ethics": null,
    "evidence": null,
@@ -638,7 +638,7 @@
    "peak": "10-01..11-15",
    "photo": {
     "es": "Espera junto a robles con bellotas; encuadra la bellota en el pico y la pluma azul; no te acerques a menos de 15 m.",
-    "fr": "Attends près des chênes à glands ; cadre le gland au bec et la plume bleue ; reste à 15 m."
+    "fr": "Attends près des chênes à glands ; cadre le gland au bec et la plume bleue ; reste à plus de 15 m."
    },
    "places": [
     "es-pas",
@@ -846,7 +846,7 @@
     "es": "Paso otoñal de grullas",
     "fr": "Passage automnal des grues cendrées"
    },
-   "peak": "11-05..11-25",
+   "peak": null,
    "photo": {
     "es": "Mira arriba al oír el grito; foto del bando con el cielo despejado, ráfaga corta, sin zoom excesivo.",
     "fr": "Regarde en l'air au cri ; photo de la bande en ciel dégagé, rafale courte, sans zoom excessif."
@@ -862,6 +862,13 @@
    "scientific": "Grus grus",
    "sources": [
     {
+     "body": "LPO Champagne-Ardenne",
+     "opened": true,
+     "read_on": "2026-12-21",
+     "scope": "regional",
+     "url": "https://champagne-ardenne.lpo.fr/grue-cendree/pesentation-de-la-grue-cendree/la-migration-c-est-quand"
+    },
+    {
      "body": "oiseaux.net (LPO)",
      "opened": true,
      "read_on": "2026-12-21",
@@ -876,16 +883,16 @@
    },
    "version": 1,
    "what": {
-    "es": "Bandadas en V con graznidos sonoros, a gran altura, sobre Île-de-France.",
-    "fr": "Vols en V à cris sonores, très haut, au-dessus de l'Île-de-France."
+    "es": "Bandadas en V con graznidos sonoros, a gran altura. Pasan por oleadas y el eje principal queda más al este: aquí es posible, no seguro.",
+    "fr": "Vols en V à cris sonores, très haut. Ils passent par vagues et l'axe principal est plus à l'est : ici c'est possible, pas certain."
    },
    "where": {
     "es": "Cielo abierto desde claros del bosque o terrazas del Sena.",
     "fr": "Ciel ouvert depuis clairières ou terrasses de la Seine."
    },
    "window": {
-    "from": "10-25",
-    "to": "12-15"
+    "from": "10-15",
+    "to": "11-30"
    }
   },
   {
@@ -1645,13 +1652,13 @@
    ],
    "status": "habitual",
    "traits": {
-    "es": "Corimbos blanco-crema de 10–20 cm; corteza fisurada y médula blanca en las ramas.",
-    "fr": "Corymbes blanc crème de 10–20 cm ; écorce fissurée et moelle blanche."
+    "es": "Ramilletes planos blanco-crema de 10–30 cm; corteza fisurada y médula blanca en las ramas.",
+    "fr": "Bouquets plats blanc crème de 10–30 cm ; écorce fissurée et moelle blanche."
    },
    "version": 1,
    "what": {
-    "es": "Umbelas planas de florecillas cremas con aroma dulce.",
-    "fr": "Ombelles plates de petites fleurs crème au parfum sucré."
+    "es": "Ramilletes planos de florecillas cremas con aroma dulce.",
+    "fr": "Bouquets plats de petites fleurs crème au parfum sucré."
    },
    "where": {
     "es": "Linderos, setos, bordes de camino y cercanías de pueblo.",
@@ -2330,7 +2337,7 @@
      "body": "British Dragonfly Society",
      "opened": true,
      "read_on": "2026-12-21",
-     "scope": "regional",
+     "scope": "general",
      "url": "https://british-dragonflies.org.uk/wp-content/uploads/2025/03/Dragonflies-in-Devon-v11ill.pdf"
     }
    ],
@@ -2440,8 +2447,8 @@
   },
   {
    "confusions": {
-    "es": "-",
-    "fr": "-"
+    "es": "Moscas que imitan abejas.",
+    "fr": "Mouches qui imitent des abeilles."
    },
    "ethics": null,
    "evidence": null,
@@ -2933,8 +2940,8 @@
     "fr": "Mers de brume au fond de la vallée à l'aube."
    },
    "where": {
-    "es": "Valles y terraza del Sena.",
-    "fr": "Vallées et terrasse de la Seine."
+    "es": "Fondos de valle vistos desde una ladera o una terraza más alta.",
+    "fr": "Fonds de vallée vus depuis un versant ou une terrasse plus haute."
    },
    "window": {
     "from": "10-15",
@@ -3161,12 +3168,12 @@
   },
   {
    "confusions": {
-    "es": "Otros arbustos de fruto rojo; 'agrifolio' no es una confusión, es otro nombre del propio acebo.",
-    "fr": "Autres arbustes à baies rouges ; 'agrifolio' n'est pas une confusion, c'est un autre nom espagnol du houx."
+    "es": "Otros arbustos de fruto rojo, sin esas hojas espinosas y brillantes.",
+    "fr": "Autres arbustes à fruits rouges, sans ces feuilles épineuses et brillantes."
    },
    "ethics": {
-    "es": "No cortes ramas: especie protegida o con autorización de recogida en varias comunidades.",
-    "fr": "Ne coupe pas de branches : espèce protégée ou soumise à autorisation de cueillette dans plusieurs régions espagnoles."
+    "es": "No cortes ramas. En varias comunidades españolas el acebo está protegido o su recogida exige autorización.",
+    "fr": "Ne coupe pas de branches. En Espagne, plusieurs régions protègent le houx ou soumettent sa cueillette à autorisation."
    },
    "evidence": null,
    "fallback": {

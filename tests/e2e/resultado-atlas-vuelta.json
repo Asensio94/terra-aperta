@@ -1,6 +1,6 @@
 {
- "total": 122,
- "passed": 122,
+ "total": 133,
+ "passed": 133,
  "results": [
   {
    "step": "K1.1 con la escritura abortada, el texto sigue en la caja",
@@ -40,12 +40,12 @@
   {
    "step": "K2.2 el formulario dice a qué lugar pertenece el recuento (Valle del Pas)",
    "ok": true,
-   "detail": "Registro en: Valle del Pas · 21 de diciembre de 2026"
+   "detail": "Registro en: Valle del Pas · 22 de diciembre de 2026"
   },
   {
    "step": "K2.3 sin decidir, el recuento de 11 se guarda donde se empezó: en el Pas, no en Francia",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":11}]"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":11}]"
   },
   {
    "step": "K2.4 y no queda un borrador huérfano en ningún lugar",
@@ -55,47 +55,47 @@
   {
    "step": "K2.5 «pasarlo» lleva el recuento a Saint-Germain y lo dice",
    "ok": true,
-   "detail": "Registro en: Saint-Germain-en-Laye · 21 de diciembre de 2026"
+   "detail": "Registro en: Saint-Germain-en-Laye · 22 de diciembre de 2026"
   },
   {
    "step": "K2.6 el borrador se muda con él: uno solo, en Saint-Germain",
    "ok": true,
-   "detail": "[\"birds-timed||fr-saint-germain|2026-12-21|1.0\"]"
+   "detail": "[\"birds-timed||fr-saint-germain|2026-12-22|1.0\"]"
   },
   {
    "step": "K2.7 «devolverlo» lo deshace: recuento y borrador vuelven al Pas, y el lugar de la página también",
    "ok": true,
-   "detail": "[\"birds-timed||es-pas|2026-12-21|1.0\"]"
+   "detail": "[\"birds-timed||es-pas|2026-12-22|1.0\"]"
   },
   {
    "step": "K2.8 tras pasarlo a propósito, se guarda en Saint-Germain y no queda borrador",
    "ok": true,
-   "detail": "[{\"place\":\"fr-saint-germain\",\"date\":\"2026-12-21\",\"count\":7}]"
+   "detail": "[{\"place\":\"fr-saint-germain\",\"date\":\"2026-12-22\",\"count\":7}]"
   },
   {
    "step": "K2.9 un formulario sin nada escrito sigue al lugar sin preguntar",
    "ok": true,
-   "detail": "Registro en: Luena · 21 de diciembre de 2026"
+   "detail": "Registro en: Luena · 22 de diciembre de 2026"
   },
   {
    "step": "K3.1 al guardar tras medianoche se pregunta por la fecha, sin guardar todavía",
    "ok": true,
-   "detail": "2026-12-21 → 2026-12-22 · "
+   "detail": "2026-12-22 → 2026-12-23 · "
   },
   {
    "step": "K3.2 «mantener» guarda con el día en que se empezó y no deja borrador de ningún día",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":5}] []"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":5}] []"
   },
   {
    "step": "K3.3 «fechar hoy» muda también el borrador: uno solo, del día nuevo",
    "ok": true,
-   "detail": "[\"birds-timed||es-pas|2026-12-22|1.0\"]"
+   "detail": "[\"birds-timed||es-pas|2026-12-23|1.0\"]"
   },
   {
    "step": "K3.4 y guarda con la fecha nueva",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":6}]"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-23\",\"count\":6}]"
   },
   {
    "step": "K4.1 con la escritura abortada, el original de invitado sigue entero en el disco",
@@ -135,7 +135,7 @@
   {
    "step": "H1.3 en el móvil manda la pregunta del lugar, con su nombre y su fecha encima",
    "ok": true,
-   "detail": "¿Cuánta agua bajó por el Pas en Carandía el 18 de diciembre de 2026?"
+   "detail": "¿Cuánta agua bajó por el Pas en Carandía el 20 de diciembre de 2026?"
   },
   {
    "step": "H1.4 la figura va antes que las listas, y todo cabe en 390 px",
@@ -185,7 +185,7 @@
   {
    "step": "H1.12 con una salida en curso, «Reanudar» está arriba y lleva a ella en un toque",
    "ok": true,
-   "detail": "{\"href\":\"http://127.0.0.1:18765/observar/?plan=pf0c68f4a99f6\",\"y\":211,\"h\":48}"
+   "detail": "{\"href\":\"http://127.0.0.1:18765/observar/?plan=p2cb688ffdd8e\",\"y\":211,\"h\":48}"
   },
   {
    "step": "E1.1 llegando con un lugar, el calendario, el planificador y el resumen hablan de él",
@@ -260,17 +260,17 @@
   {
    "step": "M1.1 en el navegador, Mi mundo dice que es la copia web, de qué edición y que se actualiza sola",
    "ok": true,
-   "detail": "{\"kind\":\"web\",\"edition\":\"19 de diciembre de 2026 · hace 2 día(s)\",\"version\":\"\",\"update\":\"Se actualiza sola: con conexión, al volver a abrirla se carga la versión nueva. Sin conexión se abre la última guardada.\",\"store\":\"Lo que guardas aquí vive en este navegador. La aplicación de Android, si la usas, guarda lo suyo aparte: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
+   "detail": "{\"kind\":\"web\",\"edition\":\"21 de diciembre de 2026 · hace 1 día(s)\",\"version\":\"\",\"update\":\"Se actualiza sola: con conexión, al volver a abrirla se carga la versión nueva. Sin conexión se abre la última guardada.\",\"store\":\"Lo que guardas aquí vive en este navegador. La aplicación de Android, si la usas, guarda lo suyo aparte: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
   },
   {
    "step": "M1.2 en la aplicación de Android (simulada): su versión, que NO se actualiza sola y que su almacén va aparte del navegador",
    "ok": true,
-   "detail": "{\"kind\":\"android\",\"edition\":\"19 de diciembre de 2026 · hace 2 día(s)\",\"version\":\"2026.12.21.7\",\"update\":\"No se actualiza sola: los datos son los del día en que se compiló. Para una edición más reciente hay que instalar la versión nueva de la aplicación; tus registros se conservan si viene firmada con la misma clave.\",\"store\":\"Lo que guardas aquí vive en la aplicación, aparte de lo que tengas en el navegador: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
+   "detail": "{\"kind\":\"android\",\"edition\":\"21 de diciembre de 2026 · hace 1 día(s)\",\"version\":\"2026.12.21.7\",\"update\":\"No se actualiza sola: los datos son los del día en que se compiló. Para una edición más reciente hay que instalar la versión nueva de la aplicación; tus registros se conservan si viene firmada con la misma clave.\",\"store\":\"Lo que guardas aquí vive en la aplicación, aparte de lo que tengas en el navegador: se unen exportando e importando el paquete, o con la sincronización privada.\",\"shown\":true,\"stale\":\"\"}"
   },
   {
    "step": "M1.3 un mes después, «Hoy» en la aplicación avisa de que la edición que lleva dentro puede estar superada",
    "ok": true,
-   "detail": "Edición que lleva la aplicación (32 días): puede haber una más reciente."
+   "detail": "Edición que lleva la aplicación (31 días): puede haber una más reciente."
   },
   {
    "step": "M1.4 y en el navegador ese aviso no aparece",
@@ -325,7 +325,7 @@
   {
    "step": "R1.1 al volver al día siguiente, «Hoy» recuerda la visita propia de ayer con su fecha y su protocolo",
    "ok": true,
-   "detail": "{\"text\":\"Tu última visita aquí: 21 de diciembre de 2026 · Aves · escucha de duración conocida · Repetirla →\",\"dt\":\"2026-12-21\",\"href\":\"http://127.0.0.1:18765/observar/?lugar=es-pas#p-birds-timed\"}"
+   "detail": "{\"text\":\"Tu última visita aquí: 22 de diciembre de 2026 · Aves · escucha de duración conocida · Repetirla →\",\"dt\":\"2026-12-22\",\"href\":\"http://127.0.0.1:18765/observar/?lugar=es-pas#p-birds-timed\"}"
   },
   {
    "step": "R1.2 y ofrece repetirla con el mismo protocolo en el mismo lugar",
@@ -335,12 +335,12 @@
   {
    "step": "R1.3 un toque abre un registro nuevo, de hoy y en ese lugar, sin arrastrar el recuento de ayer",
    "ok": true,
-   "detail": "{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":\"\"}"
+   "detail": "{\"place\":\"es-pas\",\"date\":\"2026-12-23\",\"count\":\"\"}"
   },
   {
    "step": "R1.4 «Mi mundo» conserva la visita de ayer",
    "ok": true,
-   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-21\",\"count\":7}]"
+   "detail": "[{\"place\":\"es-pas\",\"date\":\"2026-12-22\",\"count\":7}]"
   },
   {
    "step": "D2.1 en diciembre la salida del Pas pide solo lo que está en temporada",
@@ -481,6 +481,61 @@
    "step": "O2.11 sin salida abierta no aparece la vista de parada",
    "ok": true,
    "detail": ""
+  },
+  {
+   "step": "O4.1 al pasar a otra parada sin guardar, el registro es de la parada que se ve",
+   "ok": true,
+   "detail": "{\"shown\":\"beech-budburst\",\"stop\":\"beech-budburst\",\"outcome\":\"\",\"count\":\"\"}"
+  },
+  {
+   "step": "O4.2 y no hereda lo que se apuntó en la anterior",
+   "ok": true,
+   "detail": "{\"shown\":\"beech-budburst\",\"stop\":\"beech-budburst\",\"outcome\":\"\",\"count\":\"\"}"
+  },
+  {
+   "step": "O4.3 al volver a la primera, su borrador sigue ahí",
+   "ok": true,
+   "detail": "{\"shown\":\"riparian-song\",\"stop\":\"riparian-song\",\"outcome\":\"detected\",\"count\":\"4\"}"
+  },
+  {
+   "step": "O4.4 y también tras recargar la página",
+   "ok": true,
+   "detail": "{\"shown\":\"riparian-song\",\"stop\":\"riparian-song\",\"outcome\":\"detected\",\"count\":\"4\"}"
+  },
+  {
+   "step": "O4.5 «Cancelar» descarta el borrador y devuelve el botón para registrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "O4.6 y el registro vuelve a abrirse vacío",
+   "ok": true,
+   "detail": "{\"shown\":\"riparian-song\",\"stop\":\"riparian-song\",\"outcome\":\"\",\"count\":\"\"}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde lugares/#mundo",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde fr/lieux/#mundo",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde explorar/",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.1 la política de seguridad deja pedir la edición publicada desde observar/",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "step": "A2.2 la petición llegó a salir de la página",
+   "ok": true,
+   "detail": "4"
   },
   {
    "step": "M3.1 el mapa dibuja cada paseo que tiene trazado reutilizable, y ninguno más",

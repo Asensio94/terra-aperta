@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T22:36:32.815Z",
+ "when": "2026-12-22T11:07:55.088Z",
  "phone": "emulated (Edge device metrics)",
  "ok": 98,
  "total": 98,
@@ -307,12 +307,12 @@
   {
    "step": "A4 al abrir: lo publicado hasta hoy, con la edición vigente",
    "ok": true,
-   "detail": "Lo publicado hasta el 21 de diciembre de 2026. Edición del 19 de diciembre de 2026, revisión 2."
+   "detail": "Lo publicado hasta el 22 de diciembre de 2026. Edición del 21 de diciembre de 2026, revisión 2."
   },
   {
    "step": "A4 hoy: el Pas dice su caudal y su fecha",
    "ok": true,
-   "detail": "Carandía, 18 de diciembre de 2026: 9,60 m³/s de media diaria (mínimo de referencia 2,65)"
+   "detail": "Carandía, 20 de diciembre de 2026: 103,39 m³/s de media diaria (mínimo de referencia 2,65)"
   },
   {
    "step": "A4 publicado hasta el 18: la edición de ese día, no la corrección posterior",
@@ -397,7 +397,7 @@
   {
    "step": "A5 publicado hasta una fecha anterior: las visitas posteriores no cuentan",
    "ok": true,
-   "detail": "1 visita"
+   "detail": "0 visitas"
   },
   {
    "step": "A6 elegir en el mapa marca la fila y abre la ficha del lugar",
@@ -427,7 +427,7 @@
   {
    "step": "A7 fechas, cifras y plurales en francés",
    "ok": true,
-   "detail": "Ce qui était publié au 21 décembre 2026. Édition du 19 décembre 2026, révision 2. · 2 visites"
+   "detail": "Ce qui était publié au 22 décembre 2026. Édition du 21 décembre 2026, révision 2. · 2 visites"
   },
   {
    "step": "A7 la semana del calendario, en francés",
@@ -442,7 +442,7 @@
   {
    "step": "A8 la marca del calendario está en el día de hoy",
    "ok": true,
-   "detail": "x=354.5, día 355"
+   "detail": "x=355.5, día 356"
   },
   {
    "step": "A8 al planificar el 20 de abril de 2027 el calendario se mueve a esa semana",
@@ -482,7 +482,7 @@
   {
    "step": "A10 sin red: el mapa, sus herramientas y el tiempo siguen funcionando",
    "ok": true,
-   "detail": "70 trazos"
+   "detail": "70 trazos · Carandía, 20 de diciembre de 2026: 103,39 m³/s de media diaria (mínimo de referencia 2,65)"
   },
   {
    "step": "A10 sin red: las visitas del dispositivo siguen en el mapa",

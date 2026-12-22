@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T22:33:46.838Z",
+ "when": "2026-12-22T11:14:43.954Z",
  "phone": "emulated (Edge device metrics + touch emulation)",
  "ok": 137,
  "total": 137,
@@ -417,7 +417,7 @@
   {
    "step": "C3 la visita lleva el lugar del mapa, el día local de hoy y el conteo 2",
    "ok": true,
-   "detail": "{\"place\":\"es-luena\",\"date\":\"2026-12-21\",\"count\":2,\"today\":\"2026-12-21\"}"
+   "detail": "{\"place\":\"es-luena\",\"date\":\"2026-12-22\",\"count\":2,\"today\":\"2026-12-22\"}"
   },
   {
    "step": "C3 sigue sin haber favoritos tras guardar",
@@ -502,7 +502,7 @@
   {
    "step": "C7 la salida se crea desde Explorar → Salidas con el lugar de su ruta",
    "ok": true,
-   "detail": "{\"id\":\"p567754fe615f\",\"place\":\"fr-saint-germain\",\"state\":\"planned\",\"route\":\"sgl-beaumont-trail\",\"date\":\"2026-12-21\"}"
+   "detail": "{\"id\":\"pb3b0bd40de3b\",\"place\":\"fr-saint-germain\",\"state\":\"planned\",\"route\":\"sgl-beaumont-trail\",\"date\":\"2026-12-22\"}"
   },
   {
    "step": "C7 plan + otro lugar: aparece la pregunta con sus dos salidas",
@@ -517,7 +517,7 @@
   {
    "step": "C7 «mantener la salida»: sin pregunta, con el lugar de la salida, sin poder cambiarlo y con el formulario disponible",
    "ok": true,
-   "detail": "{\"url\":\"?plan=p567754fe615f\",\"clash\":false,\"name\":\"Lugar: Saint-Germain-en-Laye\",\"plan\":true,\"change\":false,\"form\":true}"
+   "detail": "{\"url\":\"?plan=pb3b0bd40de3b\",\"clash\":false,\"name\":\"Lugar: Saint-Germain-en-Laye\",\"plan\":true,\"change\":false,\"form\":true}"
   },
   {
    "step": "C7 «dejar la salida»: sin pregunta, con el otro lugar, sin la salida, cambiable, y la salida sigue pendiente",
@@ -592,7 +592,7 @@
   {
    "step": "C11 a las 00:30 locales del 1 de julio (22:30 UTC del 30 de junio) TerraAperta.today() es 2026-07-01",
    "ok": true,
-   "detail": "{\"today\":\"2026-07-01\",\"iso\":\"2026-06-30T22:30:00.649Z\",\"local\":\"1/7 0:30\",\"tz\":\"Europe/Paris\"}"
+   "detail": "{\"today\":\"2026-07-01\",\"iso\":\"2026-06-30T22:30:00.645Z\",\"local\":\"1/7 0:30\",\"tz\":\"Europe/Paris\"}"
   },
   {
    "step": "C11 la visita guardada lleva el día local (2026-07-01), no el UTC (2026-06-30)",
@@ -672,7 +672,7 @@
   {
    "step": "C9 tras recargar sin red, las dos visitas siguen ahí",
    "ok": true,
-   "detail": "es-pas:2026-12-21:true:1 | fr-saint-germain:2026-12-21:true:1"
+   "detail": "es-pas:2026-12-22:true:1 | fr-saint-germain:2026-12-22:true:1"
   },
   {
    "step": "C12 ninguna petición fuera del propio origen en las pantallas de campo (mapa, Observar, Mi mundo, Salidas)",

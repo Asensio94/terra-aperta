@@ -22,9 +22,10 @@ function store(bundled) {
   s.bridge = {
     editionInfo: () => JSON.stringify({source: SOURCE, bundled: brief(s.bundled, 'bundled'), active: brief(cur(), s.active ? 'downloaded' : 'bundled'),
                                        ready: s.ready ? brief(s.editions[s.ready], 'downloaded') : null, auto: s.auto, checked: s.checked, error: s.error}),
-    editionBegin: id => { s.parts[id] = {}; return true; },
+    editionBegin: id => { s.parts[id] = s.parts[id] || {}; return true; },
     editionPut: (id, path, b64) => { if (!s.parts[id]) return false; s.parts[id][path] = Buffer.from(b64, 'base64'); s.puts.push(path); return true; },
-    editionKeep: (id, path, hash) => { const have = cur().files[path]; if (!s.parts[id] || have === undefined || sha(Buffer.from(have)) !== hash) return false;
+    editionKeep: (id, path, hash) => { const half = s.parts[id] && s.parts[id][path]; if (half && sha(half) === hash) return true;
+                                       const have = cur().files[path]; if (!s.parts[id] || have === undefined || sha(Buffer.from(have)) !== hash) return false;
                                        s.parts[id][path] = Buffer.from(have); s.keeps.push(path); return true; },
     editionCommit: (id, text) => { const m = JSON.parse(text), part = s.parts[id]; delete s.parts[id];
                                    if (!part || m.id !== id || !m.files.every(f => part[f.path] && part[f.path].length === f.bytes && sha(part[f.path]) === f.sha256)) return false;
@@ -97,6 +98,16 @@ const NEW = edition({'index.html': '<h1>21 dic</h1>', 'app.js': 'var a=1;', 'est
   assert.equal(await E.check(false), 'not_due', 'not again before twelve hours by itself');
   assert.equal(await E.check(true), 'ready', 'the person can ask now');
 
+  // 4b · the page changes in the middle (the script dies with it, no failure is told): the next page goes on from there
+  s = store(OLD); web = site(NEW); const real = web.fetch; let asked = 0;
+  web.fetch = (url, o) => (url.endsWith('/lugares/es-pas/index.html') ? (asked++, new Promise(() => {})) : real(url, o));
+  make(s.bridge, env(web)).check(false);
+  for (let i = 0; i < 200 && !asked; i++) await new Promise(r => setTimeout(r, 5));
+  assert.equal(asked, 1); const before = s.puts.slice(); assert.ok(before.length > 0);
+  E = make(s.bridge, env(site(NEW)));
+  assert.equal(await E.check(false), 'ready');
+  assert.deepEqual(before.filter(p => s.puts.slice(before.length).includes(p)), [], 'what was already here is not downloaded again');
+
   // 5 · no coverage: no request at all, and the app goes on with what it has
   s = store(OLD); web = site(NEW); E = make(s.bridge, env(web, {online: () => false}));
   assert.equal(await E.check(false), 'offline'); assert.equal(web.calls.length, 0);
@@ -119,6 +130,10 @@ const NEW = edition({'index.html': '<h1>21 dic</h1>', 'app.js': 'var a=1;', 'est
     assert.match(await E.check(false), /^(bad_list|no_list)$/, list.slice(0, 60));
     assert.deepEqual([s.ready, Object.keys(s.parts).length, s.puts.length], [null, 0, 0]);
   }
+
+  // 7b · the archive of citable editions adds files every day: years of them are still a list this updater accepts
+  assert.ok(E._valid(Object.assign({}, NEW.manifest, {files: [...NEW.manifest.files,
+    ...Array.from({length: 3000}, (_, i) => ({path: 'ediciones/x' + i + '/index.html', bytes: 12000, sha256: 'a'.repeat(64)}))]})));
 
   // 8 · turned off: it does not look by itself, but it looks when asked
   s = store(OLD); s.auto = false; web = site(NEW); E = make(s.bridge, env(web));

@@ -68,5 +68,22 @@ class EditionManifest(unittest.TestCase):
         self.assertIn("wipe(part);\n            return false;", store)
 
 
+class PublishedSiteIsReachable(unittest.TestCase):
+    def test_pages_carried_by_the_app_may_ask_the_published_site(self):
+        """The app serves the pages under another origin: a policy with only 'self' blocks every look for an edition."""
+        import re
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        java = (root / "android/app/src/main/java/io/github/asensio94/terraaperta/Editions.java").read_text(encoding="utf-8")
+        origin = "/".join(re.search(r'SOURCE = "([^"]+)"', java).group(1).split("/")[:3])
+        seen = 0
+        for page in (root / "docs").rglob("*.html"):
+            m = re.search(r"connect-src ([^;\"]*)", page.read_text(encoding="utf-8"))
+            if m:
+                seen += 1
+                self.assertIn(origin, m.group(1).split(), page.relative_to(root).as_posix())
+        self.assertGreater(seen, 20)
+
+
 if __name__ == "__main__":
     unittest.main()

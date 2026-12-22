@@ -211,6 +211,7 @@ function waterOf(pid) {
   const rev = revisionAt(DATA.revisions, state.date, state.mode, pid);
   if (!rev) return {text: state.mode === 'observed' ? S.no_period : S.no_rev, rev: null};
   const w = rev.water[pid];
+  if (state.mode === 'observed' && w && w.days) return {text: w.days[state.date] || S.no_day, rev};
   return {text: w ? w.text : DATA.no_water, rev};
 }
 function local() {
