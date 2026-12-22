@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T11:20Z",
+ "generated": "2026-12-22T15:17Z",
  "projects": [
   {
    "slug": "sub-nocte",
@@ -9,7 +9,7 @@
    "fr_url": null,
    "signals": 0,
    "figures": [],
-   "updated": "2026-12-21T13:12:00+00:00",
+   "updated": "2026-12-22T12:54:00+00:00",
    "updated_from": "signals",
    "night": "2026-12-22",
    "unrated": false,
@@ -74,7 +74,7 @@
      "fr": "changements confirmés à l'intérieur de sites Natura 2000 des Pyrénées-Atlantiques depuis le 30 septembre 2025"
     }
    ],
-   "updated": "2026-12-21T17:01:00+00:00",
+   "updated": "2026-12-22T15:08:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -88,37 +88,40 @@
   },
   {
    "slug": "estado-iba",
-   "errors": [],
+   "errors": [
+    "repo"
+   ],
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/estado-iba/fr/",
    "signals": null,
    "figures": [],
-   "updated": "2026-12-21T17:56:11+00:00",
-   "updated_from": "repo",
+   "updated": null,
+   "updated_from": null,
    "countries": [
     "ES",
     "FR"
    ],
-   "stale": false
+   "stale": null
   },
   {
    "slug": "riesgo-tendidos-aves",
    "errors": [
-    "signals"
+    "signals",
+    "repo"
    ],
    "status": null,
    "status_note": "",
    "fr_url": "https://asensio94.github.io/riesgo-tendidos-aves/index.fr.html",
    "signals": null,
    "figures": [],
-   "updated": "2026-12-19T09:13:52+00:00",
-   "updated_from": "repo",
+   "updated": null,
+   "updated_from": null,
    "countries": [
     "ES",
     "FR"
    ],
-   "stale": false
+   "stale": null
   },
   {
    "slug": "observatorio-alegaciones",
@@ -126,22 +129,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": null,
-   "signals": 629,
+   "signals": 637,
    "figures": [
     {
      "country": "ES",
-     "value": 323,
+     "value": 328,
      "es": "anuncios del BOE y del Boletín de Cantabria con trámite ambiental desde el 27 de julio de 2026",
      "fr": "avis du Journal officiel espagnol (BOE) et du Bulletin de Cantabrie avec procédure environnementale depuis le 27 juillet 2026"
     },
     {
      "country": "ES",
-     "value": 306,
+     "value": 309,
      "es": "resoluciones finales leídas, con sus condiciones",
      "fr": "décisions finales lues, avec leurs prescriptions"
     }
    ],
-   "updated": "2026-12-21T17:04:00+00:00",
+   "updated": "2026-12-22T15:12:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -151,18 +154,20 @@
   },
   {
    "slug": "grafo-promotores",
-   "errors": [],
+   "errors": [
+    "repo"
+   ],
    "status": "activo",
    "status_note": "",
    "fr_url": null,
    "signals": null,
    "figures": [],
-   "updated": "2026-12-21T17:10:38+00:00",
-   "updated_from": "repo",
+   "updated": null,
+   "updated_from": null,
    "countries": [
     "ES"
    ],
-   "stale": false
+   "stale": null
   },
   {
    "slug": "vigilancia-humedales",
@@ -179,7 +184,7 @@
      "fr": "zones humides espagnoles sur 6 avec une mesure d'eau récente"
     }
    ],
-   "updated": "2026-12-21T15:43:00+00:00",
+   "updated": "2026-12-22T14:18:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -203,7 +208,7 @@
      "fr": "stations sous le minimum au dernier relevé, sur 22 qui l'ont été un jour des 30 derniers (données provisoires)"
     }
    ],
-   "updated": "2026-12-21T16:57:00+00:00",
+   "updated": "2026-12-22T15:06:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -217,16 +222,16 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/acuiferos-francia/fr/",
-   "signals": 687,
+   "signals": 692,
    "figures": [
     {
      "country": "FR",
-     "value": 687,
-     "es": "piezómetros con el nivel bajo o muy bajo en noviembre de 2026, frente a los demás noviembres; 396 de ellos, muy bajo",
-     "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 396 très bas"
+     "value": 692,
+     "es": "piezómetros con el nivel bajo o muy bajo en noviembre de 2026, frente a los demás noviembres; 399 de ellos, muy bajo",
+     "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 399 très bas"
     }
    ],
-   "updated": "2026-12-21T16:03:00+00:00",
+   "updated": "2026-12-22T14:34:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "FR"
