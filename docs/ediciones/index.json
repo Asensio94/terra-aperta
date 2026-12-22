@@ -58,6 +58,16 @@
      }
     }
    ]
+  },
+  "2026-12-22": {
+   "revisions": [
+    {
+     "revision": 1,
+     "emitted": "2026-12-22T11:20Z",
+     "substance": "508fb37902a2f60a12e072a16fdba3d92ed30440ca3209c82a935bdb922660d6",
+     "reason": null
+    }
+   ]
   }
  }
 }

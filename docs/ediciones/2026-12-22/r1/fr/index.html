@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#221d1a">
+<meta name="referrer" content="no-referrer">
+<title>Édition du 22 décembre 2026 · Révision 1 · Terra Aperta</title>
+<link rel="alternate" hreflang="es" href="../">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3E.b%7Bfill%3A%23221d1a%7D.p%7Bfill%3A%23a8432a%7D.l%7Bstroke%3A%23221d1a%7D%40media%20%28prefers-color-scheme%3Adark%29%7B.b%7Bfill%3A%23ede6e0%7D.p%7Bfill%3A%23f08d6e%7D.l%7Bstroke%3A%23ede6e0%7D%7D%3C/style%3E%3Cg%20class%3D%22b%22%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2231%22%20r%3D%2219%22/%3E%3Cpath%20d%3D%22M19%2040%207%2050.5l3.5%204L25%2046z%22/%3E%3Cpath%20d%3D%22M52%2022l8%202.5-8%202.5z%22/%3E%3C/g%3E%3Cpath%20class%3D%22p%22%20d%3D%22M34%2012a19%2019%200%200%201%2015%2030.8C42%2041%2037%2034%2037%2026c0-6%201.5-10.5%204-12.6A19%2019%200%200%200%2034%2012z%22/%3E%3Cg%20fill%3D%22%23221d1a%22%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2221.5%22%20r%3D%222.1%22/%3E%3C/g%3E%3Cpath%20class%3D%22l%22%20d%3D%22M31%2049.5V60m7-11v11m-10.5.2h6m1.5%200h6%22%20fill%3D%22none%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<style>
+/* common.css v1.1 — shared look of the nine open-data projects (vigia-incendios is the reference).
+   Copy this file verbatim into each repo; change it in all repos at once, never in one.
+   Each repo sets only --accent and --accent-dark below it and adds its own rules after it.
+
+   Type:  Barlow Condensed for titles and labels, Source Serif 4 for reading, IBM Plex Mono for
+          figures, codes and dates. Load them with:
+   https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap */
+
+:root{
+  --ground:#f0edea; --paper:#faf8f6; --ink:#221d1a; --muted:#6b625c; --line:#dad2cb;
+  --accent:#c2410c; --accent-dark:#fb7b3e;
+  --natura:#2f7a55; --natura-dark:#62b88a;
+  --shadow:0 1px 0 rgba(34,29,26,.06), 0 6px 18px -10px rgba(34,29,26,.28);
+  --font-title:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-text:"Source Serif 4",Georgia,serif;
+  --font-data:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#15110f; --paper:#1d1815; --ink:#ede6e0; --muted:#a69a91; --line:#362d28;
+    --accent:var(--accent-dark); --natura:var(--natura-dark);
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 22px -12px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#15110f; --paper:#1d1815; --ink:#ede6e0; --muted:#a69a91; --line:#362d28;
+  --accent:var(--accent-dark); --natura:var(--natura-dark);
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 22px -12px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--font-text);overflow-wrap:break-word}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+img,svg{max-width:100%}
+
+/* Header: «PROJECT NAME» with the key word in the accent colour, one sentence, then the figures. */
+.site-header{max-width:1440px;margin:0 auto;padding:28px 16px 18px;display:grid;gap:14px}
+.site-header h1{margin:0;font:700 clamp(40px,6vw,64px)/.9 var(--font-title);text-transform:uppercase;letter-spacing:.02em}
+.site-header h1 span{color:var(--accent)}
+/* Logo: the robin from logo.py before the title; same shape everywhere, breast in the accent. */
+.logo{display:inline-block;width:1.05em;height:1.05em;margin-right:.16em;vertical-align:-.13em;color:var(--ink);overflow:visible}
+.logo .logo-breast{fill:var(--accent)}
+.site-header .lede{margin:0;max-width:72ch;font-size:18px}
+.figures{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0;padding:12px 0 0;border-top:1px solid var(--line)}
+.figures div{display:grid;gap:2px}
+.figures b{font:600 30px/1 var(--font-data);font-variant-numeric:tabular-nums;color:var(--accent)}
+.figures span{font:600 13px/1.2 var(--font-title);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* Text roles */
+.label{font-family:var(--font-title);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.data{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:14.5px}
+.badge{display:inline-block;font:600 12px/1 var(--font-title);text-transform:uppercase;letter-spacing:.09em;padding:4px 7px 3px;border:1.5px solid currentColor;color:var(--accent)}
+
+/* Cards and panels */
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px}
+
+/* Method section: how every figure is computed, step by step */
+.method{max-width:1440px;margin:0 auto;padding:24px 16px}
+.method h2{margin:0 0 6px;font:700 28px/1 var(--font-title);text-transform:uppercase;letter-spacing:.03em}
+.method h3{margin:18px 0 4px;font:600 18px/1.2 var(--font-title);text-transform:uppercase;letter-spacing:.06em}
+.method p,.method li{max-width:72ch}
+table.params{border-collapse:collapse;font-size:14.5px;width:100%;max-width:900px}
+table.params th,table.params td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+table.params th{font:600 14px/1.3 var(--font-title);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;padding-right:16px}
+table.params td.num,table.params th.num{text-align:right;font-family:var(--font-data);font-variant-numeric:tabular-nums}
+
+/* Footer: sources, licence, the shared principle and the sibling projects */
+.site-footer{max-width:1440px;margin:0 auto;padding:16px 16px 40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);display:grid;gap:10px}
+.site-footer .principle{margin:0;color:var(--ink);font-style:italic}
+.siblings{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none}
+.siblings li a{text-decoration-color:var(--line)}
+.siblings li[aria-current] a{color:var(--ink);text-decoration-color:var(--accent);font-weight:600}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .figures b{font-size:24px}
+}
+
+:root{--accent:#a8432a;--accent-dark:#f08d6e}
+
+.bar{background:#221d1a;color:#efe7df;font:600 15px/1 var(--font-title);text-transform:uppercase;letter-spacing:.06em}
+.bar .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.bar a{color:inherit;text-decoration:none}.bar a:hover{text-decoration:underline}
+.bar .brand{display:flex;gap:6px;align-items:center;font-weight:700}.bar .brand span{color:#f08d6e}
+.bar .logo{width:20px;height:20px;margin:0;color:#efe7df}.bar .logo .logo-breast{fill:#f08d6e}
+.bar .lang{margin-left:auto}
+main.ed{max-width:900px;margin:0 auto;padding:0 16px 24px}
+.ed .issue{font:600 14px/1.4 var(--font-title);text-transform:uppercase;letter-spacing:.11em;color:var(--accent);margin:26px 0 0}
+.ed h1{margin:4px 0 6px}.ed h2{margin:30px 0 8px}
+.ed .note{padding:10px 14px;border-left:4px solid var(--accent);background:var(--panel, transparent)}
+.ed .state{font-weight:600}
+.ed table{border-collapse:collapse;width:100%;font-size:15px}
+.ed th,.ed td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ed td.num{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.ed .cite{font-family:var(--font-data);font-size:14px;word-break:break-word}
+.ed .small{color:var(--muted);font-size:14px}
+.ed ul.files{font-size:14px}
+
+</style>
+</head>
+<body>
+<nav class="bar"><div class="in"><a class="brand" href="../../../../fr/"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="34" cy="31" r="19"/><path d="M19 40 7 50.5l3.5 4L25 46z"/><path d="M52 22l8 2.5-8 2.5z"/></g><path class="logo-breast" d="M34 12a19 19 0 0 1 15 30.8C42 41 37 34 37 26c0-6 1.5-10.5 4-12.6A19 19 0 0 0 34 12z"/><g fill="#221d1a"><circle cx="45" cy="21.5" r="2.1"/></g><path d="M31 49.5V60m7-11v11m-10.5.2h6m1.5 0h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Terra <span>Aperta</span></a>
+<a href="../../../fr/">Archives des éditions</a>
+<a class="lang" href="../" hreflang="es" lang="es">Español</a></div></nav>
+<main class="ed">
+<p class="issue">Édition citable · Révision 1</p>
+<h1>22 décembre 2026</h1>
+<p class="small">Émise le 22 décembre 2026, 11 h 20 UTC.</p>
+
+<section><h2>La rivière · Bassin du Pas-Pisueña</h2><p>Carandía est la station hydrométrique qui reçoit l’eau de 562 des 619 km² du bassin (délimitation : bassins versants des masses d’eau du plan hydrologique du Cantábrico Occidental 2022–2027). Le chiffre décrit la station, pas chaque ruisseau du bassin.</p><p>À Carandía, la moyenne journalière est restée sous le débit écologique minimal <b>4 jours sur 30</b> (du 21 novembre 2026 au 20 décembre 2026).</p><p>Dernière moyenne journalière, du 20 décembre 2026 : 103,39 m³/s, pour un minimum de 2,65 m³/s.</p><p class="small">Données provisoires du SAIH, corrigées pendant une semaine. Un jour sous le minimum est un indice, pas une infraction. Règle : Días con media diaria &lt; 0,95 × caudal mínimo del plan (margen del 5 % por error de medida).</p><h3>Quelles stations ont été examinées</h3><p>Du 21 novembre 2026 au 20 décembre 2026, dans les quatre bassins que compare Caudal Ecológico. Une station sans relevé valide ne compte pas comme un zéro.</p><table><thead><tr><th>Bassin</th><th>Évaluées</th><th>Sans relevé valide</th><th>Exclues</th><th>Avec au moins un jour sous le minimum</th></tr></thead><tbody><tr><td>Cantábrico</td><td class="num">30</td><td class="num">3</td><td class="num">75</td><td class="num">11</td></tr><tr><td>Guadalquivir</td><td class="num">16</td><td class="num">0</td><td class="num">1</td><td class="num">5</td></tr><tr><td>Guadiana</td><td class="num">13</td><td class="num">0</td><td class="num">22</td><td class="num">6</td></tr><tr><td>Júcar<br><span class="small">Aucune station avec un relevé valide : pas d’observation, pas un zéro.</span></td><td class="num">0</td><td class="num">42</td><td class="num">3</td><td class="num">0</td></tr></tbody></table></section>
+<section><h2>Les oiseaux · Nuit du 22 décembre 2026</h2><p class="state">En dehors des saisons de passage (du 15 février au 31 mai et du 15 août au 30 novembre), Sub Nocte ne classe aucune nuit : il n’y a pas de seuil de comparaison. Ce n’est ni un zéro ni une nuit sans oiseaux.</p><p class="small">Valable uniquement pour la nuit du 22 décembre 2026, dans les villes équipées d’un radar ; elle ne s’applique pas à un bassin. Lue plus tard, c’est une archive.</p></section>
+<section><h2>Les eaux souterraines · Champigny (HG103)</h2><p>En novembre 2026, <b>4 piézomètres classés sur 15</b> de la masse étaient bas ou très bas (2 bas et 2 très bas). La masse compte 22 piézomètres : 15 classés et 7 sans classe, qui ne comptent pas comme normaux.</p><p class="small">Règle : Clase del último mes completo frente al mismo mes de los demás años (al menos 15); señal si la probabilidad es 0,20 o menos (bajo o muy bajo).</p><p>Alentours de Saint-Germain-en-Laye, chacun avec sa masse : BSS000MWFU (HG102): sans classe; BSS000MVYP (HG218): sans classe.</p></section><section><h2>Comment la lire</h2><ul><li>Un zéro n’apparaît que lorsqu’une mesure donne zéro.</li><li>« Aucun relevé valide », « la source ne couvre pas ce territoire », « la source n’a pas pu être consultée » et « hors saison » sont des états distincts, et aucun n’est un zéro.</li><li>Cette édition ne change jamais. Si elle est corrigée, une nouvelle révision la cite et dit pourquoi.</li></ul></section>
+<section><h2>Comment la citer</h2><p class="cite">Terra Aperta · Édition du 22 décembre 2026 · Révision 1 · Émise le 22 décembre 2026, 11 h 20 UTC · https://asensio94.github.io/terra-aperta/ediciones/2026-12-22/r1/fr/</p></section>
+<section><h2>Fichiers lus</h2><ul class="files"><li><a href="https://asensio94.github.io/caudal-ecologico/evaluated.json">https://asensio94.github.io/caudal-ecologico/evaluated.json</a> · généré le 21 décembre 2026, 16 h 57 UTC · sha256 <code>28c53b71d9aa</code></li><li><a href="https://asensio94.github.io/caudal-ecologico/signals.json">https://asensio94.github.io/caudal-ecologico/signals.json</a> · généré le 21 décembre 2026, 16 h 57 UTC · sha256 <code>d4fcb8ad97f1</code></li><li><a href="https://github.com/Asensio94/caudal-ecologico/blob/92b0b4b1501c64463bb8b09b133ae09c896543e2/data/flows/cantabrico-1216.csv">https://github.com/Asensio94/caudal-ecologico/blob/92b0b4b1501c64463bb8b09b133ae09c896543e2/data/flows/cantabrico-1216.csv</a> · généré le 21 décembre 2026, 16 h 57 UTC · sha256 <code>48294e189aee</code></li><li><a href="https://github.com/Asensio94/caudal-ecologico/blob/92b0b4b1501c64463bb8b09b133ae09c896543e2/data/requirements/cantabrico.csv">https://github.com/Asensio94/caudal-ecologico/blob/92b0b4b1501c64463bb8b09b133ae09c896543e2/data/requirements/cantabrico.csv</a> · généré le 21 décembre 2026, 16 h 57 UTC · sha256 <code>a17a1481dd92</code></li><li><a href="https://asensio94.github.io/sub-nocte/signals.json">https://asensio94.github.io/sub-nocte/signals.json</a> · généré le 21 décembre 2026, 13 h 12 UTC · sha256 <code>a984e68196dc</code></li><li><a href="https://asensio94.github.io/acuiferos-francia/evaluated.json">https://asensio94.github.io/acuiferos-francia/evaluated.json</a> · généré le 21 décembre 2026, 16 h 03 UTC · sha256 <code>be4baed3b7f9</code></li><li><a href="https://asensio94.github.io/acuiferos-francia/signals.json">https://asensio94.github.io/acuiferos-francia/signals.json</a> · généré le 21 décembre 2026, 16 h 03 UTC · sha256 <code>0a9e0946ccf6</code></li></ul>
+<p class="small"><a href="../edicion.json">Données de l’édition</a> (JSON)</p></section>
+</main>
+<footer class="site-footer"><p>Faite avec des données publiques par un particulier. Code et méthode sur <a href="https://github.com/Asensio94/terra-aperta">GitHub</a>.</p></footer>
+</body>
+</html>
