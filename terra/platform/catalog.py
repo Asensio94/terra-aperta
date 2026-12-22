@@ -482,10 +482,10 @@ STATUS = {
     "recent": T("Observado recientemente", "Observé récemment"), "to_confirm": T("Por confirmar", "À confirmer"),
 }
 GROUPS = {"birds": T("Aves", "Oiseaux"), "plants": T("Plantas", "Plantes"), "insects": T("Insectos", "Insectes"),
-          "habitat": T("Hábitat", "Habitat")}
+          "fungi": T("Hongos y líquenes", "Champignons et lichens"), "habitat": T("Hábitat", "Habitat")}
 
 CARDS = [
-    {"id": "beech-budburst", "version": 1, "group": "plants", "habitat": "forest", "places": ["es-pas", "es-luena", "fr-saint-germain"],
+    {"id": "beech-budburst", "version": 1, "minutes": 10, "group": "plants", "habitat": "forest", "places": ["es-pas", "es-luena", "fr-saint-germain"],
      "window": {"from": "03-15", "to": "05-31"}, "status": "expected",
      "rule": T("Previsto solo como guía general: la ficha del haya de Phénoclim sitúa la apertura de yemas entre finales de marzo "
                "y comienzos de mayo y la foliación entre abril y mayo, sin ámbito local.",
@@ -498,7 +498,7 @@ CARDS = [
      "photo": T("Misma rama, mismo encuadre, una general y un detalle.", "Même rameau, même cadrage, une vue générale et un détail."),
      "fallback": T("Si no ves la rama, fotografía el cambio de color de la ladera y anótalo como paisaje.",
                    "Si le rameau est invisible, photographie le changement de couleur du versant et note-le comme paysage.")},
-    {"id": "riparian-song", "version": 1, "group": "birds", "habitat": "riparian", "places": ["es-pas", "es-luena", "fr-saint-germain"],
+    {"id": "riparian-song", "version": 1, "minutes": 10, "group": "birds", "habitat": "riparian", "places": ["es-pas", "es-luena", "es-pisuena", "fr-saint-germain", "fr-hg103"],
      "window": {"from": "03-01", "to": "06-30"}, "status": "to_confirm",
      "rule": T("Sin fuente específica verificada para este lugar y semana: se propone escuchar, no se promete especie.",
                "Pas de source spécifique vérifiée pour ce lieu et cette semaine : on propose d’écouter, sans promettre d’espèce."),
@@ -507,7 +507,7 @@ CARDS = [
      "confusions": T("Imitaciones y grabaciones: no reproduzcas reclamos.", "Imitations et enregistrements : ne diffuse pas d’appels."),
      "photo": T("Sin fotografía: anota tiempo y condiciones.", "Pas de photo : note durée et conditions."),
      "fallback": T("Si no oyes nada, registra «escuché y no detecté» con los minutos.", "Si tu n’entends rien, note « écouté sans détecter » avec la durée.")},
-    {"id": "flower-visitors", "version": 1, "group": "insects", "habitat": "meadow", "places": ["es-pas", "fr-saint-germain"],
+    {"id": "flower-visitors", "version": 1, "minutes": 10, "group": "insects", "habitat": "meadow", "places": ["es-pas", "fr-saint-germain"],
      "window": {"from": "04-15", "to": "09-15"}, "status": "to_confirm",
      "rule": T("Depende del tiempo y de la floración; sin base local verificada.", "Dépend de la météo et de la floraison ; pas de base locale vérifiée."),
      "evidence": None, "name": T("Visitantes de flores", "Visiteurs des fleurs"),
@@ -515,16 +515,16 @@ CARDS = [
      "confusions": T("Moscas que imitan abejas.", "Mouches qui imitent des abeilles."),
      "photo": T("De lado, sin tocar ni capturar.", "De profil, sans toucher ni capturer."),
      "fallback": T("Con lluvia o viento, anota la parada omitida.", "Par pluie ou vent, note l’arrêt omis.")},
-    {"id": "winter-water", "version": 1, "group": "habitat", "habitat": "riparian", "places": ["es-pas", "es-luena"],
+    {"id": "winter-water", "version": 1, "minutes": 5, "group": "habitat", "habitat": "riparian", "places": ["es-pas", "es-luena", "es-pisuena"],
      "window": {"from": "11-01", "to": "03-15"}, "status": "habitual",
      "rule": T("Cambio del hábitat, no organismo: el tramo de siempre se puede fotografiar cualquier semana.",
                "Changement d’habitat, pas d’organisme : le tronçon habituel peut être photographié n’importe quelle semaine."),
      "evidence": "edition", "name": T("El agua del tramo", "L’eau du tronçon"),
      "traits": T("Continuidad aparente, color y restos en las ramas bajas tras una crecida.", "Continuité apparente, couleur et débris dans les branches basses après une crue."),
-     "confusions": T("Lo que ves no es el caudal de Carandía.", "Ce que tu vois n’est pas le débit de Carandía."),
+     "confusions": T("Lo que ves no es un caudal: una foto no sustituye a la estación de aforo.", "Ce que tu vois n’est pas un débit : une photo ne remplace pas la station de mesure."),
      "photo": T("Mismo punto del camino, mismo encuadre.", "Même point du chemin, même cadrage."),
      "fallback": T("Si no hay acceso permitido, no te acerques al cauce.", "Sans accès autorisé, ne t’approche pas du cours d’eau.")},
-    {"id": "forest-floor", "version": 1, "group": "habitat", "habitat": "forest", "places": ["fr-saint-germain", "es-pas"],
+    {"id": "forest-floor", "version": 1, "minutes": 5, "group": "habitat", "habitat": "forest", "places": ["fr-saint-germain", "es-pas"],
      "window": {"from": "01-01", "to": "12-31"}, "status": "habitual",
      "rule": T("Rasgo del hábitat observable todo el año, sin promesa de organismo.", "Trait d’habitat observable toute l’année, sans promesse d’organisme."),
      "evidence": None, "name": T("El suelo del bosque", "Le sol forestier"),
@@ -536,7 +536,7 @@ CARDS = [
 
 # --- Itinera: unknown is not accessible -----------------------------------------------------------------------------
 _CARDS_2026_12_20 = [
-    {"id": "tree-marking", "version": 1, "group": "habitat", "habitat": "forest", "places": ["fr-saint-germain"],
+    {"id": "tree-marking", "version": 1, "minutes": 5, "group": "habitat", "habitat": "forest", "places": ["fr-saint-germain"],
      "window": {"from": "10-01", "to": "05-31"}, "status": "expected",
      "rule": T("Previsto por una fuente local del gestor: el Office national des forêts (ONF) sitúa el señalamiento de árboles entre octubre y mayo en este "
                "bosque. No fecha ninguna corta concreta.",
@@ -552,6 +552,15 @@ _CARDS_2026_12_20 = [
 ]
 CARDS.extend(_CARDS_2026_12_20)
 
+# The naturalist calendar researched on 21-12-2026 (terra/platform/calendar_cards.json): what to look for, in which kind
+# of habitat, when, how to tell it and how to photograph it, each card with the sources that were read. Only cards
+# whose sources were opened keep a status other than «to confirm»; species of Community interest are not proposed.
+import json as _json
+from pathlib import Path as _Path
+_CALENDAR = _json.loads((_Path(__file__).with_name("calendar_cards.json")).read_text(encoding="utf-8"))
+CARDS.extend(_CALENDAR["cards"])
+CALENDAR_SKIPPED = _CALENDAR["skipped"]
+
 ROUTES = [
     {"id": "pas-river-forest", "version": 1, "place": "es-pas", "kind": "walk",
      "name": T("Del río al hayedo", "De la rivière à la hêtraie"),
@@ -563,7 +572,7 @@ ROUTES = [
                "federación cántabra de montaña no muestra ningún sendero homologado en los Valles Pasiegos.",
                "Tracé, autorisations et accessibilité non vérifiés : aucune navigation proposée. Au 20-12-2026, le répertoire "
                "de la fédération cantabre de montagne n’affiche aucun sentier homologué dans les Valles Pasiegos.")},
-    {"id": "pas-fixed-point", "version": 1, "place": "es-pas", "kind": "fixed",
+    {"id": "pas-fixed-point", "version": 1, "place": "es-pas", "kind": "fixed", "auto_stops": True,
      "name": T("Observación fija junto a un camino público", "Observation fixe au bord d’un chemin public"),
      "trace_source": "none-needed", "license": "n/a", "access": "public_path_chosen_by_you", "reviewed": REVIEWED,
      "expires": "2027-06-30", "climb_m": 0, "surface": None, "minutes": 20, "barriers": [], "return": "same_point",
@@ -578,7 +587,7 @@ ROUTES = [
      "habitats": ["forest", "meadow"], "groups": ["birds", "plants", "insects"],
      "stops": ["forest-floor", "beech-budburst", "flower-visitors"],
      "note": T("Trazado sin verificar: no se ofrece navegación.", "Tracé non vérifié : aucune navigation proposée.")},
-    {"id": "sgl-fixed-point", "version": 1, "place": "fr-saint-germain", "kind": "fixed",
+    {"id": "sgl-fixed-point", "version": 1, "place": "fr-saint-germain", "kind": "fixed", "auto_stops": True,
      "name": T("Observación fija en un camino abierto", "Observation fixe sur un chemin ouvert"),
      "trace_source": "none-needed", "license": "n/a", "access": "public_path_chosen_by_you", "reviewed": REVIEWED,
      "expires": "2027-06-30", "climb_m": 0, "surface": None, "minutes": 20, "barriers": [], "return": "same_point",
@@ -594,6 +603,134 @@ ROUTES = [
                "variable: consulta antes el calendario del Office national des forêts (ONF) y respeta la señalización.",
                "Sans tracé : un point d’un chemin ouvert que tu choisis. De novembre à mars, certains mardis sont chassés, "
                "avec une zone variable : consulte d’abord le calendrier de l’Office national des forêts (ONF) et respecte la signalisation.")},
+    # A fixed observation for the places without a documented walk (review of 21-12-2026): access, effort, calendar
+    # and what the place's own evidence is, never the neighbour's.
+    {"id": "luena-fixed-point", "version": 1, "place": "es-luena", "kind": "fixed", "auto_stops": True,
+     "name": T("Observación fija junto a un camino público de Luena", "Observation fixe au bord d’un chemin public de Luena"),
+     "trace_source": "none-needed", "license": "n/a", "access": "public_path_chosen_by_you", "reviewed": REVIEWED,
+     "expires": "2027-06-30", "climb_m": 0, "surface": None, "minutes": 20, "barriers": [], "return": "same_point",
+     "closures": [], "habitats": ["riparian", "forest"], "groups": ["birds", "plants", "habitat"],
+     "stops": ["winter-water", "riparian-song", "beech-budburst"],
+     "note": T("Sin trazado: eliges tú un punto de un camino público que ya conoces. Luena es cabecera: en invierno puede "
+               "haber nieve o hielo en los accesos altos; si dudas, quédate en el fondo del valle.",
+               "Sans tracé : tu choisis un point d’un chemin public que tu connais déjà. Luena est en tête de bassin : en hiver, "
+               "neige ou verglas possibles sur les accès hauts ; dans le doute, reste au fond de la vallée.")},
+    {"id": "pisuena-fixed-point", "version": 1, "place": "es-pisuena", "kind": "fixed", "auto_stops": True,
+     "name": T("Observación fija junto al Pisueña, desde un camino público", "Observation fixe près du Pisueña, depuis un chemin public"),
+     "trace_source": "none-needed", "license": "n/a", "access": "public_path_chosen_by_you", "reviewed": REVIEWED,
+     "expires": "2027-06-30", "climb_m": 0, "surface": None, "minutes": 15, "barriers": [], "return": "same_point",
+     "closures": [], "habitats": ["riparian"], "groups": ["birds", "habitat"],
+     "stops": ["winter-water", "riparian-song"],
+     "note": T("Sin trazado: un punto de un camino o puente público que ya conoces, sin bajar al cauce. Este lugar no tiene "
+               "estación de aforo propia en esta edición: lo que anotes es lo que ves, no una medida.",
+               "Sans tracé : un point d’un chemin ou d’un pont public que tu connais déjà, sans descendre au lit. Ce lieu n’a pas "
+               "de station de mesure propre dans cette édition : ce que tu notes est ce que tu vois, pas une mesure.")},
+    {"id": "hg103-fixed-point", "version": 1, "place": "fr-hg103", "kind": "fixed", "auto_stops": True,
+     "name": T("Observación fija sobre el acuífero, desde un camino abierto", "Observation fixe au-dessus de la nappe, depuis un chemin ouvert"),
+     "trace_source": "none-needed", "license": "n/a", "access": "public_path_chosen_by_you", "reviewed": REVIEWED,
+     "expires": "2027-06-30", "climb_m": 0, "surface": None, "minutes": 10, "barriers": [], "return": "same_point",
+     "closures": [], "habitats": ["riparian"], "groups": ["birds", "habitat"],
+     "stops": ["riparian-song"],
+     "note": T("Sin trazado: un punto de un camino abierto que tú eliges. El acuífero no se ve: una fuente, un arroyo o una "
+               "charca no indican por sí solos el nivel de la masa de agua subterránea.",
+               "Sans tracé : un point d’un chemin ouvert que tu choisis. La nappe ne se voit pas : une source, un ruisseau ou "
+               "une mare n’indiquent pas à eux seuls le niveau de la masse d’eau souterraine.")},
+    # Documented walks (read on 21-12-2026). What a body publishes is quoted as its own statement; the line on the map,
+    # when drawn, comes from OpenStreetMap (ODbL) and says so. `walk_minutes` is the time on foot: the source's own
+    # figure, or 4 km/h over the published length when the source's figure includes reading the panels (basis says which).
+    {"id": "sgl-beaumont-trail", "version": 1, "place": "fr-saint-germain", "kind": "walk",
+     "name": T("Sendero de descubrimiento de la Étoile de Beaumont", "Sentier découverte de l’Étoile de Beaumont"),
+     "trace_source": "osm-relation-17380325", "osm_relation": 17380325, "license": "ODbL 1.0 · © OpenStreetMap",
+     "source_body": "Office de Tourisme Intercommunal Saint Germain Boucles de Seine",
+     "source_url": "https://www.seine-saintgermain.fr/en/touristic_sheet/le-sentier-de-letoile-de-beaumont-en-foret-de-saint-germain-saint-germain-en-laye-en-5356902",
+     "read_on": "2026-12-21", "auto_stops": True, "access": "public_forest_path", "reviewed": "2026-12-21", "expires": "2027-06-30",
+     "km": 2.4, "climb_m": 8, "surface": None, "minutes": 90, "walk_minutes": 36, "walk_minutes_basis": "estimated_4kmh",
+     "barriers": None, "return": "loop", "start": T("Étoile de Beaumont, route des Princesses", "Étoile de Beaumont, route des Princesses"),
+     "closures": [{"date": d, "reason": "hunt", "zone": "variable", "source": "lemesnil-hunt-2026"} for d in (
+         "2026-11-17", "2026-11-24", "2026-12-08", "2026-12-15", "2027-01-12", "2027-01-19", "2027-01-26",
+         "2027-02-02", "2027-02-23", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-23")],
+     "habitats": ["forest"], "groups": ["birds", "plants", "habitat"],
+     "stops": ["forest-floor", "tree-marking", "beech-budburst"],
+     "access_notes": T("La oficina de turismo lo publica como bucle de 2,4 km, 8 m de desnivel y 1 h 30 con sus paneles, «adaptado a "
+                       "personas con movilidad reducida y con deficiencia visual». No publica anchura, firme ni pendiente: aquí no se "
+                       "da por accesible en silla hasta comprobarlo. Trece martes de caza de noviembre a marzo, de 9 a 18 h, con zona variable.",
+                       "L’office de tourisme le publie comme une boucle de 2,4 km, 8 m de dénivelé et 1 h 30 avec ses panneaux, « adapté pour les "
+                       "personnes à mobilité réduite et déficients visuels ». Ni largeur, ni revêtement, ni pente ne sont publiés : ici il n’est "
+                       "pas tenu pour accessible en fauteuil avant vérification. Treize mardis de chasse de novembre à mars, de 9 h à 18 h, zone variable."),
+     "note": T("Bucle señalizado en el bosque domanial, con paneles sobre la vida del bosque. Sigue la señalización del propio sendero.",
+               "Boucle balisée en forêt domaniale, avec des panneaux sur la vie de la forêt. Suis le balisage du sentier.")},
+    {"id": "sgl-val-trail", "version": 1, "place": "fr-saint-germain", "kind": "walk",
+     "name": T("Sendero del Val, llamado de la Salamandra", "Sentier du Val, dit de la Salamandre"),
+     "trace_source": "osm-relation-15509775", "osm_relation": 15509775, "license": "ODbL 1.0 · © OpenStreetMap",
+     "source_body": "Office de Tourisme Intercommunal Saint Germain Boucles de Seine",
+     "source_url": "https://www.seine-saintgermain.fr/en/touristic_sheet/sentier-du-val-discovery-trail-known-as-the-sentier-de-la-salamandre-saint-germain-en-laye-en-5356652/",
+     "read_on": "2026-12-21", "auto_stops": True, "access": "public_forest_path", "reviewed": "2026-12-21", "expires": "2027-06-30",
+     "km": 3.0, "climb_m": None, "surface": None, "minutes": 40, "walk_minutes": 40, "walk_minutes_basis": "source",
+     "barriers": None, "return": "loop", "start": T("Aparcamiento del Château du Val", "Parking du Château du Val"),
+     "closures": [{"date": d, "reason": "hunt", "zone": "variable", "source": "lemesnil-hunt-2026"} for d in (
+         "2026-11-17", "2026-11-24", "2026-12-08", "2026-12-15", "2027-01-12", "2027-01-19", "2027-01-26",
+         "2027-02-02", "2027-02-23", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-23")],
+     "habitats": ["forest"], "groups": ["birds", "plants", "habitat"],
+     "stops": ["forest-floor", "tree-marking", "beech-budburst"],
+     "access_notes": T("La oficina de turismo lo publica como bucle de 3 km y 40 minutos en nueve etapas, desde el panel del aparcamiento. "
+                       "Otra fuente regional dice 2,5 km. No declara accesibilidad ni desnivel. Mismos martes de caza.",
+                       "L’office de tourisme le publie comme une boucle de 3 km et 40 minutes en neuf étapes, depuis le panneau du parking. "
+                       "Une autre source régionale indique 2,5 km. Ni accessibilité ni dénivelé déclarés. Mêmes mardis de chasse."),
+     "note": T("Bucle señalizado con una salamandra. Sus etapas hablan del árbol muerto y del cultivo del bosque.",
+               "Boucle balisée d’une salamandre. Ses étapes parlent de l’arbre mort et de la culture de la forêt.")},
+    # Valle del Pas and Pisueña, read on 21-12-2026. The two sheets of the regional network of protected areas give
+    # length, time, climb and start; they publish no reusable trace, so no line is drawn. The national programme of
+    # Caminos Naturales publishes its trace for free use with attribution.
+    {"id": "pas-ruyemas-beechwood", "version": 1, "place": "es-pas", "kind": "walk", "auto_stops": True,
+     "name": T("Praderas de Ruyemas y hayedo del monte Las Garmas", "Prairies de Ruyemas et hêtraie du mont Las Garmas"),
+     "trace_source": "official-sheet", "license": "Ficha oficial; sin traza reutilizable: no se dibuja la línea",
+     "source_body": "Gobierno de Cantabria · Naturea Cantabria (Red Cántabra de Desarrollo Rural), sendero PR-S 076",
+     "source_url": "https://redcantabrarural.com/wp-content/uploads/RUYEMAS_EN.pdf",
+     "read_on": "2026-12-21", "access": "signposted_path", "reviewed": "2026-12-21", "expires": "2027-06-30",
+     "km": 4.84, "climb_m": 280, "surface": "path_and_track", "minutes": 180, "walk_minutes": 180, "walk_minutes_basis": "source",
+     "barriers": None, "return": "loop", "start": T("Barrio de Pandillo (Vega de Pas), a 525 m", "Hameau de Pandillo (Vega de Pas), à 525 m"),
+     "closures": [], "habitats": ["forest", "meadow"], "groups": ["birds", "plants", "insects", "habitat"],
+     "stops": ["beech-budburst", "forest-floor"],
+     "access_notes": T("La ficha oficial da 4,84 km, 3 horas, 280 m de desnivel y recorrido circular por senda y pista, con nieve y frío en invierno. "
+                       "Remite a un teléfono de información y reservas (942 049 438): no hemos confirmado si hoy hace falta reservar, llama antes. " + 'En Cantabria hay batidas de jabalí del 1 de septiembre al 28 de febrero en martes, jueves, sábados, domingos y festivos (Orden DES/07/2026, leída en una copia y pendiente de contrastar en el boletín oficial): si ves una batida señalizada, da la vuelta.',
+                       "La fiche officielle indique 4,84 km, 3 heures, 280 m de dénivelé et une boucle sur sentier et piste, avec neige et froid en hiver. "
+                       "Elle renvoie à un téléphone d’information et de réservation (942 049 438) : nous n’avons pas confirmé si une réservation est requise aujourd’hui, appelle avant. " + 'En Cantabrie, des battues au sanglier ont lieu du 1er septembre au 28 février les mardis, jeudis, samedis, dimanches et jours fériés (arrêté DES/07/2026, lu sur une copie et à vérifier au bulletin officiel) : si une battue est signalée, fais demi-tour.'),
+     "note": T("Del barrio a las praderas de siega con cabañas pasiegas, y de ahí al hayedo. Sigue las marcas blancas y amarillas del sendero.",
+               "Du hameau aux prairies de fauche avec leurs cabanes, puis à la hêtraie. Suis le balisage blanc et jaune du sentier.")},
+    {"id": "pisuena-la-garma", "version": 1, "place": "es-pisuena", "kind": "walk", "auto_stops": True,
+     "name": T("La Garma, nacimiento del Pisueña", "La Garma, source du Pisueña"),
+     "trace_source": "official-sheet", "license": "Ficha oficial; sin traza reutilizable: no se dibuja la línea",
+     "source_body": "Gobierno de Cantabria · Naturea Cantabria (Red Cántabra de Desarrollo Rural), sendero PR-S 069",
+     "source_url": "https://redcantabrarural.com/wp-content/uploads/LA_GARMA_EN.pdf",
+     "read_on": "2026-12-21", "access": "signposted_path", "reviewed": "2026-12-21", "expires": "2027-06-30",
+     "km": 5.45, "climb_m": 165, "surface": "path_and_track", "minutes": 150, "walk_minutes": 150, "walk_minutes_basis": "source",
+     "barriers": None, "return": "loop", "start": T("Plaza de Pisueña, a 380 m", "Place de Pisueña, à 380 m"),
+     "closures": [], "habitats": ["riparian", "meadow"], "groups": ["birds", "plants", "insects", "habitat"],
+     "stops": ["winter-water", "dipper-river", "riparian-song"],
+     "access_notes": T("La ficha oficial da 5,45 km, 2 horas y media, 165 m de desnivel y recorrido circular, por el camino del Tujo hasta el nacimiento "
+                       "y vuelta por el puente de Guzmazán. Mismo teléfono de información y reservas (942 049 438): llama antes. " + 'En Cantabria hay batidas de jabalí del 1 de septiembre al 28 de febrero en martes, jueves, sábados, domingos y festivos (Orden DES/07/2026, leída en una copia y pendiente de contrastar en el boletín oficial): si ves una batida señalizada, da la vuelta.',
+                       "La fiche officielle indique 5,45 km, 2 heures et demie, 165 m de dénivelé et une boucle, par le chemin du Tujo jusqu’à la source "
+                       "et retour par le pont de Guzmazán. Même téléphone d’information et de réservation (942 049 438) : appelle avant. " + 'En Cantabrie, des battues au sanglier ont lieu du 1er septembre au 28 février les mardis, jeudis, samedis, dimanches et jours fériés (arrêté DES/07/2026, lu sur une copie et à vérifier au bulletin officiel) : si une battue est signalée, fais demi-tour.'),
+     "note": T("Ribera de sauces, fresnos, avellanos y alisos hasta donde nace el río. La ficha cita el mirlo acuático entre sus aves.",
+               "Ripisylve de saules, frênes, noisetiers et aulnes jusqu’à la source. La fiche cite le cincle plongeur parmi ses oiseaux.")},
+    {"id": "pas-toranzo-corvera", "version": 1, "place": "es-pas", "kind": "walk", "auto_stops": True,
+     "name": T("Camino Natural del Valle de Toranzo, ruta de Corvera", "Chemin naturel de la vallée de Toranzo, boucle de Corvera"),
+     "trace_source": "mapa-ccnn-etapas-011302", "license": "Uso libre y gratuito · © Ministerio de Agricultura, Pesca y Alimentación",
+     "source_body": "Ministerio de Agricultura, Pesca y Alimentación · Programa de Caminos Naturales",
+     "source_url": "https://www.mapa.gob.es/es/desarrollo-rural/temas/caminos-naturales/",
+     "read_on": "2026-12-21", "access": "public_natural_way", "reviewed": "2026-12-21", "expires": "2027-06-30",
+     "km": 7.24, "climb_m": None, "surface": None, "minutes": 109, "walk_minutes": 109, "walk_minutes_basis": "estimated_4kmh",
+     "barriers": None, "return": "loop", "start": T("Prases (Corvera de Toranzo)", "Prases (Corvera de Toranzo)"),
+     "closures": [], "habitats": ["riparian", "meadow"], "groups": ["birds", "plants", "insects", "habitat"],
+     "stops": ["winter-water", "riparian-song"],
+     "access_notes": T("La capa oficial del programa da 7,24 km. No publica duración: los 109 minutos son una estimación a 4 km/h. La ficha "
+                       "descriptiva no pudo releerse el 21-12-2026, así que el punto de inicio y el firme quedan por confirmar. Junto al río, "
+                       "no bajes al cauce con el agua alta. " + 'En Cantabria hay batidas de jabalí del 1 de septiembre al 28 de febrero en martes, jueves, sábados, domingos y festivos (Orden DES/07/2026, leída en una copia y pendiente de contrastar en el boletín oficial): si ves una batida señalizada, da la vuelta.',
+                       "La couche officielle du programme indique 7,24 km. Aucune durée publiée : les 109 minutes sont une estimation à 4 km/h. La fiche "
+                       "descriptive n’a pas pu être relue le 21-12-2026 : départ et revêtement restent à confirmer. Près de la rivière, "
+                       "ne descends pas au lit en hautes eaux. " + 'En Cantabrie, des battues au sanglier ont lieu du 1er septembre au 28 février les mardis, jeudis, samedis, dimanches et jours fériés (arrêté DES/07/2026, lu sur une copie et à vérifier au bulletin officiel) : si une battue est signalée, fais demi-tour.'),
+     "note": T("Por la vega del Pas y las turberas de Corvera, que el programa señala como punto de interés.",
+               "Par la plaine du Pas et les tourbières de Corvera, que le programme signale comme point d’intérêt.")},
 ]
 
 # Itineraries that an official body documents: a link and what the source states, never a trace of ours. Terra
@@ -672,7 +809,8 @@ LAYERS = [
      "legend": T("Minutos registrados en este dispositivo, por lugar.", "Minutes enregistrées sur cet appareil, par lieu.")},
 ]
 
-HABITATS = {"riparian": T("Ribera", "Ripisylve"), "meadow": T("Prado", "Prairie"), "forest": T("Bosque", "Forêt")}
+HABITATS = {"riparian": T("Ribera", "Ripisylve"), "meadow": T("Prado", "Prairie"), "forest": T("Bosque", "Forêt"),
+            "village": T("Pueblo y huertas", "Village et jardins"), "sky": T("Cielo", "Ciel")}
 
 
 def public_catalog() -> dict:

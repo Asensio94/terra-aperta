@@ -247,8 +247,9 @@ def _routes_nojs(lang: str, up: str) -> str:
     return f'<p class="small">{T["nojs_routes"]}</p><ul class="plain">{"".join(rows)}</ul>'
 
 
-def _select(name: str, label: str, options: dict, lang: str) -> str:
-    opts = "".join(f'<option value="{k}">{escape(v if isinstance(v, str) else v[lang])}</option>' for k, v in options.items())
+def _select(name: str, label: str, options: dict, lang: str, default: str | None = None) -> str:
+    opts = "".join(f'<option value="{k}"{" selected" if k == default else ""}>{escape(v if isinstance(v, str) else v[lang])}</option>'
+                   for k, v in options.items())
     return f'<label class="fld"><span>{label}</span><select name="{name}">{opts}</select></label>'
 
 
@@ -256,13 +257,13 @@ def render_explore(lang: str, docs: Path, ed: dict | None) -> str:
     T = L[lang]
     page = path_of("explore", lang)
     up = tw._up(page)
-    durations = {str(m): T["min"].format(n=m) for m in (20, 45, 60, 120)}
+    durations = {str(m): T["min"].format(n=m) for m in (10, 20, 45, 60, 120, 180, 240)}
     hab = {"any": T["any"], **{k: v[lang] for k, v in catalog.HABITATS.items()}}
     grp = {"any": T["any"], **{k: v[lang] for k, v in catalog.GROUPS.items()}}
-    places = {"principal": T["principal_opt"], **{p.id: p.name[lang] for p in PLACES if p.id in ("es-pas", "es-luena", "fr-saint-germain")}}
+    places = {"principal": T["principal_opt"], **{p.id: p.name[lang] for p in PLACES}}
     form = (f'<form class="filters-form" data-plan hidden>'
             f'<label class="fld"><span>{T["date"]}</span><input type="date" name="date"></label>'
-            f'{_select("place", T["place"], places, lang)}{_select("minutes", T["duration"], durations, lang)}'
+            f'{_select("place", T["place"], places, lang)}{_select("minutes", T["duration"], durations, lang, "60")}'
             f'{_select("mobility", T["mobility"], T["mob"], lang)}{_select("habitat", T["habitat"], hab, lang)}'
             f'{_select("group", T["group"], grp, lang)}'
             f'<p class="row"><button type="button" class="btn ghost" data-week="-7">{T["prev_week"]}</button>'
@@ -549,6 +550,28 @@ def write(docs: Path) -> list[Path]:
     cat = docs / "plataforma" / "catalogo.json"
     cat.write_bytes(json.dumps(catalog.public_catalog(), ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8"))
     out.append(cat)
+    # The plates of the calendar cards (own schematic drawings) and the documented traces, for the pages that show a
+    # stop or draw a walk without carrying every drawing in their own HTML.
+    from .illustrations import CARD_ART
+    plates = docs / "plataforma" / "laminas.json"
+    plates.write_bytes(json.dumps(CARD_ART, ensure_ascii=False, indent=0, sort_keys=True).encode("utf-8"))
+    out.append(plates)
+    traces = docs / "plataforma" / "trazados.json"
+    traces.write_bytes(json.dumps(json.loads((Path(__file__).with_name("traces.json")).read_text(encoding="utf-8")),
+                                  ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    out.append(traces)
+    # What each project of the portfolio knows about each place (terra/platform/portfolio.json: read from the
+    # projects' own published files, with the day it was read). Only aggregates by municipality, station or department.
+    pf = Path(__file__).with_name("portfolio.json")
+    data = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {"read_on": None, "places": {}}
+    from ..projects import PROJECTS
+    meta = {p.slug: {"name": p.name, "url": p.url} for p in PROJECTS}
+    for rows in data["places"].values():
+        for r in rows:
+            r.update(meta.get(r["project"], {}))
+    port = docs / "plataforma" / "cartera.json"        # always written: the worker keeps it with the shell
+    port.write_bytes(json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    out.append(port)
     from .sync_contract import contract
     sc = docs / "plataforma" / "contrato-sincronizacion.json"
     sc.write_bytes(json.dumps(contract(), ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8"))

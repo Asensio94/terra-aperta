@@ -1,3 +1,5 @@
 tests/fixtures/caudal-*.csv -text
 tests/fixtures/ign-*.geojson -text
 docs/territorios/*.json -text
+terra/viriditas/casos/**/*.csv text eol=lf
+tests/viriditas/plantillas/*.csv text eol=lf

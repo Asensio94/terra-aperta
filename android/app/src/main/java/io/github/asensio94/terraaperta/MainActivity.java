@@ -33,7 +33,9 @@ import java.util.Map;
  *
  * The pages, scripts and data of docs/ are in assets/www and are served to the WebView under one fixed https origin,
  * so the app opens with no coverage from the first start and its storage (IndexedDB, localStorage, Cache) belongs to
- * that origin and survives updates. Only requests to other hosts (the optional private sync) touch the network.
+ * that origin and survives updates. Only requests to other hosts touch the network: the optional private sync and,
+ * with coverage, the look for a newer edition of the portal (Editions, android-edicion.js), which replaces the one in
+ * use only when it has been downloaded whole and verified.
  */
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
@@ -41,6 +43,7 @@ public class MainActivity extends Activity {
     static final int PICK_FILE = 1, ASK_LOCATION = 2;
 
     private WebView web;
+    private Editions editions;
     private ValueCallback<Uri[]> fileCallback;
     private String geoOrigin;
     private GeolocationPermissions.Callback geoCallback;
@@ -58,6 +61,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        editions = new Editions(this);
+        editions.start();
         web = new WebView(this);
         setContentView(web);
         WebSettings s = web.getSettings();
@@ -86,6 +91,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 view.evaluateJavascript(DOWNLOAD_BRIDGE, null);
+                view.evaluateJavascript(EDITION_SCRIPT, null);
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -128,7 +134,8 @@ public class MainActivity extends Activity {
         String mime = MIME.containsKey(ext) ? MIME.get(ext) : "application/octet-stream";
         boolean text = mime.startsWith("text/") || mime.contains("json") || mime.contains("javascript") || mime.contains("xml");
         try {
-            InputStream in = getAssets().open("www" + path);
+            InputStream in = editions.open(path);            // a downloaded, verified edition goes first
+            if (in == null) in = getAssets().open("www" + path);
             Map<String, String> headers = new HashMap<>();
             headers.put("Cache-Control", "no-cache");
             WebResourceResponse r = new WebResourceResponse(mime, text ? "utf-8" : null, in);
@@ -160,7 +167,45 @@ public class MainActivity extends Activity {
             + "document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[download]'):null;"
             + "if(a&&save(a))e.preventDefault();},true);})();";
 
+    /** Loads the edition updater of the portal in each page; the script itself decides whether it is time to look. */
+    private static final String EDITION_SCRIPT = "(function(){if(window.__taEd)return;window.__taEd=true;"
+            + "var s=document.createElement('script');s.src='/android-edicion.js';document.head.appendChild(s);})();";
+
     private class Saver {
+        @JavascriptInterface
+        public String editionInfo() { return editions.info(); }
+
+        @JavascriptInterface
+        public boolean editionBegin(String id) { return editions.begin(id); }
+
+        @JavascriptInterface
+        public boolean editionPut(String id, String path, String base64) { return editions.put(id, path, base64); }
+
+        @JavascriptInterface
+        public boolean editionKeep(String id, String path, String sha256) { return editions.keep(id, path, sha256); }
+
+        @JavascriptInterface
+        public boolean editionCommit(String id, String listJson) { return editions.commit(id, listJson); }
+
+        @JavascriptInterface
+        public void editionAbort(String id, String reason) { editions.abort(id, reason); }
+
+        @JavascriptInterface
+        public void editionChecked(String error) { editions.checked(error); }
+
+        @JavascriptInterface
+        public void editionAuto(boolean on) { editions.auto(on); }
+
+        /** The person asked to open the edition that is ready: it becomes the one in use and the portal starts again. */
+        @JavascriptInterface
+        public void editionApply() {
+            runOnUiThread(() -> {
+                editions.start();
+                web.clearCache(false);
+                web.loadUrl(START);
+            });
+        }
+
         /** The version name of this build (workflow: date and run number), shown in «Mi mundo». Empty if unknown. */
         @JavascriptInterface
         public String version() {

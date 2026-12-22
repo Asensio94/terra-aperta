@@ -46,6 +46,8 @@ def main() -> None:
     # Last, and never caught: a set name that did not follow the installed files would let two versions share it.
     from . import worker
     logging.info("Worker set: terra-aperta-release-%s", worker.stamp(DOCS))
+    from . import edition_manifest
+    logging.info("Edition list: %s", edition_manifest.write(DOCS)["id"])
 
 
 def publish_edition() -> None:
