@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "id": "e40280d4b9e5a194",
- "built": "2026-12-22T15:17:31Z",
- "data_date": "2026-12-22T15:17Z",
- "bytes": 5211211,
+ "id": "3f8998d0af037dff",
+ "built": "2026-12-23T15:10:50Z",
+ "data_date": "2026-12-23T15:10Z",
+ "bytes": 5260915,
  "files": [
   {
    "path": ".nojekyll",
@@ -12,8 +12,8 @@
   },
   {
    "path": "analisis/index.html",
-   "bytes": 67420,
-   "sha256": "1d1f0ceed625db761e1c53e5ef4d5faba463ef1aa632009b0145ebee1503c5a4"
+   "bytes": 69083,
+   "sha256": "69cd95f80567c453de81260be6a69ca10dbb2b684e8987c06840b4dd70b06989"
   },
   {
    "path": "analisis.js",
@@ -38,7 +38,7 @@
   {
    "path": "aqui/index.html",
    "bytes": 51270,
-   "sha256": "43710035ff335e1a1eabab1b2b340f38b62826cf376b9489ceb88b8b841a927d"
+   "sha256": "0076ee23976200995dbc7b567a029f7b4c86045d8c2865a467f677a902c45259"
   },
   {
    "path": "aqui.js",
@@ -48,7 +48,7 @@
   {
    "path": "atlas/index.html",
    "bytes": 51621,
-   "sha256": "f47594906bcd3580a5fcbde57e1ae748f70a2310ec3bfb74f3f98926ff38ed16"
+   "sha256": "ac9e197853580b9fa0472fc04954a0f4e75cd317cfe425c154a59394a2832f00"
   },
   {
    "path": "atlas.js",
@@ -206,94 +206,109 @@
    "sha256": "fbd62168770249b5e7a78cb288b834f62b3707d5b70f56295aaafa16c82f185e"
   },
   {
+   "path": "ediciones/2026-12-23/r1/edicion.json",
+   "bytes": 14246,
+   "sha256": "10c06cafec51b5059f96629f17250b8edea8e5e9f54690acb318853cce84679d"
+  },
+  {
+   "path": "ediciones/2026-12-23/r1/fr/index.html",
+   "bytes": 14486,
+   "sha256": "982d918ebfd295cde8f5b52d5b37e91118da1a13f7c3630d99509755a970dbac"
+  },
+  {
+   "path": "ediciones/2026-12-23/r1/index.html",
+   "bytes": 14452,
+   "sha256": "373648e84b85f3b19f3214953c96840bb0e1f384c8b388d33fe638b18dc0a21d"
+  },
+  {
    "path": "ediciones/fr/index.html",
-   "bytes": 9652,
-   "sha256": "3bd14eef9ed11c5c8caf49166c007d60e320de40b6bade8f3a50c2bb2afd4e0c"
+   "bytes": 9748,
+   "sha256": "e5cb2e6dc467a6789131656f7f0ebfc73196c8bdf98860f8037503c7e4507b0d"
   },
   {
    "path": "ediciones/index.html",
-   "bytes": 9581,
-   "sha256": "2c7fba29bb9bee1a6348d70f96c5aec6a4022b354a0c74f77cc0e2ec36a17ce3"
+   "bytes": 9674,
+   "sha256": "41250f3f63959142867717cd94f949c82c3b95e5c0aa0222c150a1eae3cd80e2"
   },
   {
    "path": "ediciones/index.json",
-   "bytes": 2563,
-   "sha256": "c6e05d0baf3381cbccb5f06256d73df057532bc000124851e62cac74ba25c144"
+   "bytes": 2784,
+   "sha256": "0784e7dbab550ae7e8991d7ecf7a6f3e47e60c8e4818d6c6445d83c3f249c947"
   },
   {
    "path": "estado-servicio/index.html",
-   "bytes": 51771,
-   "sha256": "ca4f1174b752e373bc82d958f9da9b32d8a47df23d6062cd8692bec38b6d25d8"
+   "bytes": 51890,
+   "sha256": "a83e2e4783a2a5ba4a2cfdb871d6a22382b429cee05b9fa54d888e80639183d8"
   },
   {
    "path": "estado.json",
-   "bytes": 7772,
-   "sha256": "9203b48b4658858bdce1af8dffa9e84559ef13e493a5eb8113a1ad497aa3ba05"
+   "bytes": 7808,
+   "sha256": "12ce1820c24330a9b75e06b996878cf09ad0752e1f664d07d0df526d5e82f8bb"
   },
   {
    "path": "explorar/index.html",
-   "bytes": 446765,
-   "sha256": "3cf0e935d6d1e0df75c7c7bed637ac550802483a66aab77ee0650a18f43df938"
+   "bytes": 447220,
+   "sha256": "b175e2f24efe732e8e8160b481f2a4ba541faf6ab479d9bd50335b375bbf3d34"
   },
   {
    "path": "fr/analyse/index.html",
-   "bytes": 67858,
-   "sha256": "180f95b0a9f8d21c523f42a162e7a9cbd06ebe0a0dae0cce97791f267bd8b899"
+   "bytes": 69515,
+   "sha256": "0ff9ff4d97ef89e7433d91be1f28806a16dc3891092d47350d2735572d12f3fc"
   },
   {
    "path": "fr/atlas/index.html",
    "bytes": 51942,
-   "sha256": "d1e53d4c447c3bbc4c0f6ada5c6e56fdd23c2ffa5c38f84c21a38cb9812044f0"
+   "sha256": "59ab197d621c2092f2b068b290efba9a03d997102f22c28d46aa7d20115ef9a7"
   },
   {
    "path": "fr/etat-du-service/index.html",
-   "bytes": 51996,
-   "sha256": "c57a19565b1676b111f9acea741ba1f21c170e92e5bc7a41985a26da54bb5f46"
+   "bytes": 52102,
+   "sha256": "7d3b7f0e7286d311c645c6a15cbe1698882697af2c3b64a337d28058ba0dd23b"
   },
   {
    "path": "fr/explorer/index.html",
-   "bytes": 450189,
-   "sha256": "053ec02e8c88e7e9fec8d21a78ddd71d6d930955102560a748b05b2ed550999b"
+   "bytes": 450635,
+   "sha256": "c609cdb24bf3698a8f65f3806a4756bf5696a497e87d7fa8689bcea1c5bc946f"
   },
   {
    "path": "fr/ici/index.html",
    "bytes": 51516,
-   "sha256": "233bc2b4e4386af86b1c254742eb3b40e8319df12a9b17959d7c5c31452c2a5d"
+   "sha256": "5a30ed15d62d480fdfb529ec904432772cf6538a0b5c31ebac086dad046e9d70"
   },
   {
    "path": "fr/index.html",
-   "bytes": 40010,
-   "sha256": "31728aed8937b059af6d7d11bdaac72c4e672429d04828b17fad97cd31eabf30"
+   "bytes": 40258,
+   "sha256": "930dbf5f1720a196bd17b4ba0e690fff354643c8f34383bf8d95754c5b0a94d1"
   },
   {
    "path": "fr/lieux/es-luena/index.html",
-   "bytes": 96191,
-   "sha256": "1a22d52087aea1a4e44103db6e34f8c4d1746a83a287cfbfccbd8b23e15c0539"
+   "bytes": 96210,
+   "sha256": "c0a4065af2f69ee967585bcf35f8def98e74ba9169a99de30bad87825b4be160"
   },
   {
    "path": "fr/lieux/es-pas/index.html",
-   "bytes": 73186,
-   "sha256": "00357429a4868c555ce0e4e3e6dc82a7b9efb09b65db9025892b9eb48d3ff63e"
+   "bytes": 73423,
+   "sha256": "ac1150f0c858847c5ecb7d3562b36a1efc738ad419ac4be713c9c03c2d43c74a"
   },
   {
    "path": "fr/lieux/es-pisuena/index.html",
-   "bytes": 53296,
-   "sha256": "328a385ffbb5f491191d7b8aefeec6936991080050bc724847309fdb1208c4d3"
+   "bytes": 53315,
+   "sha256": "959785fef6dd39934adbb41c85ca59779a4e4c1bcfdabdbbb09c68cb259da140"
   },
   {
    "path": "fr/lieux/fr-hg103/index.html",
-   "bytes": 165027,
-   "sha256": "ab75167223ab5ab3f87d2b81248f11059ead67d7b371aa4c7e14fb765700d7ec"
+   "bytes": 165293,
+   "sha256": "bb9237236f808f577b750bfc680ccacb0321f8d9082b4517007e8649aeecab2e"
   },
   {
    "path": "fr/lieux/fr-saint-germain/index.html",
-   "bytes": 141664,
-   "sha256": "1755f4cd6f2aeafb7c2968fd2e7f9aefd807fffcbebad1bfbc2b9e497ad51d4b"
+   "bytes": 141683,
+   "sha256": "b46576499801680c736d4e6c77389bc79c650f266126da1ad7f574b53f2b1574"
   },
   {
    "path": "fr/lieux/index.html",
-   "bytes": 56425,
-   "sha256": "cbeda5d40da770639b7923d685ef8ae13c352f6f7ccf4ea38e8d12b6f9848f3d"
+   "bytes": 56422,
+   "sha256": "a6dc0e4955c561cca6bb086d95e3a9160217042059fb91451b0ae063070dceda"
   },
   {
    "path": "fr/methode.html",
@@ -303,22 +318,22 @@
   {
    "path": "fr/observer/index.html",
    "bytes": 75883,
-   "sha256": "8387615ac2901fb1982571a03526e3a75a93bfa85e8e816aef5374a4537e97ab"
+   "sha256": "d370676ac7147b24a1441d96c083137a24675903d9b175a8f977b839ecd74efc"
   },
   {
    "path": "fr/participer/index.html",
    "bytes": 57109,
-   "sha256": "987d1e9106dcbe80375dda72147247df66c210e94fd680f4aafb4990a1f2af6f"
+   "sha256": "7c5fa4a987ae780439d128d4e51eb72eec54f8ddc7b4f70af77c46abda528703"
   },
   {
    "path": "fr/sources/index.html",
    "bytes": 62917,
-   "sha256": "a44cd26e098cdf21b3614110b147f216d8fb274322adbc3a18ce01513be3693a"
+   "sha256": "0cec9d37a09f0975054fc6284063356c30223b8616969907e03d73b9f9437f18"
   },
   {
    "path": "fuentes/index.html",
    "bytes": 62451,
-   "sha256": "1c80ca28064135caababd231bb9180cfa126d4aa39810c4670836bc547a5833b"
+   "sha256": "35b0796ae0854407f3f9bde675202e557cab0c9623c8755ddc51b1bb60e98f91"
   },
   {
    "path": "icon-192.png",
@@ -332,38 +347,38 @@
   },
   {
    "path": "index.html",
-   "bytes": 39074,
-   "sha256": "fbe9bb19677887e8557243a1d0a115e492d7751ef1e4dc810fa24d87c47ba9b1"
+   "bytes": 39341,
+   "sha256": "6a8c5fbe9babd6fed08a01725ccf5c5d13e04cf11b75146098cbe456f02daa90"
   },
   {
    "path": "lugares/es-luena/index.html",
-   "bytes": 95834,
-   "sha256": "777363e1626bf9beec57bd1475ccb74917549e3baf24e08151d14a2b689495ce"
+   "bytes": 95853,
+   "sha256": "02d5b2057ee66dc204718511b0e95106d6ab8d4d8c79dadc998f3c9dc44cc429"
   },
   {
    "path": "lugares/es-pas/index.html",
-   "bytes": 72624,
-   "sha256": "e171fa226ae74fd1f8bef89a3454cc399397cedb3f138390827678c94785e666"
+   "bytes": 72860,
+   "sha256": "8c4d7bd74c85cca59114b5ed22bfb006838b478c9a110712127880fec026b46a"
   },
   {
    "path": "lugares/es-pisuena/index.html",
-   "bytes": 52997,
-   "sha256": "6b9ab49e6901fba549bc51d338751d36044519ee862e878ad441d7ae68d7e1d9"
+   "bytes": 53016,
+   "sha256": "1dbe357e5d5d44a8906df15283f26559cf46e9fbfb03aadc4b0dfbec644b01e6"
   },
   {
    "path": "lugares/fr-hg103/index.html",
-   "bytes": 164975,
-   "sha256": "26a1291b9e118256916492a7e963502220a2e596e0761934482dcc9c968fec44"
+   "bytes": 165241,
+   "sha256": "e2d79a15a0231ebbe8795b529102c37351f285cfddb16352afd7811c3bb02310"
   },
   {
    "path": "lugares/fr-saint-germain/index.html",
-   "bytes": 141276,
-   "sha256": "f3828ddbd235d5bb5a289f17e632b6825e4abf66d044643bea8a8e9df7165946"
+   "bytes": 141295,
+   "sha256": "130113c4fc0d45050ee6c3191eff05557d8bf41095c0370a8e4436dcfc0c91fc"
   },
   {
    "path": "lugares/index.html",
-   "bytes": 56040,
-   "sha256": "fdf4ecf2cd4dfdf9a0b014ea393846555b33b9a26b6c052442b2e7a622123f1c"
+   "bytes": 56037,
+   "sha256": "78078a9b76743f33e236aefe85b4bdda59f362bf3e12b9defc7eaa20706ecad5"
   },
   {
    "path": "lugares.js",
@@ -378,12 +393,12 @@
   {
    "path": "observar/index.html",
    "bytes": 74789,
-   "sha256": "bbdd48488a2d00d5949de69a8389815557ee340cf625a25f8bb685870c207554"
+   "sha256": "d19cc53b07c40b35e1bb72802092cf90c15d5e5a857dc29a447d915780aaf8f2"
   },
   {
    "path": "participar/index.html",
    "bytes": 56539,
-   "sha256": "2210ef33a16fe3a14b39642385133ddb033c7007bfb1c2994e4bae2b5e825f16"
+   "sha256": "35e7f2700e280b2f9b7c418b7621de6e38a7dfc293a67f9507bea4c13f6d27b3"
   },
   {
    "path": "plataforma/cartera.json",

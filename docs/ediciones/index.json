@@ -77,6 +77,16 @@
      }
     }
    ]
+  },
+  "2026-12-23": {
+   "revisions": [
+    {
+     "revision": 1,
+     "emitted": "2026-12-23T15:10Z",
+     "substance": "732b8f01d58da61427f9795f7846b6128101e53c14f2f732c2e5cdd5f35b50c3",
+     "reason": null
+    }
+   ]
   }
  }
 }
