@@ -1,0 +1,593 @@
+{
+ "schema": "terra-aperta/edicion/1",
+ "date": "2026-12-26",
+ "emitted": "2026-12-26T14:26Z",
+ "revision": 1,
+ "supersedes": null,
+ "reason": null,
+ "evidence": [
+  {
+   "key": "caudal-ecologico/cantabrico-1216",
+   "project": "caudal-ecologico",
+   "source_id": "cantabrico-1216",
+   "label": {
+    "name": "Carandía",
+    "river": "Pas"
+   },
+   "nature": "observation",
+   "territory": {
+    "country": "ES",
+    "type": "water_body",
+    "scheme": "es-ph-2022-2027",
+    "code": "ES018MSPFES092MAR000230",
+    "basin": "pas-pisuena",
+    "relation": "gauge on the water body (by attribute)",
+    "catchment_km2": 562,
+    "basin_km2": 619
+   },
+   "time": {
+    "timezone": "Europe/Madrid",
+    "period_start": "2026-11-26",
+    "period_end": "2026-12-25",
+    "source_generated": "2026-12-26T14:15Z"
+   },
+   "magnitude": {
+    "value": 3,
+    "of": 30,
+    "unit": "días",
+    "last": {
+     "date": "2026-12-25",
+     "value": 37.9115,
+     "unit": "m³/s",
+     "minimum": 2.65,
+     "below_now": false
+    }
+   },
+   "quality": {
+    "provisional": true,
+    "notes": [
+     "saih_provisional",
+     "indicio_no_infraccion"
+    ]
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/caudal-ecologico/#cantabrico-1216",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/caudal-ecologico/evaluated.json",
+      "sha256": "a3adad4b4b3344935685e76c07103a31aba6be505b767f2860e685eb855102be"
+     },
+     {
+      "url": "https://asensio94.github.io/caudal-ecologico/signals.json",
+      "sha256": "b2dcc16fcc13999033b9fafcf0b84efcdf3ede114b55e8a751b703c21a14a782"
+     },
+     {
+      "url": "https://github.com/Asensio94/caudal-ecologico/blob/7697c7cb6c8c9ece4bd98dfee1d507d3c992d5b4/data/flows/cantabrico-1216.csv",
+      "commit": "7697c7cb6c8c9ece4bd98dfee1d507d3c992d5b4",
+      "sha256": "5d6e381e1fcf661c9e74de31050260586b10b0556b689ab52c84b853f7b647d8"
+     },
+     {
+      "url": "https://github.com/Asensio94/caudal-ecologico/blob/7697c7cb6c8c9ece4bd98dfee1d507d3c992d5b4/data/requirements/cantabrico.csv",
+      "commit": "7697c7cb6c8c9ece4bd98dfee1d507d3c992d5b4",
+      "sha256": "a17a1481dd92b804604c6a8e86aa6d02348c49b876872a7c9ede6e3d46f5a6d0"
+     }
+    ],
+    "license": "CC BY 4.0",
+    "rule": "Días con media diaria < 0,95 × caudal mínimo del plan (margen del 5 % por error de medida)"
+   },
+   "carried_from": null,
+   "state": "measured",
+   "series": {
+    "station": "cantabrico-1216",
+    "unit": "m³/s",
+    "days": [
+     {
+      "date": "2026-11-26",
+      "q": 44.7599,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-11-27",
+      "q": 17.8689,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-11-28",
+      "q": 10.79,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-11-29",
+      "q": 9.2947,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-11-30",
+      "q": 9.7679,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-01",
+      "q": 7.5103,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-02",
+      "q": 5.7172,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-03",
+      "q": 4.7006,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-04",
+      "q": 3.8959,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-05",
+      "q": 3.569,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-06",
+      "q": 3.0575,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-07",
+      "q": 2.8592,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-08",
+      "q": 2.5946,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-09",
+      "q": 2.4692,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-10",
+      "q": 2.4099,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-11",
+      "q": 2.4237,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-12",
+      "q": 15.0689,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-13",
+      "q": 11.531,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-14",
+      "q": 7.2716,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-15",
+      "q": 5.5638,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-16",
+      "q": 4.3988,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-17",
+      "q": 6.6462,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-18",
+      "q": 9.5966,
+      "readings": 287,
+      "expected": 288,
+      "state": "partial",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-19",
+      "q": 7.5373,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-20",
+      "q": 103.3935,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-21",
+      "q": 101.2532,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-22",
+      "q": 142.6366,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-23",
+      "q": 137.4727,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-24",
+      "q": 71.24,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     },
+     {
+      "date": "2026-12-25",
+      "q": 37.9115,
+      "readings": 288,
+      "expected": 288,
+      "state": "complete",
+      "minimum": 2.65
+     }
+    ],
+    "counts": {
+     "compared": 30,
+     "below_minimum": 4,
+     "below_margin": 3
+    },
+    "descents": {
+     "from": 71.24,
+     "to": 37.9115,
+     "rising": false,
+     "falls_before": 2
+    },
+    "attribution": "Caudal Ecológico, a partir de los datos provisionales del SAIH de la Confederación Hidrográfica del Cantábrico",
+    "license": "https://github.com/Asensio94/caudal-ecologico/blob/635ddd8/README.md"
+   }
+  },
+  {
+   "key": "caudal-ecologico/coverage",
+   "project": "caudal-ecologico",
+   "source_id": "coverage",
+   "label": {
+    "name": "network"
+   },
+   "nature": "coverage",
+   "territory": {
+    "country": "ES",
+    "type": "basin_district_group",
+    "codes": [
+     "cantabrico",
+     "guadalquivir",
+     "guadiana",
+     "jucar"
+    ]
+   },
+   "time": {
+    "timezone": "Europe/Madrid",
+    "period_start": "2026-11-26",
+    "period_end": "2026-12-25",
+    "source_generated": "2026-12-26T14:15Z"
+   },
+   "magnitude": {
+    "by_basin": {
+     "cantabrico": {
+      "evaluated": 30,
+      "no_data": 3,
+      "excluded": 75,
+      "with_signal": 11
+     },
+     "guadalquivir": {
+      "evaluated": 16,
+      "no_data": 0,
+      "excluded": 1,
+      "with_signal": 5
+     },
+     "guadiana": {
+      "evaluated": 13,
+      "no_data": 0,
+      "excluded": 22,
+      "with_signal": 6
+     },
+     "jucar": {
+      "evaluated": 0,
+      "no_data": 42,
+      "excluded": 3,
+      "with_signal": 0
+     }
+    },
+    "unit": "estaciones"
+   },
+   "quality": {
+    "provisional": true,
+    "notes": []
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/caudal-ecologico/",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/caudal-ecologico/evaluated.json",
+      "sha256": "a3adad4b4b3344935685e76c07103a31aba6be505b767f2860e685eb855102be"
+     }
+    ],
+    "license": "CC BY 4.0",
+    "rule": null
+   },
+   "carried_from": null,
+   "state": "measured"
+  },
+  {
+   "key": "sub-nocte/2026-12-26",
+   "project": "sub-nocte",
+   "source_id": "2026-12-26",
+   "label": {
+    "name": "tonight"
+   },
+   "nature": "forecast",
+   "territory": {
+    "country": "ES",
+    "type": "radar_cities",
+    "relation": "city radar, not a basin"
+   },
+   "time": {
+    "timezone": "Europe/Madrid",
+    "valid_for_night": "2026-12-26",
+    "season": null,
+    "source_generated": "2026-12-26T11:53Z"
+   },
+   "magnitude": null,
+   "quality": {
+    "provisional": true,
+    "notes": []
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/sub-nocte/",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/sub-nocte/signals.json",
+      "sha256": "cda9e8aec6f3077cf7e639eb12c34fe4681ed78a077d5e8d517e45bc30a0f257"
+     }
+    ],
+    "license": null,
+    "rule": "Percentil local por radar y temporada; fuera de temporada no hay umbral"
+   },
+   "carried_from": null,
+   "state": "out_of_season"
+  },
+  {
+   "key": "acuiferos-francia/HG103",
+   "project": "acuiferos-francia",
+   "source_id": "HG103",
+   "label": {
+    "name": "Tertiaire - Champigny - en Brie et Soissonnais"
+   },
+   "nature": "observation",
+   "territory": {
+    "country": "FR",
+    "type": "groundwater_body",
+    "scheme": "fr-sandre-mesout-edl2019",
+    "code": "HG103"
+   },
+   "time": {
+    "timezone": "Europe/Paris",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-30",
+    "month": "2026-11",
+    "source_generated": "2026-12-26T13:41Z"
+   },
+   "magnitude": {
+    "value": 4,
+    "of": 15,
+    "unit": "piezómetros",
+    "points": 22,
+    "classified": 15,
+    "unclassified": 7,
+    "low": 2,
+    "very_low": 2
+   },
+   "quality": {
+    "provisional": false,
+    "notes": []
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/acuiferos-francia/fr/",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/acuiferos-francia/evaluated.json",
+      "sha256": "cc45807a5212576154b4df5993ab8eb562c3fb78b510a7f46c3ebcba74bdce29"
+     },
+     {
+      "url": "https://asensio94.github.io/acuiferos-francia/signals.json",
+      "sha256": "bc0f2d484c1b0e2d15725ce0b33c7a736ec84962a031a43bcfdfc273ab4e2e52"
+     }
+    ],
+    "license": "Licence Ouverte 2.0 (ADES, BRGM)",
+    "rule": "Clase del último mes completo frente al mismo mes de los demás años (al menos 15); señal si la probabilidad es 0,20 o menos (bajo o muy bajo)"
+   },
+   "carried_from": null,
+   "state": "measured"
+  },
+  {
+   "key": "acuiferos-francia/BSS000MWFU",
+   "project": "acuiferos-francia",
+   "source_id": "BSS000MWFU",
+   "label": {
+    "name": "BSS000MWFU"
+   },
+   "nature": "observation",
+   "territory": {
+    "country": "FR",
+    "type": "piezometer",
+    "scheme": "fr-sandre-mesout-edl2019",
+    "code": "HG102"
+   },
+   "time": {
+    "timezone": "Europe/Paris",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-30",
+    "month": "2026-11",
+    "source_generated": "2026-12-26T13:41Z"
+   },
+   "magnitude": null,
+   "quality": {
+    "provisional": false,
+    "notes": [],
+    "reason": "short_record"
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/acuiferos-francia/fr/",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/acuiferos-francia/evaluated.json",
+      "sha256": "cc45807a5212576154b4df5993ab8eb562c3fb78b510a7f46c3ebcba74bdce29"
+     },
+     {
+      "url": "https://asensio94.github.io/acuiferos-francia/signals.json",
+      "sha256": "bc0f2d484c1b0e2d15725ce0b33c7a736ec84962a031a43bcfdfc273ab4e2e52"
+     }
+    ],
+    "license": "Licence Ouverte 2.0 (ADES, BRGM)",
+    "rule": "Clase del último mes completo frente al mismo mes de los demás años (al menos 15); señal si la probabilidad es 0,20 o menos (bajo o muy bajo)"
+   },
+   "carried_from": null,
+   "state": "no_data"
+  },
+  {
+   "key": "acuiferos-francia/BSS000MVYP",
+   "project": "acuiferos-francia",
+   "source_id": "BSS000MVYP",
+   "label": {
+    "name": "BSS000MVYP"
+   },
+   "nature": "observation",
+   "territory": {
+    "country": "FR",
+    "type": "piezometer",
+    "scheme": "fr-sandre-mesout-edl2019",
+    "code": "HG218"
+   },
+   "time": {
+    "timezone": "Europe/Paris",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-30",
+    "month": "2026-11",
+    "source_generated": "2026-12-26T13:41Z"
+   },
+   "magnitude": null,
+   "quality": {
+    "provisional": false,
+    "notes": [],
+    "reason": "short_record"
+   },
+   "provenance": {
+    "url": "https://asensio94.github.io/acuiferos-francia/fr/",
+    "files": [
+     {
+      "url": "https://asensio94.github.io/acuiferos-francia/evaluated.json",
+      "sha256": "cc45807a5212576154b4df5993ab8eb562c3fb78b510a7f46c3ebcba74bdce29"
+     },
+     {
+      "url": "https://asensio94.github.io/acuiferos-francia/signals.json",
+      "sha256": "bc0f2d484c1b0e2d15725ce0b33c7a736ec84962a031a43bcfdfc273ab4e2e52"
+     }
+    ],
+    "license": "Licence Ouverte 2.0 (ADES, BRGM)",
+    "rule": "Clase del último mes completo frente al mismo mes de los demás años (al menos 15); señal si la probabilidad es 0,20 o menos (bajo o muy bajo)"
+   },
+   "carried_from": null,
+   "state": "no_data"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T15:10Z",
+ "generated": "2026-12-26T14:26Z",
  "projects": [
   {
    "slug": "sub-nocte",
@@ -9,9 +9,9 @@
    "fr_url": null,
    "signals": 0,
    "figures": [],
-   "updated": "2026-12-25T12:18:00+00:00",
+   "updated": "2026-12-26T11:53:00+00:00",
    "updated_from": "signals",
-   "night": "2026-12-25",
+   "night": "2026-12-26",
    "unrated": false,
    "countries_v2": [],
    "countries": [
@@ -26,22 +26,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": "https://asensio94.github.io/vigia-incendios/fr/",
-   "signals": 2259,
+   "signals": 2265,
    "figures": [
     {
      "country": "ES",
      "value": 217,
-     "es": "incendios que tocan la Red Natura 2000, de 1.825 con focos desde el 29 de septiembre de 2026",
-     "fr": "incendies qui touchent Natura 2000, sur 1 825 avec foyers depuis le 29 septembre 2026"
+     "es": "incendios que tocan la Red Natura 2000, de 1.828 con focos desde el 29 de septiembre de 2026",
+     "fr": "incendies qui touchent Natura 2000, sur 1 828 avec foyers depuis le 29 septembre 2026"
     },
     {
      "country": "FR",
      "value": 54,
-     "es": "incendios que tocan la Red Natura 2000, de 434 con focos desde el 12 de octubre de 2026",
-     "fr": "incendies qui touchent Natura 2000, sur 434 avec foyers depuis le 12 octobre 2026"
+     "es": "incendios que tocan la Red Natura 2000, de 437 con focos desde el 12 de octubre de 2026",
+     "fr": "incendies qui touchent Natura 2000, sur 437 avec foyers depuis le 12 octobre 2026"
     }
    ],
-   "updated": "2026-12-25T10:30:00+00:00",
+   "updated": "2026-12-26T09:57:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -74,7 +74,7 @@
      "fr": "changements confirmés à l'intérieur de sites Natura 2000 des Pyrénées-Atlantiques depuis le 30 septembre 2025"
     }
    ],
-   "updated": "2026-12-25T14:48:00+00:00",
+   "updated": "2026-12-26T14:18:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "ES",
@@ -94,7 +94,7 @@
    "fr_url": "https://asensio94.github.io/estado-iba/fr/",
    "signals": null,
    "figures": [],
-   "updated": "2026-12-24T15:43:15+00:00",
+   "updated": "2026-12-25T15:44:55+00:00",
    "updated_from": "repo",
    "countries": [
     "ES",
@@ -126,22 +126,22 @@
    "status": "activo",
    "status_note": "",
    "fr_url": null,
-   "signals": 642,
+   "signals": 648,
    "figures": [
     {
      "country": "ES",
-     "value": 332,
+     "value": 336,
      "es": "anuncios del BOE y del Boletín de Cantabria con trámite ambiental desde el 27 de julio de 2026",
      "fr": "avis du Journal officiel espagnol (BOE) et du Bulletin de Cantabrie avec procédure environnementale depuis le 27 juillet 2026"
     },
     {
      "country": "ES",
-     "value": 310,
+     "value": 312,
      "es": "resoluciones finales leídas, con sus condiciones",
      "fr": "décisions finales lues, avec leurs prescriptions"
     }
    ],
-   "updated": "2026-12-24T15:27:00+00:00",
+   "updated": "2026-12-25T15:56:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -157,7 +157,7 @@
    "fr_url": null,
    "signals": null,
    "figures": [],
-   "updated": "2026-12-25T15:08:42+00:00",
+   "updated": "2026-12-26T14:26:27+00:00",
    "updated_from": "repo",
    "countries": [
     "ES"
@@ -179,7 +179,7 @@
      "fr": "zones humides espagnoles sur 6 avec une mesure d'eau récente"
     }
    ],
-   "updated": "2026-12-25T13:59:00+00:00",
+   "updated": "2026-12-26T13:24:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -203,7 +203,7 @@
      "fr": "stations sous le minimum au dernier relevé, sur 22 qui l'ont été un jour des 30 derniers (données provisoires)"
     }
    ],
-   "updated": "2026-12-25T14:53:00+00:00",
+   "updated": "2026-12-26T14:15:00+00:00",
    "updated_from": "signals",
    "countries_v2": [],
    "countries": [
@@ -226,7 +226,7 @@
      "fr": "piézomètres au niveau bas ou très bas en novembre 2026 par rapport aux autres mois de novembre, dont 399 très bas"
     }
    ],
-   "updated": "2026-12-25T14:20:00+00:00",
+   "updated": "2026-12-26T13:41:00+00:00",
    "updated_from": "signals",
    "countries_v2": [
     "FR"
